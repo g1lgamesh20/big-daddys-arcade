@@ -47,6 +47,7 @@ jobs:
       - name: Test Player Pass Control Panel DOM behavior
         run: |
           node tests/test_player_pass_admin_dom.cjs
+          node tests/test_player_pass_operator_edge.cjs
           node tests/test_player_pass_integration_dom.cjs
           node tests/test_player_pass_restore.cjs
           node tests/test_player_pass_turnstile.cjs
