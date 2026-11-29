@@ -534,7 +534,9 @@
         "DON",
         "SPC"
       ],
-      "champions": [],
+      "champions": [
+        "SPC"
+      ],
       "verified_results": [
         {
           "player": "DON",
@@ -543,6 +545,15 @@
           "score_id": "391872",
           "verified": true,
           "evidence_source": "verified-challenge-awards.json:verified_plays"
+        },
+        {
+          "player": "SPC",
+          "role": "champion",
+          "score": 42461,
+          "score_id": "391852",
+          "verified": true,
+          "award_id": "daily_champion:2026-11-28:SPC",
+          "evidence_source": "verified-challenge-awards.json:awards"
         },
         {
           "player": "SPC",
@@ -555,7 +566,7 @@
       ],
       "unverified_candidates": [],
       "verified_participant_count": 2,
-      "verified_champion_count": 0
+      "verified_champion_count": 1
     }
   ],
   "players": {
@@ -685,7 +696,7 @@
         "monthly": 0
       },
       "championships": {
-        "daily": 1,
+        "daily": 2,
         "thursday": 0,
         "monthly": 0
       },

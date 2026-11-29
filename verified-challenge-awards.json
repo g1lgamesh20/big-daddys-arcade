@@ -504,6 +504,26 @@
       "original_submitted_at_et": "2026-11-26T00:10:43-05:00",
       "verified_at": "2026-11-27T06:46:13.220207+00:00",
       "verification_method": "postfix_approved_iscored_original_submission_time"
+    },
+    {
+      "id": "daily_champion:2026-11-28:SPC",
+      "event_key": "daily:2026-11-28:50052:SPC",
+      "type": "daily_champion",
+      "name": "Daily Champion",
+      "date": "2026-11-28",
+      "player": "SPC",
+      "game_id": "50052",
+      "game": "Millipede",
+      "score": 42461,
+      "score_id": "391852",
+      "verified_at": "2026-11-29T09:16:20.990032-05:00",
+      "original_submitted_at_et": "2026-11-28T21:49:02-05:00",
+      "verification_method": "iscored_postfix_submission_time_and_locked_prestart_baseline",
+      "starting_champion_score": 29301,
+      "starting_champion_observed_at": "2026-11-28T04:01:18.903377+00:00",
+      "starting_champion_evidence": "pre_start_approved_iscored_score_snapshot",
+      "gold_level": true,
+      "win_rule": "strictly_greater_than_locked_starting_champion_score"
     }
   ],
   "verified_plays": [
