@@ -17,7 +17,7 @@ export function mountPlayerPass({ host, supabase, handles, endpoint, operatorHos
       .player-pass select,.player-pass input{box-sizing:border-box;width:100%;max-width:420px;padding:11px;border-radius:8px;border:1px solid #6deeff;background:#080718;color:#fff;font:inherit}
       .player-pass button{margin-top:12px;padding:11px 16px;border:1px solid #fe47c7;border-radius:9px;background:#291136;color:#fff;font-weight:700;cursor:pointer}
       .player-pass button:disabled{opacity:.55;cursor:wait}
-      .player-pass [role=status]{margin-top:10px;min-height:20px}
+      .player-pass [role=status]{margin-top:10px;min-height:20px;white-space:pre-line}
     </style>
     <h3>👾 ACTIVATE YOUR PLAYER PASS</h3>
     <p>One code. One device. No password. Ask Big Daddy for your private code.</p>
@@ -60,7 +60,7 @@ export function mountPlayerPass({ host, supabase, handles, endpoint, operatorHos
       if (record?.iscored_handle) {
         form.hidden = true;
         status.textContent = "🏆 " + record.iscored_handle + " — PLAYER PASS ACTIVATED!" +
-          (record.is_admin === true ? "\\n🛡️ ADMINISTRATOR VERIFIED" : "");
+          (record.is_admin === true ? "\n🛡️ ADMINISTRATOR VERIFIED" : "");
       } else {
         form.hidden = false;
         status.textContent = "No active Player Pass on this account. Enter a new, unused code to activate.";
