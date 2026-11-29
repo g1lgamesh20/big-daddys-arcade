@@ -37,6 +37,46 @@ export function mountPlayerPass({ host, supabase, handles, endpoint, operatorHos
   for (const handle of cleanHandles) select.add(new Option(handle, handle));
   host.append(wrapper);
 
+  // Restore a previously redeemed Player Pass using the server's active-device
+  // role lookup. A cached initials string is never proof of ownership.
+  let restoreGeneration = 0;
+  async function restorePlayerPass() {
+    const generation = ++restoreGeneration;
+    form.hidden = true; // Fail closed while the session is checked.
+    status.textContent = "Checking Player Pass…";
+    try {
+      const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+      if (generation !== restoreGeneration) return;
+      if (sessionError) throw sessionError;
+      if (!sessionData?.session?.access_token) {
+        form.hidden = false;
+        status.textContent = "Activate your Player Pass with a private one-time code.";
+        return;
+      }
+      const { data, error } = await supabase.rpc("arcade_my_player_pass_role");
+      if (generation !== restoreGeneration) return;
+      if (error) throw error;
+      const record = Array.isArray(data) ? data[0] : data;
+      if (record?.iscored_handle) {
+        form.hidden = true;
+        status.textContent = "🏆 " + record.iscored_handle + " — PLAYER PASS ACTIVATED!" +
+          (record.is_admin === true ? "\\n🛡️ ADMINISTRATOR VERIFIED" : "");
+      } else {
+        form.hidden = false;
+        status.textContent = "No active Player Pass on this account. Enter a new, unused code to activate.";
+      }
+    } catch (_) {
+      if (generation !== restoreGeneration) return;
+      form.hidden = true;
+      status.textContent = "Unable to verify Player Pass right now. Try again later; do not reuse a redeemed code.";
+    }
+  }
+  void restorePlayerPass();
+  const restoreSubscription = supabase.auth.onAuthStateChange?.(() => {
+    // Defer Supabase calls until the auth callback releases its internal lock.
+    queueMicrotask(() => { void restorePlayerPass(); });
+  })?.data?.subscription;
+
   async function authSession(initials) {
     const { data: current } = await supabase.auth.getSession();
     if (initials === "DON") {
@@ -145,5 +185,13 @@ export function mountPlayerPass({ host, supabase, handles, endpoint, operatorHos
     });
     operatorHost.append(admin);
   }
+  // The integration adapter removes this element when unmounting.
+  // Release the auth listener at that point to prevent stale callbacks.
+  const originalRemove = wrapper.remove.bind(wrapper);
+  wrapper.remove = () => {
+    ++restoreGeneration;
+    restoreSubscription?.unsubscribe();
+    originalRemove();
+  };
   return wrapper;
 }
