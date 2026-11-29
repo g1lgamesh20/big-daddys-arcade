@@ -1084,4 +1084,38 @@ See you on the leaderboard! 🏆`;
     observer.observe(document.body,{childList:true,subtree:true});
   }
 })();
-</script><script src="monthly-challenge-display.js?v=verified-logo-map-20261119" defer></script><script src="achievement-showcase.js?v=champion-mastery-rarity-20261127" defer></script><script src="easter-egg.js?v=egg-claim-20261125" defer></script><script src="monthly-challenge-display.js" defer></script></body></html>
+</script><script src="monthly-challenge-display.js?v=verified-logo-map-20261119" defer></script><script src="achievement-showcase.js?v=champion-mastery-rarity-20261127" defer></script><script src="easter-egg.js?v=egg-claim-20261125" defer></script><script src="monthly-challenge-display.js" defer></script><script type="module" id="arcade-player-pass-preview-bootstrap">
+/* Development branch only. Opt in with ?player_pass_preview=1. */
+if (new URLSearchParams(location.search).get("player_pass_preview") === "1") {
+  const panel = document.querySelector("#arcade-settings-panel > .arcade-settings-body");
+  if (panel) {
+    const status = document.createElement("p");
+    status.id = "arcade-player-pass-preview-status";
+    status.setAttribute("role", "status");
+    panel.append(status);
+    status.textContent = "Player Pass preview loading…";
+    try {
+      if (typeof window.turnstile?.render !== "function") {
+        await new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+          script.onload = resolve;
+          script.onerror = () => reject(new Error("Verification script unavailable"));
+          document.head.append(script);
+        });
+      }
+      const [{ createClient }, { startArcadePlayerPass }] = await Promise.all([
+        import("https://esm.sh/@supabase/supabase-js@2"),
+        import("./player-pass-startup.js"),
+      ]);
+      await startArcadePlayerPass({
+        createClient,
+        redirectTo: location.origin + location.pathname + "?player_pass_preview=1",
+      });
+      status.textContent = "Player Pass development preview active";
+    } catch (error) {
+      status.textContent = "Player Pass preview unavailable: " + (error?.message || "setup failed");
+    }
+  }
+}
+</script></body></html>
