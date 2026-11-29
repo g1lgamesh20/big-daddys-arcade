@@ -21,6 +21,7 @@ jobs:
         run: |
           node tests/test_player_pass_preview_bootstrap.cjs
           node tests/test_player_pass_startup.cjs
+          node tests/test_player_pass_admin_shortcut.cjs
           node --check player-pass-integration.js
           node --check player-pass-admin-shortcut.js
       - name: Assemble isolated local preview
