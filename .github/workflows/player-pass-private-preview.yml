@@ -1,5 +1,13 @@
 name: Package Player Pass Private Preview
 on:
+  push:
+    branches:
+      - feature/player-pass-foundation-20261127
+    paths:
+      - '.github/workflows/player-pass-private-preview.yml'
+      - 'player-pass-*.js'
+      - 'index.html'
+      - 'tests/test_player_pass_*.cjs'
   workflow_dispatch:
 permissions:
   contents: read
