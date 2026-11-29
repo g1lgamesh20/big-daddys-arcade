@@ -530,11 +530,31 @@
       "game_id": "50052",
       "game": "Millipede",
       "schedule_source": "daily-champion.json",
-      "participants": [],
+      "participants": [
+        "DON",
+        "SPC"
+      ],
       "champions": [],
-      "verified_results": [],
+      "verified_results": [
+        {
+          "player": "DON",
+          "role": "participant",
+          "score": 11280,
+          "score_id": "391872",
+          "verified": true,
+          "evidence_source": "verified-challenge-awards.json:verified_plays"
+        },
+        {
+          "player": "SPC",
+          "role": "participant",
+          "score": 42461,
+          "score_id": "391852",
+          "verified": true,
+          "evidence_source": "verified-challenge-awards.json:verified_plays"
+        }
+      ],
       "unverified_candidates": [],
-      "verified_participant_count": 0,
+      "verified_participant_count": 2,
       "verified_champion_count": 0
     }
   ],
@@ -575,7 +595,7 @@
     },
     "DON": {
       "participation": {
-        "daily": 8,
+        "daily": 9,
         "thursday": 2,
         "monthly": 0
       },
@@ -660,7 +680,7 @@
     },
     "SPC": {
       "participation": {
-        "daily": 1,
+        "daily": 2,
         "thursday": 1,
         "monthly": 0
       },

@@ -823,6 +823,34 @@
       "trophy_issued": false,
       "original_submitted_at_et": "2026-11-27T23:53:41-05:00",
       "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
+    },
+    {
+      "kind": "daily",
+      "date": "2026-11-28",
+      "player": "DON",
+      "game_id": "50052",
+      "game": "Millipede",
+      "score": 11280,
+      "score_id": "391872",
+      "event_key": "daily:2026-11-28:50052:DON",
+      "verified_at": "2026-11-29T00:01:16.371376-05:00",
+      "trophy_issued": false,
+      "original_submitted_at_et": "2026-11-28T22:29:46-05:00",
+      "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
+    },
+    {
+      "kind": "daily",
+      "date": "2026-11-28",
+      "player": "SPC",
+      "game_id": "50052",
+      "game": "Millipede",
+      "score": 42461,
+      "score_id": "391852",
+      "event_key": "daily:2026-11-28:50052:SPC",
+      "verified_at": "2026-11-29T00:01:16.371376-05:00",
+      "trophy_issued": false,
+      "original_submitted_at_et": "2026-11-28T21:49:02-05:00",
+      "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
     }
   ]
 }
