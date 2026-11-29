@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Player Pass — DON Admin Integration Test</title>
+<style>body{margin:0;background:radial-gradient(ellipse at top,#27123f,#090714 75%);color:#f5f3ff;font:16px/1.5 system-ui,sans-serif}main{max-width:620px;margin:5vh auto;padding:24px}h1{color:#93ff85}section{border:1px solid #ff62ce;border-radius:16px;padding:20px;background:#160e26;margin:18px 0}button{font:700 15px system-ui;padding:13px;border-radius:9px;background:#2d1743;border:1px solid #ff78d9;color:white;cursor:pointer;margin:5px}button:disabled{opacity:.55}#room{border-color:#6deeff}#status{white-space:pre-wrap;min-height:36px}small{color:#b9b3ce}</style></head><body><main>
+<h1>👾 PLAYER PASS — ADMIN INTEGRATION TEST</h1>
+<p>Temporary, unlinked, read-only test. This page does not activate Player Pass, issue codes, or run developer commands.</p>
+<section><h2>🛡️ Identity and permissions</h2><p id="status" role="status" aria-live="polite">Checking existing session…</p>
+<button id="login" hidden>🐙 Sign in with GitHub</button><button id="refresh">↻ Recheck authorization</button><button id="logout" hidden>Sign out</button></section>
+<section><h2>🤖 Control Room access gate</h2><p>Only a verified DON administrator can reveal the test shortcut.</p>
+<button id="shortcut" hidden>🤖 DEVELOPER CONTROL ROOM — TEST</button>
+<div id="room" hidden><h3>🛡️ DON — ACCESS GRANTED</h3><p>This read-only test confirms the same server-side role check used by the development shortcut. No real developer controls are mounted here.</p></div></section>
+<p><small>Production homepage is unchanged. This page checks the existing Supabase session and server role only. It is not a security boundary for other arcade functions.</small></p>
+</main><script type="module">
+import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
+const sb=createClient("https://jrqzwlowxofnyqpmjgkg.supabase.co","sb_publishable_AYOK3FB6Kw0Oun_Sugq1wQ_brAZ3VRi",{auth:{detectSessionInUrl:true,persistSession:true,autoRefreshToken:true}});
+const $=id=>document.getElementById(id);
+let generation=0,allowed=false;
+function hide(){allowed=false;$("shortcut").hidden=true;$("room").hidden=true;}
+async function check(){
+ const n=++generation;hide();$("status").textContent="Checking GitHub session and server role…";
+ try{
+  const {data:sessionData,error:sessionError}=await sb.auth.getSession();
+  if(n!==generation)return;
+  if(sessionError||!sessionData?.session?.access_token){$("status").textContent="Not signed in. Use your existing DON GitHub account.";$("login").hidden=false;$("logout").hidden=true;return;}
+  const {data:userData,error:userError}=await sb.auth.getUser();
+  if(n!==generation)return;
+  const user=userData?.user;
+  $("login").hidden=!!user;$("logout").hidden=!user;
+  if(userError||!user||user.id!==sessionData.session.user.id||user.is_anonymous||!user.app_metadata?.providers?.includes("github")){$("status").textContent="No verified GitHub administrator session.";return;}
+  const {data,error}=await sb.rpc("arcade_my_player_pass_role");
+  if(n!==generation)return;
+  const roles=Array.isArray(data)?data:[data];
+  if(error||!roles.some(r=>r?.iscored_handle==="DON"&&r?.is_admin===true)){$("status").textContent="GitHub signed in, but DON administrator authorization was not confirmed.";return;}
+  allowed=true;$("status").textContent="🏆 DON — PLAYER PASS ACTIVATED!\n🛡️ ADMINISTRATOR VERIFIED";
+  $("shortcut").hidden=false;
+ }catch(e){if(n===generation)$("status").textContent="Unable to verify permissions. Access remains closed.";}
+}
+$("refresh").onclick=()=>void check();
+$("shortcut").onclick=async()=>{await check();if(allowed)$("room").hidden=false;};
+$("login").onclick=async()=>{const {error}=await sb.auth.signInWithOAuth({provider:"github",options:{redirectTo:location.origin+location.pathname,scopes:"read:user"}});if(error)$("status").textContent="GitHub sign-in failed: "+error.message;};
+$("logout").onclick=async()=>{++generation;hide();await sb.auth.signOut();await check();};
+sb.auth.onAuthStateChange(()=>{++generation;hide();queueMicrotask(()=>void check());});
+void check();
+</script></body></html>
