@@ -45,6 +45,7 @@ export async function mountArcadePlayerPass({
       if (current !== operatorGeneration || error) return;
       const role = Array.isArray(data) ? data[0] : data;
       if (role?.iscored_handle !== "DON" || role?.is_admin !== true) return;
+      if (current !== operatorGeneration || !host.isConnected) return;
       // The issuance endpoint independently checks DON UUID, bound device and role.
       mountPlayerPass({
         host: operatorHost, supabase, handles, endpoint, getTurnstileToken: tokenProvider,
