@@ -50,6 +50,7 @@ jobs:
           node tests/test_player_pass_operator_edge.cjs
           node tests/test_player_pass_integration_dom.cjs
           node tests/test_player_pass_restore.cjs
+          node tests/test_player_pass_startup.cjs
           node tests/test_player_pass_turnstile.cjs
       - name: Test isolated Edge authentication and Turnstile gates
         run: node tests/test_player_pass_edge.cjs
