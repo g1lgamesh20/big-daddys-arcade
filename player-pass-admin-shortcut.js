@@ -1,7 +1,7 @@
 /* DON-only Developer Control Room shortcut.
  * DEVELOPMENT ONLY: activate after Player Pass auth and role RPC are deployed.
  * Requires the existing #arcade-developer-template and Arcade Control Panel.
- * The hidden robot gesture stays intact until this integration is enabled.
+ * Legacy robot unlock is disabled in the guarded homepage candidate.
  */
 export async function installAdminControlRoomShortcut({
   supabase, controlPanel, refreshOnAuthChange = true,
@@ -35,6 +35,9 @@ export async function installAdminControlRoomShortcut({
     try {
       const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
       if (sessionError || !sessionData?.session?.access_token) return;
+      // Supabase timestamps are seconds since epoch. Never authorize an expired token.
+      const expiresAt = sessionData.session.expires_at;
+      if (typeof expiresAt !== "number" || !Number.isFinite(expiresAt) || expiresAt <= Date.now() / 1000) return;
       if (current !== generation) return;
       const { data: userData, error: userError } = await supabase.auth.getUser();
       if (current !== generation) return;
@@ -71,6 +74,9 @@ export async function installAdminControlRoomShortcut({
   let subscription;
   if (refreshOnAuthChange) {
     const result = supabase.auth.onAuthStateChange(() => {
+      // Hide immediately, invalidating any in-flight check or click on sign-out.
+      ++generation;
+      conceal();
       // Schedule outside Auth's synchronous callback to avoid auth-lock deadlocks.
       queueMicrotask(() => { void refresh(); });
     });
