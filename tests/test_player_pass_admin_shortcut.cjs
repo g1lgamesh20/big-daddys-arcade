@@ -73,6 +73,21 @@ const supabase = {
   assert.equal(room.hidden,true,"Revocation closes room");
   await button.handlers.click();
   assert.equal(room.hidden,true,"Revoked admin cannot reopen room");
+  // An auth-state event must conceal the room synchronously, before async refresh.
+  const originalAuthChange = supabase.auth.onAuthStateChange;
+  let authListener;
+  supabase.auth.onAuthStateChange = fn => {
+    authListener = fn;
+    return {data:{subscription:{unsubscribe(){}}}};
+  };
+  const authControl = await ctx.install({supabase,controlPanel:panel,refreshOnAuthChange:true});
+  const authButton = panel.children[1];
+  await authControl.refresh();
+  assert.equal(authButton.hidden,false,"Authorized session initially visible");
+  authListener("SIGNED_OUT",null);
+  assert.equal(authButton.hidden,true,"Auth event must conceal immediately");
+  authControl.destroy();
+  supabase.auth.onAuthStateChange = originalAuthChange;
   // Session/user mismatch must fail closed even with a DON role.
   const originalGetUser = supabase.auth.getUser;
   signedIn = true;
