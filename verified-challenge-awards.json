@@ -506,6 +506,24 @@
       "verification_method": "postfix_approved_iscored_original_submission_time"
     },
     {
+      "id": "social_trash_talk:FO:1",
+      "type": "social_trash_talk",
+      "name": "Trash Talk Rookie",
+      "player": "FO",
+      "date": "2026-11-27",
+      "verification_method": "prospective_server_recorded_social_event_self_entered_initials",
+      "milestone": 1
+    },
+    {
+      "id": "social_trash_talk:POD:1",
+      "type": "social_trash_talk",
+      "name": "Trash Talk Rookie",
+      "player": "POD",
+      "date": "2026-11-27",
+      "verification_method": "prospective_server_recorded_social_event_self_entered_initials",
+      "milestone": 1
+    },
+    {
       "id": "daily_champion:2026-11-28:SPC",
       "event_key": "daily:2026-11-28:50052:SPC",
       "type": "daily_champion",
@@ -538,24 +556,6 @@
       "original_submitted_at_et": "2026-11-28T16:14:22-05:00",
       "verified_at": "2026-11-30T00:24:23.213187+00:00",
       "verification_method": "postcutover_approved_iscored_personal_best_evidence"
-    },
-    {
-      "id": "social_trash_talk:FO:1",
-      "type": "social_trash_talk",
-      "name": "Trash Talk Rookie",
-      "player": "FO",
-      "date": "2026-11-27",
-      "verification_method": "prospective_server_recorded_social_event_self_entered_initials",
-      "milestone": 1
-    },
-    {
-      "id": "social_trash_talk:POD:1",
-      "type": "social_trash_talk",
-      "name": "Trash Talk Rookie",
-      "player": "POD",
-      "date": "2026-11-27",
-      "verification_method": "prospective_server_recorded_social_event_self_entered_initials",
-      "milestone": 1
     }
   ],
   "verified_plays": [
