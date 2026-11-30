@@ -1,6 +1,17 @@
 {
-  "updated_at": "2026-11-27T17:31:12.161508+00:00",
+  "updated_at": "2026-11-30T00:24:22.420447+00:00",
   "records": [
+    {
+      "id": "391852",
+      "player": "SPC",
+      "game": "Millipede",
+      "game_id": "50052",
+      "score": 42461,
+      "date": "2026-11-28 20:49:02",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
     {
       "id": "390481",
       "player": "DAY",

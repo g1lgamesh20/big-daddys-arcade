@@ -1,6 +1,76 @@
 {
-  "updated_at": "2026-11-27T17:31:12.161508+00:00",
+  "updated_at": "2026-11-30T00:24:22.420447+00:00",
   "alerts": [
+    {
+      "id": "391852",
+      "player": "SPC",
+      "game": "Millipede",
+      "game_id": "50052",
+      "score": 42461,
+      "date": "2026-11-28 20:49:02",
+      "rank": 1,
+      "medal": "gold"
+    },
+    {
+      "id": "391617",
+      "player": "VJG",
+      "game": "Carnival",
+      "game_id": "51765",
+      "score": 2170,
+      "date": "2026-11-28 15:14:22",
+      "rank": 2,
+      "medal": "silver"
+    },
+    {
+      "id": "391595",
+      "player": "VJG",
+      "game": "Buck Rogers",
+      "game_id": "50023",
+      "score": 4565,
+      "date": "2026-11-28 14:39:29",
+      "rank": 2,
+      "medal": "silver"
+    },
+    {
+      "id": "391587",
+      "player": "VJG",
+      "game": "Blue Shark",
+      "game_id": "50220",
+      "score": 9000,
+      "date": "2026-11-28 14:31:11",
+      "rank": 2,
+      "medal": "silver"
+    },
+    {
+      "id": "391582",
+      "player": "VJG",
+      "game": "Battlezone",
+      "game_id": "50019",
+      "score": 11000,
+      "date": "2026-11-28 14:24:17",
+      "rank": 2,
+      "medal": "silver"
+    },
+    {
+      "id": "391576",
+      "player": "VJG",
+      "game": "Amidar",
+      "game_id": "50014",
+      "score": 3350,
+      "date": "2026-11-28 14:14:10",
+      "rank": 2,
+      "medal": "silver"
+    },
+    {
+      "id": "391565",
+      "player": "VJG",
+      "game": "afterburner",
+      "game_id": "70343",
+      "score": 14000,
+      "date": "2026-11-28 14:01:12",
+      "rank": 2,
+      "medal": "silver"
+    },
     {
       "id": "390481",
       "player": "DAY",
@@ -930,76 +1000,6 @@
       "date": "2026-11-12 21:34:56",
       "rank": 1,
       "medal": "gold"
-    },
-    {
-      "id": "384423",
-      "player": "DAY",
-      "game": "Demolition Man (Limited Cryo Edition Mod)",
-      "game_id": "112919",
-      "score": 181991950,
-      "date": "2026-11-12 21:34:55",
-      "rank": 1,
-      "medal": "gold"
-    },
-    {
-      "id": "384428",
-      "player": "DAY",
-      "game": "Popeye",
-      "game_id": "112922",
-      "score": 52477510,
-      "date": "2026-11-12 21:34:49",
-      "rank": 1,
-      "medal": "gold"
-    },
-    {
-      "id": "384425",
-      "player": "SPC",
-      "game": "After Burner Climax",
-      "game_id": "73126",
-      "score": 134010,
-      "date": "2026-11-12 21:33:56",
-      "rank": 1,
-      "medal": "gold"
-    },
-    {
-      "id": "384380",
-      "player": "RDG",
-      "game": "Bosconian",
-      "game_id": "112913",
-      "score": 63450,
-      "date": "2026-11-12 21:01:29",
-      "rank": 1,
-      "medal": "gold"
-    },
-    {
-      "id": "384385",
-      "player": "SPC",
-      "game": "Bosconian",
-      "game_id": "112913",
-      "score": 42770,
-      "date": "2026-11-12 21:01:28",
-      "rank": 3,
-      "medal": "bronze"
-    },
-    {
-      "id": "384377",
-      "player": "DON",
-      "game": "Bosconian",
-      "game_id": "112913",
-      "score": 45110,
-      "date": "2026-11-12 19:00:46",
-      "rank": 2,
-      "medal": "silver"
-    },
-    {
-      "id": "382137",
-      "player": "POD",
-      "game": "Rampage",
-      "game_id": "50165",
-      "score": 48300,
-      "date": "2026-11-08 20:27:58",
-      "rank": 2,
-      "medal": "silver"
     }
   ]
 }

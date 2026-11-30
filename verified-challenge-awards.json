@@ -524,6 +524,38 @@
       "starting_champion_evidence": "pre_start_approved_iscored_score_snapshot",
       "gold_level": true,
       "win_rule": "strictly_greater_than_locked_starting_champion_score"
+    },
+    {
+      "id": "personal_best_milestone:VJG:5",
+      "event_key": "personal_best:391617",
+      "type": "personal_best_milestone",
+      "name": "Personal Best! x5",
+      "player": "VJG",
+      "date": "2026-11-28",
+      "game": "Personal Best Challenge",
+      "milestone": 5,
+      "score_id": "391617",
+      "original_submitted_at_et": "2026-11-28T16:14:22-05:00",
+      "verified_at": "2026-11-30T00:24:23.213187+00:00",
+      "verification_method": "postcutover_approved_iscored_personal_best_evidence"
+    },
+    {
+      "id": "social_trash_talk:FO:1",
+      "type": "social_trash_talk",
+      "name": "Trash Talk Rookie",
+      "player": "FO",
+      "date": "2026-11-27",
+      "verification_method": "prospective_server_recorded_social_event_self_entered_initials",
+      "milestone": 1
+    },
+    {
+      "id": "social_trash_talk:POD:1",
+      "type": "social_trash_talk",
+      "name": "Trash Talk Rookie",
+      "player": "POD",
+      "date": "2026-11-27",
+      "verification_method": "prospective_server_recorded_social_event_self_entered_initials",
+      "milestone": 1
     }
   ],
   "verified_plays": [

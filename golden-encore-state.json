@@ -2237,16 +2237,16 @@
       ]
     },
     "50052": {
-      "score": 29301,
+      "score": 42461,
       "holders": [
-        "DON"
+        "SPC"
       ],
       "game": "Millipede",
       "winning_scores": [
         {
-          "player": "DON",
-          "score": 29301,
-          "score_id": "74207",
+          "player": "SPC",
+          "score": 42461,
+          "score_id": "391852",
           "game": "Millipede"
         }
       ]

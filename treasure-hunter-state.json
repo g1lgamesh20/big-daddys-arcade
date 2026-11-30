@@ -1,6 +1,183 @@
 {
   "schema_version": 1,
-  "empty_games": {},
+  "empty_games": {
+    "106165": {
+      "game": "Thor FX",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "106166": {
+      "game": "Civil War",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "106683": {
+      "game": "Blade",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "108927": {
+      "game": "VS. Duck Hunt",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "108928": {
+      "game": "Hogans Alley",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "109043": {
+      "game": "Out Run 2",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "109052": {
+      "game": "Freedom Force",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "111842": {
+      "game": "Zeke's Peak",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "112573": {
+      "game": "Pong",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "112574": {
+      "game": "Batman (Driving)",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "113274": {
+      "game": "Class of 1812",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "113818": {
+      "game": "Pokemon (Stern 2026)",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "50006": {
+      "game": "Time Pilot 84",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "50028": {
+      "game": "Contra",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "50250": {
+      "game": "Pole Position II",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "50255": {
+      "game": "VIRTUA RACING",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "50256": {
+      "game": "hyper sports",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "50318": {
+      "game": "Dragon's Lair 2",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "50319": {
+      "game": "Space Ace",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "50330": {
+      "game": "Yie-Ar Kung Fu",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "50331": {
+      "game": "up n down",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "50355": {
+      "game": "Shuffleshot",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "50388": {
+      "game": "Crazy Taxi",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "50485": {
+      "game": "Alien Crush",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "50860": {
+      "game": "Bonks Adventure",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "50861": {
+      "game": "Air Zonk",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "50862": {
+      "game": "Devils Crush",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "50931": {
+      "game": "Laser Gates",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "62268": {
+      "game": "Battletoads",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "71990": {
+      "game": "Alien Isolation",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "72954": {
+      "game": "Pac Man Battle Royale",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "73279": {
+      "game": "Marvel vs. Capcom - Arcade",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "73280": {
+      "game": "Marvel Vs Capcom 2",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "73282": {
+      "game": "Marvel Super Heroes vs. Street Fighter",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "73285": {
+      "game": "Street Fighter II Hyper Fighting",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "73286": {
+      "game": "Super Street Fighter 2 Turbo",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "73287": {
+      "game": "Street Fighter V: CE",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "73290": {
+      "game": "mortal kombat 2",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "73291": {
+      "game": "Ultimate Mortal Kombat 3",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "73294": {
+      "game": "Virtua Fighter 3",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "73296": {
+      "game": "Samurai Shodown II",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "73963": {
+      "game": "Tetris (Game Boy)",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "84685": {
+      "game": "H.E.R.O. (Atari 2600)",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    },
+    "84686": {
+      "game": "Stampede (Atari2600)",
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00"
+    }
+  },
   "first_gold": [],
   "seen_scored_games": [
     "1",
