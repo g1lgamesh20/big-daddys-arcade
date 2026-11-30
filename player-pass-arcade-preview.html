@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>DON — Full Arcade Integration Preview</title>
+<style>html,body{margin:0;height:100%;background:#080514;color:white;font:14px system-ui}header{padding:9px 14px;background:#170b2a;border-bottom:1px solid #f47cd7;display:flex;gap:12px;align-items:center;flex-wrap:wrap}header strong{color:#9aff87}header button{background:#27123b;color:white;border:1px solid #f47cd7;border-radius:7px;padding:7px;cursor:pointer}#arcade{width:100%;height:calc(100% - 65px);border:0}#status{flex:1}</style></head><body>
+<header><strong>👾 DON — FULL ARCADE TEST</strong><span id="status" role="status">Checking authorization…</span><button id="refresh">Recheck</button><button id="logout">Sign out</button></header>
+<iframe id="arcade" title="Big Daddy's Arcade — full live interface" src="./?player_pass_full_preview=1"></iframe>
+<script type="module">
+import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
+const sb=createClient("https://jrqzwlowxofnyqpmjgkg.supabase.co","sb_publishable_AYOK3FB6Kw0Oun_Sugq1wQ_brAZ3VRi",{auth:{detectSessionInUrl:true,persistSession:true,autoRefreshToken:true}});
+const $=id=>document.getElementById(id);let generation=0,allowed=false,button=null;
+function hide(){allowed=false;if(button){button.remove();button=null;}try{const doc=$("arcade").contentDocument;const room=doc?.getElementById("arcade-developer-control");if(room){room.hidden=true;room.style.setProperty("display","none","important");}}catch{}}
+async function verify(){
+ const n=++generation;hide();$("status").textContent="Checking DON authorization…";
+ try{
+  const {data:s,error:se}=await sb.auth.getSession();
+  if(se||!s?.session?.access_token)throw Error("Not signed in — first sign in on the DON Player Pass test page.");
+  const {data:u,error:ue}=await sb.auth.getUser();
+  if(ue||!u?.user||u.user.id!==s.session.user.id||u.user.is_anonymous||!u.user.app_metadata?.providers?.includes("github"))throw Error("Verified GitHub session required.");
+  const {data,error}=await sb.rpc("arcade_my_player_pass_role");
+  if(error)throw Error("Unable to verify server role.");
+  const roles=Array.isArray(data)?data:[data];
+  if(!roles.some(r=>r?.iscored_handle==="DON"&&r?.is_admin===true))throw Error("DON administrator role not confirmed.");
+  if(n!==generation)return;
+  allowed=true;$("status").textContent="🛡️ DON administrator verified — open ARCADE CONTROL PANEL";
+  install();
+ }catch(e){if(n===generation)$("status").textContent="🔒 "+e.message;}
+}
+function install(){
+ if(!allowed||button)return;
+ const doc=$("arcade").contentDocument;
+ if(!doc)return;
+ const panel=doc.querySelector("#arcade-settings-panel > .arcade-settings-body");
+ const template=doc.getElementById("arcade-developer-template");
+ const room=doc.getElementById("arcade-developer-control");
+ if(!panel||!template||!room){$("status").textContent="⚠️ Arcade Control Panel/template unavailable";return;}
+ button=doc.createElement("button");
+ button.type="button";button.textContent="🤖 DEVELOPER CONTROL ROOM — INTEGRATION TEST";
+ button.style.cssText="display:block;width:100%;margin-top:16px;padding:13px;border:1px solid #6deeff;border-radius:10px;background:#170d2c;color:#8cff7b;font:700 15px system-ui,sans-serif;cursor:pointer";
+ panel.append(button);
+ button.addEventListener("click",async()=>{
+  await verify();
+  if(!allowed)return;
+  // Deliberately do not mount the live Developer Control Room until its
+  // privileged commands receive a separate server-authorization audit.
+  const d=$("arcade").contentDocument;
+  let notice=d.getElementById("arcade-admin-integration-notice");
+  if(!notice){notice=d.createElement("div");notice.id="arcade-admin-integration-notice";notice.style.cssText="padding:15px;margin:12px 0;border:1px solid #6deeff;border-radius:10px;color:#8cff7b;background:#160e26";panel.append(notice);}
+  notice.textContent="🛡️ DON ACCESS VERIFIED — full arcade shortcut test passed. Developer commands remain disabled pending security audit.";
+  d.getElementById("arcade-settings-panel").open=true;
+ });
+}
+$("arcade").addEventListener("load",()=>{hide();void verify();});
+$("refresh").onclick=()=>void verify();
+$("logout").onclick=async()=>{++generation;hide();await sb.auth.signOut();await verify();};
+sb.auth.onAuthStateChange(()=>{++generation;hide();queueMicrotask(()=>void verify());});
+void verify();
+</script></body></html>
