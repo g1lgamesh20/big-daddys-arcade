@@ -20,4 +20,7 @@ assert.match(html, /id = "arcade-player-pass-invitation"/, "First-visit invitati
 assert.match(html, /MAYBE LATER/, "Invitation must have a skip option");
 assert.match(html, /arcade-player-pass-invitation-dismissed-v1/, "Dismissal must persist per browser");
 assert.match(html, /if \(!activated && !dismissed\) showInvite\(\)/, "Already activated players must not be prompted");
+assert.match(html, /PLAYER PASS  ✅ CONNECTED/, "Connected indicator must be present");
+assert.match(html, /setConnected\(activated\)/, "Initial connected indicator must reflect server verification");
+assert.match(html, /arcade_my_player_pass_role/, "Connected indicator must use server-verified role");
 console.log("Focused Player Pass opt-in homepage and legacy robot access gate passed.");
