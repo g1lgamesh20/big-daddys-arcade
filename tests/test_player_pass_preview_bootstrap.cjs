@@ -13,7 +13,9 @@ assert.match(script, /redirectTo: location\.origin \+ location\.pathname \+ "\?p
 assert.ok(!/<script[^>]+src="player-pass-startup\.js"/.test(html), "Startup must not load by default");
 assert.ok(!/service_role|PLAYER_PASS_PEPPER|TURNSTILE_SECRET/.test(script), "Bootstrap must not embed server secrets");
 // The old robot gesture must not unlock the privileged room after rollout.
-const unlock = html.match(/const unlock=\(\)=>\{([\s\S]*?)\n \};/);
+const robotBlock = html.slice(html.indexOf("const robot=document.getElementById(\u0027arcade-secret-robot\u0027)"));
+assert.ok(robotBlock.length < html.length, "Legacy robot handler must exist");
+const unlock = robotBlock.match(/const unlock=\(\)=>\{([\s\S]*?)\n \};/);
 assert.ok(unlock, "Legacy robot unlock handler must be inspectable");
 assert.match(unlock[1], /cancel\(\);return;/, "Legacy robot gesture must remain disabled");
 console.log("Player Pass opt-in Control Panel bootstrap and legacy robot safeguards passed.");
