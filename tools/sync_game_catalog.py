@@ -25,3 +25,38 @@ def sync_games(rows):
         CATALOG.write_text(json.dumps(existing,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(f'Catalog sync: {added} new game IDs; {len(games)} total; {len(found)} present in feed')
     return added
+
+
+def merge_full_game_list(catalog, inventory, rows, expected_room=1118):
+    """Merge full iScored game metadata without deleting names or operator settings.
+
+    Pure function: callers must authenticate/fetch data separately and explicitly
+    persist returned documents. Blank/invalid/foreign-room rows are ignored.
+    """
+    import re
+    from copy import deepcopy
+    from import_game_logos import merge as merge_logos
+    if not isinstance(catalog, dict) or not isinstance(catalog.get('games'), dict):
+        raise ValueError('Invalid monthly game catalog')
+    if not isinstance(inventory, dict) or not isinstance(inventory.get('games'), dict):
+        raise ValueError('Invalid marquee game inventory')
+    if not isinstance(rows, list):
+        raise ValueError('Expected a full game list')
+    updated_catalog, updated_inventory = deepcopy(catalog), deepcopy(inventory)
+    accepted = []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        game_id = str(row.get('GameID', row.get('gameID', ''))).strip()
+        name = row.get('gameName')
+        if (not re.fullmatch(r'[0-9]{1,12}', game_id) or
+                not isinstance(name, str) or not name.strip() or
+                (row.get('RoomID') is not None and str(row['RoomID']) != str(expected_room))):
+            continue
+        name = name.strip()[:100]
+        accepted.append(game_id)
+        updated_catalog['games'].setdefault(game_id, name)
+        updated_inventory['games'].setdefault(game_id, name)
+    if not accepted:
+        raise ValueError('No valid games for the expected iScored room')
+    return updated_catalog, updated_inventory, {'valid_rows': len(accepted), 'unique_games': len(set(accepted))}
