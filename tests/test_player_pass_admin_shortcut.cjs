@@ -65,6 +65,24 @@ const supabase = {
   assert.equal(room.hidden,true,"Revocation closes room");
   await button.handlers.click();
   assert.equal(room.hidden,true,"Revoked admin cannot reopen room");
+  // Session/user mismatch must fail closed even with a DON role.
+  const originalGetUser = supabase.auth.getUser;
+  signedIn = true;
+  role = {iscored_handle:"DON",is_admin:true};
+  supabase.auth.getUser = async () => ({data:{user:{id:"other-user"}}});
+  await control.refresh();
+  assert.equal(button.hidden,true,"Mismatched session and user must not reveal shortcut");
+  supabase.auth.getUser = originalGetUser;
+  // RPC failures must fail closed.
+  const originalRpc = supabase.rpc;
+  supabase.rpc = async () => ({data:null,error:new Error("Role lookup unavailable")});
+  await control.refresh();
+  assert.equal(button.hidden,true,"Role RPC failure must not reveal shortcut");
+  supabase.rpc = originalRpc;
+  // Expired/missing session must fail closed.
+  signedIn = false;
+  await control.refresh();
+  assert.equal(button.hidden,true,"Missing session must hide shortcut");
   // A superseded pending check must not reveal the room after sign-out.
   let resolveSession;
   const originalGetSession = supabase.auth.getSession;
