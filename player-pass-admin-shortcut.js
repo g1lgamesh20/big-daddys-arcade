@@ -35,7 +35,9 @@ export async function installAdminControlRoomShortcut({
     try {
       const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
       if (sessionError || !sessionData?.session?.access_token) return;
+      if (current !== generation) return;
       const { data: userData, error: userError } = await supabase.auth.getUser();
+      if (current !== generation) return;
       if (userError || !userData?.user || userData.user.id !== sessionData.session.user.id) return;
       const { data, error } = await supabase.rpc("arcade_my_player_pass_role");
       if (current !== generation || error) return;
@@ -50,8 +52,10 @@ export async function installAdminControlRoomShortcut({
   }
   entry.addEventListener("click", async () => {
     // Recheck server authority at click time: a revoked admin must not reopen the room.
+    const clickGeneration = ++generation;
+    conceal();
     await refresh();
-    if (!verified || !entry.isConnected) return;
+    if (clickGeneration + 1 !== generation || !verified || !entry.isConnected) return;
     // The existing template is moved into the room only after authorization.
     if (!room.querySelector("#arcade-developer-control-inner")) {
       room.append(template.content);
