@@ -1,0 +1,68 @@
+name: Package Player Pass Private Preview
+on:
+  push:
+    branches:
+      - feature/player-pass-foundation-20261127
+    paths:
+      - '.github/workflows/player-pass-private-preview.yml'
+      - 'player-pass-*.js'
+      - 'index.html'
+      - 'tests/test_player_pass_*.cjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/feature/player-pass-foundation-20261127'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate preview entry and Player Pass modules
+        run: |
+          node tests/test_player_pass_preview_bootstrap.cjs
+          node tests/test_player_pass_startup.cjs
+          node tests/test_player_pass_admin_shortcut.cjs
+          node --check player-pass-integration.js
+          node --check player-pass-admin-shortcut.js
+      - name: Assemble isolated local preview
+        run: |
+          mkdir -p preview
+          # Copy tracked site files without Git internals, workflows or credentials.
+          git ls-files -z | python3 -c '
+          import os,sys,shutil
+          for raw in sys.stdin.buffer.read().split(b"\0"):
+              if not raw: continue
+              name=os.fsdecode(raw)
+              if name.startswith((".github/","tests/","tools/","supabase/")): continue
+              if name.startswith(".") or "/." in name: continue
+              if not os.path.isfile(name): continue
+              if name.lower().endswith((".env",".pem",".key",".sql",".py",".sh",".md",".yml",".yaml")): continue
+              target=os.path.join("preview",name)
+              os.makedirs(os.path.dirname(target),exist_ok=True)
+              shutil.copy2(name,target)
+          '
+          test -f preview/index.html
+          test -f preview/player-pass-startup.js
+          test -f preview/player-pass-integration.js
+          cat > preview/PREVIEW-INSTRUCTIONS.txt <<'EOF'
+          BIG DADDY'S ARCADE - LOCAL DEVELOPMENT PREVIEW
+          This is a downloadable GitHub Actions artifact, NOT a public website.
+          On a computer with Python 3, open Terminal in this folder and run:
+            python3 -m http.server 8000
+          Open:
+            http://localhost:8000/?player_pass_preview=1
+          The ordinary page without the query parameter does not load Player Pass.
+          OAuth redirects and Turnstile require explicit localhost authorization
+          in Supabase/Cloudflare before real authentication can be tested.
+          Do NOT enter Player Pass codes or attempt real redemptions until
+          the test origin is authorized and the operator confirms the test plan.
+          This preview uses the existing Supabase backend; it is NOT isolated
+          from real player records. Do not use real player codes for testing.
+          Never deploy this development artifact to production.
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arcade-player-pass-private-preview
+          path: preview/
+          retention-days: 7
+          if-no-files-found: error
