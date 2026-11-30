@@ -18,3 +18,10 @@ Scope: focused release candidate PR #99, existing index.html Developer Control R
 5. Re-run the focused workflow after the Control Room copy change and obtain operator approval before any production merge.
 
 Status: CONDITIONAL / NOT PRODUCTION APPROVED.
+## Follow-up source audit (main branch, 2026-11-29)
+- Inspected: arcade-bulletin.yml, arcade-bulletin-manage.yml, operator-announcement.yml, monthly-game-pool-save.yml, monthly-game-categories-save.yml, arcade-label-game.yml, update-legends.yml, marquee-import.html.
+- The workflow files expose manual workflow_dispatch entry points. GitHub Actions authorization, not the Player Pass menu, determines who can dispatch. Several workflows explicitly grant contents: write and commit to main; push workflows receive OneSignal REST API key from GitHub Secrets. No anonymous arcade-page dispatch endpoint was found in these inspected workflows.
+- Monthly category save has a job-level confirm_save gate; monthly pool save passes confirm_replace to its Python validator; bulletin manage passes confirm_delete to its Python validator. Python validation implementations were not audited in this pass.
+- Marquee Map Updater presents a browser-local JSON import and download workflow, not an automatic GitHub publishing path. It has two fetch calls; review their exact targets and all generated package data before calling it fully cleared.
+- Important distinction: GitHub repo collaborators with workflow dispatch permission may be able to perform these actions independently of DON Player Pass. Enforcing DON as the *sole* operator requires GitHub repository access control and possibly additional workflow-level policy; hiding the arcade menu cannot provide that guarantee.
+- Next review: GitHub collaborator permissions and workflow dispatch policy (requires operator confirmation), Python input validators, marquee fetch targets, and nonproduction end-to-end revocation tests.
