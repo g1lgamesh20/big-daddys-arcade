@@ -34,9 +34,10 @@ const document = {
 const ctx = {document, queueMicrotask};
 vm.runInNewContext(src,ctx,{filename:"player-pass-admin-shortcut.js"});
 let role = null, signedIn = false, userId = "user-1", rpcCount = 0;
+let expiry = Math.floor(Date.now()/1000) + 3600;
 const supabase = {
   auth: {
-    getSession: async()=>({data:{session:signedIn?{access_token:"test-token",user:{id:userId}}:null}}),
+    getSession: async()=>({data:{session:signedIn?{access_token:"test-token",expires_at:expiry,user:{id:userId}}:null}}),
     getUser: async()=>({data:{user:signedIn?{id:userId}:null}}),
   },
   rpc: async(name)=>{ assert.equal(name,"arcade_my_player_pass_role"); rpcCount++; return {data:role}; },
@@ -55,6 +56,13 @@ const supabase = {
   role = {iscored_handle:"DON",is_admin:true};
   await control.refresh();
   assert.equal(button.hidden,false,"Verified DON must see shortcut");
+  // Expired tokens must never expose a privileged shortcut, even if role RPC says DON.
+  expiry = Math.floor(Date.now()/1000) - 60;
+  await control.refresh();
+  assert.equal(button.hidden,true,"Expired token must deny DON shortcut");
+  expiry = Math.floor(Date.now()/1000) + 3600;
+  await control.refresh();
+  assert.equal(button.hidden,false,"Fresh session can restore verified DON shortcut");
   const before = rpcCount;
   await button.handlers.click();
   assert.ok(rpcCount>before,"Click must recheck server role");
@@ -92,7 +100,7 @@ const supabase = {
   supabase.auth.getSession = originalGetSession;
   signedIn = false;
   await control.refresh();
-  resolveSession({data:{session:{access_token:"stale-token",user:{id:userId}}}});
+  resolveSession({data:{session:{access_token:"stale-token",expires_at:expiry,user:{id:userId}}}});
   await stale;
   assert.equal(button.hidden,true,"Superseded auth response must not reveal shortcut");
   assert.equal(room.hidden,true,"Superseded auth response must not reopen room");
@@ -106,7 +114,7 @@ const supabase = {
   supabase.auth.getSession = originalGetSession;
   signedIn = false;
   await control.refresh();
-  releaseClick({data:{session:{access_token:"old-token",user:{id:userId}}}});
+  releaseClick({data:{session:{access_token:"old-token",expires_at:expiry,user:{id:userId}}}});
   await pendingClick;
   assert.equal(room.hidden,true,"Late click authorization must not reopen after sign-out");
   assert.equal(button.hidden,true,"Late click authorization must not show shortcut");
