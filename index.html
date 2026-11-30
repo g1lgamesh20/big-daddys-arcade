@@ -1132,6 +1132,11 @@ if (new URLSearchParams(location.search).get("player_pass_preview") === "1") {
       document.getElementById("arcade-player-pass-host")?.scrollIntoView({behavior:"smooth",block:"nearest"});
     });
     openButton.addEventListener("click",showInvite);
+    // The invitation must not depend on external authentication, Turnstile,
+    // or remote data loading. A dismissed prompt stays dismissed per browser.
+    let dismissedAtStart = false;
+    try { dismissedAtStart = localStorage.getItem(dismissedKey) === "1"; } catch (_) {}
+    if (!dismissedAtStart) showInvite();
     const status = document.createElement("p");
     status.id = "arcade-player-pass-preview-status";
     status.setAttribute("role", "status");
@@ -1208,7 +1213,7 @@ if (new URLSearchParams(location.search).get("player_pass_preview") === "1") {
       openButton.addEventListener("click",() => { void refreshConnection(); });
       let dismissed = false;
       try { dismissed = localStorage.getItem(dismissedKey) === "1"; } catch (_) {}
-      if (!activated && !dismissed) showInvite();
+      if (activated) closeInvite();
     } catch (error) {
       status.textContent = "Player Pass preview unavailable. Existing arcade remains available.";
       console.error("Player Pass preview startup failed",error);
