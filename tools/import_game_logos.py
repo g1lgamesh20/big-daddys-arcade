@@ -20,7 +20,7 @@ def rows_from(payload):
     if isinstance(payload, list):
         return payload
     if isinstance(payload, dict):
-        if 'GameID' in payload:
+        if 'GameID' in payload or 'gameID' in payload:
             return [payload]
         for key in ('games', 'Games', 'rows', 'data', 'result'):
             nested = payload.get(key)
@@ -42,7 +42,7 @@ def merge(mapping, records, expected_room=1118):
         if not isinstance(row, dict):
             invalid += 1
             continue
-        game_id = str(row.get('GameID', '')).strip()
+        game_id = str(row.get('GameID', row.get('gameID', ''))).strip()
         logo = row.get('GameLogo')
         room = row.get('RoomID')
         if room is not None and (str(room).strip() != str(expected_room)):
