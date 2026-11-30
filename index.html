@@ -286,7 +286,7 @@
 
 <!-- Second secret: developer shortcuts are hidden inside the Test Lab,
      and reveal only after holding the robot for five seconds. -->
-<div id="arcade-developer-control" hidden style="display:none!important"></div><template id="arcade-developer-template"><details id="arcade-developer-control-inner" class="arcade-settings-item" hidden><summary>🤖 DEVELOPER CONTROL ROOM — ROBOT ONLY ▾</summary><div class="arcade-control-room"><p>Hidden operator shortcuts. This menu is not authentication. GitHub login is required to send announcements.</p>
+<div id="arcade-developer-control" hidden style="display:none!important"></div><template id="arcade-developer-template"><details id="arcade-developer-control-inner" class="arcade-settings-item" hidden><summary>🤖 DEVELOPER CONTROL ROOM — DON VERIFIED ▾</summary><div class="arcade-control-room"><p>DON Player Pass authorization is required to reveal this menu. GitHub and Supabase independently enforce permissions for the linked tools; opening a link does not perform an administrator action.</p>
 <details id="monthly-pool-manager" style="margin:12px 0;padding:12px;border:1px solid #6deeff;border-radius:10px;background:#140d25;color:#fff">
 <summary style="cursor:pointer;color:#8cff7b;font-weight:700">🎮 MONTHLY GAME POOL — MANAGE ELIGIBILITY ▾</summary>
 <p style="font-size:12px">Check a game to exclude it from random event selection. Your existing exclusions are loaded from GitHub.</p>
@@ -857,6 +857,9 @@ See you on the leaderboard! 🏆`;
    timer=null;active=false;robot.classList.remove('is-holding');
  };
  const unlock=()=>{
+   // Player Pass security gate: the legacy robot gesture cannot open privileged controls.
+   // Only the DON-authorized shortcut may mount and reveal the Developer Control Room.
+   cancel();return;
    if(!lab.open||lab.hidden){cancel();return;}
    cancel();if(!room.dataset.unlocked){
      const template=document.getElementById('arcade-developer-template');
@@ -1081,4 +1084,140 @@ See you on the leaderboard! 🏆`;
     observer.observe(document.body,{childList:true,subtree:true});
   }
 })();
-</script><script src="monthly-challenge-display.js?v=verified-logo-map-20261119" defer></script><script src="achievement-showcase.js?v=champion-mastery-rarity-20261127" defer></script><script src="easter-egg.js?v=egg-claim-20261125" defer></script><script src="monthly-challenge-display.js" defer></script></body></html>
+</script><script src="monthly-challenge-display.js?v=verified-logo-map-20261119" defer></script><script src="achievement-showcase.js?v=champion-mastery-rarity-20261127" defer></script><script src="easter-egg.js?v=egg-claim-20261125" defer></script><script src="monthly-challenge-display.js" defer></script><script type="module" id="arcade-player-pass-preview-bootstrap">
+/* Candidate only: opt-in ?player_pass_preview=1. No production activation without approval.
+   Invitation is dismissible once per browser; Control Panel access remains available. */
+if (new URLSearchParams(location.search).get("player_pass_preview") === "1") {
+  const panel = document.querySelector("#arcade-settings-panel > .arcade-settings-body");
+  if (panel) {
+    const openButton = document.createElement("button");
+    openButton.type = "button";
+    openButton.id = "arcade-player-pass-open";
+    openButton.textContent = "👾 PLAYER PASS — SIGN IN / ACTIVATE";
+    openButton.setAttribute("aria-label","Player Pass — sign in or activate");
+    openButton.style.cssText = "display:block;width:100%;margin:14px 0;padding:13px;border:1px solid #fe47c7;border-radius:10px;background:#291136;color:#8cff7b;font-weight:800;cursor:pointer";
+    panel.append(openButton);
+    const dialog = document.createElement("dialog");
+    dialog.id = "arcade-player-pass-invitation";
+    dialog.setAttribute("aria-label", "Player Pass invitation");
+    dialog.style.cssText = "max-width:min(420px,90vw);padding:24px;border:2px solid #fe47c7;border-radius:16px;background:#120d24;color:white;box-shadow:0 0 32px #fe47c766";
+    const heading = document.createElement("h2");
+    heading.textContent = "👾 WELCOME TO PLAYER PASS!";
+    heading.style.color = "#8cff7b";
+    const copy = document.createElement("p");
+    copy.textContent = "Activate your Player Pass to unlock upcoming player features. You can skip for now and keep enjoying the arcade!";
+    const actions = document.createElement("div");
+    actions.style.cssText = "display:flex;gap:10px;flex-wrap:wrap";
+    const activate = document.createElement("button");
+    activate.type = "button";
+    activate.textContent = "🔐 SIGN IN / ACTIVATE";
+    const later = document.createElement("button");
+    later.type = "button";
+    later.textContent = "MAYBE LATER";
+    for (const button of [activate,later]) button.style.cssText = "padding:12px;border:1px solid #6deeff;border-radius:9px;background:#291136;color:white;font-weight:bold;cursor:pointer";
+    actions.append(activate,later);
+    dialog.append(heading,copy,actions);
+    document.body.append(dialog);
+    const dismissedKey = "arcade-player-pass-invitation-dismissed-v1";
+    const showInvite = () => { if (!dialog.open) dialog.showModal(); };
+    const closeInvite = () => { if (dialog.open) dialog.close(); };
+    const rememberDismissal = () => { try { localStorage.setItem(dismissedKey,"1"); } catch (_) {} };
+    later.addEventListener("click",()=>{ rememberDismissal();closeInvite(); });
+    dialog.addEventListener("cancel",rememberDismissal);
+    activate.addEventListener("click",()=>{
+      rememberDismissal();
+      closeInvite();
+      const settings = document.getElementById("arcade-settings-panel");
+      if (settings) settings.open = true;
+      document.getElementById("arcade-player-pass-host")?.scrollIntoView({behavior:"smooth",block:"nearest"});
+    });
+    openButton.addEventListener("click",showInvite);
+    // The invitation must not depend on external authentication, Turnstile,
+    // or remote data loading. A dismissed prompt stays dismissed per browser.
+    let dismissedAtStart = false;
+    try { dismissedAtStart = localStorage.getItem(dismissedKey) === "1"; } catch (_) {}
+    if (!dismissedAtStart) showInvite();
+    const status = document.createElement("p");
+    status.id = "arcade-player-pass-preview-status";
+    status.setAttribute("role", "status");
+    status.textContent = "Player Pass preview loading…";
+    panel.append(status);
+    try {
+      if (typeof window.turnstile?.render !== "function") {
+        await new Promise((resolve,reject)=>{
+          const script = document.createElement("script");
+          script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+          script.onload = resolve;
+          script.onerror = reject;
+          document.head.append(script);
+        });
+      }
+      const [{ createClient }, { startArcadePlayerPass }] = await Promise.all([
+        import("https://esm.sh/@supabase/supabase-js@2"),
+        import("./player-pass-startup.js"),
+      ]);
+      const integration = await startArcadePlayerPass({
+        createClient,
+        redirectTo: location.origin + location.pathname + "?player_pass_preview=1",
+      });
+      status.textContent = "Player Pass preview ready.";
+      const {data,error} = await integration.supabase.auth.getSession();
+      const session = !error && data?.session;
+      let activated = false;
+      if (session?.access_token) {
+        const role = await integration.supabase.rpc("arcade_my_player_pass_role").catch(()=>({data:null,error:true}));
+        const record = Array.isArray(role.data) ? role.data[0] : role.data;
+        activated = !role.error && !!record?.iscored_handle;
+      }
+      const setConnected = connected => {
+        openButton.textContent = connected ? "👾 PLAYER PASS  ✅ CONNECTED" : "👾 PLAYER PASS — SIGN IN / ACTIVATE";
+        openButton.setAttribute("aria-label", connected ? "Player Pass connected — view account" : "Player Pass — sign in or activate");
+        if (connected) {
+          heading.textContent = "✅ PLAYER PASS CONNECTED!";
+          copy.textContent = "Your Player Pass is active on this device. You can continue enjoying the arcade.";
+          activate.textContent = "VIEW PLAYER PASS";
+        } else {
+          heading.textContent = "👾 WELCOME TO PLAYER PASS!";
+          copy.textContent = "Activate your Player Pass to unlock upcoming player features. You can skip for now and keep enjoying the arcade!";
+          activate.textContent = "🔐 SIGN IN / ACTIVATE";
+        }
+      };
+      setConnected(activated);
+      let connectionGeneration = 0;
+      const refreshConnection = async () => {
+        const current = ++connectionGeneration;
+        setConnected(false);
+        try {
+          const {data: sessionData,error: sessionError} = await integration.supabase.auth.getSession();
+          if (current !== connectionGeneration || sessionError || !sessionData?.session?.access_token) return;
+          const expectedUser = sessionData.session.user?.id;
+          const {data: userData,error: userError} = await integration.supabase.auth.getUser();
+          if (current !== connectionGeneration || userError || !expectedUser ||
+              userData?.user?.id !== expectedUser) return;
+          const {data,error} = await integration.supabase.rpc("arcade_my_player_pass_role");
+          if (current !== connectionGeneration || error) return;
+          const record = Array.isArray(data) ? data[0] : data;
+          if (record?.iscored_handle) setConnected(true);
+        } catch (_) {
+          if (current === connectionGeneration) setConnected(false);
+        }
+      };
+      integration.supabase.auth.onAuthStateChange?.(() => {
+        // Hide immediately. Ignore stale checks after sign-out or account changes.
+        ++connectionGeneration;
+        setConnected(false);
+        queueMicrotask(() => { void refreshConnection(); });
+      });
+      // Revalidate when opening Control Panel, including role changes that occur
+      // without a local authentication event.
+      openButton.addEventListener("click",() => { void refreshConnection(); });
+      let dismissed = false;
+      try { dismissed = localStorage.getItem(dismissedKey) === "1"; } catch (_) {}
+      if (activated) closeInvite();
+    } catch (error) {
+      status.textContent = "Player Pass preview unavailable. Existing arcade remains available.";
+      console.error("Player Pass preview startup failed",error);
+    }
+  }
+}
+</script></body></html>
