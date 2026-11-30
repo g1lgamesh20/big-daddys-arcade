@@ -1178,19 +1178,34 @@ if (new URLSearchParams(location.search).get("player_pass_preview") === "1") {
         }
       };
       setConnected(activated);
-      integration.supabase.auth.onAuthStateChange?.(() => {
-        // Never trust a cached name or session alone; verify the server role again.
+      let connectionGeneration = 0;
+      const refreshConnection = async () => {
+        const current = ++connectionGeneration;
         setConnected(false);
-        queueMicrotask(async () => {
-          try {
-            const {data: sessionData,error: sessionError} = await integration.supabase.auth.getSession();
-            if (sessionError || !sessionData?.session?.access_token) return;
-            const {data,error} = await integration.supabase.rpc("arcade_my_player_pass_role");
-            const record = Array.isArray(data) ? data[0] : data;
-            if (!error && record?.iscored_handle) setConnected(true);
-          } catch (_) { setConnected(false); }
-        });
+        try {
+          const {data: sessionData,error: sessionError} = await integration.supabase.auth.getSession();
+          if (current !== connectionGeneration || sessionError || !sessionData?.session?.access_token) return;
+          const expectedUser = sessionData.session.user?.id;
+          const {data: userData,error: userError} = await integration.supabase.auth.getUser();
+          if (current !== connectionGeneration || userError || !expectedUser ||
+              userData?.user?.id !== expectedUser) return;
+          const {data,error} = await integration.supabase.rpc("arcade_my_player_pass_role");
+          if (current !== connectionGeneration || error) return;
+          const record = Array.isArray(data) ? data[0] : data;
+          if (record?.iscored_handle) setConnected(true);
+        } catch (_) {
+          if (current === connectionGeneration) setConnected(false);
+        }
+      };
+      integration.supabase.auth.onAuthStateChange?.(() => {
+        // Hide immediately. Ignore stale checks after sign-out or account changes.
+        ++connectionGeneration;
+        setConnected(false);
+        queueMicrotask(() => { void refreshConnection(); });
       });
+      // Revalidate when opening Control Panel, including role changes that occur
+      // without a local authentication event.
+      openButton.addEventListener("click",() => { void refreshConnection(); });
       let dismissed = false;
       try { dismissed = localStorage.getItem(dismissedKey) === "1"; } catch (_) {}
       if (!activated && !dismissed) showInvite();
