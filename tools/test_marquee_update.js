@@ -9,7 +9,7 @@ assert.ok(js,'Importer script must exist');
 new vm.Script(js,{filename:'marquee-import.html'});
 const inventory=JSON.parse(fs.readFileSync('marquee-game-inventory.json','utf8')).games;
 const mapping=JSON.parse(fs.readFileSync('game-logo-map.json','utf8'));
-assert.equal(Object.keys(inventory).length,311,'Baseline records all 311 known games');
+assert.ok(Object.keys(inventory).length>=311,'Keep at least the 311 baseline games; new games are allowed');
 assert.ok(Object.keys(mapping).length>=291,'Keep at least the 291 verified baseline logos; additions are allowed');
 assert.equal(inventory['49994'],'PAC-MAN');
 assert.equal(mapping['101601'],'/community/images/games/game2781');
