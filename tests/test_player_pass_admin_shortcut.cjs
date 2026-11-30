@@ -6,7 +6,8 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 let src = fs.readFileSync("player-pass-admin-shortcut.js", "utf8")
   .replace("export async function installAdminControlRoomShortcut", "async function installAdminControlRoomShortcut");
-src += "\nthis.install = installAdminControlRoomShortcut;";
+src += "
+this.install = installAdminControlRoomShortcut;";
 function element(id) {
   return {
     id, hidden: true, isConnected: true, open: false, children: [], style: {
@@ -65,7 +66,20 @@ const supabase = {
   assert.equal(room.hidden,true,"Revocation closes room");
   await button.handlers.click();
   assert.equal(room.hidden,true,"Revoked admin cannot reopen room");
-  // A superseded pending check must not reveal the room after sign-out.\n  let resolveSession;\n  const originalGetSession = supabase.auth.getSession;\n  supabase.auth.getSession = () => new Promise(resolve => { resolveSession = resolve; });\n  signedIn = true; role = {iscored_handle:"DON",is_admin:true};\n  const stale = control.refresh();\n  supabase.auth.getSession = originalGetSession;\n  signedIn = false;\n  await control.refresh();\n  resolveSession({data:{session:{access_token:"stale-token",user:{id:userId}}}});\n  await stale;\n  assert.equal(button.hidden,true,"Superseded auth response must not reveal shortcut");\n  assert.equal(room.hidden,true,"Superseded auth response must not reopen room");\n  control.destroy();
+  // A superseded pending check must not reveal the room after sign-out.
+  let resolveSession;
+  const originalGetSession = supabase.auth.getSession;
+  supabase.auth.getSession = () => new Promise(resolve => { resolveSession = resolve; });
+  signedIn = true; role = {iscored_handle:"DON",is_admin:true};
+  const stale = control.refresh();
+  supabase.auth.getSession = originalGetSession;
+  signedIn = false;
+  await control.refresh();
+  resolveSession({data:{session:{access_token:"stale-token",user:{id:userId}}}});
+  await stale;
+  assert.equal(button.hidden,true,"Superseded auth response must not reveal shortcut");
+  assert.equal(room.hidden,true,"Superseded auth response must not reopen room");
+  control.destroy();
   assert.equal(button.isConnected,false);
   console.log("Player Pass DON-only Control Room access regression passed.");
 })().catch(e=>{console.error(e);process.exitCode=1;});
