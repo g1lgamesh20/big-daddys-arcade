@@ -35,7 +35,6 @@ def merge_full_game_list(catalog, inventory, rows, expected_room=1118):
     """
     import re
     from copy import deepcopy
-    from import_game_logos import merge as merge_logos
     if not isinstance(catalog, dict) or not isinstance(catalog.get('games'), dict):
         raise ValueError('Invalid monthly game catalog')
     if not isinstance(inventory, dict) or not isinstance(inventory.get('games'), dict):
