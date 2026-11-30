@@ -1094,6 +1094,7 @@ if (new URLSearchParams(location.search).get("player_pass_preview") === "1") {
     openButton.type = "button";
     openButton.id = "arcade-player-pass-open";
     openButton.textContent = "👾 PLAYER PASS — SIGN IN / ACTIVATE";
+    openButton.setAttribute("aria-label","Player Pass — sign in or activate");
     openButton.style.cssText = "display:block;width:100%;margin:14px 0;padding:13px;border:1px solid #fe47c7;border-radius:10px;background:#291136;color:#8cff7b;font-weight:800;cursor:pointer";
     panel.append(openButton);
     const dialog = document.createElement("dialog");
@@ -1163,6 +1164,33 @@ if (new URLSearchParams(location.search).get("player_pass_preview") === "1") {
         const record = Array.isArray(role.data) ? role.data[0] : role.data;
         activated = !role.error && !!record?.iscored_handle;
       }
+      const setConnected = connected => {
+        openButton.textContent = connected ? "👾 PLAYER PASS  ✅ CONNECTED" : "👾 PLAYER PASS — SIGN IN / ACTIVATE";
+        openButton.setAttribute("aria-label", connected ? "Player Pass connected — view account" : "Player Pass — sign in or activate");
+        if (connected) {
+          heading.textContent = "✅ PLAYER PASS CONNECTED!";
+          copy.textContent = "Your Player Pass is active on this device. You can continue enjoying the arcade.";
+          activate.textContent = "VIEW PLAYER PASS";
+        } else {
+          heading.textContent = "👾 WELCOME TO PLAYER PASS!";
+          copy.textContent = "Activate your Player Pass to unlock upcoming player features. You can skip for now and keep enjoying the arcade!";
+          activate.textContent = "🔐 SIGN IN / ACTIVATE";
+        }
+      };
+      setConnected(activated);
+      integration.supabase.auth.onAuthStateChange?.(() => {
+        // Never trust a cached name or session alone; verify the server role again.
+        setConnected(false);
+        queueMicrotask(async () => {
+          try {
+            const {data: sessionData,error: sessionError} = await integration.supabase.auth.getSession();
+            if (sessionError || !sessionData?.session?.access_token) return;
+            const {data,error} = await integration.supabase.rpc("arcade_my_player_pass_role");
+            const record = Array.isArray(data) ? data[0] : data;
+            if (!error && record?.iscored_handle) setConnected(true);
+          } catch (_) { setConnected(false); }
+        });
+      });
       let dismissed = false;
       try { dismissed = localStorage.getItem(dismissedKey) === "1"; } catch (_) {}
       if (!activated && !dismissed) showInvite();
