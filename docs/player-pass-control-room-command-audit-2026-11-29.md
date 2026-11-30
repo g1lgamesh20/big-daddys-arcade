@@ -25,3 +25,13 @@ Status: CONDITIONAL / NOT PRODUCTION APPROVED.
 - Marquee Map Updater presents a browser-local JSON import and download workflow, not an automatic GitHub publishing path. It has two fetch calls; review their exact targets and all generated package data before calling it fully cleared.
 - Important distinction: GitHub repo collaborators with workflow dispatch permission may be able to perform these actions independently of DON Player Pass. Enforcing DON as the *sole* operator requires GitHub repository access control and possibly additional workflow-level policy; hiding the arcade menu cannot provide that guarantee.
 - Next review: GitHub collaborator permissions and workflow dispatch policy (requires operator confirmation), Python input validators, marquee fetch targets, and nonproduction end-to-end revocation tests.
+
+## Input validation and Marquee Map Updater audit (2026-11-29)
+- save_monthly_game_pool.py checks duplicate IDs, catalog membership, and exact confirm_replace=true before writing.
+- batch_label_arcade_games.py requires a nonempty JSON mapping of at most 1000 assignments; each ID must exist in catalog and category must belong to the explicit allowlist. Workflow checks confirm_save at job level.
+- manage_arcade_bulletin.py requires an exact unique existing bulletin ID, bounds edit text to 1–80/1–240 characters, and requires confirm_delete=true before deleting.
+- save_arcade_bulletin.py requires nonempty title/message within 80/240 character bounds; archive retains newest 100.
+- send_operator_announcement.py requires valid title/message lengths and OneSignal secret, and sends to OneSignal via server-side GitHub Actions, not browser code.
+- marquee-import.html fetches only same-origin game-logo-map.json and marquee-game-inventory.json. Its export creates a local JSON Blob download; no remote mutation or credential transfer found in inspected code. Treat this as a data preparation tool, not a secured admin mutation.
+- Remaining policy decision: GitHub collaborators with workflow-dispatch access can trigger manual jobs without Player Pass. The operator must confirm collaborator permissions and whether DON-only means sole arcade UI operator or sole GitHub workflow operator. We must not silently alter collaborator permissions.
+- This source review does not establish actual production permissions, Supabase backend role revocation behavior, or browser end-to-end behavior.
