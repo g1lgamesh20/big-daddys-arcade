@@ -1,0 +1,34 @@
+name: Focused Player Pass Security Checks
+on:
+  push:
+    branches:
+      - feature/player-pass-focused-release-20261129
+  pull_request:
+    paths:
+      - 'player-pass-*.js'
+      - 'tests/test_player_pass_*.cjs'
+      - '.github/workflows/player-pass-focused-checks.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify staged modules do not activate Player Pass
+        run: node tests/test_player_pass_focused_release_gate.cjs
+      - name: Verify startup and handle directory
+        run: node tests/test_player_pass_startup.cjs
+      - name: Verify DON-only role revocation and stale-session gates
+        run: node tests/test_player_pass_admin_shortcut.cjs
+      - name: Verify Player Pass UI integration
+        run: node tests/test_player_pass_integration_dom.cjs
+      - name: Verify Turnstile integration
+        run: node tests/test_player_pass_turnstile.cjs
+      - name: Syntax check staged modules
+        run: |
+          for f in player-pass-*.js; do node --check "$f"; done
