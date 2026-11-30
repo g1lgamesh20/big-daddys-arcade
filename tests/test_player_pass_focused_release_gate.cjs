@@ -23,4 +23,7 @@ assert.match(html, /if \(!activated && !dismissed\) showInvite\(\)/, "Already ac
 assert.match(html, /PLAYER PASS  ✅ CONNECTED/, "Connected indicator must be present");
 assert.match(html, /setConnected\(activated\)/, "Initial connected indicator must reflect server verification");
 assert.match(html, /arcade_my_player_pass_role/, "Connected indicator must use server-verified role");
+assert.match(html, /connectionGeneration/, "Status refresh must guard against stale async responses");
+assert.match(html, /userData\?\.user\?\.id !== expectedUser/, "Status refresh must verify authenticated user");
+assert.match(html, /openButton\.addEventListener\("click",\(\) => \{ void refreshConnection\(\); \}\)/, "Control Panel button must refresh verified status");
 console.log("Focused Player Pass opt-in homepage and legacy robot access gate passed.");
