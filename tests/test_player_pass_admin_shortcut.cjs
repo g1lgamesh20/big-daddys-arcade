@@ -65,7 +65,7 @@ const supabase = {
   assert.equal(room.hidden,true,"Revocation closes room");
   await button.handlers.click();
   assert.equal(room.hidden,true,"Revoked admin cannot reopen room");
-  control.destroy();
+  // A superseded pending check must not reveal the room after sign-out.\n  let resolveSession;\n  const originalGetSession = supabase.auth.getSession;\n  supabase.auth.getSession = () => new Promise(resolve => { resolveSession = resolve; });\n  signedIn = true; role = {iscored_handle:"DON",is_admin:true};\n  const stale = control.refresh();\n  supabase.auth.getSession = originalGetSession;\n  signedIn = false;\n  await control.refresh();\n  resolveSession({data:{session:{access_token:"stale-token",user:{id:userId}}}});\n  await stale;\n  assert.equal(button.hidden,true,"Superseded auth response must not reveal shortcut");\n  assert.equal(room.hidden,true,"Superseded auth response must not reopen room");\n  control.destroy();
   assert.equal(button.isConnected,false);
   console.log("Player Pass DON-only Control Room access regression passed.");
 })().catch(e=>{console.error(e);process.exitCode=1;});
