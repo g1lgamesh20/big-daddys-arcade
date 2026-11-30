@@ -23,6 +23,7 @@ export function mountOperatorGitHubLogin({ host, operatorSupabase, redirectTo, o
     status.textContent = "";
     try {
       const { data: userData, error: userError } = await operatorSupabase.auth.getUser();
+      if (current !== generation) return false;
       if (userError || !userData?.user || userData.user.is_anonymous ||
           !userData.user.app_metadata?.providers?.includes("github")) return false;
       // Existing GitHub session must redeem DON code, not start another OAuth flow.
@@ -39,7 +40,13 @@ export function mountOperatorGitHubLogin({ host, operatorSupabase, redirectTo, o
       status.textContent = "🤖 DON — administrator session verified";
       if (typeof onVerified === "function") onVerified();
       return true;
-    } catch (_) { return false; }
+    } catch (_) {
+      if (current === generation) {
+        button.hidden = false;
+        status.textContent = "Unable to verify administrator session. Please try again.";
+      }
+      return false;
+    }
   }
   button.addEventListener("click", async () => {
     button.disabled = true;
