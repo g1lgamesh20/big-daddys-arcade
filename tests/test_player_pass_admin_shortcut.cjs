@@ -80,6 +80,8 @@ const supabase = {
     authListener = fn;
     return {data:{subscription:{unsubscribe(){}}}};
   };
+  signedIn = true;
+  role = {iscored_handle:"DON",is_admin:true};
   const authControl = await ctx.install({supabase,controlPanel:panel,refreshOnAuthChange:true});
   const authButton = panel.children[1];
   await authControl.refresh();
