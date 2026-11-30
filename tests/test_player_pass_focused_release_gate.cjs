@@ -15,4 +15,9 @@ const robotUnlock = html.slice(robotStart).match(/const unlock=\(\)=>\{([\s\S]*?
 assert.ok(robotUnlock, "Robot unlock must be inspectable");
 assert.match(robotUnlock[1], /cancel\(\);return;/, "Robot gesture must not bypass authorization");
 assert.ok(html.includes("arcade-easter-egg-discovered"), "Existing Space Invader discovery must remain");
+assert.match(html, /id = "arcade-player-pass-open"/, "Player Pass must remain accessible in Control Panel");
+assert.match(html, /id = "arcade-player-pass-invitation"/, "First-visit invitation must exist");
+assert.match(html, /MAYBE LATER/, "Invitation must have a skip option");
+assert.match(html, /arcade-player-pass-invitation-dismissed-v1/, "Dismissal must persist per browser");
+assert.match(html, /if \(!activated && !dismissed\) showInvite\(\)/, "Already activated players must not be prompted");
 console.log("Focused Player Pass opt-in homepage and legacy robot access gate passed.");
