@@ -96,6 +96,20 @@ const supabase = {
   await stale;
   assert.equal(button.hidden,true,"Superseded auth response must not reveal shortcut");
   assert.equal(room.hidden,true,"Superseded auth response must not reopen room");
+  // An in-flight click must not reopen the room after a later sign-out.
+  signedIn = true;
+  role = {iscored_handle:"DON",is_admin:true};
+  await control.refresh();
+  let releaseClick;
+  supabase.auth.getSession = () => new Promise(resolve => { releaseClick = resolve; });
+  const pendingClick = button.handlers.click();
+  supabase.auth.getSession = originalGetSession;
+  signedIn = false;
+  await control.refresh();
+  releaseClick({data:{session:{access_token:"old-token",user:{id:userId}}}});
+  await pendingClick;
+  assert.equal(room.hidden,true,"Late click authorization must not reopen after sign-out");
+  assert.equal(button.hidden,true,"Late click authorization must not show shortcut");
   control.destroy();
   assert.equal(button.isConnected,false);
   console.log("Player Pass DON-only Control Room access regression passed.");
