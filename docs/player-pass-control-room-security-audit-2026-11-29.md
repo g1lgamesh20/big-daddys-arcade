@@ -19,3 +19,24 @@ Scope: `index.html` on `feature/player-pass-foundation-20261127`, `player-pass-a
 
 ## Release gate
 Do not merge the Player Pass development branch or enable real Control Room commands until the backend authorization review is complete and documented. Keep the existing arcade homepage unchanged. 
+
+
+## Phase 2 — live GitHub workflow source review (2026-11-29)
+
+Reviewed the `main` versions of:
+`.github/workflows/monthly-game-categories-save.yml`,
+`monthly-game-pool-save.yml`,
+`arcade-label-game.yml`,
+`arcade-bulletin.yml`,
+`arcade-bulletin-manage.yml`,
+`operator-announcement.yml`,
+`update-legends.yml`, and `marquee-import.html`.
+
+- All seven operator-triggerable workflows expose `workflow_dispatch`. GitHub Actions permission to dispatch and repository access remain the authorization boundary; none of these workflow definitions checks a Supabase DON Player Pass JWT or `arcade_my_player_pass_role`. Do not claim they are DON-only. GitHub repository permissions must be separately reviewed with the owner.
+- Category save has `confirm_save` at job level; pool save uses a `confirm_replace` input consumed by the Python validator; bulletin management passes `confirm_delete` to its Python handler. These are confirmation controls, **not authentication**. Python validation logic has not yet been audited.
+- The publish bulletin workflow writes `arcade-news.json` to main and can send OneSignal push using `secrets.ONESIGNAL_REST_API_KEY`. The separate operator-announcement workflow sends push with the same secret but has only `contents: read`. Secrets are referenced via GitHub Actions, not embedded in the browser markup inspected.
+- Monthly game category/pool/label workflows have `contents: write` and commit to main. Refresh scores runs both on schedule and by manual dispatch, with `contents: write`. Changes should not be made to these live workflows solely for Player Pass testing.
+- `marquee-import.html` is directly reachable as a static page; it fetches published game data and creates a local JSON download. Source inspected contains no write API or GitHub credential. It is a convenience utility, **not a DON-secured page**. Publishing a package still requires a separate privileged action.
+- The current DON-only shortcut therefore protects **discovery of UI controls**, not GitHub workflow execution. This is acceptable only if repository access itself is appropriately restricted, and must be explained accurately in rollout documentation.
+
+**Open review gates:** verify GitHub collaborator/team and Actions permissions, inspect Python command handlers and any Supabase operator endpoints, review branch protections and secret exposure, and test sign-out/revocation in the integrated UI. No production workflows or homepage changed during this audit.
