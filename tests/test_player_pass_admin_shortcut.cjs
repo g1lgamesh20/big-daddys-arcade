@@ -6,8 +6,7 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 let src = fs.readFileSync("player-pass-admin-shortcut.js", "utf8")
   .replace("export async function installAdminControlRoomShortcut", "async function installAdminControlRoomShortcut");
-src += "
-this.install = installAdminControlRoomShortcut;";
+src += "\nthis.install = installAdminControlRoomShortcut;";
 function element(id) {
   return {
     id, hidden: true, isConnected: true, open: false, children: [], style: {
