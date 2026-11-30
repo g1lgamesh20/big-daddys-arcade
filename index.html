@@ -857,6 +857,9 @@ See you on the leaderboard! 🏆`;
    timer=null;active=false;robot.classList.remove('is-holding');
  };
  const unlock=()=>{
+   // Player Pass security gate: the legacy robot gesture cannot open privileged controls.
+   // Only the DON-authorized shortcut may mount and reveal the Developer Control Room.
+   cancel();return;
    if(!lab.open||lab.hidden){cancel();return;}
    cancel();if(!room.dataset.unlocked){
      const template=document.getElementById('arcade-developer-template');
@@ -1081,4 +1084,31 @@ See you on the leaderboard! 🏆`;
     observer.observe(document.body,{childList:true,subtree:true});
   }
 })();
-</script><script src="monthly-challenge-display.js?v=verified-logo-map-20261119" defer></script><script src="achievement-showcase.js?v=champion-mastery-rarity-20261127" defer></script><script src="easter-egg.js?v=egg-claim-20261125" defer></script><script src="monthly-challenge-display.js" defer></script></body></html>
+</script><script src="monthly-challenge-display.js?v=verified-logo-map-20261119" defer></script><script src="achievement-showcase.js?v=champion-mastery-rarity-20261127" defer></script><script src="easter-egg.js?v=egg-claim-20261125" defer></script><script src="monthly-challenge-display.js" defer></script><script type="module" id="arcade-player-pass-preview-bootstrap">
+/* Focused release candidate: explicit opt-in only; never auto-start on ordinary visits.
+   This branch is not deployed to GitHub Pages and must not be merged without approval. */
+if (new URLSearchParams(location.search).get("player_pass_preview") === "1") {
+  const panel = document.querySelector("#arcade-settings-panel > .arcade-settings-body");
+  if (panel) {
+    const status = document.createElement("p");
+    status.id = "arcade-player-pass-preview-status";
+    status.setAttribute("role", "status");
+    status.textContent = "Player Pass preview loading…";
+    panel.append(status);
+    try {
+      const [{ createClient }, { startArcadePlayerPass }] = await Promise.all([
+        import("https://esm.sh/@supabase/supabase-js@2"),
+        import("./player-pass-startup.js"),
+      ]);
+      await startArcadePlayerPass({
+        createClient,
+        redirectTo: location.origin + location.pathname + "?player_pass_preview=1",
+      });
+      status.textContent = "Player Pass preview ready.";
+    } catch (error) {
+      status.textContent = "Player Pass preview unavailable. Existing arcade remains available.";
+      console.error("Player Pass preview startup failed", error);
+    }
+  }
+}
+</script></body></html>
