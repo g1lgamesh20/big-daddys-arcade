@@ -529,7 +529,7 @@
       "date": "2026-11-28",
       "game_id": "50052",
       "game": "Millipede",
-      "schedule_source": "daily-champion.json",
+      "schedule_source": "daily-champion-history.json",
       "participants": [
         "DON",
         "SPC"
@@ -567,6 +567,20 @@
       "unverified_candidates": [],
       "verified_participant_count": 2,
       "verified_champion_count": 1
+    },
+    {
+      "event_key": "daily:2026-11-29",
+      "kind": "daily",
+      "date": "2026-11-29",
+      "game_id": "50316",
+      "game": "Qix",
+      "schedule_source": "daily-champion-history.json",
+      "participants": [],
+      "champions": [],
+      "verified_results": [],
+      "unverified_candidates": [],
+      "verified_participant_count": 0,
+      "verified_champion_count": 0
     }
   ],
   "players": {
