@@ -48,6 +48,19 @@ class LogoImportTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'No valid'):
             merge({},[{'GameID':1,'GameLogo':None}])
 
+    def test_real_iscored_lowercase_game_id_and_blank_art(self):
+        rows=[
+            {'gameID':50322,'gameName':'ROLLING THUNDER 2','RoomID':1118,'GameLogo':'/images/games/game50322'},
+            {'gameID':114096,'gameName':"Michael Jackson's Moonwalker",'RoomID':1118,'GameLogo':'/community/images/games/game4823'},
+            {'gameID':50323,'gameName':'NO ART','RoomID':1118,'GameLogo':''},
+        ]
+        out,report=merge({'50323':'/images/games/game50323'},rows)
+        self.assertEqual(out['50322'],'/images/games/game50322')
+        self.assertEqual(out['114096'],'/community/images/games/game4823')
+        self.assertEqual(out['50323'],'/images/games/game50323')
+        self.assertEqual(report['missing_logo'],1)
+        self.assertEqual(rows_from({'gameID':50322}),[{'gameID':50322}])
+
     def test_common_wrappers(self):
         for key in ('games','Games','rows','data','result'):
             self.assertEqual(rows_from({key:[{'GameID':1}]}),[{'GameID':1}])
