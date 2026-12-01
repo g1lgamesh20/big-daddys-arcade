@@ -2,6 +2,12 @@
 
 **Status:** Draft PR #108 only. Do not merge frontend until the authenticated `arcade-easter-egg` Edge Function is ready to deploy in the same release window. The currently deployed POST endpoint accepts caller-supplied initials; the staged frontend intentionally uses a new authenticated POST contract.
 
+## Verified database compatibility (December 1)
+- The production `arcade_my_player_pass_role` RPC is executable by `authenticated`, not `anon`; active Player Pass sessions use the authenticated database role even when their Supabase Auth user is anonymous.
+- The Easter Egg claims table has a CHECK constraint restricting handles to 1–3 uppercase letters, digits, or spaces.
+- All 15 registered Player Pass handles currently fit that constraint. Frontend and review-only backend validation now match it.
+- This is a database/static compatibility review, **not** a successful end-to-end authenticated POST test.
+
 ## Pre-release
 - [ ] Review `supabase/review-only/arcade-easter-egg-player-pass/index.ts` and deploy it to a test environment or safely validate the full request flow.
 - [ ] Verify GET still returns existing Easter Egg claims.
