@@ -1,0 +1,60 @@
+-- REVIEW ONLY: server-side, idempotent insertion of verified personal events.
+-- This is not callable by anon or authenticated roles.
+-- The trusted backend MUST derive payloads from iScored and the award pipeline,
+-- never accept client-generated event content.
+create or replace function public.arcade_personal_push_enqueue(
+  p_event_key text,
+  p_recipient_handle text,
+  p_kind text,
+  p_score_id bigint,
+  p_title text,
+  p_body text,
+  p_target_url text,
+  p_occurred_at timestamptz,
+  p_due_at timestamptz,
+  p_activation_cutoff timestamptz
+) returns boolean
+language plpgsql security definer set search_path = ''
+as $$
+declare
+  v_player_id uuid;
+  v_matches bigint;
+  v_inserted bigint;
+begin
+  if p_event_key !~ '^[a-zA-Z0-9:_-]{1,160}$'
+     or p_kind not in ('achievement','medal_trash_talk','medal_props')
+     or p_recipient_handle is null
+     or length(trim(p_recipient_handle)) not between 1 and 24
+     or p_title is null or length(p_title) not between 1 and 120
+     or p_body is null or length(p_body) not between 1 and 250
+     or p_target_url is null
+     or p_target_url not like 'https://g1lgamesh20.github.io/big-daddys-arcade/%'
+     or p_occurred_at is null or p_due_at is null
+     or p_activation_cutoff is null or p_occurred_at < p_activation_cutoff
+     or p_due_at < p_occurred_at
+     or (p_kind <> 'achievement' and (p_score_id is null or p_score_id <= 0))
+  then
+    return false;
+  end if;
+  select count(*), (array_agg(id))[1]
+    into v_matches,v_player_id
+  from arcade_private.player_pass_players
+  where upper(trim(iscored_handle))=upper(trim(p_recipient_handle));
+  if v_matches <> 1 then return false; end if;
+  insert into arcade_private.personal_push_outbox(
+    event_key,recipient_player_id,kind,score_id,title,body,
+    target_url,occurred_at,due_at
+  ) values (
+    p_event_key,v_player_id,p_kind,p_score_id,p_title,p_body,
+    p_target_url,p_occurred_at,p_due_at
+  ) on conflict (event_key,recipient_player_id) do nothing;
+  get diagnostics v_inserted=row_count;
+  return v_inserted=1;
+end;
+$$;
+revoke all on function public.arcade_personal_push_enqueue(
+  text,text,text,bigint,text,text,text,timestamptz,timestamptz,timestamptz
+) from public,anon,authenticated;
+grant execute on function public.arcade_personal_push_enqueue(
+  text,text,text,bigint,text,text,text,timestamptz,timestamptz,timestamptz
+) to service_role;
