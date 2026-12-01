@@ -40,37 +40,18 @@ Deno.serve(async (req: Request) => {
   if (!/^[a-zA-Z0-9-]{8,200}$/.test(sub))
     return reply(400, { error: "Invalid subscription" });
   const db = createClient(url, service, { auth: { persistSession: false, autoRefreshToken: false } });
-  // The authenticated user's active Player Pass device is the sole identity authority.
-  const { data: devices, error: deviceError } = await db.schema("arcade_private")
-    .from("player_pass_devices").select("id").eq("auth_user_id", identity.user.id)
-    .is("revoked_at", null).limit(2);
-  if (deviceError) return reply(503, { error: "Unable to verify Player Pass" });
-  if (!devices || devices.length !== 1) return reply(403, { error: "Active Player Pass required" });
-  // Small private arcade: operator accepts Player Pass + device-reported subscription
-  // as sufficient association. The subscription ID is NOT possession proof.
-  // Never accept player initials or a player_id from the request body.
-  const deviceId = devices[0].id;
-  const registry = db.schema("arcade_private").from("player_push_subscriptions");
-  if (body.action === "unbind") {
-    // Only unbind this authenticated device's own subscription.
-    const { error } = await registry.update({ revoked_at: new Date().toISOString() })
-      .eq("device_id", deviceId).eq("subscription_id", sub).is("revoked_at", null);
-    if (error) return reply(503, { error: "Unable to update subscription" });
-    return reply(200, { ok: true, action: "unbind" });
+  // The public RPC is service_role-only and runs in one DB transaction.
+  // The private schema stays unexposed to the Data API.
+  const { data, error } = await db.rpc("arcade_personal_push_bind", {
+    p_auth_user_id: identity.user.id,
+    p_subscription_id: sub,
+    p_action: body.action,
+  });
+  if (error) {
+    if (/already associated/i.test(error.message)) return reply(409, { error: "Subscription already associated" });
+    if (/Active Player Pass required/i.test(error.message)) return reply(403, { error: "Active Player Pass required" });
+    console.error("Player push bind failed", error.code);
+    return reply(503, { error: "Unable to update subscription" });
   }
-  // A subscription cannot be silently transferred from another device.
-  const { data: existing, error: lookupError } = await registry
-    .select("id,device_id,revoked_at").eq("subscription_id", sub).maybeSingle();
-  if (lookupError) return reply(503, { error: "Unable to check subscription" });
-  if (existing && existing.device_id !== deviceId)
-    return reply(409, { error: "Subscription already associated with another device" });
-  if (existing) {
-    const { error } = await registry.update({ revoked_at: null, updated_at: new Date().toISOString() })
-      .eq("id", existing.id).eq("device_id", deviceId);
-    if (error) return reply(503, { error: "Unable to refresh subscription" });
-  } else {
-    const { error } = await registry.insert({ device_id: deviceId, subscription_id: sub });
-    if (error) return reply(error.code === "23505" ? 409 : 503, { error: "Unable to associate subscription" });
-  }
-  return reply(200, { ok: true, action: "bind" });
+  return reply(200, data ?? { ok: true });
 });
