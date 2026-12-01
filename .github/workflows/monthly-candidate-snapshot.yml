@@ -1,0 +1,59 @@
+name: Capture Monthly Approved-Feed Candidate Snapshot
+on:
+  schedule:
+    - cron: '0,5,10,15,20,25,30,35,40,45,50,55 16-18 1 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: arcade-monthly-candidate-snapshot
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Capture first available snapshot after noon Eastern
+        run: |
+          python tools/monthly_results_candidate.py
+      - name: Commit only new month-specific candidate snapshot
+        run: |
+          git add -- monthly-candidate-snapshots/
+          if git diff --cached --quiet; then exit 0; fi
+          staged=$(git diff --cached --name-only)
+          count=$(printf '%s\n' "$staged" | sed '/^$/d' | wc -l)
+          if [ "$count" -ne 1 ]; then echo 'Expected exactly one monthly snapshot file'; exit 1; fi
+          case "$staged" in
+            monthly-candidate-snapshots/[0-9][0-9][0-9][0-9]-[0-9][0-9].json) ;;
+            *) echo 'Unexpected staged path'; exit 1 ;;
+          esac
+          if [ "$(git diff --cached --name-status | cut -f1)" != 'A' ]; then
+            echo 'Only new snapshot files may be committed'; exit 1
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Archive first monthly approved-score candidate snapshot'
+          git fetch origin main
+          snapshot_path=$(git diff-tree --no-commit-id --name-only -r HEAD -- monthly-candidate-snapshots/)
+          if [ -z "$snapshot_path" ]; then echo 'No snapshot committed'; exit 1; fi
+          if git cat-file -e "origin/main:$snapshot_path" 2>/dev/null; then
+            echo 'A monthly snapshot already exists remotely; refusing to replace it'
+            exit 1
+          fi
+          git rebase origin/main
+          # After rebasing, ensure the commit still adds exactly the one
+          # intended snapshot and cannot publish unrelated changes.
+          rebased_paths=$(git diff-tree --no-commit-id --name-only -r HEAD)
+          rebased_status=$(git diff-tree --no-commit-id --name-status -r HEAD)
+          if [ "$rebased_paths" != "$snapshot_path" ] || [ "$rebased_status" != "$(printf 'A\\t%s' "$snapshot_path")" ]; then
+            echo 'Rebased commit differs from the intended new snapshot; refusing push'
+            exit 1
+          fi
+          git push origin HEAD:main

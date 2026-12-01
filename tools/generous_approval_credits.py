@@ -225,6 +225,10 @@ def process(rows,daily_archive,daily_live,thursday_state,monthly_public,ledger,n
     if ledger.get('schema_version')!=1 or not isinstance(ledger.get('verified_plays'),list) or not isinstance(ledger.get('awards'),list):
         raise ValueError('Invalid official verified ledger')
     events=scheduled(daily_archive,daily_live,thursday_state,monthly_public,baselines,monthly_archive)
+    # Monthly participation and trophies belong exclusively to the monthly
+    # finalization engine. The legacy 24-hour approval proxy must not write
+    # competing monthly awards or attendance records.
+    events={key:value for key,value in events.items() if key[0]!='monthly'}
     matched,invalid=candidates(rows,events,now)
     proposed=[]
     for (kind,day,player),c in sorted(matched.items()):

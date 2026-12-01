@@ -23,7 +23,7 @@ def verified():
         'status':'final_verified',
         'eligibility_source':'original_submission_timestamps_verified',
         'all_pending_resolved':True,'game_id':'50167',
-        'finalized_at':'2027-01-02T08:00:00-05:00',
+        'finalized_at':'2027-01-01T11:45:00-05:00',
         'podium':[{'player':'DON','rank':1,'score':1000},
                   {'player':'RDG','rank':1,'score':1000},
                   {'player':'DAY','rank':3,'score':700}]}}}
@@ -55,13 +55,13 @@ class MonthlyPushTests(unittest.TestCase):
     published['reveal_at']='2027-01-01T09:00:00-05:00'
     put(self.root,'monthly-challenge-live.json',published)
     item=build('reveal',at('2027-01-01T09:10:00'),self.root,lambda:published)
-    self.assertIn('TOMORROW',item[2])
+    self.assertIn('TODAY',item[2])
     self.assertIn('December 2026',item[2])
-    self.assertIn('9 AM Eastern',item[2])
+    self.assertIn('NOON Eastern',item[2])
  def test_no_fake_results_or_preview_or_wrong_month(self):
     put(self.root,'published-monthly-challenge-history.json',
         {'schema_version':1,'months':{'2026-12':{'game_id':'50167'}}})
-    now=at('2027-01-02T09:15:00')
+    now=at('2027-01-01T12:15:00')
     self.assertIsNone(build('results',now,self.root))
     obj=verified();obj['months']['2026-12']['status']='provisional'
     put(self.root,'monthly-final-results.json',obj)
@@ -74,28 +74,29 @@ class MonthlyPushTests(unittest.TestCase):
     put(self.root,'published-monthly-challenge-history.json',
         {'schema_version':1,'months':{'2026-12':{'game_id':'50167'}}})
     put(self.root,'monthly-final-results.json',verified())
-    self.assertIsNone(build('results',at('2027-01-02T08:59:00'),self.root))
-    result=build('results',at('2027-01-02T09:10:00'),self.root)
+    self.assertIsNone(build('results',at('2027-01-01T11:59:00'),self.root))
+    self.assertIsNone(build('results',at('2027-01-02T12:10:00'),self.root))
+    result=build('results',at('2027-01-01T12:10:00'),self.root)
     self.assertIn('DON, RDG',result[2])
     self.assertNotIn('DAY',result[2])
     sends=[]
     send=lambda x:(sends.append(x) or {'id':'push2'})
-    self.assertEqual(run('results',at('2027-01-02T09:10:00'),self.root,send),'sent')
-    self.assertEqual(run('results',at('2027-01-02T09:20:00'),self.root,send),'already_sent')
+    self.assertEqual(run('results',at('2027-01-01T12:10:00'),self.root,send),'sent')
+    self.assertEqual(run('results',at('2027-01-01T12:20:00'),self.root,send),'already_sent')
     self.assertEqual(len(sends),1)
  def test_pending_or_wrong_game_or_early_finalization_blocked(self):
     base=verified()
     archive={'schema_version':1,'months':{'2026-12':{'game_id':'50167'}}}
-    for key,val in [('all_pending_resolved',False),('game_id','abc'),('finalized_at','2027-01-01T23:59:00-05:00')]:
+    for key,val in [('all_pending_resolved',False),('game_id','abc'),('finalized_at','2026-12-31T23:59:00-05:00')]:
       item=verified();item['months']['2026-12'][key]=val
-      self.assertIsNone(safe_result(item,'2026-12',at('2027-01-02T09:00:00'),archive))
+      self.assertIsNone(safe_result(item,'2026-12',at('2027-01-01T12:00:00'),archive))
  def test_no_entrants_and_invalid_tie(self):
     archive={'schema_version':1,'months':{'2026-12':{'game_id':'50167'}}}
     item=verified()
     item['months']['2026-12'].update({'podium':[],'no_verified_entrants':True})
-    self.assertEqual(safe_result(item,'2026-12',at('2027-01-02T09:00:00'),archive),'no_entrants')
+    self.assertEqual(safe_result(item,'2026-12',at('2027-01-01T12:00:00'),archive),'no_entrants')
     item['months']['2026-12'].update({'podium':[{'player':'DON','rank':2,'score':12}],'no_verified_entrants':False})
-    self.assertIsNone(safe_result(item,'2026-12',at('2027-01-02T09:00:00'),archive))
+    self.assertIsNone(safe_result(item,'2026-12',at('2027-01-01T12:00:00'),archive))
  def test_one_signal_error_does_not_mark_sent(self):
     put(self.root,'monthly-challenge-live.json',live())
     with self.assertRaises(RuntimeError):
