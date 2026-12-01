@@ -86,3 +86,8 @@ The latest 100 `medals.json.alerts` entries are historical medal announcements, 
 - Added `personal-push-provider-outcome.js` and five offline tests: confirmed provider acceptance requires successful HTTP plus parsed, valid provider notification ID; transport failure, malformed/missing confirmation, HTTP 408/429/5xx are **uncertain**; other HTTP 4xx are rejected.
 - All failed/uncertain outcomes have `retry:false`. This matches the existing worker's conservative no-auto-retry behavior and avoids duplicates in the private group. The classifier is not wired into the sender and does not establish delivery to a handset.
 - A future operator-only inspection/reconciliation procedure may examine uncertain outcomes; never automatically replay them. No deployment, provider calls or database writes were performed.
+
+## Accidental-activation guard
+- The draft `supabase/functions/personal-push-worker/index.ts` now returns HTTP 503 **before claiming any outbox item or contacting OneSignal**, even if the existing send-enabled environment flag is accidentally set. This is an intentional temporary unconditional barrier, not a completed sender.
+- `tests/personal-push-worker-safety-contract.test.mjs` statically checks the barrier ordering, claim score/status fields and restricted medal-owner RPC. These checks do not exercise a deployed Edge Function or PostgreSQL.
+- Remove this barrier only in a separately reviewed implementation that actually revalidates verified scores, comment moderation, medal owner, recipient eligibility and uncertain provider outcomes. Keep all existing broadcasts separate.
