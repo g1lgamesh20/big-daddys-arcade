@@ -155,3 +155,9 @@ Sources:
 - Read-only staging audit (project ndpqwuqphxezbrvqboyw): `public.arcade_comments` exists, but `public.arcade_reaction_events`, `arcade_private.player_pass_players`, `arcade_private.player_pass_devices`, `arcade_private.player_push_subscriptions`, `arcade_private.personal_push_outbox`, `arcade_private.personal_push_ingestion_cursors` and `public.arcade_personal_push_enqueue_v2` are absent.
 - Staging requires an isolated Player Pass/social schema foundation with synthetic users before installing review-only personal push SQL. Do not copy production credentials or real subscriptions.
 - No SQL writes performed; staging and production unchanged.
+
+## December 1 — staging foundation draft
+- Inspected production Player Pass player/device and social reaction column definitions and actual Player Pass constraints using read-only SQL. Device auth_user_id references auth.users(id), so no fabricated auth identities or production credential copies.
+- Added review-only `personal-push-staging-foundation.sql` for missing private Player Pass structures and reaction event table, with RLS and browser-role revocations; includes commented synthetic player seed example.
+- Confirmed existing staging `public.arcade_comments` has the collector-required fields; also has extra nullable `owner_hash`, which does not affect collector reads.
+- No SQL applied. Need review staging grants, schema migration order, actual auth user provisioning and integration with remaining push SQL before staging approval.
