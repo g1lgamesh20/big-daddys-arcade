@@ -414,7 +414,7 @@
   function createTile(entry){
     const won=Boolean(selected)&&unlocked(selected,entry);
     const planned=entry.status==='planned';
-    const secret=entry.kind.startsWith('secret_') || entry.kind==='easter_egg';
+    const secret=entry.kind.startsWith('secret_') || entry.kind==='easter_egg' || entry.kind==='never_give_up';
     const concealed=secret&&!won&&!revealedSecrets.has(entry.id);
     // Fixed difficulty rarity, independent of whether this player has earned it.
     const rarity=APPROVED_RARITY[entry.id];
@@ -442,7 +442,7 @@
       const refreshed=[...gallery.querySelectorAll('.achievement-tile')].find(t=>t.querySelector('.achievement-tile-name')?.textContent===entry.name);
       if(refreshed){const b=refreshed.querySelector('.achievement-tile-toggle');b?.focus();b?.click();}
     };
-    if(secret&&!won){
+    if(secret&&!won&&entry.kind!=='never_give_up'){
       let holdTimer=null;
       const cancel=()=>{if(holdTimer!==null){clearTimeout(holdTimer);holdTimer=null;}};
       const start=()=>{cancel();if(!revealedSecrets.has(entry.id))holdTimer=setTimeout(()=>{holdTimer=null;reveal();},7000);};
