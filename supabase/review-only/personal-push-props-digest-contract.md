@@ -63,3 +63,9 @@
 ## Current recipient eligibility lookup (December 1 draft)
 - Added `personal-push-props-recipient.js` with five offline tests. When explicitly enabled it checks a valid reserved digest, queries the existing service-role-only `arcade_personal_push_preference` for `medal_props`, and only if true queries `arcade_personal_push_targets` for active subscription IDs.
 - Missing preference, no targets, malformed subscriptions and RPC failures all block. No user settings UI or new identity store. This helper does **not** prove individual Props moderation, current medal ownership, or iScored approval; it is not wired to the sender and defaults OFF.
+
+## Reserved-item verification checkpoint (December 1, draft)
+- New service-role-only `personal-push-props-items-rpc.sql` reads the reserved outbox rows of a specific reserved digest; caller requires exact claimed count, never private-schema PostgREST access.
+- New `personal-push-props-items-verifier.js` checks each source reaction event, its latest recorded state by `reaction_id`, matching score, current medal holder via Player Pass RPC, and self-Props exclusion. Missing reaction IDs, removed/replaced reactions, changed medal owners and malformed items fail closed. Five offline tests added.
+- **Open source-model question:** `arcade_reaction_events.reaction_id` is nullable; rows without a stable reaction ID cannot be reverified and will be suppressed. Confirm production event_action/new_reaction values and whether latest reaction event reliably captures deletion. This is not a verified durable reaction-state API.
+- No sender integration, database application or provider delivery. iScored approval semantics remain a release blocker.
