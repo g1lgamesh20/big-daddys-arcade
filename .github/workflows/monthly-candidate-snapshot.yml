@@ -31,7 +31,9 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Archive first monthly approved-score candidate snapshot'
           git fetch origin main
-          if git cat-file -e origin/main:monthly-candidate-snapshots/$(TZ=America/New_York date -d 'yesterday' +%Y-%m).json 2>/dev/null; then
+          snapshot_path=$(git diff-tree --no-commit-id --name-only -r HEAD -- monthly-candidate-snapshots/)
+          if [ -z "$snapshot_path" ]; then echo 'No snapshot committed'; exit 1; fi
+          if git cat-file -e "origin/main:$snapshot_path" 2>/dev/null; then
             echo 'A monthly snapshot already exists remotely; refusing to replace it'
             exit 1
           fi
