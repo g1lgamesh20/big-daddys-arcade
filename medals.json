@@ -1,6 +1,26 @@
 {
-  "updated_at": "2026-12-01T22:16:15.956363+00:00",
+  "updated_at": "2026-12-01T23:03:21.395682+00:00",
   "alerts": [
+    {
+      "id": "392026",
+      "player": "VJG",
+      "game": "Bubbles",
+      "game_id": "114095",
+      "score": 7280,
+      "date": "2026-11-29 15:44:47",
+      "rank": 1,
+      "medal": "gold"
+    },
+    {
+      "id": "392025",
+      "player": "VJG",
+      "game": "Michael Jackson's Moonwalker",
+      "game_id": "114096",
+      "score": 28930,
+      "date": "2026-11-29 15:43:49",
+      "rank": 1,
+      "medal": "gold"
+    },
     {
       "id": "391852",
       "player": "SPC",
@@ -978,26 +998,6 @@
       "game_id": "112923",
       "score": 319845820,
       "date": "2026-11-12 22:04:35",
-      "rank": 1,
-      "medal": "gold"
-    },
-    {
-      "id": "384445",
-      "player": "SPC",
-      "game": "BurgerTime",
-      "game_id": "50024",
-      "score": 12700,
-      "date": "2026-11-12 22:04:21",
-      "rank": 2,
-      "medal": "silver"
-    },
-    {
-      "id": "384421",
-      "player": "DAY",
-      "game": "Adventures of Rocky and Bullwinkle and Friends",
-      "game_id": "112920",
-      "score": 64912340,
-      "date": "2026-11-12 21:34:56",
       "rank": 1,
       "medal": "gold"
     }

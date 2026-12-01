@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-01T22:16:15.956363+00:00",
+  "updated_at": "2026-12-01T23:03:21.395682+00:00",
   "records": [
+    {
+      "id": "392026",
+      "player": "VJG",
+      "game": "Bubbles",
+      "game_id": "114095",
+      "score": 7280,
+      "date": "2026-11-29 15:44:47",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "392025",
+      "player": "VJG",
+      "game": "Michael Jackson's Moonwalker",
+      "game_id": "114096",
+      "score": 28930,
+      "date": "2026-11-29 15:43:49",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
     {
       "id": "391852",
       "player": "SPC",

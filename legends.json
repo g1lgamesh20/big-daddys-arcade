@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T22:16:15.956363+00:00",
+  "updated_at": "2026-12-01T23:03:21.395682+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
@@ -13,9 +13,9 @@
     },
     {
       "player": "VJG",
-      "points": 7195,
-      "games": 79,
-      "gold": 16,
+      "points": 7395,
+      "games": 81,
+      "gold": 18,
       "silver": 50,
       "bronze": 5
     },
@@ -492,6 +492,15 @@
       "score": 216760,
       "date": "2025-02-20 22:06:17",
       "score_id": "148656",
+      "rank": 1
+    },
+    {
+      "player": "VJG",
+      "game": "Bubbles",
+      "game_id": "114095",
+      "score": 7280,
+      "date": "2026-11-29 15:44:47",
+      "score_id": "392026",
       "rank": 1
     },
     {
@@ -1563,6 +1572,15 @@
       "score": 9960,
       "date": "2024-01-22 13:41:31",
       "score_id": "74522",
+      "rank": 1
+    },
+    {
+      "player": "VJG",
+      "game": "Michael Jackson's Moonwalker",
+      "game_id": "114096",
+      "score": 28930,
+      "date": "2026-11-29 15:43:49",
+      "score_id": "392025",
       "rank": 1
     },
     {
@@ -3059,6 +3077,16 @@
     },
     {
       "kind": "champion",
+      "player": "VJG",
+      "game": "Bubbles",
+      "game_id": "114095",
+      "score": 7280,
+      "date": "2026-11-29 15:44:47",
+      "score_id": "392026",
+      "rank": 1
+    },
+    {
+      "kind": "champion",
       "player": "DON",
       "game": "Buck Rogers",
       "game_id": "50023",
@@ -3838,14 +3866,22 @@
       "rank": 1
     },
     {
-      "kind": "champion",
-      "player": "SPC",
-      "game": "Hang On",
-      "game_id": "50050",
-      "score": 4185460,
-      "date": "2026-11-05 20:40:08",
-      "score_id": "380738",
-      "rank": 1
+      "kind": "recent",
+      "player": "VJG",
+      "game": "Bubbles",
+      "game_id": "114095",
+      "score": 7280,
+      "date": "2026-11-29 15:44:47",
+      "score_id": "392026"
+    },
+    {
+      "kind": "recent",
+      "player": "VJG",
+      "game": "Michael Jackson's Moonwalker",
+      "game_id": "114096",
+      "score": 28930,
+      "date": "2026-11-29 15:43:49",
+      "score_id": "392025"
     },
     {
       "kind": "recent",
@@ -3936,26 +3972,8 @@
       "score": 14000,
       "date": "2026-11-28 14:01:12",
       "score_id": "391565"
-    },
-    {
-      "kind": "recent",
-      "player": "DON",
-      "game": "Gyruss",
-      "game_id": "50223",
-      "score": 25800,
-      "date": "2026-11-27 22:53:41",
-      "score_id": "391118"
-    },
-    {
-      "kind": "recent",
-      "player": "DAY",
-      "game": "Monster Bash (Williams, 1998)",
-      "game_id": "72616",
-      "score": 13889590,
-      "date": "2026-11-26 20:09:30",
-      "score_id": "390481"
     }
   ],
-  "total_games": 275,
+  "total_games": 277,
   "total_players": 15
 }
