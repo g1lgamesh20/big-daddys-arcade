@@ -61,6 +61,8 @@ class SnapshotTests(unittest.TestCase):
   self.assertEqual(a['snapshot_visible_rows'],b['snapshot_visible_rows'])
   self.assertEqual({r['id'] for r in a['snapshot_visible_rows']},{'a','b'})
   self.assertFalse(a['snapshot_cutoff_guaranteed'])
+  self.assertEqual(a['snapshot_delay_seconds'],300)
+  self.assertFalse(a['snapshot_exact_noon'])
   self.assertEqual(a['status'],'candidate_not_verified')
  def test_snapshot_hash_changes_with_visible_score(self):
   now=datetime.fromisoformat('2027-01-01T12:05:00-05:00')
