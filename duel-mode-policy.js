@@ -14,6 +14,39 @@ export const DUEL_REACTIONS=Object.freeze({
  no_show:{icon:"👻",effect:null,message:"LAST SEEN TALKING TRASH."},
  victory:{icon:"⚔️",effect:null,message:"CHALLENGE ACCEPTED. RIVAL DEFEATED."}
 });
+// Deadline is midnight Eastern *after* the target Thursday. The timestamp
+// is exclusive; Thursday 23:59:59.999 ET is valid, Friday 00:00 ET is not.
+export function duelSchedule(issuedAt) {
+ if(!date(issuedAt)||!/(Z|[+-]\\d{2}:\\d{2})$/.test(issuedAt))
+  return {ok:false,reason:"invalid-issued-at"};
+ const d=new Date(issuedAt);
+ const parts=Object.fromEntries(new Intl.DateTimeFormat("en-US",{
+  timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit",
+  weekday:"short",hourCycle:"h23"
+ }).formatToParts(d).filter(p=>p.type!=="literal").map(p=>[p.type,p.value]));
+ const day=new Date(parts.year+"-"+parts.month+"-"+parts.day+"T12:00:00Z");
+ const weekday=day.getUTCDay();
+ const daysUntilThursday=(4-weekday+7)%7 || 7;
+ day.setUTCDate(day.getUTCDate()+daysUntilThursday);
+ const targetThursday=day.toISOString().slice(0,10);
+ day.setUTCDate(day.getUTCDate()+1);
+ const friday=day.toISOString().slice(0,10);
+ // US Eastern at Friday midnight: DST is determined from local Friday noon.
+ const probe=new Date(friday+"T12:00:00Z");
+ const tz=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",
+  timeZoneName:"shortOffset"}).formatToParts(probe)
+  .find(p=>p.type==="timeZoneName")?.value;
+ const match=/^GMT([+-])(\\d{1,2})(?::(\\d{2}))?$/.exec(tz||"");
+ if(!match)return {ok:false,reason:"unsupported-timezone-offset"};
+ const offset=(match[1]==="+"?1:-1)*(Number(match[2])*60+Number(match[3]||0));
+ const deadline=new Date(Date.parse(friday+"T00:00:00Z")-offset*60000);
+ return {ok:true,targetThursday,deadlineExclusive:deadline.toISOString(),
+  resultAnnouncementLocal:friday+" 09:00 America/New_York"};
+}
+export function duelScoreOnTime({submittedAt,deadlineExclusive}={}){
+ return date(submittedAt)&&date(deadlineExclusive)&&
+  Date.parse(submittedAt)<Date.parse(deadlineExclusive);
+}
 export function validateDuelProposal({
  challengerId,opponentId,gameId,gameExists=false,
  targetThursday,createdAt,oathAccepted=false
@@ -25,7 +58,7 @@ export function validateDuelProposal({
   return reject("invalid-or-unavailable-game");
  if(!date(createdAt)||!/^\d{4}-\d{2}-\d{2}$/.test(targetThursday||""))
   return reject("invalid-schedule");
- const day=new Date(targetThursday+"T12:00:00Z");
+ const schedule=duelSchedule(createdAt);\n if(!schedule.ok||schedule.targetThursday!==targetThursday)return reject("incorrect-deadline");\n const day=new Date(targetThursday+"T12:00:00Z");
  if(!Number.isFinite(day.getTime())||day.toISOString().slice(0,10)!==targetThursday||
     day.getUTCDay()!==4)return reject("not-a-thursday");
  if(oathAccepted!==true)return reject("honor-oath-required");
