@@ -46,7 +46,7 @@ Deno.serve(async(req:Request)=>{
   const rawRole=await roleResponse.json();
   const role=Array.isArray(rawRole)?rawRole[0]:rawRole;
   const player=String(role?.iscored_handle||"").trim().toUpperCase();
-  if(!/^[A-Z0-9 ]{1,24}$/.test(player))return answer(403,{error:"Active Player Pass required."});
+  if(!/^[A-Z0-9 ]{1,3}$/.test(player))return answer(403,{error:"Active Player Pass required."});
   // Prevent a caller from choosing a different handle by ignoring POST body entirely.
   const inserted=await fetch(table,{
    method:"POST",headers:{...adminHeaders,"Content-Type":"application/json","Prefer":"return=representation,resolution=ignore-duplicates"},
