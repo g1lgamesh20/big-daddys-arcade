@@ -18,7 +18,7 @@ Deno.serve(async (req: Request) => {
   if (req.headers.get("origin") !== origin) return reply(403, { error: "Origin denied" });
   if (!(req.headers.get("content-type") || "").startsWith("application/json"))
     return reply(415, { error: "JSON required" });
-  const token = (req.headers.get("authorization") || "").match(/^Bearer\\s+(\\S+)$/i)?.[1];
+  const token = (req.headers.get("authorization") || "").match(/^Bearer\s+(\S+)$/i)?.[1];
   if (!token) return reply(401, { error: "Authentication required" });
   const url = Deno.env.get("SUPABASE_URL");
   const anon = Deno.env.get("SUPABASE_ANON_KEY");
