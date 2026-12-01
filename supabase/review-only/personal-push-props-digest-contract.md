@@ -59,3 +59,7 @@
 - Both individual outbox and Props digest `finish` RPCs now reject SQL NULL status explicitly. In PostgreSQL, `NULL NOT IN (...)` is unknown, so the previous guard alone did not reject it; the explicit `IS NULL` prevents ambiguous completion state.
 - Added static tests for both status guards, two-hour Props maturation, cutoff, maximum digest batch and service-role grants. No database integration, schema installation, scheduler or OneSignal calls occurred.
 - Private-group simplification remains: one recipient digest approximately every two hours, no player-facing settings UI, default-on only after approved eligibility initialization; no automatic retries for uncertain provider outcomes.
+
+## Current recipient eligibility lookup (December 1 draft)
+- Added `personal-push-props-recipient.js` with five offline tests. When explicitly enabled it checks a valid reserved digest, queries the existing service-role-only `arcade_personal_push_preference` for `medal_props`, and only if true queries `arcade_personal_push_targets` for active subscription IDs.
+- Missing preference, no targets, malformed subscriptions and RPC failures all block. No user settings UI or new identity store. This helper does **not** prove individual Props moderation, current medal ownership, or iScored approval; it is not wired to the sender and defaults OFF.
