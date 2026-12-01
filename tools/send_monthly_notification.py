@@ -3,8 +3,8 @@
 
 Reveal push: only after 9 AM ET on the 1st, only after the published GitHub Pages
 feed confirms the already-revealed game. From January onward it also reminds
-players the previous month's results are scheduled for the 2nd.
-Results push: only on the 2nd after 9 AM ET and only from an independently
+players the previous month's results are scheduled for noon on the 1st.
+Results push: only on the 1st after noon ET and only from an independently
 finalized, original-submission-time-verified monthly results record. Until such
 a record exists, no winners push is sent. No new accounts or award issuance.
 """
@@ -58,10 +58,10 @@ def safe_result(data, previous, now, archive):
         finalized = datetime.fromisoformat(item['finalized_at'])
         if finalized.tzinfo is None or finalized > now:
             return None
-        # Cannot finalize the December contest until after Jan 2 at 00:00 ET.
+        # Previous month's contest closes at midnight entering the 1st ET.
         cutoff = datetime.strptime(previous + '-01', '%Y-%m-%d')
         y, m = cutoff.year, cutoff.month
-        close = datetime(y + (m == 12), m % 12 + 1, 2, tzinfo=NY)
+        close = datetime(y + (m == 12), m % 12 + 1, 1, tzinfo=NY)
         if finalized < close:
             return None
     except (KeyError, ValueError, TypeError):
@@ -133,13 +133,13 @@ def build(kind, now, root=ROOT, public_fetch=None):
             print('Public Pages reveal not yet confirmed; retry later.')
             return None
         reminder = (' 🏆 '+month_title(previous_month(month))+
-                    ' winners and awards are scheduled for TOMORROW, the 2nd, at 9 AM Eastern!'
+                    ' winners and awards will be announced TODAY at NOON Eastern!'
                     if month >= '2027-01' else '')
         message = (month_title(month)+': '+game.strip()[:55]+
                    '! Play the new challenge in the Hall of Legends.'+reminder)
         return month, '🎮 GAME OF THE MONTH REVEALED!', message[:240]
     if kind == 'results':
-        if now.day != 2 or now.hour < 9 or month < '2027-01':
+        if now.day != 1 or now.hour < 12 or month < '2027-01':
             return None
         prev = previous_month(month)
         result = safe_result(load(root / FINAL),prev,now,load(root / ARCHIVE))
