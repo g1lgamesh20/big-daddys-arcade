@@ -447,7 +447,7 @@
     const detail=el('div','achievement-tile-details');
     detail.hidden=true;
     const reveal=()=>{
-      if(!secret||won||revealedSecrets.has(entry.id))return;
+      if(!secret||!verifiedAchievementAdmin||revealedSecrets.has(entry.id))return;
       revealedSecrets.add(entry.id);
       // Rebuild this tile so the newly revealed title and goal appear together.
       tile.replaceWith(createTile(entry));
@@ -517,7 +517,7 @@
           });
           if(matches[0]?.date)detail.append(el('p','achievement-tile-earned-date','EARNED '+matches[0].date));
         }
-        if(won){
+        if(won && (!secret || ownerEarned || verifiedAchievementAdmin)){
           const replay=el('button','achievement-celebrate-button','✨ CELEBRATE THIS TROPHY');
           replay.type='button';
           replay.addEventListener('click',()=>celebrateTrophy(entry));
