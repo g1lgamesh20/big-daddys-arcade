@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { planPersonalNotification, buildPropsDigest } from "../personal-push-event-policy.js";
+import { readFile } from "node:fs/promises";
+const source = await readFile(new URL("../personal-push-event-policy.js", import.meta.url), "utf8");
+const { planPersonalNotification, buildPropsDigest } = await import("data:text/javascript," + encodeURIComponent(source));
 
 test("achievement routes to owner without actor", () => {
   const p = planPersonalNotification({type:"achievement",recipient:"don",sourceId:"award:123",trophy:"Golden Encore"});
