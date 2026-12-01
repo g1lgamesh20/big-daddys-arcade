@@ -32,7 +32,7 @@ function mock({comments=[comment],reactions=[],enqueue=true,checkpoint=true}={})
     })})}),
     rpc:async(name,args)=>{
       calls.push({name,args});
-      if(name==="arcade_personal_push_enqueue")
+      if(name==="arcade_personal_push_enqueue_v2")
         return {data:enqueue?"inserted":"rejected",error:null};
       if(name==="arcade_personal_push_advance_cursor")
         return {data:checkpoint,error:null};
@@ -52,7 +52,7 @@ test("verified comment enqueued before cursor checkpoint",async()=>{
   assert.equal(result.inserted,1);
   assert.deepEqual(result.advanced,["comments"]);
   assert.deepEqual(calls.map(c=>c.name),
-    ["arcade_personal_push_enqueue","arcade_personal_push_advance_cursor"]);
+    ["arcade_personal_push_enqueue_v2","arcade_personal_push_advance_cursor"]);
   assert.equal(calls[0].args.p_recipient_handle,"DON");
   assert.equal(calls[1].args.p_next_id,10);
 });
