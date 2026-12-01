@@ -146,6 +146,11 @@ export function mountPlayerPass({ host, supabase, handles, endpoint, operatorHos
       if (!result.activated) throw new Error("Activation could not be confirmed");
       status.textContent = "🏆 " + result.initials + " — PLAYER PASS ACTIVATED!";
       form.hidden = true;
+      // Emit only after server-confirmed redemption. Trophy welcome UI must
+      // independently verify the current Player Pass role before showing awards.
+      window.dispatchEvent(new CustomEvent("arcade-player-pass-activated", {
+        detail: { player: result.initials }
+      }));
     } catch (error) {
       status.textContent = error.message || "Activation unavailable. Ask Big Daddy for help.";
     } finally {
