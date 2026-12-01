@@ -87,3 +87,10 @@ Sources:
 - Added a conditional UPSERT to prevent concurrent cross-device subscription reactivation.
 - **Not verified/deployed:** RPC SQL must be executed on a staging database with both private registry and function, test role permissions, confirm revocation, and check SQL against actual PostgreSQL version before any production rollout.
 - **Still required:** actual OneSignal sender, durable event ingestion, test execution, DON-only live push, and explicit activation approval.
+
+## December 1 — sender hardening
+- Worker now uses a deterministic UUID derived from recipient ID and event key for OneSignal idempotency rather than a fresh random UUID on each send attempt.
+- Worker checks RPC finish results instead of silently treating failed completion as success.
+- Added `personal-push-staging-verification.sql` for read-only schema, RLS and RPC permission checks after staging installation.
+- **Do not enable:** current sender processes only immediate achievement and medal Trash Talk rows. Give Props batching, verified score-owner event ingestion, scheduler configuration, real provider response verification, and end-to-end tests are outstanding.
+- Current dry-run mode only reports disabled; it does not simulate delivery or inspect pending rows. Never claim a dry-run delivery test passed from that response.
