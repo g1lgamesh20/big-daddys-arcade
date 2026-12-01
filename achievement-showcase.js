@@ -295,7 +295,7 @@
   window.addEventListener('arcade-verified-admin-changed',event=>{
     verifiedOperator=event.detail?.verified===true;
     if(!verifiedOperator)revealedSecrets.clear();
-    if(!dialog.hidden)render();
+    if(!dialog.hidden)draw();
   });
   let awards=[],plays=[],history={},goldState={},players=[],selected='',category='all',previousFocus=null,loading=false;
   let roomMode=false;
