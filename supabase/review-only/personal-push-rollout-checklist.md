@@ -107,3 +107,9 @@ Sources:
 - Added review-only `personal-push-enqueue-rpc.sql`: service-role-only enqueue, unique handle resolution, activation cutoff, URL restrictions, event deduplication, and no reactivation of sent rows.
 - Added enqueue RPC to the staging privilege verification script.
 - **Not deployed:** SQL requires staging installation and security review; no OneSignal messages have been sent.
+
+## December 1 — outbox bridge adapter
+- Added `personal-push-outbox-adapter.js` with strict mapping of verified event records to `arcade_personal_push_enqueue` RPC parameters. It defaults to disabled, validates cutoff and local links, deduplicates a batch, and treats SQL conflict/no-match as no insertion.
+- Added `tests/personal-push-outbox-adapter.test.mjs` covering mapping, invalid events, default OFF, duplicate suppression and database failures.
+- The new test commit did not yet have a GitHub Actions run at the time of checking; do not claim these new tests passed.
+- **Still not wired:** a trusted server scheduler fetching live iScored and Supabase events, staging SQL installation, full older-medal ownership, verified award event feed, Props digest delivery, and DON-only live test.
