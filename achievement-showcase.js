@@ -169,7 +169,7 @@
       'Earn '+threshold+' verified score improvement'+(threshold===1?'':'s')+' on your own previous approved scores. Only post-November 20, 2026 evidence counts.',
       'personal_best_milestone',threshold,'live',
       'Each improvement must be a new approved score strictly higher than your earlier recorded best for that game.');
-  add('never_give_up','gold','💪','NEVER GIVE UP!',
+  add('never_give_up','special','💪','NEVER GIVE UP!',
       'Make five distinct verified unsuccessful score submissions on the same game, then take Gold (#1) with a new verified score.',
       'never_give_up',0,'live',
       'One trophy per player lifetime. Requires an observed Gold takeover and five earlier approved attempts below the previous Gold score.');
@@ -451,7 +451,7 @@
     if(secret&&!won&&verifiedOperator){
       let holdTimer=null;
       const cancel=()=>{if(holdTimer!==null){clearTimeout(holdTimer);holdTimer=null;}};
-      const start=()=>{cancel();if(!revealedSecrets.has(entry.id))holdTimer=setTimeout(()=>{holdTimer=null;reveal();},3000);};
+      const start=()=>{cancel();if(!revealedSecrets.has(entry.id))holdTimer=setTimeout(()=>{holdTimer=null;reveal();},1000);};
       toggle.addEventListener('pointerdown',e=>{if(e.button!==0)return;start();});
       for(const event of ['pointerup','pointercancel','pointerleave','blur','contextmenu'])toggle.addEventListener(event,cancel);
       toggle.addEventListener('contextmenu',e=>{e.preventDefault();});
