@@ -37,9 +37,26 @@ export async function mountArcadePlayerPass({
   let login, pass, shortcut, authSubscription, turnstileWidget;
   let tokenProvider = getTurnstileToken;
   let operatorGeneration = 0;
+  // UI-only administrator hint for the achievement viewer; never used to authorize server actions.
+  function notifyAchievementAdmin(verified) {
+    document.dispatchEvent(new CustomEvent("arcade-achievement-admin-status", { detail: { verified } }));
+  }
+  function notifyAchievementOwner(player) {
+    document.dispatchEvent(new CustomEvent("arcade-achievement-owner-status", {
+      detail: { verified: Boolean(player), player: player || "" }
+    }));
+  }
+  async function refreshOwner() {
+    try {
+      const { data, error } = await supabase.rpc("arcade_my_player_pass_role");
+      const role = Array.isArray(data) ? data[0] : data;
+      notifyAchievementOwner(!error && role?.iscored_handle ? role.iscored_handle : "");
+    } catch (_) { notifyAchievementOwner(""); }
+  }
   async function refreshOperator() {
     const current = ++operatorGeneration;
     operatorHost.replaceChildren();
+    notifyAchievementAdmin(false);
     try {
       const { data: userData, error: userError } = await supabase.auth.getUser();
       if (userError || !userData?.user || userData.user.is_anonymous ||
@@ -49,6 +66,7 @@ export async function mountArcadePlayerPass({
       const role = Array.isArray(data) ? data[0] : data;
       if (role?.iscored_handle !== "DON" || role?.is_admin !== true) return;
       if (current !== operatorGeneration || !host.isConnected) return;
+      notifyAchievementAdmin(true);
       // Keep code issuance inside the DON-only Developer Control Room, never in the public panel.
       const developerRoom = document.getElementById("arcade-developer-control");
       if (!developerRoom) return;
@@ -97,6 +115,7 @@ export async function mountArcadePlayerPass({
       onVerified: () => { void refreshOperator(); },
     });
     await refreshOperator();
+    await refreshOwner();
     shortcut = await installAdminControlRoomShortcut({
       supabase, controlPanel: panel,
     });
@@ -104,8 +123,10 @@ export async function mountArcadePlayerPass({
     // the current server role outside the synchronous Supabase auth callback.
     authSubscription = supabase.auth.onAuthStateChange?.(() => {
       ++operatorGeneration;
+      notifyAchievementAdmin(false);
+      notifyAchievementOwner("");
       operatorHost.replaceChildren();
-      queueMicrotask(() => { void refreshOperator(); });
+      queueMicrotask(() => { void refreshOperator(); void refreshOwner(); });
     })?.data?.subscription;
   } catch (error) {
     ++operatorGeneration;
@@ -124,9 +145,12 @@ export async function mountArcadePlayerPass({
       await login.verify();
       await shortcut.refresh();
       await refreshOperator();
+      await refreshOwner();
     },
     destroy: () => {
       ++operatorGeneration;
+      notifyAchievementAdmin(false);
+      notifyAchievementOwner("");
       authSubscription?.unsubscribe();
       turnstileWidget?.destroy();
       operatorHost.replaceChildren();

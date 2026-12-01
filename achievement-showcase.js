@@ -291,6 +291,17 @@
     secret_props_machine:'Give Props to three different players on one Eastern calendar day.'
   };
   const revealedSecrets=new Set(); // Temporary for this open session, never persisted.
+  let verifiedAchievementAdmin=false;
+  let verifiedAchievementOwner='';
+  document.addEventListener('arcade-achievement-admin-status',event=>{
+    verifiedAchievementAdmin=event.detail?.verified===true;
+    if(!verifiedAchievementAdmin)revealedSecrets.clear();
+    if(!dialog.hidden)draw();
+  });
+  document.addEventListener('arcade-achievement-owner-status',event=>{
+    verifiedAchievementOwner=event.detail?.verified===true?String(event.detail.player||'').trim().toUpperCase():'';
+    if(!dialog.hidden)draw();
+  });
   let awards=[],plays=[],history={},goldState={},players=[],selected='',category='all',previousFocus=null,loading=false;
   let roomMode=false;
   const roomButton=document.createElement('button');
@@ -414,8 +425,9 @@
   function createTile(entry){
     const won=Boolean(selected)&&unlocked(selected,entry);
     const planned=entry.status==='planned';
-    const secret=entry.kind.startsWith('secret_') || entry.kind==='easter_egg';
-    const concealed=secret&&!won&&!revealedSecrets.has(entry.id);
+    const secret=entry.kind.startsWith('secret_') || entry.kind==='easter_egg' || entry.kind==='never_give_up';
+    const ownerEarned=won && verifiedAchievementOwner===selected;
+    const concealed=secret&&!ownerEarned&&!(verifiedAchievementAdmin&&revealedSecrets.has(entry.id));
     // Fixed difficulty rarity, independent of whether this player has earned it.
     const rarity=APPROVED_RARITY[entry.id];
     const tile=el('article','achievement-tile achievement-rarity-'+rarity+(won?' achievement-tile-earned':'')+(planned?' achievement-tile-planned':''));
@@ -435,17 +447,17 @@
     const detail=el('div','achievement-tile-details');
     detail.hidden=true;
     const reveal=()=>{
-      if(!secret||won||revealedSecrets.has(entry.id))return;
+      if(!secret||!verifiedAchievementAdmin||revealedSecrets.has(entry.id))return;
       revealedSecrets.add(entry.id);
       // Rebuild this tile so the newly revealed title and goal appear together.
       tile.replaceWith(createTile(entry));
       const refreshed=[...gallery.querySelectorAll('.achievement-tile')].find(t=>t.querySelector('.achievement-tile-name')?.textContent===entry.name);
       if(refreshed){const b=refreshed.querySelector('.achievement-tile-toggle');b?.focus();b?.click();}
     };
-    if(secret&&!won){
+    if(secret&&concealed){
       let holdTimer=null;
       const cancel=()=>{if(holdTimer!==null){clearTimeout(holdTimer);holdTimer=null;}};
-      const start=()=>{cancel();if(!revealedSecrets.has(entry.id))holdTimer=setTimeout(()=>{holdTimer=null;reveal();},7000);};
+      const start=()=>{cancel();if(verifiedAchievementAdmin&&!revealedSecrets.has(entry.id))holdTimer=setTimeout(()=>{holdTimer=null;if(verifiedAchievementAdmin)reveal();},3000);};
       toggle.addEventListener('pointerdown',e=>{if(e.button!==0)return;start();});
       for(const event of ['pointerup','pointercancel','pointerleave','blur','contextmenu'])toggle.addEventListener(event,cancel);
       toggle.addEventListener('contextmenu',e=>{e.preventDefault();});
@@ -505,13 +517,13 @@
           });
           if(matches[0]?.date)detail.append(el('p','achievement-tile-earned-date','EARNED '+matches[0].date));
         }
-        if(won){
+        if(won && (!secret || ownerEarned || verifiedAchievementAdmin)){
           const replay=el('button','achievement-celebrate-button','✨ CELEBRATE THIS TROPHY');
           replay.type='button';
           replay.addEventListener('click',()=>celebrateTrophy(entry));
           detail.append(replay);
         }
-        if(entry.note&&!concealed&&(!secret||won))detail.append(el('p','achievement-tile-note',entry.note));
+        if(entry.note&&!concealed&&(!secret||ownerEarned||verifiedAchievementAdmin))detail.append(el('p','achievement-tile-note',entry.note));
         detail.dataset.built='yes';
       }
       detail.hidden=!expanding;
@@ -627,6 +639,53 @@
     document.body.classList.remove('achievement-showcase-open');
     previousFocus?.focus?.();
   }
+  // First redemption welcome: read the existing permanent verified award ledger,
+  // never mint trophies or send one push per historical achievement.
+  const welcomePending=new Set();
+  window.addEventListener('arcade-player-pass-activated', async event=>{
+    const player=String(event.detail?.player||'').trim().toUpperCase();
+    if(!/^[A-Z0-9 ]{1,24}$/.test(player))return;
+    const welcomeKey='arcade-player-pass-trophy-welcome-v1:'+player;
+    try{if(localStorage.getItem(welcomeKey)==='shown')return;}catch(_){}
+    if(welcomePending.has(player))return;
+    welcomePending.add(player);
+    try{await loadData();}catch(_){welcomePending.delete(player);return;}
+    // A verified Player Pass can belong to someone with zero public scores.
+    if(!players.includes(player)){
+      players.push(player);players.sort();
+      const option=el('option','',player);option.value=player;select.append(option);
+    }
+    const owned=uniqueAwards(player);
+    const active=entries.filter(e=>e.status==='live'&&unlocked(player,e));
+    const secret=active.filter(e=>e.kind.startsWith('secret_')||e.kind==='easter_egg'||e.kind==='never_give_up').length;
+    const legendary=active.filter(e=>APPROVED_RARITY[e.id]==='legendary').length;
+    const backdrop=document.createElement('div');
+    backdrop.style.cssText='position:fixed;inset:0;z-index:2147483646;background:#05020df0;display:flex;align-items:center;justify-content:center;padding:20px';
+    const panel=document.createElement('section');
+    panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-label','Welcome to the Hall of Legends');
+    panel.style.cssText='box-sizing:border-box;width:min(440px,100%);padding:24px;border:2px solid #76ff5a;border-radius:18px;background:#170b2d;color:white;text-align:center;box-shadow:0 0 35px #fa42bd77;font:16px system-ui';
+    const heading=document.createElement('h2');heading.textContent='🏆 WELCOME TO THE HALL OF LEGENDS!';
+    heading.style.cssText='color:#85ff69;font-size:22px';
+    const message=document.createElement('p');
+    message.textContent=player+', your achievements have been waiting for you!';
+    const totals=document.createElement('p');
+    totals.textContent=owned.length+' VERIFIED AWARDS • '+legendary+' LEGENDARY • '+secret+' SECRET';
+    totals.style.cssText='color:#ff90db;font-weight:800;line-height:1.8';
+    const note=document.createElement('p');note.textContent='Your previously earned trophies are safe. New achievements will be celebrated as you earn them.';
+    const view=document.createElement('button');view.type='button';view.textContent='🏆 VIEW MY TROPHY ROOM';
+    view.style.cssText='padding:13px;margin:8px;border:1px solid #76ff5a;border-radius:9px;background:#25432a;color:white;font-weight:800;cursor:pointer';
+    const later=document.createElement('button');later.type='button';later.textContent='CONTINUE TO ARCADE';
+    later.style.cssText='padding:13px;margin:8px;border:1px solid #ff83d2;border-radius:9px;background:#311331;color:white;font-weight:800;cursor:pointer';
+    const dismiss=()=>{backdrop.remove();welcomePending.delete(player);};
+    later.addEventListener('click',dismiss);
+    view.addEventListener('click',()=>{
+      dismiss();show();selected=player;roomMode=true;category='all';select.value=player;drawFilters();draw();
+    });
+    backdrop.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();dismiss();}});
+    panel.append(heading,message,totals,note,view,later);backdrop.append(panel);document.body.append(backdrop);
+    try{localStorage.setItem(welcomeKey,'shown');}catch(_){}
+    view.focus();
+  });
   open.addEventListener('click',show);
   close.addEventListener('click',hide);
   dialog.addEventListener('click',e=>{if(e.target===dialog)hide();});

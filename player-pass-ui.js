@@ -66,6 +66,12 @@ export function mountPlayerPass({ host, supabase, handles, endpoint, operatorHos
         form.hidden = true;
         status.textContent = "🏆 " + record.iscored_handle + " — PLAYER PASS ACTIVATED!" +
           (record.is_admin === true ? "\n🛡️ ADMINISTRATOR VERIFIED" : "");
+        // Existing players must receive the same one-time trophy welcome as
+        // new redeemers. Emit only after the server confirms an active role.
+        // The welcome screen itself is display-only and never grants privileges.
+        window.dispatchEvent(new CustomEvent("arcade-player-pass-activated", {
+          detail: { player: record.iscored_handle, source: "verified_session_restore" }
+        }));
       } else {
         form.hidden = false;
         status.textContent = "No active Player Pass on this account. Enter a new, unused code to activate.";
@@ -146,6 +152,11 @@ export function mountPlayerPass({ host, supabase, handles, endpoint, operatorHos
       if (!result.activated) throw new Error("Activation could not be confirmed");
       status.textContent = "🏆 " + result.initials + " — PLAYER PASS ACTIVATED!";
       form.hidden = true;
+      // Emit only after server-confirmed redemption. Trophy welcome UI must
+      // independently verify the current Player Pass role before showing awards.
+      window.dispatchEvent(new CustomEvent("arcade-player-pass-activated", {
+        detail: { player: result.initials }
+      }));
     } catch (error) {
       status.textContent = error.message || "Activation unavailable. Ask Big Daddy for help.";
     } finally {
