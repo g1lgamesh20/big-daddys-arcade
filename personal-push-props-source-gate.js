@@ -11,7 +11,10 @@ export async function preparePropsDigestFromCurrentScores({
  const reject=reason=>({send:false,reason,targets:[]});
  if(!enabled)return reject("disabled");
  const check=validateCurrentScoreSource({
-  payload:currentScores,...scoreSource
+  payload:currentScores,
+  fetchedAt:scoreSource?.fetchedAt,now:scoreSource?.now,
+  sourceUrl:scoreSource?.sourceUrl,
+  approvalSemanticsConfirmed:scoreSource?.approvalSemanticsConfirmed===true
  });
  if(!check.ok)return reject(check.reason);
  const medalIndex=buildCurrentMedalIndex(currentScores,{trustedSource:true});
