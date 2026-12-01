@@ -10,45 +10,50 @@ export function startAutomaticPlayerPushBinding({ supabase, oneSignal, endpoint,
   let disposed = false;
   let generation = 0;
   let lastSuccessful = "";
+  let lastBound = null;
   const push = oneSignal.User.PushSubscription;
 
+  async function requestBinding(action, subscriptionId, token) {
+    return fetch((endpoint.endsWith("/") ? endpoint.slice(0, -1) : endpoint) + "/player-push-bind", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token,
+        "apikey": supabase.supabaseKey },
+      body: JSON.stringify({ action, subscription_id: subscriptionId }),
+    });
+  }
   async function refresh() {
     const current = ++generation;
     if (disposed) return false;
-    // Do not bind a disabled subscription. The backend must separately enforce
-    // opt-out and revoked-device checks at send time.
-    if (!push.optedIn || !push.id) {
-      lastSuccessful = "";
-      return false;
-    }
     const { data: sessionData, error } = await supabase.auth.getSession();
-    if (disposed || current !== generation || error || !sessionData?.session?.access_token)
-      return false;
-    // The server MUST derive player identity from the authenticated session.
-    // Never send initials or an asserted Player Pass ID.
-    const subscriptionId = String(push.id);
-    const key = sessionData.session.user.id + ":" + subscriptionId;
-    if (lastSuccessful === key) return true;
-    const response = await fetch((endpoint.endsWith("/") ? endpoint.slice(0, -1) : endpoint) + "/player-push-bind", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": "Bearer " + sessionData.session.access_token,
-        "apikey": supabase.supabaseKey,
-      },
-      body: JSON.stringify({ action: "bind", subscription_id: subscriptionId }),
-    });
     if (disposed || current !== generation) return false;
-    if (!response.ok) return false; // fail closed; no silent fallback to public tags
+    const token = !error && sessionData?.session?.access_token;
+    const userId = sessionData?.session?.user?.id;
+    const subscriptionId = push.optedIn && push.id ? String(push.id) : "";
+    // Unbind old subscriptions when opt-out, subscription rotation or account change
+    // occurs while the previous authenticated session is still available.
+    if (lastBound && (!token || lastBound.userId !== userId || lastBound.subscriptionId !== subscriptionId)) {
+      const old = lastBound;
+      lastBound = null;
+      lastSuccessful = "";
+      if (token && old.userId === userId) {
+        const removal = await requestBinding("unbind", old.subscriptionId, token);
+        if (!removal.ok) return false;
+      }
+    }
+    if (!token || !subscriptionId) return false;
+    const key = userId + ":" + subscriptionId;
+    if (lastSuccessful === key) return true;
+    const response = await requestBinding("bind", subscriptionId, token);
+    if (disposed || current !== generation || !response.ok) return false;
+    lastBound = { userId, subscriptionId };
     lastSuccessful = key;
     return true;
   }
   const onPlayerPass = () => { void refresh().catch(() => {}); };
-  const onPushChange = () => { lastSuccessful = ""; void refresh().catch(() => {}); };
+  const onPushChange = () => { void refresh().catch(() => {}); };
   window.addEventListener("arcade-player-pass-activated", onPlayerPass);
   push.addEventListener?.("change", onPushChange);
   const subscription = supabase.auth.onAuthStateChange?.(() => {
-    lastSuccessful = "";
     queueMicrotask(() => { if (!disposed) void refresh().catch(() => {}); });
   })?.data?.subscription;
   void refresh().catch(() => {});
