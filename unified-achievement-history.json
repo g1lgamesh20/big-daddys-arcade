@@ -609,6 +609,21 @@
       "unverified_candidates": [],
       "verified_participant_count": 0,
       "verified_champion_count": 0
+    },
+    {
+      "event_key": "monthly:2026-12-01",
+      "kind": "monthly",
+      "date": "2026-12-01",
+      "game_id": "70346",
+      "game": "CIRCUS CHARLIE",
+      "schedule_source": "monthly-challenge-live.json",
+      "participants": [],
+      "champions": [],
+      "verified_results": [],
+      "unverified_candidates": [],
+      "provisional": true,
+      "verified_participant_count": 0,
+      "verified_champion_count": 0
     }
   ],
   "players": {

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "months": {
+    "2026-12": {
+      "game_id": "70346",
+      "game": "CIRCUS CHARLIE",
+      "source": "already_public_monthly-challenge-live.json",
+      "starting_record": 34240,
+      "benchmark": 25680
+    }
+  }
+}
