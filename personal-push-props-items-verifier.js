@@ -43,7 +43,11 @@ export async function verifyPropsDigestItems({
      .select("id,reaction_id,score_id,player_initials,event_action,new_reaction")
      .eq("reaction_id",reaction.reaction_id).order("id",{ascending:false}).limit(1);
    if(latestError||!Array.isArray(latest)||latest.length!==1||
-      latest[0].id!==reaction.id||latest[0].event_action!=="add")
+      latest[0].id!==reaction.id||latest[0].reaction_id!==reaction.reaction_id||
+      latest[0].score_id!==reaction.score_id||
+      latest[0].player_initials!==reaction.player_initials||
+      latest[0].new_reaction!==reaction.new_reaction||
+      latest[0].event_action!=="add")
      return reject("reaction-changed-or-removed");
    const owner=await resolveCurrentMedalRecipient({
     db,medalIndex,scoreId:item.score_id,
