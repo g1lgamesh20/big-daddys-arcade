@@ -843,58 +843,7 @@ See you on the leaderboard! 🏆`;
  control.addEventListener('toggle',()=>{if(!control.open){lab.open=false;lab.hidden=true;const room=document.getElementById('arcade-developer-control');if(room){room.hidden=true;room.style.setProperty('display','none','important');}}});
 })();
 
-/* Second secret: hold the robot for five seconds inside the unlocked Test Lab.
-   All developer shortcuts stay inside this twice-hidden panel; the first panel holds only demos.
-   Concealment is not authentication; linked services still require their own login. */
-(() => {
- const robot=document.getElementById('arcade-secret-robot');
- const room=document.getElementById('arcade-developer-control');
- const lab=document.getElementById('arcade-test-lab-panel');
- if(!robot||!room||!lab)return;
- let timer=null,active=false,startX=0,startY=0;
- const cancel=()=>{
-   if(timer!==null)clearTimeout(timer);
-   timer=null;active=false;robot.classList.remove('is-holding');
- };
- const unlock=()=>{
-   if(!lab.open||lab.hidden){cancel();return;}
-   cancel();if(!room.dataset.unlocked){
-     const template=document.getElementById('arcade-developer-template');
-     if(template)room.appendChild(template.content.cloneNode(true));
-     room.dataset.unlocked='true';
-   }
-   room.hidden=false;room.style.setProperty('display','block','important');
-   const inner=document.getElementById('arcade-developer-control-inner');
-   if(inner){inner.hidden=false;inner.open=true;}
-   room.scrollIntoView({block:'nearest',behavior:'smooth'});
- };
- robot.addEventListener('pointerdown',e=>{
-   if(e.button!==0||!e.isPrimary||lab.hidden||!lab.open)return;
-   cancel();active=true;startX=e.clientX;startY=e.clientY;
-   robot.classList.add('is-holding');
-   try{robot.setPointerCapture(e.pointerId)}catch(_){}
-   timer=setTimeout(()=>{if(active)unlock()},5000);
- });
- robot.addEventListener('pointermove',e=>{
-   if(active&&Math.hypot(e.clientX-startX,e.clientY-startY)>24)cancel();
- });
- ['pointerup','pointercancel','lostpointercapture','contextmenu'].forEach(type=>robot.addEventListener(type,e=>{
-   if(type==='contextmenu')e.preventDefault();
-   cancel();
- }));
- robot.addEventListener('keydown',e=>{
-   if((e.key!=='Enter'&&e.key!==' ')||lab.hidden||!lab.open)return;
-   e.preventDefault();if(active)return;
-   active=true;robot.classList.add('is-holding');
-   timer=setTimeout(()=>{if(active)unlock()},5000);
- });
- robot.addEventListener('keyup',cancel);
- robot.addEventListener('blur',cancel);
- document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel()});
- lab.addEventListener('toggle',()=>{
-   if(!lab.open){cancel();room.hidden=true;room.style.setProperty('display','none','important');}
- });
-})();
+/* Legacy Test Lab robot unlock retired; Space Invader Test Lab remains unchanged. */
 </script><script src="arcade-news.js" defer></script><script id="monthly-game-pool-controller">
 (function(){
   function init(){
@@ -1081,4 +1030,4 @@ See you on the leaderboard! 🏆`;
     observer.observe(document.body,{childList:true,subtree:true});
   }
 })();
-</script><script src="monthly-challenge-display.js?v=verified-logo-map-20261119" defer></script><script src="achievement-showcase.js?v=champion-mastery-rarity-20261127" defer></script><script src="easter-egg.js?v=egg-claim-20261125" defer></script><script src="monthly-challenge-display.js" defer></script><script type="module" src="player-pass-preview.js?v=preview-gate-20261130"></script></body></html>
+</script><script src="monthly-challenge-display.js?v=verified-logo-map-20261119" defer></script><script src="achievement-showcase.js?v=champion-mastery-rarity-20261127" defer></script><script src="easter-egg.js?v=egg-claim-20261125" defer></script><script src="monthly-challenge-display.js" defer></script><script type="module" src="player-pass-preview.js?v=player-pass-release-20261130"></script></body></html>
