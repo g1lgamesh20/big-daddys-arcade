@@ -109,7 +109,14 @@ def main():
             raise ValueError('Existing monthly snapshot has a conflicting game identity')
         print('Immutable monthly snapshot already exists; leaving unchanged')
         return
-    path.write_text(json.dumps(output, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+    # Exclusive creation closes the race between the existence check and write.
+    # A concurrent attempt must never truncate the first audit record.
+    try:
+        with path.open('x', encoding='utf-8') as stream:
+            stream.write(json.dumps(output, indent=2, ensure_ascii=False) + '\n')
+    except FileExistsError:
+        print('Snapshot created concurrently; preserving existing audit record')
+        return
     print('Captured first available approved-feed snapshot only; not verified winners')
 
 if __name__ == '__main__':
