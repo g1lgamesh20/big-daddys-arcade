@@ -3,7 +3,7 @@
  * Only a backend worker may set trustedSource=true after verifying the
  * medals.json artifact was fetched from the expected trusted source.
  */
-import {buildTrustedMedalScoreIndex,resolveTrustedMedal} from "./personal-push-medal-snapshot.js";
+import {buildCurrentMedalIndex,resolveCurrentMedal} from "./personal-push-current-medals.js";
 import {prepareVerifiedSocialEvent} from "./personal-push-verified-events.js";
 
 const positive = v => Number.isSafeInteger(Number(v)) && Number(v)>0 && /^\d+$/.test(String(v));
@@ -25,16 +25,16 @@ const mapReaction = row => ({
   kind:"reaction",
 });
 export function prepareTrustedMedalSocialBatch({
-  medals,comments=[],reactions=[],cutoff,trustedSource=false
+  currentScores,comments=[],reactions=[],cutoff,trustedSource=false
 }={}) {
   if (!trustedSource || !Array.isArray(comments) || !Array.isArray(reactions) ||
       typeof cutoff!=="string" || !Number.isFinite(Date.parse(cutoff))) return [];
-  const index=buildTrustedMedalScoreIndex(medals,{trustedSource:true});
+  const index=buildCurrentMedalIndex(currentScores,{trustedSource:true});
   const output=[];
   for (const [rows,mapper] of [[comments,mapComment],[reactions,mapReaction]]) {
     for (const row of rows) {
       const event=mapper(row);
-      const trustedScore=resolveTrustedMedal(index,event.score_id);
+      const trustedScore=resolveCurrentMedal(index,event.score_id);
       if (!trustedScore) continue;
       const planned=prepareVerifiedSocialEvent(event,trustedScore,cutoff);
       if (planned) output.push(planned);
