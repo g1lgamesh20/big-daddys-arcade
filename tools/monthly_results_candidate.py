@@ -6,6 +6,7 @@ queue. This tool deliberately does not write monthly-final-results.json,
 issue trophies, or send notifications.
 """
 import json
+import hashlib
 from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -22,9 +23,11 @@ def candidate(month, game_id, rows, now=None):
         raise ValueError('Monthly candidate cannot be computed before noon Eastern on the first')
     best = {}
     invalid_dates = 0
+    visible = []
     for row in rows:
         if not isinstance(row, dict) or str(row.get('game')) != str(game_id):
             continue
+        visible.append({k:row.get(k) for k in ('id','game','name','score','date')})
         when = parse_iscored_time(row.get('date'))
         if when is None:
             invalid_dates += 1
@@ -49,7 +52,13 @@ def candidate(month, game_id, rows, now=None):
         if rank > 3:
             break
         podium.append({'player': name, 'rank': rank, 'score': score})
+    canonical = json.dumps(sorted(visible,key=lambda r:json.dumps(r,sort_keys=True,default=str)),sort_keys=True,separators=(',',':'),default=str)
     return {
+        'snapshot_sha256':hashlib.sha256(canonical.encode('utf-8')).hexdigest(),
+        'snapshot_selected_game_row_count':len(visible),
+        'snapshot_captured_at_et':now.isoformat(),
+        'snapshot_cutoff_guaranteed':False,
+        'snapshot_warning':'GitHub scheduling can run after noon; visible approvals at capture are not proof of approval by noon',
         'month': month, 'game_id': str(game_id), 'status': 'candidate_not_verified',
         'source': 'iscored_visible_approved_scores',
         'approval_queue_complete': 'unknown',
