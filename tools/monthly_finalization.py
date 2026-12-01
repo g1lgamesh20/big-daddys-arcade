@@ -45,6 +45,11 @@ def finalize(rows, archive, ledger, final, now, enabled=False):
             'no_sealed_game_access':True,'no_push_sent':True,
             'participation_added':0,'awards_added':0}
     if now.day!=1 or now.hour<12:return ledger,final,report,False
+    # Hard fail closed: the public feed cannot prove original submission times
+    # or which scores were approved at the noon cutoff. A caller cannot
+    # bypass this by passing enabled=True; independent evidence is required.
+    if enabled:
+        raise ValueError('Monthly awards blocked: independent original submission and noon approval evidence unavailable')
     if ledger.get('schema_version')!=1 or not isinstance(ledger.get('awards'),list) or not isinstance(ledger.get('verified_plays'),list):
         raise ValueError('Invalid verified ledger')
     if final.get('schema_version')!=1 or not isinstance(final.get('months'),dict):
