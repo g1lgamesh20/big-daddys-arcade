@@ -6,7 +6,8 @@ select
   to_regprocedure('public.arcade_personal_push_bind(uuid,text,text)') is not null as bind_present,
   to_regprocedure('public.arcade_personal_push_targets(uuid)') is not null as targets_present,
   to_regprocedure('public.arcade_personal_push_claim(timestamptz)') is not null as claim_present,
-  to_regprocedure('public.arcade_personal_push_finish(bigint,text,text,text)') is not null as finish_present,\n  to_regprocedure('public.arcade_personal_push_enqueue(text,text,text,bigint,text,text,text,timestamptz,timestamptz,timestamptz)') is not null as enqueue_present;
+  to_regprocedure('public.arcade_personal_push_finish(bigint,text,text,text)') is not null as finish_present, 
+  to_regprocedure('public.arcade_personal_push_enqueue(text,text,text,bigint,text,text,text,timestamptz,timestamptz,timestamptz)') is not null as enqueue_present;
 -- Check that browser roles cannot call privileged functions.
 select p.proname,
   has_function_privilege('anon',p.oid,'EXECUTE') as anon_can_execute,
