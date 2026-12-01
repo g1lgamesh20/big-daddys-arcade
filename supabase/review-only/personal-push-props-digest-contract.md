@@ -21,3 +21,9 @@
 - Finish checks that **every** digest item transitions out of `reserved`, not merely one; any mismatch raises and rolls back the transaction.
 - Added static SQL-contract tests. These tests inspect text only; they **do not** execute PostgreSQL, prove concurrency behavior or replace staging integration tests.
 - Remaining concern: locking a Player Pass row serializes claims, but a concurrent event enqueue does not necessarily lock that row; a count mismatch can fail closed and require retry. No automatic provider retries should be added.
+
+## Props pre-send decision — next draft checkpoint
+- Added pure `personal-push-props-delivery-decision.js` and tests: reserved digest must have valid identity/count, current moderation and medal ownership must be independently reverified, recipient preference must be explicitly enabled, and active subscription IDs must be valid and nonempty. Feature switch defaults OFF.
+- Returns stable digest identity input for future OneSignal idempotency; it **does not send**, resolve DB recipients, reserve rows or finish delivery.
+- Product preference is intended to default ON at approved rollout, but missing/unknown backend preference **must not silently grant consent**. Operator-approved preference initialization and secure persistence remain to be designed.
+- Next: design recipient preference schema and server-side lookups; verify provider retry semantics and worker crash recovery. SQL has not been installed or run.
