@@ -129,3 +129,10 @@ Sources:
 - Staging verification now checks cursor table, RLS and advance RPC privileges.
 - New cursor tests have not yet returned a GitHub Actions result. No database SQL applied.
 - Must seed cursors at activation from current MAX(id), and only advance after complete successful enqueue. Partial failures require replay-safe retry.
+
+## December 1 — integrated social ingestion processor
+- Previous durable cursor tests passed in GitHub Actions run 46737952808.
+- Added `personal-push-social-processor.js` combining bounded read, trusted medal lookup, service-role outbox enqueue and compare-and-swap cursor checkpoint. OFF by default.
+- Added `tests/personal-push-social-processor.test.mjs` for queue-before-cursor ordering, queue rejection, and untrusted source suppression. New CI result pending.
+- **Important unresolved behavior:** existing `enqueueVerifiedPersonalPushEvents` returns `rejected` for legitimate duplicate rows; processor currently halts on any rejection. This is safe but can stall replay after a checkpoint failure. Must distinguish duplicate idempotent no-ops from invalid recipient/schema rejects before staging activation.
+- Processor must only be called from trusted backend after source authentication and after durable cursors are seeded; it is not yet scheduled or deployed.
