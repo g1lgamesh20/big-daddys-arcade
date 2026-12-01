@@ -10,7 +10,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from monthly_benchmark import bounds, get_scores
-import re
 from iscored_timestamp import parse_iscored_time
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,7 +36,7 @@ def candidate(month, game_id, rows, now=None):
             score = int(row.get('score'))
         except (ValueError, TypeError):
             continue
-        if not re.fullmatch(r'[A-Z0-9 ]{1,3}', name) or score < 0 or isinstance(row.get('score'), bool):
+        if not name or score < 0 or isinstance(row.get('score'), bool):
             continue
         best[name] = max(best.get(name, -1), score)
     podium = []
