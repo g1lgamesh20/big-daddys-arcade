@@ -14,7 +14,13 @@ export function startAutomaticPlayerPushBinding({ supabase, oneSignal, endpoint,
 
   async function refresh() {
     const current = ++generation;
-    if (disposed || !push.optedIn || !push.id) return false;
+    if (disposed) return false;
+    // Do not bind a disabled subscription. The backend must separately enforce
+    // opt-out and revoked-device checks at send time.
+    if (!push.optedIn || !push.id) {
+      lastSuccessful = "";
+      return false;
+    }
     const { data: sessionData, error } = await supabase.auth.getSession();
     if (disposed || current !== generation || error || !sessionData?.session?.access_token)
       return false;
@@ -54,6 +60,9 @@ export function startAutomaticPlayerPushBinding({ supabase, oneSignal, endpoint,
       window.removeEventListener("arcade-player-pass-activated", onPlayerPass);
       push.removeEventListener?.("change", onPushChange);
       subscription?.unsubscribe();
+      lastSuccessful = "";
+      lastBoundSubscription = "";
+      lastBoundUser = "";
     },
   };
 }
