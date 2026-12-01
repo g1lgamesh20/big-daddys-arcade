@@ -69,3 +69,8 @@
 - New `personal-push-props-items-verifier.js` checks each source reaction event, its latest recorded state by `reaction_id`, matching score, current medal holder via Player Pass RPC, and self-Props exclusion. Missing reaction IDs, removed/replaced reactions, changed medal owners and malformed items fail closed. Five offline tests added.
 - **Open source-model question:** `arcade_reaction_events.reaction_id` is nullable; rows without a stable reaction ID cannot be reverified and will be suppressed. Confirm production event_action/new_reaction values and whether latest reaction event reliably captures deletion. This is not a verified durable reaction-state API.
 - No sender integration, database application or provider delivery. iScored approval semantics remain a release blocker.
+
+## Composed pre-send gate (December 1 draft)
+- `personal-push-props-pre-send.js` composes the independent reserved-item verifier, active recipient preference/subscription resolver and final digest decision. It returns a provider-ready *decision only*; it does not claim, send or finish anything, and defaults OFF.
+- Five offline composition tests cover eligible digest, missing/removed reactions, missing preference, no active targets, changed owner and disabled/unverified paths. Latest-reaction identity must also match the source reaction ID, score, actor and reaction value; mismatch is suppressed.
+- The `sourceVerified` argument is still an assertion from a trusted backend, **not independent proof** of iScored approval. This gate must not be wired to OneSignal until a backend can prove score source semantics and staging SQL/reaction behavior are verified. Draft worker remains intentionally blocked.
