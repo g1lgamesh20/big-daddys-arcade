@@ -41,6 +41,33 @@ class SnapshotRetryTests(unittest.TestCase):
             self.run_capture(root,now,lambda: self.fail('No feed request on retry'))
             self.assertEqual(path.read_bytes(),original)
 
+    def test_empty_feed_does_not_archive(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            self.setup_archive(root)
+            with self.assertRaisesRegex(ValueError,'Empty iScored feed'):
+                self.run_capture(root,datetime(2027,1,1,12,5,tzinfo=ZoneInfo('America/New_York')),lambda:[])
+            self.assertFalse((root/'monthly-candidate-snapshots').exists())
+
+    def test_missing_selected_game_does_not_archive(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            self.setup_archive(root)
+            with self.assertRaisesRegex(ValueError,'No selected-game rows'):
+                self.run_capture(root,datetime(2027,1,1,12,5,tzinfo=ZoneInfo('America/New_York')),
+                                 lambda:[{'game':'other','id':'x'}])
+            self.assertFalse((root/'monthly-candidate-snapshots').exists())
+
+    def test_feed_error_does_not_archive(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            self.setup_archive(root)
+            def fail():
+                raise TimeoutError('iScored temporarily unavailable')
+            with self.assertRaises(TimeoutError):
+                self.run_capture(root,datetime(2027,1,1,12,5,tzinfo=ZoneInfo('America/New_York')),fail)
+            self.assertFalse((root/'monthly-candidate-snapshots').exists())
+
     def test_conflicting_game_identity_refused_without_feed(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
