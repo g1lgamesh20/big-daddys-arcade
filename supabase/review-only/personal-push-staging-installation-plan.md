@@ -8,6 +8,8 @@
 3. Inspect `public.arcade_comments` shape and `arcade_reaction_events` absence; do not overwrite existing objects.
 4. Obtain operator approval for **staging-only** schema changes before executing any migration.
 
+**Read-only preflight result (2026-12-01):** staging has `auth.users`, `public.arcade_comments`, the `arcade_private` schema, and `pg_catalog.gen_random_uuid()`; `public.arcade_reaction_events` is absent. These checks do not authorize writes.
+
 ## Schema installation (order matters)
 1. `personal-push-staging-foundation.sql`: creates private Player Pass players/devices and staging reaction events, without inserting identities. **Review its CREATE IF NOT EXISTS behavior and any pre-existing table/sequence before execution.**
 2. `player-push-subscriptions.sql`: depends on private Player Pass devices.
