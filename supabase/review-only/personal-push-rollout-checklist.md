@@ -94,3 +94,9 @@ Sources:
 - Added `personal-push-staging-verification.sql` for read-only schema, RLS and RPC permission checks after staging installation.
 - **Do not enable:** current sender processes only immediate achievement and medal Trash Talk rows. Give Props batching, verified score-owner event ingestion, scheduler configuration, real provider response verification, and end-to-end tests are outstanding.
 - Current dry-run mode only reports disabled; it does not simulate delivery or inspect pending rows. Never claim a dry-run delivery test passed from that response.
+
+## December 1 — trusted social event bridge and CI
+- Added `personal-push-social-bridge.js` to map confirmed Supabase comments/reaction event columns to the verified event policy, join by exact score ID against the trusted latest-100 medal snapshot, suppress unknown/ambiguous/self/hidden/stale events, and deduplicate by event key.
+- Added `tests/personal-push-social-bridge.test.mjs` and `.github/workflows/personal-push-tests.yml`. The workflow runs Node's pure tests only, without secrets or notification delivery.
+- Workflow run check immediately after commit returned **no runs**; tests are NOT reported as passing.
+- **Blockers:** connect to actual trusted data-fetch job, resolve player handles privately and insert idempotent outbox rows, obtain authoritative ownership for medals outside the last 100, and implement Props digest before activation.
