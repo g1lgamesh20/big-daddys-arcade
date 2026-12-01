@@ -76,9 +76,17 @@ def main():
     archive = json.loads((ROOT / 'published-monthly-challenge-history.json').read_text())
     item = archive['months'][month]
     output = candidate(month, item['game_id'], get_scores(), now)
-    path = ROOT / 'monthly-results-candidate.json'
-    path.write_text(json.dumps(output, indent=2) + '\n')
-    print('Wrote candidate only; no verified winners, awards, or notifications')
+    directory = ROOT / 'monthly-candidate-snapshots'
+    directory.mkdir(exist_ok=True)
+    path = directory / (month + '.json')
+    if path.exists():
+        previous = json.loads(path.read_text(encoding='utf-8'))
+        if previous.get('month') != month or str(previous.get('game_id')) != str(item['game_id']):
+            raise ValueError('Existing monthly snapshot has a conflicting game identity')
+        print('Immutable monthly snapshot already exists; leaving unchanged')
+        return
+    path.write_text(json.dumps(output, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+    print('Captured first available approved-feed snapshot only; not verified winners')
 
 if __name__ == '__main__':
     main()
