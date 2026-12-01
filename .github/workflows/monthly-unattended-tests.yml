@@ -51,6 +51,10 @@ jobs:
           assert snapshot['permissions']['contents']=='write'
           capture_workflow=(root/'monthly-candidate-snapshot.yml').read_text()
           assert 'git cat-file -e "origin/main:$snapshot_path"' in capture_workflow
+          assert 'git diff --cached --name-only' in capture_workflow
+          assert 'git diff --cached --name-status' in capture_workflow
+          assert 'Expected exactly one monthly snapshot file' in capture_workflow
+          assert 'Only new snapshot files may be committed' in capture_workflow
           assert 'git rebase origin/main' in capture_workflow
           assert 'git push origin HEAD:main' in capture_workflow
           assert 'git pull --rebase' not in capture_workflow
