@@ -81,7 +81,7 @@ as $$
 declare v_count integer;v_expected integer;
 begin
   if p_digest_id is null then return false;end if;
-  if p_status not in ('sent','failed','suppressed') then
+  if p_status is null or p_status not in ('sent','failed','suppressed') then
     raise exception 'Invalid Props digest finish status';
   end if;
   update arcade_private.personal_push_props_digests d
