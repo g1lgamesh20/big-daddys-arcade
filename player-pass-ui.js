@@ -66,6 +66,12 @@ export function mountPlayerPass({ host, supabase, handles, endpoint, operatorHos
         form.hidden = true;
         status.textContent = "🏆 " + record.iscored_handle + " — PLAYER PASS ACTIVATED!" +
           (record.is_admin === true ? "\n🛡️ ADMINISTRATOR VERIFIED" : "");
+        // Existing players must receive the same one-time trophy welcome as
+        // new redeemers. Emit only after the server confirms an active role.
+        // The welcome screen itself is display-only and never grants privileges.
+        window.dispatchEvent(new CustomEvent("arcade-player-pass-activated", {
+          detail: { player: record.iscored_handle, source: "verified_session_restore" }
+        }));
       } else {
         form.hidden = false;
         status.textContent = "No active Player Pass on this account. Enter a new, unused code to activate.";
