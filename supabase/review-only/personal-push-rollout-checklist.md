@@ -65,3 +65,10 @@ Sources:
 - Binding endpoint: intentionally fail-closed (501).
 - No second-code schema or identity JWT issuer retained.
 - No production schema changes, deployments or pushes.
+
+## December 1 resumed implementation — operator-approved risk acceptance
+- Operator accepts authenticated Player Pass plus browser-reported OneSignal subscription ID as adequate for this private ~15-player arcade. This is **not cryptographic subscription ownership proof**; residual cross-device misbinding risk remains.
+- Draft `player-push-bind` now supports authenticated `bind` and device-scoped `unbind`, verifies exactly one active Player Pass device, refuses a subscription already associated with a different device, and never trusts client-supplied player initials.
+- **Still not deployed:** the private registry SQL has not been applied; the browser auto-bind module is not loaded; there is no active personal notification dispatcher. Do not merge this PR as a finished notification feature.
+- Before rollout: enforce subscription replacement/opt-out and revoked-device exclusion at send time; wire client lifecycle; implement idempotent event routing and test without real pushes first.
+- Notifications planned: new verified achievement immediate; medal Trash Talk immediate; Give Props ~2-hour batch; no self-notifications, no historical replays; existing broadcasts unchanged.
