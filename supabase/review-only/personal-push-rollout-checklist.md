@@ -113,3 +113,11 @@ Sources:
 - Added `tests/personal-push-outbox-adapter.test.mjs` covering mapping, invalid events, default OFF, duplicate suppression and database failures.
 - The new test commit did not yet have a GitHub Actions run at the time of checking; do not claim these new tests passed.
 - **Still not wired:** a trusted server scheduler fetching live iScored and Supabase events, staging SQL installation, full older-medal ownership, verified award event feed, Props digest delivery, and DON-only live test.
+
+## December 1 — server event cursor collector
+- GitHub Actions run 46737328969 completed successfully for the previous outbox adapter checkpoint.
+- Added `personal-push-social-collector.js`: disabled-by-default read-only paginated access to `arcade_comments` and `arcade_reaction_events` using monotonic ID cursors; no writes, provider calls, or browser code.
+- Added `tests/personal-push-social-collector.test.mjs` with fake Supabase client; CI result not yet confirmed for this new test.
+- Fixed an escaped newline in `personal-push-staging-verification.sql`.
+- Before enabling collection, store durable cursors privately, seed at activation, and commit cursor progress only after successful enqueue; add safe recovery for partial batches and ensure a hidden comment cannot be queued.
+- Still no deployed functions, staging schema installation, or production changes.
