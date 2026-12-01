@@ -27,3 +27,8 @@
 - Returns stable digest identity input for future OneSignal idempotency; it **does not send**, resolve DB recipients, reserve rows or finish delivery.
 - Product preference is intended to default ON at approved rollout, but missing/unknown backend preference **must not silently grant consent**. Operator-approved preference initialization and secure persistence remain to be designed.
 - Next: design recipient preference schema and server-side lookups; verify provider retry semantics and worker crash recovery. SQL has not been installed or run.
+
+## Private preference storage — draft checkpoint
+- Added review-only `personal-push-preferences.sql`: private player-level toggles for Trash Talk and Props, service-role-only preference lookup; no client table grants or implicit true defaults.
+- Added `personal-push-preference-resolver.js` and tests. Missing, false, malformed, or failed lookups never authorize a personal send. This is **not yet wired into a sender**.
+- Product's intended default ON must be implemented through an explicit operator-approved initialization at rollout, not by treating unknown database state as consent. Player-controlled update RPC, secure auth binding, device preference UI, staging SQL verification, and OneSignal worker integration remain outstanding.
