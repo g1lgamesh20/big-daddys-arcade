@@ -88,7 +88,12 @@ def main():
             raise ValueError('Existing monthly snapshot has a conflicting game identity')
         print('Immutable monthly snapshot already exists; leaving unchanged')
         return
-    output = candidate(month, item['game_id'], get_scores(), now)
+    rows = get_scores()
+    if not rows:
+        raise ValueError('Empty iScored feed: refusing to seal a potentially incomplete snapshot')
+    output = candidate(month, item['game_id'], rows, now)
+    if not output['snapshot_selected_game_row_count']:
+        raise ValueError('No selected-game rows in feed: refusing irreversible empty snapshot')
     directory = ROOT / 'monthly-candidate-snapshots'
     directory.mkdir(exist_ok=True)
     path = directory / (month + '.json')
