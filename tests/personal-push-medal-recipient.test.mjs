@@ -15,17 +15,11 @@ const index=buildCurrentMedalIndex({scores:[
  {id:44,name:"POD",game:1,gameName:"Galaga",score:800},
  {id:45,name:"AAA",game:1,gameName:"Galaga",score:700}
 ]},{trustedSource:true});
-function mock(rows=[{id:owner,iscored_handle:"DON"}],error=null){
+function mock(rows=[{player_id:owner,iscored_handle:"DON"}],error=null){
  const calls=[];
- const db={schema:name=>(calls.push(["schema",name]),{
-   from:table=>(calls.push(["from",table]),{
-    select:columns=>(calls.push(["select",columns]),{
-     eq:(key,value)=>(calls.push(["eq",key,value]),{
-      limit:async()=>({data:rows,error})
-     })
-    })
-   })
- })};
+ const db={rpc:async(name,args)=>{
+   calls.push(["rpc",name,args]);return {data:rows,error};
+ }};
  return {db,calls};
 }
 const args={medalIndex:index,scoreId:42,expectedPlayerId:owner,sourceVerified:true,enabled:true};
@@ -40,16 +34,15 @@ test("unverified source does not query",async()=>{
 test("current medal owner resolves to exact private Player Pass ID",async()=>{
  const {db,calls}=mock();const result=await resolve({...args,db});
  assert.equal(result.verified,true);assert.equal(result.medal.ownerPlayerId,owner);
- assert.deepEqual(calls,[["schema","arcade_private"],["from","player_pass_players"],
- ["select","id,iscored_handle"],["eq","iscored_handle","DON"]]);
+ assert.deepEqual(calls,[["rpc","arcade_personal_push_medal_owner",{p_handle:"DON"}]]);
 });
 test("displaced medal does not query",async()=>{
  const {db,calls}=mock();assert.equal((await resolve({...args,db,scoreId:45})).verified,false);
  assert.equal(calls.length,0);
 });
 test("ambiguous, missing or changed identity fails closed",async()=>{
- for(const rows of [[],[{id:other,iscored_handle:"DON"}],
- [{id:owner,iscored_handle:"DON"},{id:other,iscored_handle:"DON"}]]){
+ for(const rows of [[],[{player_id:other,iscored_handle:"DON"}],
+ [{player_id:owner,iscored_handle:"DON"},{player_id:other,iscored_handle:"DON"}]]){
   const {db}=mock(rows);
   assert.equal((await resolve({...args,db})).verified,false);
  }
