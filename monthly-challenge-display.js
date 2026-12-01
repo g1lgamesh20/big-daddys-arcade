@@ -20,30 +20,14 @@
   const et=etParts();
   const canReveal=et.day>=1&&(et.day>1||et.hour>=9);
   if(!last||last.month!==et.month||!canReveal){
-    const countdown=document.getElementById('monthly-countdown');
-    if(countdown && spotlight.dataset.monthlyPublished!=='yes'){
-      if(et.day===1&&et.hour>=9){
-        countdown.textContent='AWAITING OFFICIAL LAUNCH';
-      }else{
-        const year=Number(et.month.slice(0,4)), mon=Number(et.month.slice(5));
-        const revealDay=et.day===1?{year,mon}:{year:mon===12?year+1:year,mon:mon===12?1:mon+1};
-        const approx=new Date(Date.UTC(revealDay.year,revealDay.mon-1,1,14));
-        const zoneName=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',timeZoneName:'shortOffset'}).formatToParts(approx).find(p=>p.type==='timeZoneName')?.value||'GMT-5';
-        const match=zoneName.match(/[+-](\\d{1,2})(?::(\\d{2}))?/);
-        const tzHours=match?Number(match[1])*(zoneName.includes('-')?-1:1):-5;
-        const target=Date.UTC(revealDay.year,revealDay.mon-1,1,9-tzHours);
-        const secs=Math.max(0,Math.floor((target-Date.now())/1000));
-        const days=Math.floor(secs/86400),hours=Math.floor(secs%86400/3600),minutes=Math.floor(secs%3600/60);
-        countdown.textContent=days+'D '+hours+'H '+minutes+'M UNTIL REVEAL';
-      }
-    }
-    // Preserve the existing countdown and mystery copy before release.
+    // Show a neutral waiting state until the current month's published feed arrives.
     if(spotlight.dataset.monthlyPublished==='yes'){
       spotlight.replaceChildren();
       add('legend-headline','MYSTERY GAME REVEAL');
-      add('legend-score','AWAITING OFFICIAL REVEAL');
-      add('legend-detail','A NEW GAME IS REVEALED AT 9 AM EASTERN ON THE 1ST');
+      add('legend-score','AWAITING THIS MONTH’S FEATURED GAME');
+      add('legend-detail','THE FEATURED GAME WILL APPEAR WHEN THE OFFICIAL RESULTS FEED IS PUBLISHED');
       spotlight.dataset.monthlyPublished='no';
+      kicker.textContent='MONTHLY CHALLENGE';
     }
     return;
   }
