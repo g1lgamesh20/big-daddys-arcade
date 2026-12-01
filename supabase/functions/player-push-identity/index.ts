@@ -19,6 +19,8 @@ Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers });
   if (req.method !== "POST") return reply(405, { error: "Method not allowed" });
   if (req.headers.get("origin") !== ORIGIN) return reply(403, { error: "Origin denied" });
+  if (!(req.headers.get("content-type") || "").toLowerCase().startsWith("application/json"))
+    return reply(415, { error: "JSON required" });
   const authHeader = req.headers.get("authorization") || "";
   const token = authHeader.match(/^Bearer\s+(\S+)$/i)?.[1];
   if (!token) return reply(401, { error: "Authentication required" });
