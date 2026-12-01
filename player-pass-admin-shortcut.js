@@ -14,9 +14,11 @@ export async function installAdminControlRoomShortcut({
   const entry = document.createElement("button");
   entry.type = "button";
   entry.id = "arcade-admin-room-shortcut";
-  entry.textContent = "🤖 DEVELOPER CONTROL ROOM";
+  entry.textContent = "🤖";
+  entry.setAttribute("aria-label", "Open Developer Control Room");
+  entry.title = "Developer Control Room";
   entry.hidden = true;
-  entry.style.cssText = "display:none;width:100%;margin-top:16px;padding:13px;border:1px solid #6deeff;border-radius:10px;background:#170d2c;color:#8cff7b;font:700 15px system-ui,sans-serif;cursor:pointer";
+  entry.style.cssText = "display:none;width:54px;min-height:48px;margin:16px 0 0 auto;padding:10px;border:1px solid #6deeff;border-radius:10px;background:#170d2c;color:#8cff7b;font:700 24px system-ui,sans-serif;cursor:pointer";
   // The legacy room lives inside the hidden Test Lab. Move its container into
   // the visible Control Panel so DON does not need to unlock the Test Lab.
   const originalParent = room.parentNode;
@@ -74,7 +76,7 @@ export async function installAdminControlRoomShortcut({
     room.hidden = false;
     room.style.setProperty("display", "block", "important");
     inner.hidden = false;
-    inner.open = !inner.open;
+    inner.open = true;
     if (inner.open) inner.scrollIntoView({ behavior: "smooth", block: "nearest" });
   });
   let subscription;
