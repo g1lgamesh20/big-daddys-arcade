@@ -79,6 +79,9 @@ def main():
     if now.day != 1:
         print('Not the first Eastern calendar day; no monthly snapshot capture')
         return
+    if month < '2026-12':
+        print('Monthly Challenge began December 2026; no earlier month to snapshot')
+        return
     archive = json.loads((ROOT / 'published-monthly-challenge-history.json').read_text())
     item = archive['months'][month]
     _, end = bounds(month)
