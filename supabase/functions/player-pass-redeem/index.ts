@@ -74,7 +74,7 @@ Deno.serve(async (req: Request) => {
     !authData.user.app_metadata?.providers?.includes("github")
   )) return respond(403, { error: "Operator verification required" });
 
-  if (!/^[A-Z0-9 ]{1,24}$/.test(initials) || !/^(?:PACMAN|GALAGA|FROGGER|DIGDUG|QBERT|CENTIPEDE|ASTEROIDS|TEMPEST)-[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{4}(?:[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{6})?$/.test(code)) {
+  if (!/^[A-Z0-9 ]{1,24}$/.test(initials) || !/^(?:[A-Z]{3,12}-[A-Z0-9]{4}|(?:PACMAN|GALAGA|FROGGER|DIGDUG|QBERT|CENTIPEDE|ASTEROIDS|TEMPEST)-[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{10})$/.test(code)) {
     return respond(400, { error: "Invalid request" });
   }
 
