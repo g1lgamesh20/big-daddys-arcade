@@ -49,8 +49,8 @@ export async function mountArcadePlayerPass({
       if (current !== operatorGeneration || error) return;
       const role = Array.isArray(data) ? data[0] : data;
       if (role?.iscored_handle !== "DON" || role?.is_admin !== true) return;
-      window.dispatchEvent(new CustomEvent('arcade-verified-admin-changed',{detail:{verified:true}}));
       if (current !== operatorGeneration || !host.isConnected) return;
+      window.dispatchEvent(new CustomEvent('arcade-verified-admin-changed',{detail:{verified:true}}));
       // Keep code issuance inside the DON-only Developer Control Room, never in the public panel.
       const developerRoom = document.getElementById("arcade-developer-control");
       if (!developerRoom) return;
@@ -107,6 +107,7 @@ export async function mountArcadePlayerPass({
     authSubscription = supabase.auth.onAuthStateChange?.(() => {
       ++operatorGeneration;
       operatorHost.replaceChildren();
+      window.dispatchEvent(new CustomEvent('arcade-verified-admin-changed',{detail:{verified:false}}));
       queueMicrotask(() => { void refreshOperator(); });
     })?.data?.subscription;
   } catch (error) {
@@ -129,6 +130,7 @@ export async function mountArcadePlayerPass({
     },
     destroy: () => {
       ++operatorGeneration;
+      window.dispatchEvent(new CustomEvent('arcade-verified-admin-changed',{detail:{verified:false}}));
       authSubscription?.unsubscribe();
       turnstileWidget?.destroy();
       operatorHost.replaceChildren();
