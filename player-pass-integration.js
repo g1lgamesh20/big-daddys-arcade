@@ -40,6 +40,7 @@ export async function mountArcadePlayerPass({
   async function refreshOperator() {
     const current = ++operatorGeneration;
     operatorHost.replaceChildren();
+    window.dispatchEvent(new CustomEvent('arcade-verified-admin-changed',{detail:{verified:false}}));
     try {
       const { data: userData, error: userError } = await supabase.auth.getUser();
       if (userError || !userData?.user || userData.user.is_anonymous ||
@@ -48,6 +49,7 @@ export async function mountArcadePlayerPass({
       if (current !== operatorGeneration || error) return;
       const role = Array.isArray(data) ? data[0] : data;
       if (role?.iscored_handle !== "DON" || role?.is_admin !== true) return;
+      window.dispatchEvent(new CustomEvent('arcade-verified-admin-changed',{detail:{verified:true}}));
       if (current !== operatorGeneration || !host.isConnected) return;
       // Keep code issuance inside the DON-only Developer Control Room, never in the public panel.
       const developerRoom = document.getElementById("arcade-developer-control");
