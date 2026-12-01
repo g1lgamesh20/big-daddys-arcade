@@ -35,6 +35,10 @@ export async function startArcadePlayerPass({ createClient } = {}) {
   });
   return mountArcadePlayerPass({
     supabase, handles, endpoint: URL + "/functions/v1",
-    turnstileSiteKey: siteKey, redirectTo: BASE,
+    turnstileSiteKey: siteKey,
+    // Preserve the preview gate across GitHub OAuth redirects so Supabase can
+    // process the returned session on the same page that initialized auth.
+    redirectTo: new URLSearchParams(location.search).get("player_pass_preview") === "1"
+      ? BASE + "?player_pass_preview=1" : BASE,
   });
 }
