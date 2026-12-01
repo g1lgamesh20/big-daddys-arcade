@@ -75,6 +75,19 @@ def main():
     month = datetime.fromordinal(previous).strftime('%Y-%m')
     archive = json.loads((ROOT / 'published-monthly-challenge-history.json').read_text())
     item = archive['months'][month]
+    _, end = bounds(month)
+    if now < end.replace(hour=12):
+        print('Before noon Eastern; scheduled retry will capture later')
+        return
+    # Check the archive before making a network request: retries are no-ops.
+    directory = ROOT / 'monthly-candidate-snapshots'
+    path = directory / (month + '.json')
+    if path.exists():
+        previous_snapshot = json.loads(path.read_text(encoding='utf-8'))
+        if previous_snapshot.get('month') != month or str(previous_snapshot.get('game_id')) != str(item['game_id']):
+            raise ValueError('Existing monthly snapshot has a conflicting game identity')
+        print('Immutable monthly snapshot already exists; leaving unchanged')
+        return
     output = candidate(month, item['game_id'], get_scores(), now)
     directory = ROOT / 'monthly-candidate-snapshots'
     directory.mkdir(exist_ok=True)
