@@ -74,3 +74,7 @@
 - `personal-push-props-pre-send.js` composes the independent reserved-item verifier, active recipient preference/subscription resolver and final digest decision. It returns a provider-ready *decision only*; it does not claim, send or finish anything, and defaults OFF.
 - Five offline composition tests cover eligible digest, missing/removed reactions, missing preference, no active targets, changed owner and disabled/unverified paths. Latest-reaction identity must also match the source reaction ID, score, actor and reaction value; mismatch is suppressed.
 - The `sourceVerified` argument is still an assertion from a trusted backend, **not independent proof** of iScored approval. This gate must not be wired to OneSignal until a backend can prove score source semantics and staging SQL/reaction behavior are verified. Draft worker remains intentionally blocked.
+
+## Fresh source preflight gate (December 1, review only)
+- Added `personal-push-props-source-gate.js`, composing strict full-score source URL/freshness/shape preflight, current Top-3 medal indexing, and the existing reserved-item/recipient pre-send decision. Four offline tests cover valid fixture, disabled mode, stale/unconfirmed/empty/wrong-origin sources and displaced medals.
+- A trusted caller still supplies `approvalSemanticsConfirmed`; it **must not** be set true until the independent iScored pending/approved/removed verification is performed. This is draft-only pure orchestration and does not fetch, claim, send, deploy, or write to Supabase.
