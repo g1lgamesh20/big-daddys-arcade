@@ -38,3 +38,8 @@
 - Added undeployed `supabase/functions/player-push-preferences/index.ts`: verifies Supabase bearer token, checks origin, limits payload and allows only `get` or boolean `set` for the two personal social notification toggles.
 - Static security tests added. No UI, deployment, migrations, live user preference initialization, staging integration tests or actual pushes.
 - Before release: add player-facing controls, verify auth/session handling and RLS/EXECUTE privileges in staging, and determine explicit approved initial preference state.
+
+## Player Control Panel UI — dormant draft
+- Added `player-push-settings-ui.js`, an isolated neon green/pink panel with authenticated Trash Talk and two-hour Give Props toggles, refresh, safe status messages, and cleanup on unmount. Feature flag defaults OFF; it is **not imported or mounted by the live arcade page**.
+- The UI uses the existing Player Pass Supabase session and the draft `player-push-preferences` Edge Function; it does not accept a player ID from the browser or modify the existing OneSignal bell/broadcast controls.
+- Added static UI contract tests; browser interaction, auth-change races, accessibility, and backend round-trip require staged tests. Do not mount until the preference SQL and Edge Function are verified and rollout approved.
