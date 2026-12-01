@@ -48,7 +48,7 @@ test("off by default, zero database operations",async()=>{
 test("verified comment enqueued before cursor checkpoint",async()=>{
   const {db,calls}=mock();
   const result=await processPersonalPushSocialPage({db,medals,cutoff,
-    commentCursor:9,reactionCursor:0,trustedSource:true,enabled:true});
+    commentCursor:9,reactionCursor:0,trustedSource:true,authoritativeMedalOwnership:true,enabled:true});
   assert.equal(result.inserted,1);
   assert.deepEqual(result.advanced,["comments"]);
   assert.deepEqual(calls.map(c=>c.name),
@@ -59,7 +59,7 @@ test("verified comment enqueued before cursor checkpoint",async()=>{
 test("queue rejection holds cursor for operator review",async()=>{
   const {db,calls}=mock({enqueue:false});
   await assert.rejects(processPersonalPushSocialPage({db,medals,cutoff,
-    commentCursor:9,reactionCursor:0,trustedSource:true,enabled:true}),/rejection/);
+    commentCursor:9,reactionCursor:0,trustedSource:true,authoritativeMedalOwnership:true,enabled:true}),/rejection/);
   assert.equal(calls.filter(c=>c.name==="arcade_personal_push_advance_cursor").length,0);
 });
 test("untrusted source fails closed",async()=>{
@@ -75,7 +75,14 @@ test("matching duplicate replay advances cursor without sending twice",async()=>
   db.rpc=async(name,args)=>name==="arcade_personal_push_enqueue_v2"
     ? (calls.push({name,args}),{data:"duplicate",error:null}) : original(name,args);
   const result=await processPersonalPushSocialPage({db,medals,cutoff,
-    commentCursor:9,reactionCursor:0,trustedSource:true,enabled:true});
+    commentCursor:9,reactionCursor:0,trustedSource:true,authoritativeMedalOwnership:true,enabled:true});
   assert.equal(result.inserted,0);
   assert.deepEqual(result.advanced,["comments"]);
+});
+
+test("recent medal alerts alone cannot authorize personal notifications",async()=>{
+  const {db,calls}=mock();
+  await assert.rejects(processPersonalPushSocialPage({db,medals,cutoff,
+    commentCursor:9,reactionCursor:0,trustedSource:true,enabled:true}),/Authoritative current medal ownership/);
+  assert.equal(calls.length,0);
 });
