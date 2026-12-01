@@ -287,6 +287,7 @@
 <!-- Second secret: developer shortcuts are hidden inside the Test Lab,
      and reveal only after holding the robot for five seconds. -->
 <div id="arcade-developer-control" hidden style="display:none!important"></div><template id="arcade-developer-template"><details id="arcade-developer-control-inner" class="arcade-settings-item" hidden><summary>🤖 DEVELOPER CONTROL ROOM — ROBOT ONLY ▾</summary><div class="arcade-control-room"><p>Hidden operator shortcuts. This menu is not authentication. GitHub login is required to send announcements.</p>
+<p><button type="button" id="arcade-reset-score-rules" onclick="if(window.arcadeResetScoreRulesAcceptance){window.arcadeResetScoreRulesAcceptance();window.arcadeShowScoreRules('')}else{alert('Score rules are not available yet.')}">📋 RESET HIGH SCORE RULES ACCEPTANCE (TEST)</button></p>
 <details id="monthly-pool-manager" style="margin:12px 0;padding:12px;border:1px solid #6deeff;border-radius:10px;background:#140d25;color:#fff">
 <summary style="cursor:pointer;color:#8cff7b;font-weight:700">🎮 MONTHLY GAME POOL — MANAGE ELIGIBILITY ▾</summary>
 <p style="font-size:12px">Check a game to exclude it from random event selection. Your existing exclusions are loaded from GitHub.</p>
