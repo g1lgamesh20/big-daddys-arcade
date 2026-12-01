@@ -48,4 +48,23 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(result['unparseable_selected_game_dates'],1)
         self.assertEqual(result['podium'],[])
 
+
+class SnapshotTests(unittest.TestCase):
+ def test_snapshot_hash_is_order_independent_and_game_scoped(self):
+  now=datetime.fromisoformat('2027-01-01T12:05:00-05:00')
+  rows=[{'game':'99','name':'DON','score':900,'date':'2026-12-20 10:00:00','id':'a'},
+        {'game':'99','name':'RDG','score':800,'date':'2026-12-21 10:00:00','id':'b'}]
+  a=candidate('2026-12','99',rows,now)
+  b=candidate('2026-12','99',list(reversed(rows))+[{'game':'other','id':'z'}],now)
+  self.assertEqual(a['snapshot_sha256'],b['snapshot_sha256'])
+  self.assertEqual(a['snapshot_selected_game_row_count'],2)
+  self.assertFalse(a['snapshot_cutoff_guaranteed'])
+  self.assertEqual(a['status'],'candidate_not_verified')
+ def test_snapshot_hash_changes_with_visible_score(self):
+  now=datetime.fromisoformat('2027-01-01T12:05:00-05:00')
+  row={'game':'99','name':'DON','score':900,'date':'2026-12-20 10:00:00','id':'a'}
+  a=candidate('2026-12','99',[row],now)
+  b=candidate('2026-12','99',[{**row,'score':901}],now)
+  self.assertNotEqual(a['snapshot_sha256'],b['snapshot_sha256'])
+
 if __name__=='__main__': unittest.main()
