@@ -9,7 +9,7 @@ import {enqueueVerifiedPersonalPushEvents} from "./personal-push-outbox-adapter.
 import {advancePersonalPushCursor} from "./personal-push-cursor-checkpoint.js";
 
 export async function processPersonalPushSocialPage({
-  db,medals,cutoff,commentCursor,reactionCursor,limit=100,
+  db,currentScores,cutoff,commentCursor,reactionCursor,limit=100,
   trustedSource=false,authoritativeMedalOwnership=false,enabled=false
 }={}) {
   if(!enabled) return {mode:"disabled",processed:0,inserted:0,advanced:[]};
@@ -19,6 +19,8 @@ export async function processPersonalPushSocialPage({
   // verifies every referenced score against an authoritative current source.
   if(authoritativeMedalOwnership!==true)
     throw new Error("Authoritative current medal ownership verification required");
+  if(!currentScores || !Array.isArray(currentScores.scores))
+    throw new Error("Complete current iScored scores required");
   const page=await collectSocialEvents({
     db,commentCursor,reactionCursor,limit,enabled:true
   });
@@ -32,13 +34,13 @@ export async function processPersonalPushSocialPage({
   ]) {
     if(!rows.length) continue;
     const prepared=prepareTrustedMedalSocialBatch({
-      medals,comments:stream==="comments"?rows:[],
+      currentScores,comments:stream==="comments"?rows:[],
       reactions:stream==="reactions"?rows:[],cutoff,trustedSource:true
     });
     const result=await enqueueVerifiedPersonalPushEvents({
       db,events:prepared,cutoff,enabled:true
     });
-    // A rejected event may be an expected duplicate or an invalid record.
+    // Matching duplicates are accepted; rejected queue payloads hold cursors.
     // Invalid source rows are intentionally suppressed by the trusted bridge.
     // Do not checkpoint a queue result rejected by the server: it could be a
     // missing recipient or an unexpected schema mismatch.
