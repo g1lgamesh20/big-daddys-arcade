@@ -61,8 +61,6 @@ export function startAutomaticPlayerPushBinding({ supabase, oneSignal, endpoint,
       push.removeEventListener?.("change", onPushChange);
       subscription?.unsubscribe();
       lastSuccessful = "";
-      lastBoundSubscription = "";
-      lastBoundUser = "";
     },
   };
 }
