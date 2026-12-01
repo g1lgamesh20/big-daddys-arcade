@@ -38,15 +38,25 @@ jobs:
           root = pathlib.Path('.github/workflows')
           selection = yaml.safe_load((root/'monthly-private-selection.yml').read_text())
           launch = yaml.safe_load((root/'monthly-launch.yml').read_text())
+          snapshot = yaml.safe_load((root/'monthly-candidate-snapshot.yml').read_text())
           def crons(doc):
               return [x['cron'] for x in (doc.get('on') or doc.get(True))['schedule']]
           assert '20 17 1-3,25-31 * *' in crons(selection)
           assert '7,27,47 * 1 * *' in crons(launch)
           assert '42 */2 * * *' in crons(launch)
+          assert '0,5,10,15,20,25,30,35,40,45,50,55 16-18 1 * *' in crons(snapshot)
+          assert snapshot['permissions']['contents']=='write'
+          steps = snapshot['jobs']['snapshot']['steps']
+          assert any('python tools/monthly_results_candidate.py' in step.get('run','') for step in steps)
+          assert not any('send_monthly_notification' in step.get('run','') or 'monthly_finalization' in step.get('run','') for step in steps)
           src = pathlib.Path('tools/monthly_launch.py').read_text()
           assert "if now<cutoff:" in src
           assert "if 'benchmark_lock' not in private:" in src
           assert "Published game cannot be silently replaced" in src
+          candidate = pathlib.Path('tools/monthly_results_candidate.py').read_text()
+          assert "if now < end.replace(hour=12):" in candidate
+          assert "if path.exists():" in candidate
+          assert "snapshot_visible_rows" in candidate
           sender = pathlib.Path('tools/send_monthly_notification.py').read_text()
           assert 'idempotency_key' in sender
           assert 'PUBLIC_FEED' in sender
