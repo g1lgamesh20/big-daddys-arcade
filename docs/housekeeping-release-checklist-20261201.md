@@ -8,6 +8,11 @@
 - All 15 registered Player Pass handles currently fit that constraint. Frontend and review-only backend validation now match it.
 - This is a database/static compatibility review, **not** a successful end-to-end authenticated POST test.
 
+## Automated test evidence
+- GitHub Actions Easter Egg offline contract tests run #2 completed successfully: https://github.com/g1lgamesh20/big-daddys-arcade/actions/runs/46707022318
+- All 10 mocked contract scenarios passed. These do not exercise a real signed-in session or production database writes.
+- The `index.html` script version was updated to load the new Easter Egg identity UI rather than reusing the previously cached script.
+
 ## Pre-release
 - [ ] Review `supabase/review-only/arcade-easter-egg-player-pass/index.ts` and deploy it to a test environment or safely validate the full request flow.
 - [ ] Verify GET still returns existing Easter Egg claims.
