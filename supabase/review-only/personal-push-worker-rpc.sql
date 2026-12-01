@@ -9,7 +9,7 @@ begin
   return query
   with picked as (
     select o.id from arcade_private.personal_push_outbox o
-    where o.status='pending' and o.due_at<=now()
+    where o.status='pending' and o.kind in ('achievement','medal_trash_talk') and o.due_at<=now()
       and o.occurred_at>=p_cutoff
     order by o.due_at,o.id
     for update skip locked limit 1
@@ -46,3 +46,5 @@ grant execute on function public.arcade_personal_push_claim(timestamptz) to serv
 grant execute on function public.arcade_personal_push_finish(bigint,text,text,text) to service_role;
 -- The sender must fail closed when cutoff is absent and must not
 -- automatically retry uncertain provider results (duplicate risk).
+
+-- medal_props is deliberately excluded until the two-hour digest sender is implemented.
