@@ -23,7 +23,7 @@ export function startAutomaticPlayerPushBinding({ supabase, oneSignal, endpoint,
     const subscriptionId = String(push.id);
     const key = sessionData.session.user.id + ":" + subscriptionId;
     if (lastSuccessful === key) return true;
-    const response = await fetch(endpoint.replace(/\\/$/, "") + "/player-push-bind", {
+    const response = await fetch((endpoint.endsWith("/") ? endpoint.slice(0, -1) : endpoint) + "/player-push-bind", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
