@@ -25,6 +25,25 @@ Source: https://documentation.onesignal.com/docs/en/identity-verification
 ## Critical rollout blocker
 OneSignal Token Identity Verification may prevent anonymous/non-Player-Pass visitors from receiving existing general push notifications. DO NOT enable the dashboard toggle until guest-notification behavior is explicitly decided and migration tests are complete.
 
+## Selected proof-of-possession protocol (draft; not enabled)
+1. Authenticated Player Pass client obtains its current OneSignal PushSubscription.id and opted-in status; no request for permission is triggered automatically.
+2. Client requests a challenge from a JWT-verified Edge Function. Server derives the active Player Pass device from auth.uid, never a submitted handle.
+3. Server enforces persistent per-user, per-device and per-subscription request limits. It generates a random high-entropy nonce, stores only a keyed digest with a five-minute expiry, and sends the nonce to the **specific subscription** through the server-side OneSignal API. OneSignal REST API key never leaves server secrets.
+4. The subscribed device must read the push and enter the code in the authenticated Player Pass UI. Never put the code in a clickable URL, query string or analytics event. Push previews may appear on lock screens; the code alone is useless without the matching authenticated Player Pass session.
+5. Server compares the digest in constant time, caps attempts, atomically consumes the challenge, and binds the subscription to that device. Reject if the subscription is already actively bound to another player; do not silently reassign.
+6. Personal notification jobs query only active, proof-verified bindings whose Player Pass devices remain nonrevoked. For extra safety, check revocation at send time.
+7. Revoking Player Pass immediately invalidates its binding; unbinding must require the current authenticated device or an authorized operator. Browser logout must not affect general arcade subscription.
+8. Never send historical achievement alerts during enrollment. Personal pushes remain disabled until all negative tests pass.
+
+**Important:** Proof of receiving one challenge establishes possession at that moment, not perpetual ownership. Plan periodic re-verification, opt-out handling, and subscription changes. No cross-player reassignment without fresh proof and explicit revocation.
+
+## Implementation status
+- Private binding table: review-only SQL
+- Private challenge table: review-only SQL
+- Edge binding function: fail-closed placeholder (HTTP 501)
+- Challenge sender, verifier, authenticated UI, job targeting: NOT IMPLEMENTED
+- Production schema and functions: UNCHANGED
+
 ## Tests before deployment
 1. No auth, invalid token, unactivated user, revoked device: 401/403, no JWT.
 2. Verified DON and POD: different immutable external IDs, ES256 JWT claims correct, expiry under 1 hour.
