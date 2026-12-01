@@ -58,6 +58,8 @@ class SnapshotTests(unittest.TestCase):
   b=candidate('2026-12','99',list(reversed(rows))+[{'game':'other','id':'z'}],now)
   self.assertEqual(a['snapshot_sha256'],b['snapshot_sha256'])
   self.assertEqual(a['snapshot_selected_game_row_count'],2)
+  self.assertEqual(a['snapshot_visible_rows'],b['snapshot_visible_rows'])
+  self.assertEqual({r['id'] for r in a['snapshot_visible_rows']},{'a','b'})
   self.assertFalse(a['snapshot_cutoff_guaranteed'])
   self.assertEqual(a['status'],'candidate_not_verified')
  def test_snapshot_hash_changes_with_visible_score(self):
