@@ -332,25 +332,34 @@
 <div id="achievement-showcase-filters" class="achievement-showcase-filters" aria-label="Achievement categories"></div>
 <div id="achievement-showcase-gallery" class="achievement-showcase-gallery"></div>
 <p class="achievement-showcase-footnote">ACTIVE trophies are awarded only when verified by the arcade's achievement ledger. COMING SOON trophies describe planned rules and are not awarded yet. A challenge Gold trophy is distinct from a game's iScored Gold medal.</p>
-</div></div><div id="player-dialog" class="leaders-backdrop" role="dialog" aria-modal="true" aria-labelledby="player-dialog-title" hidden><div class="leaders-dialog-inner"><div class="leaders-dialog-head"><h2 id="player-dialog-title">🌟 PLAYER CARDS</h2><button type="button" id="player-close" aria-label="Close player cards">✕</button></div><div id="player-card-detail"></div><h3 class="player-browse-heading">ALL ARCADE PLAYERS</h3><div id="player-card-list"></div></div></div><div class="leaders-backdrop" id="leaders-dialog" role="dialog" aria-modal="true" aria-labelledby="leaders-dialog-title" hidden><div class="leaders-dialog-inner"><div class="leaders-dialog-head"><h2 id="leaders-dialog-title">🏆 OVERALL LEADERS</h2><button type="button" id="leaders-close" aria-label="Close rankings">✕</button></div><p class="leaders-intro">ALL ARCADE PLAYERS • ESTIMATED iSCORED POINTS</p><div id="leaders-all" class="leaders-all"></div><div class="leaders-explain"><strong>HOW THE RANKINGS WORK</strong><p>Players earn points based on their finishing position on each game: 1st = 100, 2nd = 90, 3rd = 85, then one fewer point for each subsequent place. Each player’s best 1,000 game results count toward their overall total.</p><p class="leaders-disclaimer">These standings are calculated from the available iScored score feed and may differ from iScored’s official rankings.</p></div></div></div><div id="arcade-rules-overlay" class="arcade-rules-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="arcade-rules-title"><div class="arcade-rules-panel"><h2 id="arcade-rules-title">🏆 HIGH SCORE RULES 🏆</h2><p class="arcade-rules-first">⚠️ SUBMIT SCORES IN ALL CAPS!!!</p><p class="arcade-rules-first">🪙 ONE CREDIT ONLY! NO CONTINUES!</p><p>📸 Take a clear picture of your score.</p><p>✅ All submissions require admin approval.</p><label class="arcade-rules-skip"><input type="checkbox" id="arcade-rules-skip"> Don't show this again on this device</label><div class="arcade-rules-buttons"><button type="button" id="arcade-rules-continue">I UNDERSTAND — ENTER THE HALL</button><button type="button" id="arcade-rules-cancel">CANCEL</button></div></div></div>
+</div></div><div id="player-dialog" class="leaders-backdrop" role="dialog" aria-modal="true" aria-labelledby="player-dialog-title" hidden><div class="leaders-dialog-inner"><div class="leaders-dialog-head"><h2 id="player-dialog-title">🌟 PLAYER CARDS</h2><button type="button" id="player-close" aria-label="Close player cards">✕</button></div><div id="player-card-detail"></div><h3 class="player-browse-heading">ALL ARCADE PLAYERS</h3><div id="player-card-list"></div></div></div><div class="leaders-backdrop" id="leaders-dialog" role="dialog" aria-modal="true" aria-labelledby="leaders-dialog-title" hidden><div class="leaders-dialog-inner"><div class="leaders-dialog-head"><h2 id="leaders-dialog-title">🏆 OVERALL LEADERS</h2><button type="button" id="leaders-close" aria-label="Close rankings">✕</button></div><p class="leaders-intro">ALL ARCADE PLAYERS • ESTIMATED iSCORED POINTS</p><div id="leaders-all" class="leaders-all"></div><div class="leaders-explain"><strong>HOW THE RANKINGS WORK</strong><p>Players earn points based on their finishing position on each game: 1st = 100, 2nd = 90, 3rd = 85, then one fewer point for each subsequent place. Each player’s best 1,000 game results count toward their overall total.</p><p class="leaders-disclaimer">These standings are calculated from the available iScored score feed and may differ from iScored’s official rankings.</p></div></div></div><div id="arcade-rules-overlay" class="arcade-rules-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="arcade-rules-title"><div class="arcade-rules-panel"><h2 id="arcade-rules-title">🏆 HIGH SCORE RULES 🏆</h2><p class="arcade-rules-first">⚠️ SUBMIT SCORES IN ALL CAPS!!!</p><p class="arcade-rules-first">🪙 ONE CREDIT ONLY! NO CONTINUES!</p><p>🎮 Use the default/easiest difficulty setting.</p><p>🚫 No cheats or exploits.</p><p>🕛 Submit your score before midnight Eastern Time.</p><p>📸 Take a clear picture of your score.</p><p>✅ All submissions require admin approval.</p><label class="arcade-rules-skip"><input type="checkbox" id="arcade-rules-accept"> I accept these conditions.</label><div class="arcade-rules-buttons"><button type="button" id="arcade-rules-continue" disabled>I ACCEPT — ENTER THE HALL</button><button type="button" id="arcade-rules-cancel">CANCEL</button></div></div></div>
 <script>
 (() => {
  const overlay=document.getElementById('arcade-rules-overlay');
- const skip=document.getElementById('arcade-rules-skip');
+ const accept=document.getElementById('arcade-rules-accept');
  const continueBtn=document.getElementById('arcade-rules-continue');
  const cancelBtn=document.getElementById('arcade-rules-cancel');
  const reminder=document.getElementById('arcade-rules-reminder');
- const key='big-daddys-arcade-skip-score-rules-v1';
  let destination='',previousFocus=null;
- window.arcadeRulesSkipped=()=>{try{return localStorage.getItem(key)==='true'}catch(_){return false}};
- window.arcadeShowScoreRules=(url)=>{destination=url||'';previousFocus=document.activeElement;skip.checked=window.arcadeRulesSkipped();overlay.hidden=false;continueBtn.focus()};
+ // Explicit acceptance is required on each entry; legacy skip preferences are ignored.
+ window.arcadeRulesSkipped=()=>false;
+ window.arcadeShowScoreRules=(url)=>{
+  destination=url||'';previousFocus=document.activeElement;
+  accept.checked=false;continueBtn.disabled=true;overlay.hidden=false;accept.focus();
+ };
+ window.arcadeResetScoreRulesAcceptance=()=>{
+  try{localStorage.removeItem('big-daddys-arcade-skip-score-rules-v1')}catch(_){}
+  accept.checked=false;continueBtn.disabled=true;
+  return true;
+ };
+ accept.addEventListener('change',()=>{continueBtn.disabled=!accept.checked});
  function close(){overlay.hidden=true;if(previousFocus&&previousFocus.focus)previousFocus.focus()}
  reminder.addEventListener('click',()=>window.arcadeShowScoreRules(''));
  cancelBtn.addEventListener('click',close);
  overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
  document.addEventListener('keydown',e=>{if(!overlay.hidden&&e.key==='Escape')close()});
  continueBtn.addEventListener('click',()=>{
-  try{if(skip.checked)localStorage.setItem(key,'true');else localStorage.removeItem(key)}catch(_){}
+  if(!accept.checked)return;
   const url=destination;close();
   if(url){window.arcadeRulesBypassOnce=true;document.getElementById('enter').click()}
  });
