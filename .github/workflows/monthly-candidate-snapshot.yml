@@ -48,4 +48,12 @@ jobs:
             exit 1
           fi
           git rebase origin/main
+          # After rebasing, ensure the commit still adds exactly the one
+          # intended snapshot and cannot publish unrelated changes.
+          rebased_paths=$(git diff-tree --no-commit-id --name-only -r HEAD)
+          rebased_status=$(git diff-tree --no-commit-id --name-status -r HEAD)
+          if [ "$rebased_paths" != "$snapshot_path" ] || [ "$rebased_status" != "$(printf 'A\\t%s' "$snapshot_path")" ]; then
+            echo 'Rebased commit differs from the intended new snapshot; refusing push'
+            exit 1
+          fi
           git push origin HEAD:main
