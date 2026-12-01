@@ -292,9 +292,15 @@
   };
   const revealedSecrets=new Set(); // Temporary for this open session, never persisted.
   let verifiedAchievementAdmin=false;
+  let verifiedAchievementOwner='';
   document.addEventListener('arcade-achievement-admin-status',event=>{
     verifiedAchievementAdmin=event.detail?.verified===true;
     if(!verifiedAchievementAdmin)revealedSecrets.clear();
+    if(!dialog.hidden)draw();
+  });
+  document.addEventListener('arcade-achievement-owner-status',event=>{
+    verifiedAchievementOwner=event.detail?.verified===true?String(event.detail.player||'').trim().toUpperCase():'';
+    if(!dialog.hidden)draw();
   });
   let awards=[],plays=[],history={},goldState={},players=[],selected='',category='all',previousFocus=null,loading=false;
   let roomMode=false;
@@ -420,7 +426,8 @@
     const won=Boolean(selected)&&unlocked(selected,entry);
     const planned=entry.status==='planned';
     const secret=entry.kind.startsWith('secret_') || entry.kind==='easter_egg' || entry.kind==='never_give_up';
-    const concealed=secret&&!won&&!revealedSecrets.has(entry.id);
+    const ownerEarned=won && verifiedAchievementOwner===selected;
+    const concealed=secret&&!ownerEarned&&!(verifiedAchievementAdmin&&revealedSecrets.has(entry.id));
     // Fixed difficulty rarity, independent of whether this player has earned it.
     const rarity=APPROVED_RARITY[entry.id];
     const tile=el('article','achievement-tile achievement-rarity-'+rarity+(won?' achievement-tile-earned':'')+(planned?' achievement-tile-planned':''));
@@ -447,7 +454,7 @@
       const refreshed=[...gallery.querySelectorAll('.achievement-tile')].find(t=>t.querySelector('.achievement-tile-name')?.textContent===entry.name);
       if(refreshed){const b=refreshed.querySelector('.achievement-tile-toggle');b?.focus();b?.click();}
     };
-    if(secret&&!won){
+    if(secret&&concealed){
       let holdTimer=null;
       const cancel=()=>{if(holdTimer!==null){clearTimeout(holdTimer);holdTimer=null;}};
       const start=()=>{cancel();if(verifiedAchievementAdmin&&!revealedSecrets.has(entry.id))holdTimer=setTimeout(()=>{holdTimer=null;if(verifiedAchievementAdmin)reveal();},3000);};
@@ -516,7 +523,7 @@
           replay.addEventListener('click',()=>celebrateTrophy(entry));
           detail.append(replay);
         }
-        if(entry.note&&!concealed&&(!secret||won))detail.append(el('p','achievement-tile-note',entry.note));
+        if(entry.note&&!concealed&&(!secret||ownerEarned||verifiedAchievementAdmin))detail.append(el('p','achievement-tile-note',entry.note));
         detail.dataset.built='yes';
       }
       detail.hidden=!expanding;
