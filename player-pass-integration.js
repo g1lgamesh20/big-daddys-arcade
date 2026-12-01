@@ -41,9 +41,22 @@ export async function mountArcadePlayerPass({
   function notifyAchievementAdmin(verified) {
     document.dispatchEvent(new CustomEvent("arcade-achievement-admin-status", { detail: { verified } }));
   }
+  function notifyAchievementOwner(player) {
+    document.dispatchEvent(new CustomEvent("arcade-achievement-owner-status", {
+      detail: { verified: Boolean(player), player: player || "" }
+    }));
+  }
+  async function refreshOwner() {
+    try {
+      const { data, error } = await supabase.rpc("arcade_my_player_pass_role");
+      const role = Array.isArray(data) ? data[0] : data;
+      notifyAchievementOwner(!error && role?.iscored_handle ? role.iscored_handle : "");
+    } catch (_) { notifyAchievementOwner(""); }
+  }
   async function refreshOperator() {
     const current = ++operatorGeneration;
     operatorHost.replaceChildren();
+    notifyAchievementAdmin(false);
     try {
       const { data: userData, error: userError } = await supabase.auth.getUser();
       if (userError || !userData?.user || userData.user.is_anonymous ||
@@ -102,6 +115,7 @@ export async function mountArcadePlayerPass({
       onVerified: () => { void refreshOperator(); },
     });
     await refreshOperator();
+    await refreshOwner();
     shortcut = await installAdminControlRoomShortcut({
       supabase, controlPanel: panel,
     });
@@ -110,8 +124,9 @@ export async function mountArcadePlayerPass({
     authSubscription = supabase.auth.onAuthStateChange?.(() => {
       ++operatorGeneration;
       notifyAchievementAdmin(false);
+      notifyAchievementOwner("");
       operatorHost.replaceChildren();
-      queueMicrotask(() => { void refreshOperator(); });
+      queueMicrotask(() => { void refreshOperator(); void refreshOwner(); });
     })?.data?.subscription;
   } catch (error) {
     ++operatorGeneration;
@@ -130,10 +145,12 @@ export async function mountArcadePlayerPass({
       await login.verify();
       await shortcut.refresh();
       await refreshOperator();
+      await refreshOwner();
     },
     destroy: () => {
       ++operatorGeneration;
       notifyAchievementAdmin(false);
+      notifyAchievementOwner("");
       authSubscription?.unsubscribe();
       turnstileWidget?.destroy();
       operatorHost.replaceChildren();
