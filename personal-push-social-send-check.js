@@ -21,7 +21,7 @@ export function decideSocialPushDelivery({
     typeof source.player_initials!=="string"||
     !/^[A-Z0-9 ]{1,24}$/.test(source.player_initials.trim().toUpperCase()))
    return reject("source-removed-or-uncertain");
- if(event.event_key!=="medal_trash_talk:comment:"+source.id)
+ if(event.event_key!=="medal-trash-talk:comment:"+source.id)
    return reject("source-identity-mismatch");
  if(!medal||medal.scoreId!==event.score_id||medal.verified!==true||
     medal.isMedal!==true||!uuid(medal.ownerPlayerId)||
