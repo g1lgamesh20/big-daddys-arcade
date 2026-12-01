@@ -1,6 +1,13 @@
 // REVIEW ONLY — do not deploy until staging verification and DON-only approval.
 // POST is restricted to a server-owned secret; never expose this function to browsers.
 import { createClient } from "npm:@supabase/supabase-js@2";
+async function stableUuid(input:string):Promise<string> {
+  const bytes=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(input)));
+  bytes[6]=(bytes[6]&15)|80;
+  bytes[8]=(bytes[8]&63)|128;
+  const hex=[...bytes.slice(0,16)].map(x=>x.toString(16).padStart(2,"0")).join("");
+  return [hex.slice(0,8),hex.slice(8,12),hex.slice(12,16),hex.slice(16,20),hex.slice(20,32)].join("-");
+}
 const json = (status: number, body: object) =>
   new Response(JSON.stringify(body), {status,headers:{"Content-Type":"application/json","Cache-Control":"no-store"}});
 Deno.serve(async (req: Request) => {
@@ -32,13 +39,21 @@ Deno.serve(async (req: Request) => {
     const result=await db.rpc("arcade_personal_push_finish",{
       p_id:event.id,p_status:status,p_provider_id:providerId,p_error:error,
     });
-    if (result.error) console.error("Unable to finish push event",result.error.code);
+    if (result.error || result.data !== true) {
+      console.error("Unable to finish push event",result.error?.code ?? "not-reserved");
+      return false;
+    }
+    return true;
   }
   const {data:rows,error:targetError}=await db.rpc("arcade_personal_push_targets",{
     p_player_id:event.recipient_player_id,
   });
   if (targetError) { await finish("failed",null,"Recipient resolution failed"); return json(503,{error:"Target lookup failed"}); }
   const targets=[...new Set((rows||[]).map((r:{subscription_id:string})=>r.subscription_id))];
+  if (!/^[a-zA-Z0-9:_-]{1,160}$/.test(event.event_key)) {
+    await finish("failed",null,"Invalid event key");
+    return json(503,{error:"Invalid event"});
+  }
   if (!targets.length) {await finish("suppressed");return json(200,{ok:true,sent:0,suppressed:true});}
   // Only provider-assigned subscription IDs, never a broad segment or mutable tags.
   // Do not log recipient IDs or provider credentials.
@@ -51,7 +66,8 @@ Deno.serve(async (req: Request) => {
         app_id:appId,target_channel:"push",include_subscription_ids:targets,
         headings:{en:event.title},contents:{en:event.body},
         url:event.target_url,
-        idempotency_key:crypto.randomUUID(),
+        // Deterministic across retries; provider can suppress duplicate requests.
+        idempotency_key:await stableUuid(event.recipient_player_id+":"+event.event_key),
       }),
     });
   } catch {
