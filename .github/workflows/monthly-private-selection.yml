@@ -1,8 +1,9 @@
 name: Monthly Challenge - Private Game Selection
 on:
   schedule:
-    # Prepare next month's mystery game on the 25th, well before month rollover.
-    - cron: '20 17 25 * *'
+    # Prepare next month's mystery game from the 1st; repeat daily so a missed
+    # scheduled run recovers automatically. Existing seals are verified, not replaced.
+    - cron: '20 17 * * *'
   workflow_dispatch:
     inputs:
       month:
