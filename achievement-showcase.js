@@ -290,7 +290,13 @@
     secret_just_in_time:'Beat the locked starting Daily Champion in the last five minutes before Eastern midnight.',
     secret_props_machine:'Give Props to three different players on one Eastern calendar day.'
   };
-  const revealedSecrets=new Set(); // Temporary for this open session, never persisted.
+  const revealedSecrets=new Set(); // Operator-only reveals; never persisted.
+  let verifiedOperator=false;
+  window.addEventListener('arcade-verified-admin-changed',event=>{
+    verifiedOperator=event.detail?.verified===true;
+    if(!verifiedOperator)revealedSecrets.clear();
+    if(!dialog.hidden)draw();
+  });
   let awards=[],plays=[],history={},goldState={},players=[],selected='',category='all',previousFocus=null,loading=false;
   let roomMode=false;
   const roomButton=document.createElement('button');
@@ -414,8 +420,8 @@
   function createTile(entry){
     const won=Boolean(selected)&&unlocked(selected,entry);
     const planned=entry.status==='planned';
-    const secret=entry.kind.startsWith('secret_') || entry.kind==='easter_egg';
-    const concealed=secret&&!won&&!revealedSecrets.has(entry.id);
+    const secret=entry.kind.startsWith('secret_') || entry.kind==='easter_egg' || entry.kind==='never_give_up';
+    const concealed=secret&&!won&&!(verifiedOperator&&revealedSecrets.has(entry.id));
     // Fixed difficulty rarity, independent of whether this player has earned it.
     const rarity=APPROVED_RARITY[entry.id];
     const tile=el('article','achievement-tile achievement-rarity-'+rarity+(won?' achievement-tile-earned':'')+(planned?' achievement-tile-planned':''));
@@ -435,17 +441,17 @@
     const detail=el('div','achievement-tile-details');
     detail.hidden=true;
     const reveal=()=>{
-      if(!secret||won||revealedSecrets.has(entry.id))return;
+      if(!verifiedOperator||!secret||won||revealedSecrets.has(entry.id))return;
       revealedSecrets.add(entry.id);
       // Rebuild this tile so the newly revealed title and goal appear together.
       tile.replaceWith(createTile(entry));
       const refreshed=[...gallery.querySelectorAll('.achievement-tile')].find(t=>t.querySelector('.achievement-tile-name')?.textContent===entry.name);
       if(refreshed){const b=refreshed.querySelector('.achievement-tile-toggle');b?.focus();b?.click();}
     };
-    if(secret&&!won){
+    if(secret&&!won&&verifiedOperator){
       let holdTimer=null;
       const cancel=()=>{if(holdTimer!==null){clearTimeout(holdTimer);holdTimer=null;}};
-      const start=()=>{cancel();if(!revealedSecrets.has(entry.id))holdTimer=setTimeout(()=>{holdTimer=null;reveal();},7000);};
+      const start=()=>{cancel();if(!revealedSecrets.has(entry.id))holdTimer=setTimeout(()=>{holdTimer=null;reveal();},3000);};
       toggle.addEventListener('pointerdown',e=>{if(e.button!==0)return;start();});
       for(const event of ['pointerup','pointercancel','pointerleave','blur','contextmenu'])toggle.addEventListener(event,cancel);
       toggle.addEventListener('contextmenu',e=>{e.preventDefault();});
