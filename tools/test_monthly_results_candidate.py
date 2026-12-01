@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""Offline selected-game candidate checks; no external services."""
+import unittest
+from datetime import datetime
+from zoneinfo import ZoneInfo
+from monthly_results_candidate import candidate
+
+NY = ZoneInfo('America/New_York')
+def at(s): return datetime.fromisoformat(s).replace(tzinfo=NY)
+
+class CandidateTests(unittest.TestCase):
+    def test_unrelated_pending_games_do_not_affect_podium(self):
+        rows = [
+            {'game':'70346','name':'DON','score':500,'date':'2026-12-31T23:55:00-05:00'},
+            {'game':'70346','name':'RDG','score':500,'date':'2026-12-31T23:54:00-05:00'},
+            {'game':'70346','name':'DAY','score':200,'date':'2026-12-30T10:00:00-05:00'},
+            {'game':'999','name':'OTHER','score':999999,'date':'2026-12-31T23:59:00-05:00'},
+            {'game':'70346','name':'LATE','score':999,'date':'2027-01-01T00:00:00-05:00'},
+        ]
+        result = candidate('2026-12','70346',rows,at('2027-01-01T12:00:00'))
+        self.assertEqual([(p['player'],p['rank']) for p in result['podium']],
+                         [('DON',1),('RDG',1),('DAY',3)])
+        self.assertEqual(result['status'],'candidate_not_verified')
+        self.assertEqual(result['approval_queue_complete'],'unknown')
+        self.assertFalse(result['original_submission_timestamps_verified'])
+    def test_noon_gate(self):
+        with self.assertRaises(ValueError):
+            candidate('2026-12','70346',[],at('2027-01-01T11:59:59'))
+    def test_missing_dates_are_reported(self):
+        result=candidate('2026-12','70346',
+            [{'game':'70346','date':'bad','name':'DON','score':500}],
+            at('2027-01-01T12:01:00'))
+        self.assertEqual(result['unparseable_selected_game_dates'],1)
+        self.assertEqual(result['podium'],[])
+
+if __name__=='__main__': unittest.main()
