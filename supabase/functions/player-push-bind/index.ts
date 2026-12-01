@@ -1,4 +1,4 @@
-// REVIEW ONLY — not deployed. Authenticated Player Pass / OneSignal binding.
+// STAGED — not deployed. Authenticated Player Pass / OneSignal binding.
 // Requires private schema migration and end-to-end revocation tests.
 import { createClient } from "npm:@supabase/supabase-js@2";
 const origin = "https://g1lgamesh20.github.io";
@@ -46,9 +46,31 @@ Deno.serve(async (req: Request) => {
     .is("revoked_at", null).limit(2);
   if (deviceError) return reply(503, { error: "Unable to verify Player Pass" });
   if (!devices || devices.length !== 1) return reply(403, { error: "Active Player Pass required" });
-  // REVIEW: subscription ownership must additionally be proved using OneSignal
-  // identity verification or another server-verifiable challenge. Knowing a
-  // subscription UUID alone must never authorize binding/unbinding.
-  // Deliberately fail closed until that proof is implemented.
-  return reply(501, { error: "Subscription ownership verification not enabled" });
+  // Small private arcade: operator accepts Player Pass + device-reported subscription
+  // as sufficient association. The subscription ID is NOT possession proof.
+  // Never accept player initials or a player_id from the request body.
+  const deviceId = devices[0].id;
+  const registry = db.schema("arcade_private").from("player_push_subscriptions");
+  if (body.action === "unbind") {
+    // Only unbind this authenticated device's own subscription.
+    const { error } = await registry.update({ revoked_at: new Date().toISOString() })
+      .eq("device_id", deviceId).eq("subscription_id", sub).is("revoked_at", null);
+    if (error) return reply(503, { error: "Unable to update subscription" });
+    return reply(200, { ok: true, action: "unbind" });
+  }
+  // A subscription cannot be silently transferred from another device.
+  const { data: existing, error: lookupError } = await registry
+    .select("id,device_id,revoked_at").eq("subscription_id", sub).maybeSingle();
+  if (lookupError) return reply(503, { error: "Unable to check subscription" });
+  if (existing && existing.device_id !== deviceId)
+    return reply(409, { error: "Subscription already associated with another device" });
+  if (existing) {
+    const { error } = await registry.update({ revoked_at: null, updated_at: new Date().toISOString() })
+      .eq("id", existing.id).eq("device_id", deviceId);
+    if (error) return reply(503, { error: "Unable to refresh subscription" });
+  } else {
+    const { error } = await registry.insert({ device_id: deviceId, subscription_id: sub });
+    if (error) return reply(error.code === "23505" ? 409 : 503, { error: "Unable to associate subscription" });
+  }
+  return reply(200, { ok: true, action: "bind" });
 });
