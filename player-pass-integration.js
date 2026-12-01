@@ -5,9 +5,6 @@
  * Do not enable until migrations, endpoints, operator bootstrap and tests pass.
  */
 import { mountPlayerPass } from "./player-pass-ui.js";
-import { mountPlayerPushSettings } from "./player-push-settings-ui.js";
-// Review-only gate. Keep OFF until authenticated preference backend is approved.
-const PERSONAL_PUSH_SETTINGS_ENABLED = false;
 import { createPlayerPassTurnstile } from "./player-pass-turnstile.js";
 import { mountOperatorGitHubLogin } from "./player-pass-github-operator.js";
 import { installAdminControlRoomShortcut } from "./player-pass-admin-shortcut.js";
@@ -37,7 +34,7 @@ export async function mountArcadePlayerPass({
   const operatorHost = document.createElement("div");
 
   // Roll back partial UI mounts if the operator shortcut cannot initialize.
-  let login, pass, pushSettings, shortcut, authSubscription, turnstileWidget;
+  let login, pass, shortcut, authSubscription, turnstileWidget;
   let tokenProvider = getTurnstileToken;
   let operatorGeneration = 0;
   async function refreshOperator() {
@@ -90,9 +87,6 @@ export async function mountArcadePlayerPass({
     pass = mountPlayerPass({
       host, supabase, handles, endpoint, getTurnstileToken: tokenProvider,
     });
-    pushSettings = mountPlayerPushSettings({
-      host, supabase, endpoint, enabled: PERSONAL_PUSH_SETTINGS_ENABLED,
-    });
     // Cloudflare was previously above the Player Pass. Keep it as a separate
     // box immediately BELOW Player Pass, without changing token handling.
     const challengeHost = host.querySelector("#arcade-player-pass-cloudflare");
@@ -119,7 +113,6 @@ export async function mountArcadePlayerPass({
     turnstileWidget?.destroy();
     shortcut?.destroy();
     login?.element.remove();
-    pushSettings?.destroy();
     pass?.remove();
     host.remove();
     throw error;
@@ -139,8 +132,7 @@ export async function mountArcadePlayerPass({
       operatorHost.replaceChildren();
       shortcut.destroy();
       login.element.remove();
-      pushSettings?.destroy();
-      pass.remove();
+        pass.remove();
       host.remove();
     },
   };
