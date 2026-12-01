@@ -149,3 +149,9 @@ Sources:
 - Updated the integration test mock and expected call sequence to the versioned name in commit e492927292c9655710bcfe4e1ff58dacc1e695bb.
 - Await the next CI run; do not mark this correction passing until the workflow succeeds.
 - No Supabase migration or push delivery performed.
+
+## December 1 — staging read-only audit
+- GitHub Actions run 46739316445 completed successfully after correcting the v2 enqueue test mock.
+- Read-only staging audit (project ndpqwuqphxezbrvqboyw): `public.arcade_comments` exists, but `public.arcade_reaction_events`, `arcade_private.player_pass_players`, `arcade_private.player_pass_devices`, `arcade_private.player_push_subscriptions`, `arcade_private.personal_push_outbox`, `arcade_private.personal_push_ingestion_cursors` and `public.arcade_personal_push_enqueue_v2` are absent.
+- Staging requires an isolated Player Pass/social schema foundation with synthetic users before installing review-only personal push SQL. Do not copy production credentials or real subscriptions.
+- No SQL writes performed; staging and production unchanged.
