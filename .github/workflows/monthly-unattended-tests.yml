@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - '.github/workflows/monthly-launch.yml'
+      - '.github/workflows/monthly-candidate-snapshot.yml'
       - '.github/workflows/monthly-private-selection.yml'
       - '.github/workflows/monthly-unattended-tests.yml'
       - 'tools/monthly_*.py'
@@ -29,6 +30,8 @@ jobs:
         run: python tools/test_monthly_notification.py
       - name: Test isolated monthly results candidates (offline only)
         run: python tools/test_monthly_results_candidate.py
+      - name: Test monthly snapshot retry behavior (offline only)
+        run: python tools/test_monthly_snapshot_retry.py
       - name: Test legacy monthly trophy isolation (offline only)
         run: python tools/test_monthly_legacy_isolation.py
       - name: Verify schedules and recovery gates
