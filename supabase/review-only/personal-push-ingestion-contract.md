@@ -20,3 +20,9 @@ The browser must NEVER call the personal notification outbox directly.
 
 ## Safety
 No event ingestion endpoints may accept arbitrary player IDs, score owners, message bodies, or recipient subscriptions from clients. Never send broad OneSignal segments for personal notifications.
+
+## Trusted snapshot adapter staged
+- `personal-push-medal-snapshot.js` resolves exact numeric score IDs from `medals.json.alerts` only when the caller attests that the JSON came from the trusted GitHub iScored update job.
+- The current file is a **latest-100 alert snapshot**, not a full medal ownership registry. A missing score ID must produce no notification, not a guessed recipient.
+- Conflicting owner/rank records for the same score ID fail closed. New tests cover missing, untrusted and conflicting records.
+- This is not yet hooked into a server ingestion worker. No live data is sent to OneSignal.
