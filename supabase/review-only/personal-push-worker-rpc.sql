@@ -2,10 +2,13 @@
 -- Claim a due row atomically; no historical replay before p_cutoff.
 create or replace function public.arcade_personal_push_claim(p_cutoff timestamptz)
 returns table(id bigint, recipient_player_id uuid, kind text, title text,
-              body text, target_url text, event_key text)
+              body text, target_url text, event_key text, score_id bigint, status text)
 language plpgsql security definer set search_path = ''
 as $$
 begin
+  if p_cutoff is null then
+    raise exception 'Activation cutoff required';
+  end if;
   return query
   with picked as (
     select o.id from arcade_private.personal_push_outbox o
@@ -19,7 +22,7 @@ begin
     from picked where o.id=picked.id
     returning o.*
   )
-  select c.id,c.recipient_player_id,c.kind,c.title,c.body,c.target_url,c.event_key
+  select c.id,c.recipient_player_id,c.kind,c.title,c.body,c.target_url,c.event_key,c.score_id,c.status
   from changed c;
 end;
 $$;
