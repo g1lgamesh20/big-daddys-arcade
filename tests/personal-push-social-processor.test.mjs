@@ -33,7 +33,7 @@ function mock({comments=[comment],reactions=[],enqueue=true,checkpoint=true}={})
     rpc:async(name,args)=>{
       calls.push({name,args});
       if(name==="arcade_personal_push_enqueue")
-        return {data:enqueue,error:null};
+        return {data:enqueue?"inserted":"rejected",error:null};
       if(name==="arcade_personal_push_advance_cursor")
         return {data:checkpoint,error:null};
       throw Error("Unexpected RPC");
@@ -67,4 +67,15 @@ test("untrusted source fails closed",async()=>{
   await assert.rejects(processPersonalPushSocialPage({db,medals,cutoff,
     commentCursor:9,reactionCursor:0,enabled:true}),/provenance/);
   assert.equal(calls.length,0);
+});
+
+test("matching duplicate replay advances cursor without sending twice",async()=>{
+  const {db,calls}=mock();
+  const original=db.rpc;
+  db.rpc=async(name,args)=>name==="arcade_personal_push_enqueue_v2"
+    ? (calls.push({name,args}),{data:"duplicate",error:null}) : original(name,args);
+  const result=await processPersonalPushSocialPage({db,medals,cutoff,
+    commentCursor:9,reactionCursor:0,trustedSource:true,enabled:true});
+  assert.equal(result.inserted,0);
+  assert.deepEqual(result.advanced,["comments"]);
 });
