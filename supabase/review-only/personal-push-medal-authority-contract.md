@@ -76,3 +76,8 @@ The latest 100 `medals.json.alerts` entries are historical medal announcements, 
 - Added review-only `personal-push-medal-owner-rpc.sql`: one service-role-only `arcade_personal_push_medal_owner(text)` returning up to two exact handle matches, with no browser grant. This replaces the draft direct private-schema PostgREST query.
 - `personal-push-medal-recipient.js` now uses `db.rpc` to match the current medal's canonical handle and reserved recipient UUID. No separate identity system or user-facing controls are needed for this private group.
 - SQL is not applied, the sender remains disconnected, and source approval verification is unresolved. Static tests are not database permission or staging integration tests.
+
+## Combined send-time verifier (draft-only)
+- `personal-push-medal-comment-verifier.js` composes current comment moderation, restricted Player Pass medal owner resolution and the pure social send gate. It never sends or writes and defaults OFF. Six offline tests cover valid, hidden/deleted, displaced, self-comment, mismatched and database-error cases.
+- `personal-push-worker-rpc.sql` draft claim now returns `score_id` and `status` and rejects null activation cutoff. PostgreSQL cannot silently replace a function with a changed return type; any existing installation would require an explicitly reviewed migration, not an automatic apply.
+- **Still blocked:** iScored admin-approved feed semantics have not been independently confirmed. `sourceVerified` is a caller assertion, not proof. The verifier is not wired to the OneSignal worker. No live sends, SQL or staging changes were performed.
