@@ -8,7 +8,9 @@ const code=(await readFile(new URL("../personal-push-props-recipient.js",import.
 const {resolvePropsDigestRecipient:resolve}=await import("data:text/javascript,"+encodeURIComponent(code));
 const digest={digest_id:12,recipient_player_id:"11111111-1111-4111-8111-111111111111",props_count:3};
 const id="22222222-2222-4222-8222-222222222222";
-function mock({preference=true,targets=[{subscription_id:id}],error=null}={}){
+function mock(options={}){
+ const {targets=[{subscription_id:id}],error=null}=options;
+ const preference=Object.hasOwn(options,"preference")?options.preference:true;
  const calls=[];const db={rpc:async(name,args)=>{
   calls.push([name,args]);
   return name==="arcade_personal_push_preference"
