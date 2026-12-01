@@ -15,7 +15,7 @@ export async function startArcadePlayerPass({ createClient } = {}) {
   if (typeof createClient !== "function") throw Error("Supabase client factory required");
   // This is a PUBLIC site key, not the server-side secret. Must be configured
   // for the production GitHub Pages hostname and verified before activation.
-  const siteKey = window.BIG_DADDYS_PLAYER_PASS_TURNSTILE_SITE_KEY;
+  const siteKey = "0x4AAAAAAF7pNMnGbksEUOCw";
   if (!siteKey || typeof siteKey !== "string")
     throw Error("Production Turnstile public site key not configured");
   if (typeof window.turnstile?.render !== "function")
