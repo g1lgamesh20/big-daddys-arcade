@@ -20,6 +20,13 @@ class SnapshotRetryTests(unittest.TestCase):
         (root/'published-monthly-challenge-history.json').write_text(
             json.dumps({'months':{'2026-12':{'game_id':'70346'}}}),encoding='utf-8')
 
+    def test_first_launch_day_skips_nonexistent_november(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            self.run_capture(root,datetime(2026,12,1,12,5,tzinfo=ZoneInfo('America/New_York')),
+                             lambda: self.fail('No iScored request for nonexistent November challenge'))
+            self.assertFalse((root/'monthly-candidate-snapshots').exists())
+
     def test_late_run_on_second_does_not_capture_wrong_month(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
