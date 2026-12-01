@@ -54,3 +54,8 @@
 - Intended initial behavior after explicit rollout approval: eligible players receive immediate verified achievement and medal Trash Talk alerts, plus batched two-hour Give Props alerts, with no per-player toggle UI. Existing broadcast notifications stay unchanged.
 - **Do not remove the send-time safeguards or automatically enable the live worker.** Existing Props delivery decision still requires an explicitly initialized true backend preference. At rollout, operator must approve the notification notice and initialize eligible player preference records appropriately; unknown records still fail closed. The backend get/set draft is not needed for initial UI and is deferred.
 - Feature remains OFF; no SQL applied, no staging/production deployments or pushes. Resume work on trusted source verification, moderation checks, staging integration and worker failure handling instead of the settings interface.
+
+## December 1 — SQL finish validation checkpoint (review only)
+- Both individual outbox and Props digest `finish` RPCs now reject SQL NULL status explicitly. In PostgreSQL, `NULL NOT IN (...)` is unknown, so the previous guard alone did not reject it; the explicit `IS NULL` prevents ambiguous completion state.
+- Added static tests for both status guards, two-hour Props maturation, cutoff, maximum digest batch and service-role grants. No database integration, schema installation, scheduler or OneSignal calls occurred.
+- Private-group simplification remains: one recipient digest approximately every two hours, no player-facing settings UI, default-on only after approved eligibility initialization; no automatic retries for uncertain provider outcomes.
