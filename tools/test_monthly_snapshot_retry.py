@@ -76,6 +76,23 @@ class SnapshotRetryTests(unittest.TestCase):
                 self.run_capture(root,datetime(2027,1,1,12,5,tzinfo=ZoneInfo('America/New_York')),fail)
             self.assertFalse((root/'monthly-candidate-snapshots').exists())
 
+    def test_concurrent_creation_does_not_overwrite_first_snapshot(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            self.setup_archive(root)
+            now=datetime(2027,1,1,12,5,tzinfo=ZoneInfo('America/New_York'))
+            target=root/'monthly-candidate-snapshots'/'2026-12.json'
+            original_open=Path.open
+            def competing_open(path, mode='r', *args, **kwargs):
+                if path == target and mode == 'x':
+                    target.write_text('FIRST SNAPSHOT',encoding='utf-8')
+                    raise FileExistsError(str(target))
+                return original_open(path,mode,*args,**kwargs)
+            rows=[{'id':'a','game':'70346','name':'DON','score':900,'date':'2026-12-20 10:00:00'}]
+            with patch.object(Path,'open',competing_open):
+                self.run_capture(root,now,lambda:rows)
+            self.assertEqual(target.read_text(encoding='utf-8'),'FIRST SNAPSHOT')
+
     def test_conflicting_game_identity_refused_without_feed(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
