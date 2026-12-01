@@ -6,7 +6,7 @@ const {decideSocialPushDelivery:decide}=await import("data:text/javascript,"+enc
 const owner="11111111-1111-4111-8111-111111111111";
 const other="22222222-2222-4222-8222-222222222222";
 const event={kind:"medal_trash_talk",status:"reserved",score_id:42,
- recipient_player_id:owner,event_key:"medal_trash_talk:comment:17"};
+ recipient_player_id:owner,event_key:"medal-trash-talk:comment:17"};
 const source={id:17,score_id:42,is_hidden:false,is_deleted:false,player_initials:"VJG"};
 const medal={scoreId:42,verified:true,isMedal:true,ownerPlayerId:owner,ownerHandle:"DON"};
 const valid={event,source,medal,recipientPlayerId:owner,
