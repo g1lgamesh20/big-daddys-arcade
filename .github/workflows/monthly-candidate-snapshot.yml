@@ -30,5 +30,10 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Archive first monthly approved-score candidate snapshot'
-          git pull --rebase origin main
+          git fetch origin main
+          if git cat-file -e origin/main:monthly-candidate-snapshots/$(TZ=America/New_York date -d 'yesterday' +%Y-%m).json 2>/dev/null; then
+            echo 'A monthly snapshot already exists remotely; refusing to replace it'
+            exit 1
+          fi
+          git rebase origin/main
           git push origin HEAD:main
