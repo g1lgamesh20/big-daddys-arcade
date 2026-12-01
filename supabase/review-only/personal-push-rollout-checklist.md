@@ -80,3 +80,10 @@ Sources:
 - **Blocking integration issue:** private schema PostgREST accessibility must be verified. The current binding Edge Function uses `db.schema('arcade_private')`, which will fail if that schema is not exposed through the Supabase Data API. Do not expose private tables to browser roles just to make this work. Use a tightly controlled server-only database path or privileged RPC with explicit EXECUTE grants and tests.
 - **Blocking lifecycle issue:** account switches and opt-outs that occur after a session is lost need server-side revocation/expiry behavior. Client-side best-effort unbind is insufficient.
 - **Not built:** authenticated server-side event ingestion from verified awards/iScored ownership, durable reservation/retry, actual OneSignal delivery, scheduling, or DON-only live test. The rollout flag remains OFF.
+
+## December 1 — private-schema access design update
+- Added `supabase/review-only/personal-push-bind-rpc.sql`: `public.arcade_personal_push_bind` runs as SECURITY DEFINER with empty search_path, revokes PUBLIC/anon/authenticated EXECUTE, and grants only service_role. It checks active Player Pass devices and performs subscription replacement in a transaction.
+- Updated the Edge Function to validate the user's bearer token, then invoke this service-role-only RPC. This avoids accessing unexposed `arcade_private` via PostgREST and does not grant browser access to private tables.
+- Added a conditional UPSERT to prevent concurrent cross-device subscription reactivation.
+- **Not verified/deployed:** RPC SQL must be executed on a staging database with both private registry and function, test role permissions, confirm revocation, and check SQL against actual PostgreSQL version before any production rollout.
+- **Still required:** actual OneSignal sender, durable event ingestion, test execution, DON-only live push, and explicit activation approval.
