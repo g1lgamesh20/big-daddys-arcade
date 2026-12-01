@@ -19,7 +19,8 @@ NY = ZoneInfo('America/New_York')
 def candidate(month, game_id, rows, now=None):
     now = (now or datetime.now(timezone.utc)).astimezone(NY)
     start, end = bounds(month)
-    if now < end.replace(hour=12):
+    cutoff = end.replace(hour=12)
+    if now < cutoff:
         raise ValueError('Monthly candidate cannot be computed before noon Eastern on the first')
     best = {}
     invalid_dates = 0
@@ -59,6 +60,8 @@ def candidate(month, game_id, rows, now=None):
         'snapshot_selected_game_row_count':len(visible),
         'snapshot_captured_at_et':now.isoformat(),
         'snapshot_cutoff_guaranteed':False,
+        'snapshot_delay_seconds':int((now-cutoff).total_seconds()),
+        'snapshot_exact_noon':now==cutoff,
         'snapshot_warning':'GitHub scheduling can run after noon; visible approvals at capture are not proof of approval by noon',
         'month': month, 'game_id': str(game_id), 'status': 'candidate_not_verified',
         'source': 'iscored_visible_approved_scores',
@@ -73,6 +76,9 @@ def main():
     now = datetime.now(timezone.utc).astimezone(NY)
     previous = (now.replace(day=1).date()).toordinal() - 1
     month = datetime.fromordinal(previous).strftime('%Y-%m')
+    if now.day != 1:
+        print('Not the first Eastern calendar day; no monthly snapshot capture')
+        return
     archive = json.loads((ROOT / 'published-monthly-challenge-history.json').read_text())
     item = archive['months'][month]
     _, end = bounds(month)
