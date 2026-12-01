@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 const source=await readFile(new URL("../duel-mode-policy.js",import.meta.url),"utf8");
-const {validateDuelProposal:proposal,decideDuelResponse:respond,DUEL_REACTIONS,DUEL_OATH}=
+const {validateDuelProposal:proposal,decideDuelResponse:respond,DUEL_REACTIONS,DUEL_OATH,duelSchedule,duelScoreOnTime}=
  await import("data:text/javascript,"+encodeURIComponent(source));
 const a="11111111-1111-4111-8111-111111111111",b="22222222-2222-4222-8222-222222222222";
 const p={challengerId:a,opponentId:b,gameId:42,gameExists:true,
@@ -37,4 +37,31 @@ test("closed or expired challenge cannot be answered",()=>{
 test("invalid decision and missing actor fail closed",()=>{
  assert.equal(respond({challenge:c,actorPlayerId:b,decision:"maybe",now:"2026-12-02T10:00:00Z"}).allowed,false);
  assert.equal(respond({challenge:c,decision:"accept",now:"2026-12-02T10:00:00Z"}).allowed,false);
+});
+
+test("Monday-Wednesday due same Thursday, Thursday-Sunday next Thursday",()=>{
+ const cases=[
+ ["2026-12-07T15:00:00Z","2026-12-10"],
+ ["2026-12-09T15:00:00Z","2026-12-10"],
+ ["2026-12-10T04:59:59Z","2026-12-10"], // Wed 11:59:59 EST
+ ["2026-12-10T05:00:00Z","2026-12-17"], // Thu 00:00 EST
+ ["2026-12-11T15:00:00Z","2026-12-17"],
+ ["2026-12-13T15:00:00Z","2026-12-17"]
+ ];
+ for(const [issued,thursday] of cases)assert.equal(duelSchedule(issued).targetThursday,thursday);
+});
+test("Thursday midnight is exclusive and results Friday at 9 Eastern",()=>{
+ const s=duelSchedule("2026-12-07T15:00:00Z");
+ assert.equal(s.deadlineExclusive,"2026-12-11T05:00:00.000Z");
+ assert.equal(s.resultAnnouncementLocal,"2026-12-11 09:00 America/New_York");
+ assert.equal(duelScoreOnTime({submittedAt:"2026-12-11T04:59:59Z",deadlineExclusive:s.deadlineExclusive}),true);
+ assert.equal(duelScoreOnTime({submittedAt:s.deadlineExclusive,deadlineExclusive:s.deadlineExclusive}),false);
+});
+test("DST deadline uses Eastern daylight offset",()=>{
+ const s=duelSchedule("2027-03-08T15:00:00Z");
+ assert.equal(s.targetThursday,"2027-03-11");
+ assert.equal(s.deadlineExclusive,"2027-03-12T04:00:00.000Z");
+});
+test("proposal refuses caller-invented target Thursday",()=>{
+ assert.equal(proposal({...p,targetThursday:"2026-12-10"}).ok,false);
 });
