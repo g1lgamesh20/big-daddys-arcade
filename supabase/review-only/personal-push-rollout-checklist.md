@@ -121,3 +121,11 @@ Sources:
 - Fixed an escaped newline in `personal-push-staging-verification.sql`.
 - Before enabling collection, store durable cursors privately, seed at activation, and commit cursor progress only after successful enqueue; add safe recovery for partial batches and ensure a hidden comment cannot be queued.
 - Still no deployed functions, staging schema installation, or production changes.
+
+## December 1 — durable ingestion cursor checkpoint
+- Previous collector checkpoint GitHub Actions run 46737756123 passed.
+- Added review-only `personal-push-ingestion-cursors.sql` with private per-stream monotonic cursors and service-role-only compare-and-swap advancement RPC.
+- Added `personal-push-cursor-checkpoint.js` and `tests/personal-push-cursor-checkpoint.test.mjs` for disabled-by-default cursor advancement and conflict handling.
+- Staging verification now checks cursor table, RLS and advance RPC privileges.
+- New cursor tests have not yet returned a GitHub Actions result. No database SQL applied.
+- Must seed cursors at activation from current MAX(id), and only advance after complete successful enqueue. Partial failures require replay-safe retry.
