@@ -71,3 +71,8 @@ The latest 100 `medals.json.alerts` entries are historical medal announcements, 
 - Reuse current `arcade_comments.is_hidden`, current iScored Top-3 ranking, and Player Pass handle-to-UUID mapping. Avoid a separate persistent medal ownership registry.
 - Retain only practical delivery safeguards: no wrong recipient, self-alert, hidden/deleted comment, displaced medal, historical replay, or duplicate send. Unknown source or provider outcomes fail closed rather than automatically retrying.
 - The draft recipient resolver's UUID pattern was corrected after four CI failures; tests must pass before continuing. The private-schema access question remains open; a single service-role-only lookup is preferred over exposing private tables.
+
+## Restricted medal-owner RPC checkpoint
+- Added review-only `personal-push-medal-owner-rpc.sql`: one service-role-only `arcade_personal_push_medal_owner(text)` returning up to two exact handle matches, with no browser grant. This replaces the draft direct private-schema PostgREST query.
+- `personal-push-medal-recipient.js` now uses `db.rpc` to match the current medal's canonical handle and reserved recipient UUID. No separate identity system or user-facing controls are needed for this private group.
+- SQL is not applied, the sender remains disconnected, and source approval verification is unresolved. Static tests are not database permission or staging integration tests.
