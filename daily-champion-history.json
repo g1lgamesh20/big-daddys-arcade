@@ -76,6 +76,11 @@
       "date": "2026-11-30",
       "game_id": "50024",
       "game": "BurgerTime"
+    },
+    {
+      "date": "2026-12-01",
+      "game_id": "50052",
+      "game": "Millipede"
     }
   ]
 }
