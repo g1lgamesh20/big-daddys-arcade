@@ -110,3 +110,14 @@ test("unconfirmed approval semantics blocks queue and cursor",async()=>{
    authoritativeMedalOwnership:true,enabled:true}),/approval-semantics-unconfirmed/);
  assert.equal(reads,0);assert.equal(calls.length,0);
 });
+
+test("untrusted metadata cannot replace authoritative score payload",async()=>{
+ const {db,calls}=mock();let reads=0;
+ const original=db.from;db.from=(...args)=>{reads++;return original(...args)};
+ await assert.rejects(processPersonalPushSocialPage({db,
+   currentScores:{scores:[]},
+   scoreSource:{...scoreSource,payload:currentScores},
+   cutoff,commentCursor:9,reactionCursor:0,trustedSource:true,
+   authoritativeMedalOwnership:true,enabled:true}),/missing-or-empty-scores/);
+ assert.equal(reads,0);assert.equal(calls.length,0);
+});
