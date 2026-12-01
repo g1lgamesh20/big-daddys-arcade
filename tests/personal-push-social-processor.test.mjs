@@ -6,9 +6,9 @@ const url=s=>"data:text/javascript,"+encodeURIComponent(s);
 const policy=url(await load("personal-push-event-policy.js"));
 const verified=url((await load("personal-push-verified-events.js"))
   .replace('"./personal-push-event-policy.js"',JSON.stringify(policy)));
-const medal=url(await load("personal-push-medal-snapshot.js"));
+const medal=url(await load("personal-push-current-medals.js"));
 const bridge=url((await load("personal-push-social-bridge.js"))
-  .replace('"./personal-push-medal-snapshot.js"',JSON.stringify(medal))
+  .replace('"./personal-push-current-medals.js"',JSON.stringify(medal))
   .replace('"./personal-push-verified-events.js"',JSON.stringify(verified)));
 const collector=url(await load("personal-push-social-collector.js"));
 const outbox=url(await load("personal-push-outbox-adapter.js"));
@@ -19,7 +19,7 @@ const processor=url((await load("personal-push-social-processor.js"))
   .replace('"./personal-push-outbox-adapter.js"',JSON.stringify(outbox))
   .replace('"./personal-push-cursor-checkpoint.js"',JSON.stringify(checkpoint)));
 const {processPersonalPushSocialPage}=await import(processor);
-const medals={alerts:[{id:"123",player:"DON",rank:1,medal:"gold"}]};
+const currentScores={scores:[{id:123,name:"DON",game:1,gameName:"Test Game",score:1000,date:"2026-12-01"}]};
 const comment={id:10,score_id:123,player_initials:"POD",
   created_at:"2026-12-01T01:00:00Z",is_hidden:false};
 const cutoff="2026-12-01T00:00:00Z";
@@ -47,7 +47,7 @@ test("off by default, zero database operations",async()=>{
 });
 test("verified comment enqueued before cursor checkpoint",async()=>{
   const {db,calls}=mock();
-  const result=await processPersonalPushSocialPage({db,medals,cutoff,
+  const result=await processPersonalPushSocialPage({db,currentScores,cutoff,
     commentCursor:9,reactionCursor:0,trustedSource:true,authoritativeMedalOwnership:true,enabled:true});
   assert.equal(result.inserted,1);
   assert.deepEqual(result.advanced,["comments"]);
@@ -58,13 +58,13 @@ test("verified comment enqueued before cursor checkpoint",async()=>{
 });
 test("queue rejection holds cursor for operator review",async()=>{
   const {db,calls}=mock({enqueue:false});
-  await assert.rejects(processPersonalPushSocialPage({db,medals,cutoff,
+  await assert.rejects(processPersonalPushSocialPage({db,currentScores,cutoff,
     commentCursor:9,reactionCursor:0,trustedSource:true,authoritativeMedalOwnership:true,enabled:true}),/rejection/);
   assert.equal(calls.filter(c=>c.name==="arcade_personal_push_advance_cursor").length,0);
 });
 test("untrusted source fails closed",async()=>{
   const {db,calls}=mock();
-  await assert.rejects(processPersonalPushSocialPage({db,medals,cutoff,
+  await assert.rejects(processPersonalPushSocialPage({db,currentScores,cutoff,
     commentCursor:9,reactionCursor:0,enabled:true}),/provenance/);
   assert.equal(calls.length,0);
 });
@@ -74,7 +74,7 @@ test("matching duplicate replay advances cursor without sending twice",async()=>
   const original=db.rpc;
   db.rpc=async(name,args)=>name==="arcade_personal_push_enqueue_v2"
     ? (calls.push({name,args}),{data:"duplicate",error:null}) : original(name,args);
-  const result=await processPersonalPushSocialPage({db,medals,cutoff,
+  const result=await processPersonalPushSocialPage({db,currentScores,cutoff,
     commentCursor:9,reactionCursor:0,trustedSource:true,authoritativeMedalOwnership:true,enabled:true});
   assert.equal(result.inserted,0);
   assert.deepEqual(result.advanced,["comments"]);
@@ -82,7 +82,7 @@ test("matching duplicate replay advances cursor without sending twice",async()=>
 
 test("recent medal alerts alone cannot authorize personal notifications",async()=>{
   const {db,calls}=mock();
-  await assert.rejects(processPersonalPushSocialPage({db,medals,cutoff,
+  await assert.rejects(processPersonalPushSocialPage({db,currentScores,cutoff,
     commentCursor:9,reactionCursor:0,trustedSource:true,enabled:true}),/Authoritative current medal ownership/);
   assert.equal(calls.length,0);
 });
