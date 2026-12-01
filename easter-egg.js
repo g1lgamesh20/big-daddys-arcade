@@ -36,7 +36,7 @@
    if(error)return null;
    const role=Array.isArray(data)?data[0]:data;
    const player=String(role?.iscored_handle||'').trim().toUpperCase();
-   return /^[A-Z0-9 ]{1,24}$/.test(player)?{player,token:session.access_token}:null;
+   return /^[A-Z0-9 ]{1,3}$/.test(player)?{player,token:session.access_token}:null;
  }
  let currentIdentity=null;
  window.addEventListener('arcade-easter-egg-discovered',async()=>{
