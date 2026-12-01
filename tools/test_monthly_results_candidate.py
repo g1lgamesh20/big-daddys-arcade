@@ -23,6 +23,21 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(result['status'],'candidate_not_verified')
         self.assertEqual(result['approval_queue_complete'],'unknown')
         self.assertFalse(result['original_submission_timestamps_verified'])
+    def test_central_time_is_converted_before_eastern_cutoff(self):
+        rows = [
+            {'game':'70346','name':'ON_TIME','score':400,'date':'12/31/2026 10:59:00 PM'},
+            {'game':'70346','name':'TOO_LATE','score':900,'date':'12/31/2026 11:01:00 PM'},
+        ]
+        result = candidate('2026-12','70346',rows,at('2027-01-01T12:00:00'))
+        self.assertEqual([p['player'] for p in result['podium']], ['ON_TIME'])
+    def test_other_game_invalid_timestamp_does_not_block(self):
+        rows = [
+            {'game':'999','name':'OTHER','score':999,'date':'bad'},
+            {'game':'70346','name':'DON','score':50,'date':'2026-12-30T10:00:00-05:00'},
+        ]
+        result = candidate('2026-12','70346',rows,at('2027-01-01T12:00:00'))
+        self.assertEqual(result['unparseable_selected_game_dates'],0)
+        self.assertEqual(result['podium'][0]['player'],'DON')
     def test_noon_gate(self):
         with self.assertRaises(ValueError):
             candidate('2026-12','70346',[],at('2027-01-01T11:59:59'))
