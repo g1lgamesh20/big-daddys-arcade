@@ -8,13 +8,18 @@ export function mountOperatorGitHubLogin({ host, operatorSupabase, redirectTo, o
   if (!host || !operatorSupabase?.auth || !redirectTo) throw new Error("Operator login setup incomplete");
   const section = document.createElement("section");
   section.className = "player-pass-operator-login";
+  section.style.cssText = "margin:16px 0;padding:14px;border:1px solid #625c77;border-radius:12px;background:#100e1c;text-align:center";
+  const label = document.createElement("p");
+  label.textContent = "ADMIN ONLY · Regular players do not need GitHub";
+  label.style.cssText = "margin:0 0 10px;color:#c6b9d9;font:600 12px system-ui,sans-serif";
   const button = document.createElement("button");
   button.type = "button";
-  button.textContent = "🐙 SIGN IN WITH GITHUB (DON)";
+  button.textContent = "🐙 SIGN IN WITH GITHUB (ADMIN)";
+  button.style.cssText = "padding:10px 14px;border:1px solid #625c77;border-radius:9px;background:#21182d;color:#fff;font:600 13px system-ui,sans-serif;cursor:pointer";
   const status = document.createElement("p");
   status.setAttribute("role", "status");
   status.setAttribute("aria-live", "polite");
-  section.append(button, status);
+  section.append(label, button, status);
   host.append(section);
   let generation = 0;
   async function verify() {
