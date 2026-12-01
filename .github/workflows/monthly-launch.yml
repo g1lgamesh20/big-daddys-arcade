@@ -1,9 +1,11 @@
 name: Monthly Challenge - Safe Launch and Provisional Board
 on:
   schedule:
-    # Hourly retries around month rollover and 9 AM ET across both DST offsets.
-    - cron: '10 4-14 1 * *'
-    # Refresh provisional standings during the month. ET gate prevents early reveal.
+    # Frequent retries on the 1st cover GitHub scheduler delays and Pages deploy lag.
+    # Eastern-time checks in the scripts prevent early publication and duplicate push.
+    - cron: '7,27,47 * 1 * *'
+    # Refresh provisional standings throughout the month; also retry notifications
+    # on the 1st when the first publishing attempt precedes Pages deployment.
     - cron: '42 */2 * * *'
   workflow_dispatch:
 permissions:
