@@ -11,14 +11,14 @@ def archive():return {'schema_version':1,'months':{'2026-12':{
  'game_id':'99','game':'Robotron','starting_record':1000,'benchmark':750}}}
 def row(player,score,date,id='s'):
  return {'name':player,'game':'99','score':score,'date':date,'id':id}
-def run(rows,now='2027-01-02T09:00:00-05:00',published=None,awards=None,existing=None,enabled=True):
+def run(rows,now='2027-01-01T12:00:00-05:00',published=None,awards=None,existing=None,enabled=True):
  return finalize(rows,published if published is not None else archive(),
    awards if awards is not None else ledger(),
    existing if existing is not None else final(),at(now),enabled)
 class Tests(unittest.TestCase):
  def test_859_blocks_no_mutation(self):
   original=ledger()
-  l,f,r,changed=run([row('DON',900,'2026-12-31 22:59:59')],now='2027-01-02T08:59:59-05:00',awards=original)
+  l,f,r,changed=run([row('DON',900,'2026-12-31 22:59:59')],now='2027-01-01T11:59:59-05:00',awards=original)
   self.assertFalse(changed);self.assertEqual(l,original);self.assertEqual(f,final())
  def test_midnight_eastern_and_late_approval(self):
   # 22:59:59 Central = 23:59:59 Eastern on Dec 31.
@@ -40,7 +40,7 @@ class Tests(unittest.TestCase):
   self.assertEqual({a['player'] for a in l['awards'] if a['type']=='gotm_champion'},{'DON','RDG'})
   self.assertEqual({a['player'] for a in l['awards'] if a['type']=='gotm_beat_average'},{'DON','RDG'})
   self.assertEqual(len(l['verified_plays']),3)
-  self.assertIsNotNone(safe_result(f,'2026-12',at('2027-01-02T09:00:00-05:00'),archive()))
+  self.assertIsNotNone(safe_result(f,'2026-12',at('2027-01-01T12:00:00-05:00'),archive()))
  def test_player_mean_separate_from_locked_benchmark(self):
   # Three distinct players, one best score each: mean = 680.
   # DON beats both; RDG beats the mean only; DAY beats neither.
@@ -72,7 +72,7 @@ class Tests(unittest.TestCase):
   old=[row('DON',900,'2026-12-20 10:00:00','a')]
   l,f,r,_=run(old)
   l2,f2,report,changed=run(old+[row('RDG',9999,'2026-12-21 10:00:00','b')],
-                              awards=l,existing=f,now='2027-01-02T14:00:00-05:00')
+                              awards=l,existing=f,now='2027-01-01T14:00:00-05:00')
   self.assertFalse(changed);self.assertEqual(report['status'],'already_final')
   self.assertEqual(l2,l);self.assertEqual(f2,f)
  def test_missing_reveal_or_benchmark_blocks(self):
@@ -87,7 +87,7 @@ class Tests(unittest.TestCase):
   l,f,r,c=run([])
   self.assertTrue(c);self.assertEqual(f['months']['2026-12']['podium'],[])
   self.assertTrue(f['months']['2026-12']['no_verified_entrants'])
-  self.assertEqual(safe_result(f,'2026-12',at('2027-01-02T09:10:00-05:00'),archive()),'no_entrants')
+  self.assertEqual(safe_result(f,'2026-12',at('2027-01-01T12:10:00-05:00'),archive()),'no_entrants')
  def test_preview_no_mutation(self):
   l,f,r,c=run([row('DON',900,'2026-12-20 10:00:00')],enabled=False)
   self.assertFalse(c);self.assertEqual(l,ledger());self.assertEqual(f,final())
