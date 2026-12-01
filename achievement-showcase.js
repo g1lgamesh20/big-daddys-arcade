@@ -450,7 +450,7 @@
     if(secret&&!won){
       let holdTimer=null;
       const cancel=()=>{if(holdTimer!==null){clearTimeout(holdTimer);holdTimer=null;}};
-      const start=()=>{cancel();if(verifiedAchievementAdmin&&!revealedSecrets.has(entry.id))holdTimer=setTimeout(()=>{holdTimer=null;if(verifiedAchievementAdmin)reveal();},7000);};
+      const start=()=>{cancel();if(verifiedAchievementAdmin&&!revealedSecrets.has(entry.id))holdTimer=setTimeout(()=>{holdTimer=null;if(verifiedAchievementAdmin)reveal();},3000);};
       toggle.addEventListener('pointerdown',e=>{if(e.button!==0)return;start();});
       for(const event of ['pointerup','pointercancel','pointerleave','blur','contextmenu'])toggle.addEventListener(event,cancel);
       toggle.addEventListener('contextmenu',e=>{e.preventDefault();});
