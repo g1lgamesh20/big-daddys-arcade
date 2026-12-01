@@ -136,3 +136,10 @@ Sources:
 - Added `tests/personal-push-social-processor.test.mjs` for queue-before-cursor ordering, queue rejection, and untrusted source suppression. New CI result pending.
 - **Important unresolved behavior:** existing `enqueueVerifiedPersonalPushEvents` returns `rejected` for legitimate duplicate rows; processor currently halts on any rejection. This is safe but can stall replay after a checkpoint failure. Must distinguish duplicate idempotent no-ops from invalid recipient/schema rejects before staging activation.
 - Processor must only be called from trusted backend after source authentication and after durable cursors are seeded; it is not yet scheduled or deployed.
+
+## December 1 — duplicate replay fix
+- Previous integration workflow CI passed (GitHub Actions run 46738544553).
+- Versioned private enqueue RPC to `arcade_personal_push_enqueue_v2` returning `inserted`, `duplicate`, or `rejected`. A duplicate is acknowledged only when the original immutable payload matches exactly for the same event key and resolved Player Pass recipient; mismatched payloads remain rejected.
+- Outbox adapter counts duplicate acknowledgments separately from genuine rejections. Social processor may now checkpoint an already-enqueued replay without generating a second queue row, while refusing a conflicting or unknown recipient.
+- Updated unit/integration tests and staging privilege checks; CI for these changes not yet confirmed.
+- SQL remains review-only. No staging or production schema changes or notification sends.
