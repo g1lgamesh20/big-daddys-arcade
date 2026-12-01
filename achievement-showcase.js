@@ -647,7 +647,7 @@
     const welcomeKey='arcade-player-pass-trophy-welcome-v1:'+player;
     try{if(localStorage.getItem(welcomeKey)==='shown')return;}catch(_){}
     try{await loadData();}catch(_){return;}
-    if(!players.includes(player))return; // Fail closed if the roster cannot be verified.
+    // Server-confirmed Player Pass ownership is sufficient even when a new\n    // player has zero scores or trophies and is not yet in the public roster.\n    if(!players.includes(player)){\n      players.push(player);players.sort();\n      const option=el('option','',player);option.value=player;select.append(option);\n    }
     const owned=uniqueAwards(player);
     const active=entries.filter(e=>e.status==='live'&&unlocked(player,e));
     const secret=active.filter(e=>e.kind.startsWith('secret_')||e.kind==='easter_egg'||e.kind==='never_give_up').length;
