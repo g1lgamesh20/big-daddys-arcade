@@ -65,3 +65,12 @@ test("displaced medal blocks before recipient preference lookup",async()=>{
  ]}});
  assert.equal(r.send,false);assert.ok(!d.calls.includes("arcade_personal_push_preference"));
 });
+
+test("metadata cannot replace score payload or trusted origin",async()=>{
+ const d=db();
+ const r=await prepare({db:d,digest,currentScores:{scores:[]},
+  scoreSource:{...scoreSource,payload:currentScores,
+   expectedOrigin:"https://evil.example",sourceUrl:"https://evil.example/api/G1LGAMESH/getAllScores"},
+  enabled:true});
+ assert.equal(r.send,false);assert.deepEqual(d.calls,[]);
+});
