@@ -7,7 +7,7 @@ language plpgsql security definer set search_path = ''
 as $$
 declare v_player uuid;v_count integer;v_props boolean;v_trash boolean;
 begin
- if p_auth_user_id is null or p_action not in ('get','set') then
+ if p_auth_user_id is null or p_action is null or p_action not in ('get','set') then
    raise exception 'Invalid preference request';
  end if;
  select count(distinct d.player_id),(array_agg(distinct d.player_id))[1]
@@ -16,7 +16,7 @@ begin
  where d.auth_user_id=p_auth_user_id and d.revoked_at is null;
  if v_count<>1 then raise exception 'Active Player Pass required';end if;
  if p_action='set' then
-   if p_kind not in ('medal_props','medal_trash_talk') or p_enabled is null then
+   if p_kind is null or p_kind not in ('medal_props','medal_trash_talk') or p_enabled is null then
      raise exception 'Invalid preference toggle';
    end if;
    -- Unknown preferences cannot be silently initialized by an update.
