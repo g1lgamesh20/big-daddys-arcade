@@ -50,7 +50,17 @@ export async function mountArcadePlayerPass({
       // Keep code issuance inside the DON-only Developer Control Room, never in the public panel.
       const developerRoom = document.getElementById("arcade-developer-control");
       if (!developerRoom) return;
-      developerRoom.append(operatorHost);
+      // The operator tools must live INSIDE the existing Developer Control Room
+      // details, not beside it where they would appear when the room is opened.
+      let inner = developerRoom.querySelector("#arcade-developer-control-inner");
+      if (!inner) {
+        const template = document.getElementById("arcade-developer-template");
+        if (!template) return;
+        developerRoom.append(template.content.cloneNode(true));
+        inner = developerRoom.querySelector("#arcade-developer-control-inner");
+      }
+      if (!inner) return;
+      inner.append(operatorHost);
       mountPlayerPass({
         host: operatorHost, supabase, handles, endpoint, getTurnstileToken: tokenProvider,
         operatorHost, operatorEnabled: true, operatorSupabase: supabase,
