@@ -17,7 +17,7 @@ begin
      p_subscription_id !~ '^[a-zA-Z0-9-]{8,200}$' then
     raise exception 'Invalid personal push request';
   end if;
-  select count(*), min(d.id) into v_count,v_device_id
+  select count(*), (array_agg(d.id))[1] into v_count,v_device_id
   from arcade_private.player_pass_devices d
   where d.auth_user_id=p_auth_user_id and d.revoked_at is null;
   if v_count <> 1 then raise exception 'Active Player Pass required'; end if;
