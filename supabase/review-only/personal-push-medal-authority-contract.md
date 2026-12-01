@@ -16,3 +16,10 @@ The latest 100 `medals.json.alerts` entries are historical medal announcements, 
 - The latter must remain false until a real server-side authoritative verifier is implemented and tested; current callers must not simply hardcode true.
 - Tests exercise the explicit gate with mock trusted fixtures. Mock fixtures do not establish production source authority.
 - No real push sending, staging installation or production changes are authorized by this contract.
+
+## Existing iScored pipeline discovery (December 1)
+- `tools/update_legends.py` already reads `https://www.iScored.info/api/G1LGAMESH/getAllScores` (overridable via `ISCORED_READ_URL`). Its `raw['scores']` processing selects the best score per player per game, then assigns competition ranks with ties.
+- `medals.json` is explicitly a latest-100 historical alert feed; `legends.json.champions` contains only rank-one records. Neither is a complete current Top-3 authority.
+- Added pure `personal-push-current-medals.js` and offline tests for deriving current best-score Top-3 ownership from the **full** iScored score response, including displaced medals and ties. It does not fetch the API, verify transport provenance, confirm approval semantics or integrate into the processor yet.
+- The existing score refresh treats rows in the read API as usable approved score data, but **approval semantics require explicit confirmation** before real personal sends. The new index's `verified:true` is conditional on caller-provided trusted-source status and is not independent proof of admin approval.
+- Do not set `authoritativeMedalOwnership:true` in production based on this pure index alone. A trusted server-side fetch, completeness/freshness checks, approval contract and per-event resolution remain required.
