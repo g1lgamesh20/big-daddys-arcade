@@ -12,6 +12,7 @@ declare
   v_device_id uuid;
   v_count integer;
   v_owner uuid;
+  v_changed integer;
 begin
   if p_auth_user_id is null or p_action not in ('bind','unbind') or
      p_subscription_id !~ '^[a-zA-Z0-9-]{8,200}$' then
@@ -43,7 +44,10 @@ begin
   insert into arcade_private.player_push_subscriptions(device_id,subscription_id)
     values(v_device_id,p_subscription_id)
   on conflict (subscription_id) do update
-    set revoked_at=null,updated_at=now();
+    set revoked_at=null,updated_at=now()
+    where arcade_private.player_push_subscriptions.device_id=excluded.device_id;
+  get diagnostics v_changed = row_count;
+  if v_changed <> 1 then raise exception 'Subscription already associated'; end if;
   return jsonb_build_object('ok',true,'action','bind');
 end;
 $$;
