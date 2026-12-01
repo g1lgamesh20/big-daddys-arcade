@@ -20,7 +20,7 @@ const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // omit ambiguous 0/O, 1/I
 const enc = new TextEncoder();
 function randomSuffix(): string {
   // Rejection sampling avoids modulo bias for the 32-symbol alphabet.
-  const bytes = crypto.getRandomValues(new Uint8Array(4));
+  const bytes = crypto.getRandomValues(new Uint8Array(10));
   return Array.from(bytes, n => ALPHABET[n & 31]).join("");
 }
 async function digest(pepper: string, code: string): Promise<string> {
@@ -98,8 +98,7 @@ Deno.serve(async (req: Request) => {
   if (roleError || authorized !== true) return reply(403, { error: "Operator Player Pass required" });
   // Player existence and issuance are checked atomically by a service-only RPC.
   // Do not expose arcade_private in the Supabase Data API.
-  // Four characters provide only 32^4 possibilities per prefix. Require a
-  // separate global anti-automation gate before production activation.
+  // Ten-character codes; existing short codes remain redeemable until expiry.
   for (let i = 0; i < 5; i++) {
     const code = prefix + "-" + randomSuffix();
     const codeDigest = await digest(pepper, code);
