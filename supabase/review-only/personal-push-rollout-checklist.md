@@ -100,3 +100,10 @@ Sources:
 - Added `tests/personal-push-social-bridge.test.mjs` and `.github/workflows/personal-push-tests.yml`. The workflow runs Node's pure tests only, without secrets or notification delivery.
 - Workflow run check immediately after commit returned **no runs**; tests are NOT reported as passing.
 - **Blockers:** connect to actual trusted data-fetch job, resolve player handles privately and insert idempotent outbox rows, obtain authoritative ownership for medals outside the last 100, and implement Props digest before activation.
+
+## December 1 — private outbox enqueue milestone
+- GitHub Actions run 46730362975 reports `Personal Push Draft Tests` completed successfully. This is pure-code CI, not end-to-end provider delivery.
+- Read-only production check confirmed 15 Player Pass players and 15 distinct normalized iScored handles (no handles disclosed).
+- Added review-only `personal-push-enqueue-rpc.sql`: service-role-only enqueue, unique handle resolution, activation cutoff, URL restrictions, event deduplication, and no reactivation of sent rows.
+- Added enqueue RPC to the staging privilege verification script.
+- **Not deployed:** SQL requires staging installation and security review; no OneSignal messages have been sent.
