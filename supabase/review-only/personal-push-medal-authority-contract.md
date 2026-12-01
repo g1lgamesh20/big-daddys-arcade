@@ -54,3 +54,8 @@ The latest 100 `medals.json.alerts` entries are historical medal announcements, 
 - The existing policy's event-key prefix is `medal-trash-talk:comment:` (hyphens), verified against `personal-push-event-policy.js` and matched in the gate.
 - **Not wired to the OneSignal worker.** The current worker still lacks a fresh DB moderation lookup and a trusted iScored authority lookup at send time. The gate's `moderationChecked` and `medalChecked` booleans are caller assertions, not independent evidence; never hardcode them true for production.
 - The worker's provider outcome and recovery behavior remains under review. Do not deploy or send until server-owned lookups and tests are in place.
+
+## Send-time comment moderation source adapter
+- Added `personal-push-comment-moderation.js` and six offline tests. A server-owned Supabase client fetches `public.arcade_comments` by exact numeric comment ID, selecting only `id,score_id,player_initials,is_hidden`.
+- The existing schema has `is_hidden` but no `is_deleted` field in the collector contract. The adapter derives `is_deleted:false` **only when a matching row exists**; missing/deleted rows yield null, and database errors or unknown `is_hidden` values fail closed.
+- No direct browser access or OneSignal sending. The worker still requires authoritative current medal ownership and verified Player Pass recipient resolution before this adapter may be integrated.
