@@ -10,7 +10,7 @@ export async function resolveCurrentMedalRecipient({
  const reject=reason=>({verified:false,reason,medal:null});
  if(!enabled)return reject("disabled");
  if(sourceVerified!==true)return reject("unverified-source");
- if(!db||typeof db.schema!=="function"||!uuid(expectedPlayerId)||
+ if(!db||typeof db.rpc!=="function"||!uuid(expectedPlayerId)||
     !Number.isSafeInteger(scoreId)||scoreId<=0)
    throw Error("Invalid medal recipient lookup");
  const medal=resolveCurrentMedal(medalIndex,scoreId);
@@ -18,15 +18,14 @@ export async function resolveCurrentMedalRecipient({
     typeof medal.ownerHandle!=="string"||
     !/^[A-Z0-9 ]{1,24}$/.test(medal.ownerHandle))
    return reject("medal-missing-or-displaced");
- const {data,error}=await db.schema("arcade_private").from("player_pass_players")
-   .select("id,iscored_handle")
-   .eq("iscored_handle",medal.ownerHandle).limit(2);
+ const {data,error}=await db.rpc("arcade_personal_push_medal_owner",
+   {p_handle:medal.ownerHandle});
  if(error||!Array.isArray(data))throw Error("Player Pass owner lookup failed");
- if(data.length!==1||!uuid(data[0]?.id)||
+ if(data.length!==1||!uuid(data[0]?.player_id)||
     data[0].iscored_handle!==medal.ownerHandle||
-    data[0].id!==expectedPlayerId)
+    data[0].player_id!==expectedPlayerId)
    return reject("recipient-ambiguous-or-changed");
  return {verified:true,reason:"eligible",medal:{
-   ...medal,ownerPlayerId:data[0].id
+   ...medal,ownerPlayerId:data[0].player_id
  }};
 }
