@@ -26,10 +26,12 @@ export async function mountArcadePlayerPass({
   const host = document.createElement("div");
   host.id = "arcade-player-pass-host";
   panel.append(host);
+  // The public panel order is: existing controls, Player Pass,
+  // Cloudflare verification, operator GitHub login, DON-only robot.
+  // Operator tools are mounted in the guarded Developer Control Room only.
   const loginHost = document.createElement("div");
-  host.append(loginHost);
+  loginHost.id = "arcade-operator-login-host";
   const operatorHost = document.createElement("div");
-  host.append(operatorHost);
 
   // Roll back partial UI mounts if the operator shortcut cannot initialize.
   let login, pass, shortcut, authSubscription, turnstileWidget;
@@ -72,16 +74,27 @@ export async function mountArcadePlayerPass({
   try {
     if (!tokenProvider) {
       const challengeHost = document.createElement("div");
+      challengeHost.id = "arcade-player-pass-cloudflare";
+      challengeHost.style.cssText = "margin:16px 0;padding:16px;border:1px solid #6deeff;border-radius:14px;background:#120d24";
+      const title = document.createElement("h3");
+      title.textContent = "🛡️ CLOUDFLARE VERIFICATION";
+      title.style.cssText = "color:#8cff7b;margin:0 0 12px";
+      challengeHost.append(title);
       host.append(challengeHost);
       turnstileWidget = createPlayerPassTurnstile({ host: challengeHost, siteKey: turnstileSiteKey });
       tokenProvider = turnstileWidget.getTurnstileToken;
     }
+    pass = mountPlayerPass({
+      host, supabase, handles, endpoint, getTurnstileToken: tokenProvider,
+    });
+    // Cloudflare was previously above the Player Pass. Keep it as a separate
+    // box immediately BELOW Player Pass, without changing token handling.
+    const challengeHost = host.querySelector("#arcade-player-pass-cloudflare");
+    if (challengeHost) host.append(challengeHost);
+    host.append(loginHost);
     login = mountOperatorGitHubLogin({
       host: loginHost, operatorSupabase: supabase, redirectTo,
       onVerified: () => { void refreshOperator(); },
-    });
-    pass = mountPlayerPass({
-      host, supabase, handles, endpoint, getTurnstileToken: tokenProvider,
     });
     await refreshOperator();
     shortcut = await installAdminControlRoomShortcut({
