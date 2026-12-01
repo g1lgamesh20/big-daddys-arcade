@@ -32,7 +32,7 @@ create or replace function public.arcade_personal_push_finish(
 language plpgsql security definer set search_path = ''
 as $$
 begin
-  if p_status not in ('sent','failed','suppressed') then
+  if p_status is null or p_status not in ('sent','failed','suppressed') then
     raise exception 'Invalid status';
   end if;
   update arcade_private.personal_push_outbox
