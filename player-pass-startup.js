@@ -18,6 +18,12 @@ export async function startArcadePlayerPass({ createClient } = {}) {
   const siteKey = "0x4AAAAAAF7pNMnGbksEUOCw";
   if (!siteKey || typeof siteKey !== "string")
     throw Error("Production Turnstile public site key not configured");
+  // Cloudflare loads asynchronously in the existing arcade page. Wait briefly
+  // instead of failing whenever the preview module wins the loading race.
+  const deadline = Date.now() + 8000;
+  while (typeof window.turnstile?.render !== "function" && Date.now() < deadline) {
+    await new Promise(resolve => setTimeout(resolve, 100));
+  }
   if (typeof window.turnstile?.render !== "function")
     throw Error("Turnstile script not loaded");
   const response = await fetch(BASE + "legends.json", {cache:"no-store"});
