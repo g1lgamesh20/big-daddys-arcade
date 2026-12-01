@@ -48,3 +48,14 @@ test("changed owner and self Props block",async()=>{
  assert.equal((await verify({...args,db:mock({ownerRows:[]})})).verified,false);
  assert.equal((await verify({...args,db:mock({source:{...reaction,player_initials:"DON"}})})).verified,false);
 });
+
+test("latest reaction identity mismatch is rejected",async()=>{
+ for(const latest of [
+  [{...reaction,score_id:43}],
+  [{...reaction,player_initials:"AAA"}],
+  [{...reaction,reaction_id:4}],
+  [{...reaction,new_reaction:"different"}]
+ ]){
+  assert.equal((await verify({...args,db:mock({latest})})).verified,false);
+ }
+});
