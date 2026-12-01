@@ -22,11 +22,13 @@ jobs:
       - name: Install offline test dependency
         run: python -m pip install 'cryptography>=43,<47' 'PyYAML>=6,<7'
       - name: Compile monthly automation
-        run: python -m py_compile tools/monthly_private_selection.py tools/monthly_launch.py tools/monthly_benchmark.py tools/monthly_readiness.py tools/send_monthly_notification.py
+        run: python -m py_compile tools/monthly_private_selection.py tools/monthly_launch.py tools/monthly_benchmark.py tools/monthly_readiness.py tools/send_monthly_notification.py tools/monthly_results_candidate.py
       - name: Run private readiness safeguards (synthetic fixtures only)
         run: python tools/test_monthly_readiness.py
       - name: Run notification safeguards (mock OneSignal and Pages only)
         run: python tools/test_monthly_notification.py
+      - name: Test isolated monthly results candidates (offline only)
+        run: python tools/test_monthly_results_candidate.py
       - name: Verify schedules and recovery gates
         run: |
           python - <<'PY'
