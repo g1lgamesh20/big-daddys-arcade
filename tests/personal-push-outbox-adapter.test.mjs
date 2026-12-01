@@ -27,15 +27,26 @@ test("default-off never calls database",async()=>{
 });
 test("deduplicates batch and recognizes server insert/no-op",async()=>{
   const calls=[];
-  const db={rpc:async(name,args)=>{calls.push({name,args});return {data:true,error:null}}};
+  const db={rpc:async(name,args)=>{calls.push({name,args});return {data:"inserted",error:null}}};
   const result=await enqueueVerifiedPersonalPushEvents({
     events:[event,event],cutoff,db,enabled:true});
   assert.equal(result.inserted,1);
-  assert.equal(result.rejected,1);
+  assert.equal(result.duplicates,1);
+  assert.equal(result.rejected,0);
   assert.equal(calls.length,1);
-  assert.equal(calls[0].name,"arcade_personal_push_enqueue");
+  assert.equal(calls[0].name,"arcade_personal_push_enqueue_v2");
 });
 test("fails closed on RPC errors",async()=>{
   const db={rpc:async()=>({data:null,error:{code:"42501"}})};
   await assert.rejects(enqueueVerifiedPersonalPushEvents({events:[event],cutoff,db,enabled:true}));
+});
+
+test("matching server replay is safe but rejection is not",async()=>{
+  const duplicateDb={rpc:async()=>({data:"duplicate",error:null})};
+  const duplicate=await enqueueVerifiedPersonalPushEvents({events:[event],cutoff,db:duplicateDb,enabled:true});
+  assert.equal(duplicate.duplicates,1);
+  assert.equal(duplicate.rejected,0);
+  const rejectedDb={rpc:async()=>({data:"rejected",error:null})};
+  const rejected=await enqueueVerifiedPersonalPushEvents({events:[event],cutoff,db:rejectedDb,enabled:true});
+  assert.equal(rejected.rejected,1);
 });
