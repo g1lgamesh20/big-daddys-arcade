@@ -840,7 +840,7 @@ See you on the leaderboard! 🏆`;
  invader.addEventListener('blur',cancel);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel()});
  lab.addEventListener('toggle',()=>{if(!lab.open)lab.hidden=true});
- control.addEventListener('toggle',()=>{if(!control.open){lab.open=false;lab.hidden=true;const room=document.getElementById('arcade-developer-control');if(room){room.hidden=true;room.style.setProperty('display','none','important');}}});
+ control.addEventListener('toggle',()=>{if(!control.open){lab.open=false;lab.hidden=true;const room=document.getElementById('arcade-developer-control');if(room&&room.closest('#arcade-test-lab-panel')){room.hidden=true;room.style.setProperty('display','none','important');}}});
 })();
 
 /* Player Pass release: legacy Test Lab robot unlock retired. The Space Invader\n   and Test Lab remain unchanged; DON-only robot shortcut is in Control Panel. */
