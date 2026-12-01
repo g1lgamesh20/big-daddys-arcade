@@ -48,3 +48,9 @@
 - `player-pass-integration.js` imports `mountPlayerPushSettings` and calls it with `PERSONAL_PUSH_SETTINGS_ENABLED = false`; it cleans up on initialization failure and normal teardown. The dormant UI performs no preference fetches and renders nothing while disabled.
 - `player-pass-startup.js` continues to set `PERSONAL_PUSH_ENABLED = false`; personal push sending and automatic binding are unchanged. Existing OneSignal bell and arcade broadcasts are not modified.
 - Static integration tests added. Browser-level DOM tests, authenticated staging end-to-end tests, preference initialization, consent text, moderation/medal ownership proof and digest delivery remain blockers. No production deployment or SQL execution.
+
+## Product decision — defer user preference controls (December 2026)
+- Operator chose **no notification toggles in the initial Player Control Panel**. The draft UI is retained as unmounted future work, and its Player Pass integration was removed.
+- Intended initial behavior after explicit rollout approval: eligible players receive immediate verified achievement and medal Trash Talk alerts, plus batched two-hour Give Props alerts, with no per-player toggle UI. Existing broadcast notifications stay unchanged.
+- **Do not remove the send-time safeguards or automatically enable the live worker.** Existing Props delivery decision still requires an explicitly initialized true backend preference. At rollout, operator must approve the notification notice and initialize eligible player preference records appropriately; unknown records still fail closed. The backend get/set draft is not needed for initial UI and is deferred.
+- Feature remains OFF; no SQL applied, no staging/production deployments or pushes. Resume work on trusted source verification, moderation checks, staging integration and worker failure handling instead of the settings interface.
