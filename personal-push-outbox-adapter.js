@@ -35,22 +35,24 @@ export function toPersonalPushEnqueueArgs(event,cutoff) {
 }
 
 export async function enqueueVerifiedPersonalPushEvents({events,cutoff,db,enabled=false}={}) {
-  if (!enabled) return {mode:"disabled",attempted:0,inserted:0,rejected:0};
+  if (!enabled) return {mode:"disabled",attempted:0,inserted:0,duplicates:0,rejected:0};
   if (!Array.isArray(events) || !db || typeof db.rpc!=="function")
     throw new Error("Trusted server database client and event list required");
-  let attempted=0,inserted=0,rejected=0;
+  let attempted=0,inserted=0,duplicates=0,rejected=0;
   const seen=new Set();
   for (const event of events) {
     const args=toPersonalPushEnqueueArgs(event,cutoff);
     if (!args || seen.has(args.p_event_key+":"+args.p_recipient_handle)) {
-      rejected++;continue;
+      if (!args) rejected++; else duplicates++;
+      continue;
     }
     seen.add(args.p_event_key+":"+args.p_recipient_handle);
     attempted++;
-    const {data,error}=await db.rpc("arcade_personal_push_enqueue",args);
+    const {data,error}=await db.rpc("arcade_personal_push_enqueue_v2",args);
     if (error) throw new Error("Personal push enqueue failed");
-    if (data===true) inserted++;
-    else rejected++; // Duplicate, unknown player, or failed server validation.
+    if (data==="inserted") inserted++;
+    else if (data==="duplicate") duplicates++;
+    else rejected++; // Invalid or ambiguous recipient, mismatched duplicate, or schema issue.
   }
-  return {mode:"enabled",attempted,inserted,rejected};
+  return {mode:"enabled",attempted,inserted,duplicates,rejected};
 }
