@@ -43,3 +43,8 @@
 - Added `player-push-settings-ui.js`, an isolated neon green/pink panel with authenticated Trash Talk and two-hour Give Props toggles, refresh, safe status messages, and cleanup on unmount. Feature flag defaults OFF; it is **not imported or mounted by the live arcade page**.
 - The UI uses the existing Player Pass Supabase session and the draft `player-push-preferences` Edge Function; it does not accept a player ID from the browser or modify the existing OneSignal bell/broadcast controls.
 - Added static UI contract tests; browser interaction, auth-change races, accessibility, and backend round-trip require staged tests. Do not mount until the preference SQL and Edge Function are verified and rollout approved.
+
+## Player Pass UI integration — dormant checkpoint
+- `player-pass-integration.js` imports `mountPlayerPushSettings` and calls it with `PERSONAL_PUSH_SETTINGS_ENABLED = false`; it cleans up on initialization failure and normal teardown. The dormant UI performs no preference fetches and renders nothing while disabled.
+- `player-pass-startup.js` continues to set `PERSONAL_PUSH_ENABLED = false`; personal push sending and automatic binding are unchanged. Existing OneSignal bell and arcade broadcasts are not modified.
+- Static integration tests added. Browser-level DOM tests, authenticated staging end-to-end tests, preference initialization, consent text, moderation/medal ownership proof and digest delivery remain blockers. No production deployment or SQL execution.
