@@ -33,3 +33,8 @@ The latest 100 `medals.json.alerts` entries are historical medal announcements, 
 - `personal-push-social-processor.js` now invokes `validateCurrentScoreSource` **before** collecting any social events. Failed freshness, source URL, structural or approval-contract preflight throws without reading social tables, enqueuing or advancing cursors.
 - Added processor regression tests for stale feed and unconfirmed approval semantics. CI confirmation pending for the newest commit.
 - Test fixtures set `approvalSemanticsConfirmed:true` only to exercise downstream code. **No real trusted fetch implementation or independent approval confirmation exists yet.** A caller-provided flag or source URL must not be treated as proof; feature remains OFF.
+
+## December 1 source-substitution regression
+- Fixed preflight argument order in `personal-push-social-processor.js`: `scoreSource.payload` can no longer replace the actual `currentScores` argument. Regression test supplies a forged valid metadata payload alongside an empty actual feed and requires rejection before any database access.
+- This closes a metadata-substitution path only. Caller-supplied `trustedSource`, `authoritativeMedalOwnership`, `approvalSemanticsConfirmed`, source URL and timestamps are **not independent provenance**. Do not enable processing until the backend fetch and iScored approval contract are verified.
+- The SQL Props digest uses bigint identity `digest_id`; the pure Props delivery decision's positive integer check matches that SQL for JavaScript-safe values. A future sender must reject unsafe bigint conversion rather than silently rounding.
