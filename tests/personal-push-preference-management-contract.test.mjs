@@ -25,3 +25,8 @@ test("request enforces origin, auth, content type and bounded payload",()=>{
  assert.match(edge,/raw\.length>512/);
  assert.match(edge,/JSON required/);
 });
+
+test("null action and null toggle kind are rejected explicitly by SQL",()=>{
+ assert.match(sql,/p_action is null or p_action not in \('get','set'\)/);
+ assert.match(sql,/p_kind is null or p_kind not in \('medal_props','medal_trash_talk'\)/);
+});
