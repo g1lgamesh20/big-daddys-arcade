@@ -54,6 +54,7 @@ def candidate(month, game_id, rows, now=None):
         podium.append({'player': name, 'rank': rank, 'score': score})
     canonical = json.dumps(sorted(visible,key=lambda r:json.dumps(r,sort_keys=True,default=str)),sort_keys=True,separators=(',',':'),default=str)
     return {
+        'snapshot_visible_rows':sorted(visible,key=lambda r:json.dumps(r,sort_keys=True,default=str)),
         'snapshot_sha256':hashlib.sha256(canonical.encode('utf-8')).hexdigest(),
         'snapshot_selected_game_row_count':len(visible),
         'snapshot_captured_at_et':now.isoformat(),
