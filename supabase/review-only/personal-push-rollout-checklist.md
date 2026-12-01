@@ -72,3 +72,11 @@ Sources:
 - **Still not deployed:** the private registry SQL has not been applied; the browser auto-bind module is not loaded; there is no active personal notification dispatcher. Do not merge this PR as a finished notification feature.
 - Before rollout: enforce subscription replacement/opt-out and revoked-device exclusion at send time; wire client lifecycle; implement idempotent event routing and test without real pushes first.
 - Notifications planned: new verified achievement immediate; medal Trash Talk immediate; Give Props ~2-hour batch; no self-notifications, no historical replays; existing broadcasts unchanged.
+
+## December 1 — staged delivery groundwork
+- Added `personal-push-event-policy.js` and tests for immediate achievement/medal Trash Talk and two-hour Props grouping.
+- Added review-only `personal-push-outbox.sql` with per-recipient event idempotency, due times and statuses. **Not applied**.
+- Added `personal-push-delivery-gate.js` and tests excluding revoked devices/subscriptions and historical events. Tests are committed but not yet executed.
+- **Blocking integration issue:** private schema PostgREST accessibility must be verified. The current binding Edge Function uses `db.schema('arcade_private')`, which will fail if that schema is not exposed through the Supabase Data API. Do not expose private tables to browser roles just to make this work. Use a tightly controlled server-only database path or privileged RPC with explicit EXECUTE grants and tests.
+- **Blocking lifecycle issue:** account switches and opt-outs that occur after a session is lost need server-side revocation/expiry behavior. Client-side best-effort unbind is insufficient.
+- **Not built:** authenticated server-side event ingestion from verified awards/iScored ownership, durable reservation/retry, actual OneSignal delivery, scheduling, or DON-only live test. The rollout flag remains OFF.
