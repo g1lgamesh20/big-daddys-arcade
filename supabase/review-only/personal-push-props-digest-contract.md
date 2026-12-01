@@ -32,3 +32,9 @@
 - Added review-only `personal-push-preferences.sql`: private player-level toggles for Trash Talk and Props, service-role-only preference lookup; no client table grants or implicit true defaults.
 - Added `personal-push-preference-resolver.js` and tests. Missing, false, malformed, or failed lookups never authorize a personal send. This is **not yet wired into a sender**.
 - Product's intended default ON must be implemented through an explicit operator-approved initialization at rollout, not by treating unknown database state as consent. Player-controlled update RPC, secure auth binding, device preference UI, staging SQL verification, and OneSignal worker integration remain outstanding.
+
+## Authenticated preference management — draft only
+- Added `personal-push-preference-manage-rpc.sql`: service-role-only get/set, derives player from a unique active Player Pass device associated with verified auth user; no browser-provided player ID. Existing initialized row required for updates.
+- Added undeployed `supabase/functions/player-push-preferences/index.ts`: verifies Supabase bearer token, checks origin, limits payload and allows only `get` or boolean `set` for the two personal social notification toggles.
+- Static security tests added. No UI, deployment, migrations, live user preference initialization, staging integration tests or actual pushes.
+- Before release: add player-facing controls, verify auth/session handling and RLS/EXECUTE privileges in staging, and determine explicit approved initial preference state.
