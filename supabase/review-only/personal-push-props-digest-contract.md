@@ -15,3 +15,9 @@
 - Claim serializes by locking a recipient Player Pass row with `FOR UPDATE SKIP LOCKED`, then reserves all due Props for that recipient in one transaction. Oversized batches are held rather than split.
 - Finish transitions reserved digest and items together. Unknown provider outcomes remain reserved, with no automatic retry.
 - SQL is NOT staging integration-tested. Permissions, concurrency, crash handling, provider delivery, preference gating and moderation rechecks still require review before activation.
+
+## SQL safety review follow-up
+- All three claim queries now require `due_at >= occurred_at + interval '2 hours'` in addition to being due, so malformed early-due rows cannot enter a digest.
+- Finish checks that **every** digest item transitions out of `reserved`, not merely one; any mismatch raises and rolls back the transaction.
+- Added static SQL-contract tests. These tests inspect text only; they **do not** execute PostgreSQL, prove concurrency behavior or replace staging integration tests.
+- Remaining concern: locking a Player Pass row serializes claims, but a concurrent event enqueue does not necessarily lock that row; a count mismatch can fail closed and require retry. No automatic provider retries should be added.
