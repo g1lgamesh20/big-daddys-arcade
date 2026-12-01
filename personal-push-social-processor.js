@@ -25,7 +25,7 @@ export async function processPersonalPushSocialPage({
   // URL metadata alone is not proof of origin: the trusted backend must
   // supply authenticated fetch metadata and independently confirm approvals.
   const preflight=validateCurrentScoreSource({
-    payload:currentScores,...scoreSource
+    ...scoreSource,payload:currentScores
   });
   if(!preflight.ok) throw new Error("Current iScored source rejected: "+preflight.reason);
   const page=await collectSocialEvents({
