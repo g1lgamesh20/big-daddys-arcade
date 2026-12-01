@@ -291,6 +291,11 @@
     secret_props_machine:'Give Props to three different players on one Eastern calendar day.'
   };
   const revealedSecrets=new Set(); // Temporary for this open session, never persisted.
+  let verifiedAchievementAdmin=false;
+  document.addEventListener('arcade-achievement-admin-status',event=>{
+    verifiedAchievementAdmin=event.detail?.verified===true;
+    if(!verifiedAchievementAdmin)revealedSecrets.clear();
+  });
   let awards=[],plays=[],history={},goldState={},players=[],selected='',category='all',previousFocus=null,loading=false;
   let roomMode=false;
   const roomButton=document.createElement('button');
@@ -442,10 +447,10 @@
       const refreshed=[...gallery.querySelectorAll('.achievement-tile')].find(t=>t.querySelector('.achievement-tile-name')?.textContent===entry.name);
       if(refreshed){const b=refreshed.querySelector('.achievement-tile-toggle');b?.focus();b?.click();}
     };
-    if(secret&&!won&&entry.kind!=='never_give_up'){
+    if(secret&&!won){
       let holdTimer=null;
       const cancel=()=>{if(holdTimer!==null){clearTimeout(holdTimer);holdTimer=null;}};
-      const start=()=>{cancel();if(!revealedSecrets.has(entry.id))holdTimer=setTimeout(()=>{holdTimer=null;reveal();},7000);};
+      const start=()=>{cancel();if(verifiedAchievementAdmin&&!revealedSecrets.has(entry.id))holdTimer=setTimeout(()=>{holdTimer=null;if(verifiedAchievementAdmin)reveal();},7000);};
       toggle.addEventListener('pointerdown',e=>{if(e.button!==0)return;start();});
       for(const event of ['pointerup','pointercancel','pointerleave','blur','contextmenu'])toggle.addEventListener(event,cancel);
       toggle.addEventListener('contextmenu',e=>{e.preventDefault();});
