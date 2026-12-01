@@ -35,7 +35,9 @@ Deno.serve(async(req:Request)=>{
   });
   if(!authResponse.ok)return answer(401,{error:"Player Pass session expired."});
   const user=await authResponse.json();
-  if(!user?.id||user.is_anonymous===true)return answer(403,{error:"Verified Player Pass required."});
+  if(!user?.id)return answer(403,{error:"Verified Player Pass required."});
+  // Regular Player Pass accounts use Supabase anonymous Auth; the active
+  // private Player Pass device mapping, not Auth anonymity, proves identity.
   const roleResponse=await fetch(url+"/rest/v1/rpc/arcade_my_player_pass_role",{
    method:"POST",headers:{"apikey":publicKey,"Authorization":"Bearer "+token,"Content-Type":"application/json"},
    body:"{}",signal:AbortSignal.timeout(8000)
