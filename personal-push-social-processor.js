@@ -1,15 +1,16 @@
 /* Trusted backend-only social ingestion coordinator.
  * No scheduler, browser entrypoint, secrets or provider calls.
- * The caller MUST authenticate the medals artifact and provide a
+ * The caller MUST authenticate the full iScored score feed and provide a
  * privileged server DB client and operator-approved activation cursors.
  */
+import {validateCurrentScoreSource} from "./personal-push-score-source-preflight.js";
 import {collectSocialEvents} from "./personal-push-social-collector.js";
 import {prepareTrustedMedalSocialBatch} from "./personal-push-social-bridge.js";
 import {enqueueVerifiedPersonalPushEvents} from "./personal-push-outbox-adapter.js";
 import {advancePersonalPushCursor} from "./personal-push-cursor-checkpoint.js";
 
 export async function processPersonalPushSocialPage({
-  db,currentScores,cutoff,commentCursor,reactionCursor,limit=100,
+  db,currentScores,scoreSource,cutoff,commentCursor,reactionCursor,limit=100,
   trustedSource=false,authoritativeMedalOwnership=false,enabled=false
 }={}) {
   if(!enabled) return {mode:"disabled",processed:0,inserted:0,advanced:[]};
@@ -21,6 +22,12 @@ export async function processPersonalPushSocialPage({
     throw new Error("Authoritative current medal ownership verification required");
   if(!currentScores || !Array.isArray(currentScores.scores))
     throw new Error("Complete current iScored scores required");
+  // URL metadata alone is not proof of origin: the trusted backend must
+  // supply authenticated fetch metadata and independently confirm approvals.
+  const preflight=validateCurrentScoreSource({
+    payload:currentScores,...scoreSource
+  });
+  if(!preflight.ok) throw new Error("Current iScored source rejected: "+preflight.reason);
   const page=await collectSocialEvents({
     db,commentCursor,reactionCursor,limit,enabled:true
   });
