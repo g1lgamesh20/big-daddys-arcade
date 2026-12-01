@@ -78,3 +78,6 @@
 ## Fresh source preflight gate (December 1, review only)
 - Added `personal-push-props-source-gate.js`, composing strict full-score source URL/freshness/shape preflight, current Top-3 medal indexing, and the existing reserved-item/recipient pre-send decision. Four offline tests cover valid fixture, disabled mode, stale/unconfirmed/empty/wrong-origin sources and displaced medals.
 - A trusted caller still supplies `approvalSemanticsConfirmed`; it **must not** be set true until the independent iScored pending/approved/removed verification is performed. This is draft-only pure orchestration and does not fetch, claim, send, deploy, or write to Supabase.
+
+## Source metadata hardening
+- Props source gate now explicitly copies only fetchedAt, now, sourceUrl and a strict approval boolean; untrusted metadata cannot override the currentScores payload or expected iScored origin. Added a regression test. This does not resolve the external approval-semantics blocker.
