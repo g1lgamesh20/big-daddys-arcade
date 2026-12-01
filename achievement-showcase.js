@@ -555,6 +555,7 @@
       gallery.append(el('p','achievement-room-empty','No verified trophies yet. Play challenges and submit approved scores to start your collection!'));
     }
   }
+  let verifiedWelcomePlayer='';
   async function loadData(){
     if(loading)return;
     loading=true;
@@ -604,6 +605,7 @@
         if(person?.player)roster.add(String(person.player).trim().toUpperCase());
       for(const a of awards)if(a?.player)roster.add(String(a.player).trim().toUpperCase());
       for(const p of plays)if(p?.player)roster.add(String(p.player).trim().toUpperCase());
+      if(verifiedWelcomePlayer)roster.add(verifiedWelcomePlayer);
       players=[...roster].filter(Boolean).sort();
       const previous=selected;
       select.replaceChildren(el('option','', 'SELECT A PLAYER'));
@@ -636,6 +638,7 @@
     const welcomeKey='arcade-player-pass-trophy-welcome-v1:'+player;
     try{if(localStorage.getItem(welcomeKey)==='shown')return;}catch(_){}
     if(welcomePending.has(player))return;
+    verifiedWelcomePlayer=player;
     welcomePending.add(player);
     try{await loadData();}catch(_){welcomePending.delete(player);return;}
     // A verified Player Pass can belong to someone with zero public scores.
