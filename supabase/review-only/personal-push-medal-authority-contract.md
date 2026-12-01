@@ -65,3 +65,9 @@ The latest 100 `medals.json.alerts` entries are historical medal announcements, 
 - This is a **pure draft adapter** dependent on an independently verified fresh score snapshot; `sourceVerified:true` is still only a caller assertion. It is not wired to the sender.
 - The adapter currently uses `db.schema("arcade_private").from("player_pass_players")`; **Supabase PostgREST private-schema exposure has not been verified**. Do not expose `arcade_private` merely to make this work. Before staging, prefer a service-role-only security-definer RPC that returns the exact owner mapping, or another privileged backend database connection, and test permissions.
 - The existing worker still lacks a complete send-time moderation and recipient recheck and must remain disabled.
+
+## Small private-group implementation decision
+- Keep the existing operator-issued Player Pass and iScored handle as the sole player identity. Do not add player-facing verification flows, user preference switches, or new sign-in screens for the initial rollout.
+- Reuse current `arcade_comments.is_hidden`, current iScored Top-3 ranking, and Player Pass handle-to-UUID mapping. Avoid a separate persistent medal ownership registry.
+- Retain only practical delivery safeguards: no wrong recipient, self-alert, hidden/deleted comment, displaced medal, historical replay, or duplicate send. Unknown source or provider outcomes fail closed rather than automatically retrying.
+- The draft recipient resolver's UUID pattern was corrected after four CI failures; tests must pass before continuing. The private-schema access question remains open; a single service-role-only lookup is preferred over exposing private tables.
