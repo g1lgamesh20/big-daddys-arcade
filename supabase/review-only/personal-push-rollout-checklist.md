@@ -22,6 +22,24 @@ Status: DRAFT / NOT DEPLOYED. Operator approved this user experience on 2026-12-
 ## Security issue to resolve before enabling automatic binding
 The OneSignal subscription ID is a bearer-like identifier, **not cryptographic proof of possession**. A malicious authenticated player who learns another subscription ID could submit it. We must not claim the existing Player Pass code alone proves ownership of a OneSignal subscription. Investigate whether OneSignal's API offers a server-verifiable possession signal that needs **no user interaction**, or whether an isolated verified personal-notification app can coexist with the guest broadcast app on iOS/Android PWAs. Until then, draft binder must fail closed and personal sends must remain disabled.
 
+## OneSignal documentation verification — December 1, 2026
+The current official identity-verification guide explicitly states:
+- Enabling strict verification prevents anonymous web visitors from registering a usable push subscription before authenticated OneSignal login.
+- With verification disabled, knowledge of an External ID can allow impersonation.
+- Logging out with verification enabled disables the device's push subscription.
+Therefore **do not enable the toggle on our existing broadcast OneSignal app**. The existing Player Pass authentication is necessary but not, by itself, OneSignal subscription ownership proof.
+
+Potential no-extra-step approaches to investigate:
+A. **Separate verified personal-push channel** — technically isolates guest broadcasts from strict identity verification, but requires checking OneSignal's multiple-app/site-origin restrictions, service-worker scope, iOS home-screen PWA push behavior, and whether a second browser permission/subscription would be needed. Do not assume this is feasible or invisible.
+B. **Server-owned subscription binding** — no extra browser prompt, but cannot be trusted until a documented provider-attested proof or equivalent automatic ownership evidence is found. Subscription ID is not a secret.
+C. **Server-delivered personal messages inside the signed-in PWA** — authenticated in-app notifications can work without a second OneSignal identity; however, they are not background push notifications and must not be represented as such.
+
+Decision gate: choose a design only after demonstrating automatic ownership and guest compatibility. Until then keep the binder disabled and do not send personal pushes.
+
+Sources:
+- https://documentation.onesignal.com/docs/en/identity-verification
+- https://documentation.onesignal.com/docs/en/web-sdk-reference
+
 ## Automatic binding threat model and required safeguards
 - **Client impersonation:** A valid Player Pass session does not attest that a supplied OneSignal subscription ID belongs to that device. Treat the ID as untrusted until provider-backed ownership can be established.
 - **Guest protection:** Do not enable OneSignal identity verification globally on the existing broadcast app or call OneSignal.login for security-sensitive targeting without enforcement.
