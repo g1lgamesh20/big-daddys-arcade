@@ -81,3 +81,8 @@ The latest 100 `medals.json.alerts` entries are historical medal announcements, 
 - `personal-push-medal-comment-verifier.js` composes current comment moderation, restricted Player Pass medal owner resolution and the pure social send gate. It never sends or writes and defaults OFF. Six offline tests cover valid, hidden/deleted, displaced, self-comment, mismatched and database-error cases.
 - `personal-push-worker-rpc.sql` draft claim now returns `score_id` and `status` and rejects null activation cutoff. PostgreSQL cannot silently replace a function with a changed return type; any existing installation would require an explicitly reviewed migration, not an automatic apply.
 - **Still blocked:** iScored admin-approved feed semantics have not been independently confirmed. `sourceVerified` is a caller assertion, not proof. The verifier is not wired to the OneSignal worker. No live sends, SQL or staging changes were performed.
+
+## Provider outcome review (draft-only)
+- Added `personal-push-provider-outcome.js` and five offline tests: confirmed provider acceptance requires successful HTTP plus parsed, valid provider notification ID; transport failure, malformed/missing confirmation, HTTP 408/429/5xx are **uncertain**; other HTTP 4xx are rejected.
+- All failed/uncertain outcomes have `retry:false`. This matches the existing worker's conservative no-auto-retry behavior and avoids duplicates in the private group. The classifier is not wired into the sender and does not establish delivery to a handset.
+- A future operator-only inspection/reconciliation procedure may examine uncertain outcomes; never automatically replay them. No deployment, provider calls or database writes were performed.
