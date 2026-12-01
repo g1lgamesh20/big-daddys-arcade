@@ -1,0 +1,70 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+const load=async p=>readFile(new URL("../"+p,import.meta.url),"utf8");
+const url=s=>"data:text/javascript,"+encodeURIComponent(s);
+const policy=url(await load("personal-push-event-policy.js"));
+const verified=url((await load("personal-push-verified-events.js"))
+  .replace('"./personal-push-event-policy.js"',JSON.stringify(policy)));
+const medal=url(await load("personal-push-medal-snapshot.js"));
+const bridge=url((await load("personal-push-social-bridge.js"))
+  .replace('"./personal-push-medal-snapshot.js"',JSON.stringify(medal))
+  .replace('"./personal-push-verified-events.js"',JSON.stringify(verified)));
+const collector=url(await load("personal-push-social-collector.js"));
+const outbox=url(await load("personal-push-outbox-adapter.js"));
+const checkpoint=url(await load("personal-push-cursor-checkpoint.js"));
+const processor=url((await load("personal-push-social-processor.js"))
+  .replace('"./personal-push-social-collector.js"',JSON.stringify(collector))
+  .replace('"./personal-push-social-bridge.js"',JSON.stringify(bridge))
+  .replace('"./personal-push-outbox-adapter.js"',JSON.stringify(outbox))
+  .replace('"./personal-push-cursor-checkpoint.js"',JSON.stringify(checkpoint)));
+const {processPersonalPushSocialPage}=await import(processor);
+const medals={alerts:[{id:"123",player:"DON",rank:1,medal:"gold"}]};
+const comment={id:10,score_id:123,player_initials:"POD",
+  created_at:"2026-12-01T01:00:00Z",is_hidden:false};
+const cutoff="2026-12-01T00:00:00Z";
+function mock({comments=[comment],reactions=[],enqueue=true,checkpoint=true}={}) {
+  const calls=[];
+  const db={
+    from:table=>({select:()=>({gt:(_,cursor)=>({
+      order:()=>({limit:async n=>({data:(table==="arcade_comments"?comments:reactions)
+        .filter(x=>x.id>cursor).slice(0,n),error:null})})
+    })})}),
+    rpc:async(name,args)=>{
+      calls.push({name,args});
+      if(name==="arcade_personal_push_enqueue")
+        return {data:enqueue,error:null};
+      if(name==="arcade_personal_push_advance_cursor")
+        return {data:checkpoint,error:null};
+      throw Error("Unexpected RPC");
+    }
+  };
+  return {db,calls};
+}
+test("off by default, zero database operations",async()=>{
+  const result=await processPersonalPushSocialPage({db:{from(){throw Error("touched")}}});
+  assert.equal(result.mode,"disabled");
+});
+test("verified comment enqueued before cursor checkpoint",async()=>{
+  const {db,calls}=mock();
+  const result=await processPersonalPushSocialPage({db,medals,cutoff,
+    commentCursor:9,reactionCursor:0,trustedSource:true,enabled:true});
+  assert.equal(result.inserted,1);
+  assert.deepEqual(result.advanced,["comments"]);
+  assert.deepEqual(calls.map(c=>c.name),
+    ["arcade_personal_push_enqueue","arcade_personal_push_advance_cursor"]);
+  assert.equal(calls[0].args.p_recipient_handle,"DON");
+  assert.equal(calls[1].args.p_next_id,10);
+});
+test("queue rejection holds cursor for operator review",async()=>{
+  const {db,calls}=mock({enqueue:false});
+  await assert.rejects(processPersonalPushSocialPage({db,medals,cutoff,
+    commentCursor:9,reactionCursor:0,trustedSource:true,enabled:true}),/rejection/);
+  assert.equal(calls.filter(c=>c.name==="arcade_personal_push_advance_cursor").length,0);
+});
+test("untrusted source fails closed",async()=>{
+  const {db,calls}=mock();
+  await assert.rejects(processPersonalPushSocialPage({db,medals,cutoff,
+    commentCursor:9,reactionCursor:0,enabled:true}),/provenance/);
+  assert.equal(calls.length,0);
+});
