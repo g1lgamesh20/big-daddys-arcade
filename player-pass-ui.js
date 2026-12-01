@@ -215,7 +215,7 @@ export function mountPlayerPass({ host, supabase, handles, endpoint, operatorHos
     const deviceList = devices.querySelector(".player-pass-devices-list");
     const refreshDevices = devices.querySelector(".player-pass-devices-refresh");
     for (const handle of cleanHandles.filter(x => x !== "DON")) deviceHandle.add(new Option(handle, handle));
-    if (cleanHandles.includes("TESTPLAYER")) deviceHandle.value = "TESTPLAYER";
+    
     async function deviceAction(payload) {
       const { data: auth } = await operatorSupabase.auth.getSession();
       if (!auth?.session?.access_token || auth.session.user?.is_anonymous) throw new Error("Verified operator sign-in required");
@@ -258,7 +258,7 @@ export function mountPlayerPass({ host, supabase, handles, endpoint, operatorHos
               if (!window.confirm("Revoke " + initials + " device " + (index + 1) + "? Other devices will remain active.")) return;
               revoke.disabled = true;
               try {
-                await deviceAction({ action: "revoke_device", initials, device_id: device.user_id });
+                await deviceAction({ action: "revoke_device", initials, device_id: device.device_id });
                 await loadDevices();
               } catch (error) {
                 deviceList.prepend(document.createTextNode("Revocation failed: " + (error.message || "Unknown error") + " "));
