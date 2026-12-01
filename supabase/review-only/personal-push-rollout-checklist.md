@@ -2,8 +2,15 @@
 
 Status: REVIEW ONLY. Do not deploy, enable identity verification, or send personal pushes.
 
+## Verified OneSignal compatibility finding — 2026-12-01
+Official OneSignal docs state that turning on Token Identity Verification prevents anonymous visitors from registering push subscriptions until authenticated. Turning it off leaves External ID login impersonation possible even if the client supplies a signed JWT (the SDK does not transmit the JWT before enforcement is enabled). Therefore **do not use OneSignal.login(externalId, jwt) on the current broadcast app for security-sensitive personalized delivery**.
+
+Approved requirements: keep the existing OneSignal app and guest broadcast subscriptions unchanged. Investigate a server-owned personal subscription registry using an ownership challenge (e.g., one-time push confirmation with short-lived server-side nonce) or a separately isolated OneSignal app whose verification setting cannot affect the broadcast app. Validate iOS PWA and Android subscription behavior before choosing. Do not deploy the draft issuer or binder as currently written.
+
+Source: https://documentation.onesignal.com/docs/en/identity-verification
+
 ## Verified design
-- OneSignal Web SDK v16 supports login(externalId, jwt) and JWT refresh.
+- OneSignal Web SDK v16 supports login(externalId, jwt) and JWT refresh, but this is NOT secure for personal targeting on the existing guest-enabled app while dashboard enforcement is off.
 - JWT must be ES256, iss=OneSignal app ID, exp<=1h, identity.external_id=server-derived immutable player UUID.
 - The JWT signing key must live only in Supabase Edge Function secrets, never GitHub or browser code.
 - Issuer must verify Supabase user with getUser(token), find exactly one nonrevoked Player Pass device, and derive player_id from private records.
