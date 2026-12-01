@@ -10,10 +10,15 @@ import {advancePersonalPushCursor} from "./personal-push-cursor-checkpoint.js";
 
 export async function processPersonalPushSocialPage({
   db,medals,cutoff,commentCursor,reactionCursor,limit=100,
-  trustedSource=false,enabled=false
+  trustedSource=false,authoritativeMedalOwnership=false,enabled=false
 }={}) {
   if(!enabled) return {mode:"disabled",processed:0,inserted:0,advanced:[]};
   if(trustedSource!==true) throw new Error("Trusted medal provenance required");
+  // A recent medals.json alert is NOT proof of current medal ownership.
+  // This separate gate must only be enabled by a backend that independently
+  // verifies every referenced score against an authoritative current source.
+  if(authoritativeMedalOwnership!==true)
+    throw new Error("Authoritative current medal ownership verification required");
   const page=await collectSocialEvents({
     db,commentCursor,reactionCursor,limit,enabled:true
   });
