@@ -1,0 +1,21 @@
+name: Personal Push Draft Tests
+on:
+  pull_request:
+    paths:
+      - 'personal-push-*.js'
+      - 'tests/personal-push-*.test.mjs'
+      - '.github/workflows/personal-push-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  personal-push-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run pure local policy tests (no secrets, network or pushes)
+        run: node --test tests/personal-push-*.test.mjs
