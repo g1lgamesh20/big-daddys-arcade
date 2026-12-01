@@ -27,6 +27,11 @@ Deno.serve(async (req: Request) => {
   // Dry-run cannot reserve or send. Live mode requires a separate explicit flag.
   if (Deno.env.get("PERSONAL_PUSH_SEND_ENABLED") !== "true")
     return json(200,{ok:true,mode:"dry-run",sent:0,note:"Delivery disabled"});
+  // Personal events are not safe to send until the worker performs independent
+  // approved-score, moderation, recipient and preference verification.
+  // Do not reserve a queue item or contact OneSignal while that wiring is absent.
+  return json(503,{error:"Personal push verification not yet integrated"});
+  // TODO (review-only): replace this fail-closed barrier with verified delivery.
   const appId=Deno.env.get("ONESIGNAL_APP_ID");
   const apiKey=Deno.env.get("ONESIGNAL_REST_API_KEY");
   if (!appId || !apiKey) return json(503,{error:"Provider unavailable"});
