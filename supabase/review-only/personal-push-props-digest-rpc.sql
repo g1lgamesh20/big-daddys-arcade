@@ -40,7 +40,7 @@ begin
     select 1 from arcade_private.personal_push_outbox o
     where o.recipient_player_id=p.id and o.kind='medal_props'
       and o.status='pending' and o.occurred_at>=p_cutoff
-      and o.due_at<=now()
+      and o.due_at<=now() and o.due_at>=o.occurred_at+interval '2 hours'
   )
   order by p.id for update of p skip locked limit 1;
   if v_player is null then return;end if;
@@ -48,14 +48,14 @@ begin
   select count(*) into v_count
   from arcade_private.personal_push_outbox o
   where o.recipient_player_id=v_player and o.kind='medal_props'
-    and o.status='pending' and o.occurred_at>=p_cutoff and o.due_at<=now();
+    and o.status='pending' and o.occurred_at>=p_cutoff and o.due_at<=now() and o.due_at>=o.occurred_at+interval '2 hours';
   if v_count=0 or v_count>p_limit then return;end if;
   insert into arcade_private.personal_push_props_digests(recipient_player_id)
   values(v_player) returning id into v_digest;
   with picked as (
     select o.id from arcade_private.personal_push_outbox o
     where o.recipient_player_id=v_player and o.kind='medal_props'
-      and o.status='pending' and o.occurred_at>=p_cutoff and o.due_at<=now()
+      and o.status='pending' and o.occurred_at>=p_cutoff and o.due_at<=now() and o.due_at>=o.occurred_at+interval '2 hours'
     order by o.id for update
   ), changed as (
     update arcade_private.personal_push_outbox o
@@ -78,8 +78,9 @@ create or replace function public.arcade_personal_push_props_finish(
 ) returns boolean
 language plpgsql security definer set search_path = ''
 as $$
-declare v_count integer;
+declare v_count integer;v_expected integer;
 begin
+  if p_digest_id is null then return false;end if;
   if p_status not in ('sent','failed','suppressed') then
     raise exception 'Invalid Props digest finish status';
   end if;
@@ -88,6 +89,10 @@ begin
       last_error=left(p_error,500)
   where d.id=p_digest_id and d.status='reserved';
   if not found then return false;end if;
+  select count(*) into v_expected
+  from arcade_private.personal_push_props_digest_items i
+  where i.digest_id=p_digest_id;
+  if v_expected=0 then raise exception 'Digest has no items';end if;
   update arcade_private.personal_push_outbox o
   set status=p_status,provider_notification_id=p_provider_id,
       last_error=left(p_error,500),
@@ -96,7 +101,7 @@ begin
     from arcade_private.personal_push_props_digest_items i where i.digest_id=p_digest_id)
     and o.status='reserved';
   get diagnostics v_count=row_count;
-  if v_count=0 then raise exception 'Digest has no reserved items';end if;
+  if v_count<>v_expected then raise exception 'Digest reserved item count mismatch';end if;
   return true;
 end;
 $$;
