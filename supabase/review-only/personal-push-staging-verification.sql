@@ -8,7 +8,7 @@ select
   to_regprocedure('public.arcade_personal_push_targets(uuid)') is not null as targets_present,
   to_regprocedure('public.arcade_personal_push_claim(timestamptz)') is not null as claim_present,
   to_regprocedure('public.arcade_personal_push_finish(bigint,text,text,text)') is not null as finish_present, 
-  to_regprocedure('public.arcade_personal_push_enqueue(text,text,text,bigint,text,text,text,timestamptz,timestamptz,timestamptz)') is not null as enqueue_present,
+  to_regprocedure('public.arcade_personal_push_enqueue_v2(text,text,text,bigint,text,text,text,timestamptz,timestamptz,timestamptz)') is not null as enqueue_present,
   to_regprocedure('public.arcade_personal_push_advance_cursor(text,bigint,bigint)') is not null as advance_cursor_present;
 -- Check that browser roles cannot call privileged functions.
 select p.proname,
@@ -18,7 +18,7 @@ select p.proname,
 from pg_proc p join pg_namespace n on n.oid=p.pronamespace
 where n.nspname='public'
   and p.proname in ('arcade_personal_push_bind','arcade_personal_push_targets',
-                   'arcade_personal_push_claim','arcade_personal_push_finish','arcade_personal_push_enqueue','arcade_personal_push_advance_cursor')
+                   'arcade_personal_push_claim','arcade_personal_push_finish','arcade_personal_push_enqueue_v2','arcade_personal_push_advance_cursor')
 order by p.proname;
 -- All rows must show false/false/true.
 -- Verify RLS and schema privilege boundaries.
