@@ -20,6 +20,14 @@ class SnapshotRetryTests(unittest.TestCase):
         (root/'published-monthly-challenge-history.json').write_text(
             json.dumps({'months':{'2026-12':{'game_id':'70346'}}}),encoding='utf-8')
 
+    def test_late_run_on_second_does_not_capture_wrong_month(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            self.setup_archive(root)
+            self.run_capture(root,datetime(2027,1,2,12,5,tzinfo=ZoneInfo('America/New_York')),
+                             lambda: self.fail('No feed request after first Eastern day'))
+            self.assertFalse((root/'monthly-candidate-snapshots').exists())
+
     def test_pre_noon_skips_feed_and_archive(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
