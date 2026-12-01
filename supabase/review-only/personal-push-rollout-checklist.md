@@ -143,3 +143,9 @@ Sources:
 - Outbox adapter counts duplicate acknowledgments separately from genuine rejections. Social processor may now checkpoint an already-enqueued replay without generating a second queue row, while refusing a conflicting or unknown recipient.
 - Updated unit/integration tests and staging privilege checks; CI for these changes not yet confirmed.
 - SQL remains review-only. No staging or production schema changes or notification sends.
+
+## December 1 — duplicate replay CI correction
+- GitHub Actions run 46739065459 failed: 36/38 tests passed. The two integration tests still mocked the old RPC name `arcade_personal_push_enqueue` after the versioned `arcade_personal_push_enqueue_v2` change.
+- Updated the integration test mock and expected call sequence to the versioned name in commit e492927292c9655710bcfe4e1ff58dacc1e695bb.
+- Await the next CI run; do not mark this correction passing until the workflow succeeds.
+- No Supabase migration or push delivery performed.
