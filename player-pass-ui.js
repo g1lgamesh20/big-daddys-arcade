@@ -66,6 +66,9 @@ export function mountPlayerPass({ host, supabase, handles, endpoint, operatorHos
         form.hidden = true;
         status.textContent = "🏆 " + record.iscored_handle + " — PLAYER PASS ACTIVATED!" +
           (record.is_admin === true ? "\n🛡️ ADMINISTRATOR VERIFIED" : "");
+        window.dispatchEvent(new CustomEvent("arcade-player-pass-activated", {
+          detail: { player: record.iscored_handle, source: "verified_session_restore" }
+        }));
       } else {
         form.hidden = false;
         status.textContent = "No active Player Pass on this account. Enter a new, unused code to activate.";
