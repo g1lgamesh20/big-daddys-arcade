@@ -43,3 +43,8 @@ The latest 100 `medals.json.alerts` entries are historical medal announcements, 
 - Added `personal-push-iscored-fetch.js`, a disabled-by-default, dependency-injected server-only reader of the fixed HTTPS `getAllScores` URL. It requests no redirects, checks the final URL, HTTP 200, JSON content type, bounded streamed bytes and current-score structure before returning the payload.
 - Seven offline tests cover disabled mode, approval gate, fixed endpoint, redirected response, wrong content type, empty feed and oversized stream. Tests use mock fetch responses; **no live iScored request is made**.
 - The `approvalSemanticsConfirmed` argument remains an explicit external prerequisite, **not independent proof**. The module is not wired to the processor or deployed. Verify the API's admin-approval semantics, then implement server-owned provenance and moderation rechecks before any live delivery.
+
+## Approval evidence checkpoint
+- Added `personal-push-iscored-approval-verification.md` describing controlled pending/approved/rejected-score API comparisons, completeness/caching checks, tie verification and staging fixtures. No real scores or API calls were changed.
+- Current repository behavior does **not** independently prove that iScored excludes pending submissions. The backend approval gate remains OFF until the evidence is collected and reviewed.
+- Hardened the deferred preference-management SQL against NULL `p_action` and `p_kind` (SQL three-valued logic) with a static regression test. No migration applied.
