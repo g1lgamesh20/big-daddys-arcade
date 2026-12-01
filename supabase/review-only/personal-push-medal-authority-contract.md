@@ -48,3 +48,9 @@ The latest 100 `medals.json.alerts` entries are historical medal announcements, 
 - Added `personal-push-iscored-approval-verification.md` describing controlled pending/approved/rejected-score API comparisons, completeness/caching checks, tie verification and staging fixtures. No real scores or API calls were changed.
 - Current repository behavior does **not** independently prove that iScored excludes pending submissions. The backend approval gate remains OFF until the evidence is collected and reviewed.
 - Hardened the deferred preference-management SQL against NULL `p_action` and `p_kind` (SQL three-valued logic) with a static regression test. No migration applied.
+
+## Send-time moderation and medal verification draft
+- Added `personal-push-social-send-check.js` and six offline tests. It accepts only reserved medal Trash Talk events, requires exact comment/score/event-key identity, explicitly visible and not-deleted comment state, independently reverified current medal ownership, correct recipient Player Pass UUID, and no self-comment. Uncertain state fails closed.
+- The existing policy's event-key prefix is `medal-trash-talk:comment:` (hyphens), verified against `personal-push-event-policy.js` and matched in the gate.
+- **Not wired to the OneSignal worker.** The current worker still lacks a fresh DB moderation lookup and a trusted iScored authority lookup at send time. The gate's `moderationChecked` and `medalChecked` booleans are caller assertions, not independent evidence; never hardcode them true for production.
+- The worker's provider outcome and recovery behavior remains under review. Do not deploy or send until server-owned lookups and tests are in place.
