@@ -641,13 +641,20 @@
   }
   // First redemption welcome: read the existing permanent verified award ledger,
   // never mint trophies or send one push per historical achievement.
+  const welcomePending=new Set();
   window.addEventListener('arcade-player-pass-activated', async event=>{
     const player=String(event.detail?.player||'').trim().toUpperCase();
     if(!/^[A-Z0-9 ]{1,24}$/.test(player))return;
     const welcomeKey='arcade-player-pass-trophy-welcome-v1:'+player;
     try{if(localStorage.getItem(welcomeKey)==='shown')return;}catch(_){}
-    try{await loadData();}catch(_){return;}
-    // Server-confirmed Player Pass ownership is sufficient even when a new\n    // player has zero scores or trophies and is not yet in the public roster.\n    if(!players.includes(player)){\n      players.push(player);players.sort();\n      const option=el('option','',player);option.value=player;select.append(option);\n    }
+    if(welcomePending.has(player))return;
+    welcomePending.add(player);
+    try{await loadData();}catch(_){welcomePending.delete(player);return;}
+    // A verified Player Pass can belong to someone with zero public scores.
+    if(!players.includes(player)){
+      players.push(player);players.sort();
+      const option=el('option','',player);option.value=player;select.append(option);
+    }
     const owned=uniqueAwards(player);
     const active=entries.filter(e=>e.status==='live'&&unlocked(player,e));
     const secret=active.filter(e=>e.kind.startsWith('secret_')||e.kind==='easter_egg'||e.kind==='never_give_up').length;
@@ -669,7 +676,7 @@
     view.style.cssText='padding:13px;margin:8px;border:1px solid #76ff5a;border-radius:9px;background:#25432a;color:white;font-weight:800;cursor:pointer';
     const later=document.createElement('button');later.type='button';later.textContent='CONTINUE TO ARCADE';
     later.style.cssText='padding:13px;margin:8px;border:1px solid #ff83d2;border-radius:9px;background:#311331;color:white;font-weight:800;cursor:pointer';
-    const dismiss=()=>{backdrop.remove();};
+    const dismiss=()=>{backdrop.remove();welcomePending.delete(player);};
     later.addEventListener('click',dismiss);
     view.addEventListener('click',()=>{
       dismiss();show();selected=player;roomMode=true;category='all';select.value=player;drawFilters();draw();
