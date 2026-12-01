@@ -28,3 +28,8 @@ The latest 100 `medals.json.alerts` entries are historical medal announcements, 
 - Added `personal-push-score-source-preflight.js` and offline tests to reject stale/future fetches, wrong HTTPS origin/path, missing or empty feeds, invalid rows and duplicate score IDs.
 - **This validator is not wired into the processor yet.** Its `approvalSemanticsConfirmed` parameter must not be set true until an independent review establishes that the API excludes unapproved submissions. The caller also must establish that the payload actually came from the specified HTTPS source; a URL string is not cryptographic proof.
 - User reports that second player **VJG successfully signed in** via Player Pass. This is a user-reported sign-in milestone, not verification of push binding or delivery; do not copy any credentials or subscription identifiers.
+
+## December 1 processor wiring checkpoint
+- `personal-push-social-processor.js` now invokes `validateCurrentScoreSource` **before** collecting any social events. Failed freshness, source URL, structural or approval-contract preflight throws without reading social tables, enqueuing or advancing cursors.
+- Added processor regression tests for stale feed and unconfirmed approval semantics. CI confirmation pending for the newest commit.
+- Test fixtures set `approvalSemanticsConfirmed:true` only to exercise downstream code. **No real trusted fetch implementation or independent approval confirmation exists yet.** A caller-provided flag or source URL must not be treated as proof; feature remains OFF.
