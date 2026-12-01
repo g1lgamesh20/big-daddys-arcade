@@ -59,3 +59,9 @@ The latest 100 `medals.json.alerts` entries are historical medal announcements, 
 - Added `personal-push-comment-moderation.js` and six offline tests. A server-owned Supabase client fetches `public.arcade_comments` by exact numeric comment ID, selecting only `id,score_id,player_initials,is_hidden`.
 - The existing schema has `is_hidden` but no `is_deleted` field in the collector contract. The adapter derives `is_deleted:false` **only when a matching row exists**; missing/deleted rows yield null, and database errors or unknown `is_hidden` values fail closed.
 - No direct browser access or OneSignal sending. The worker still requires authoritative current medal ownership and verified Player Pass recipient resolution before this adapter may be integrated.
+
+## Send-time current medal recipient resolver — draft
+- Added `personal-push-medal-recipient.js` and six offline tests. It resolves the score ID against the current medal index, then requires exactly one Player Pass row whose canonical handle and UUID match the reserved notification recipient. Missing/displaced medals and changed/ambiguous owners fail closed.
+- This is a **pure draft adapter** dependent on an independently verified fresh score snapshot; `sourceVerified:true` is still only a caller assertion. It is not wired to the sender.
+- The adapter currently uses `db.schema("arcade_private").from("player_pass_players")`; **Supabase PostgREST private-schema exposure has not been verified**. Do not expose `arcade_private` merely to make this work. Before staging, prefer a service-role-only security-definer RPC that returns the exact owner mapping, or another privileged backend database connection, and test permissions.
+- The existing worker still lacks a complete send-time moderation and recipient recheck and must remain disabled.
