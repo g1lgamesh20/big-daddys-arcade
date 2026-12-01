@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Finalize a previously REVEALED Game of the Month at 9 AM Eastern on the 2nd.
+"""Prepare finalization of a previously REVEALED Game of the Month at noon Eastern on the 1st.
 
-The operator assumes responsibility for approving all scores submitted before
-midnight by the 9 AM results announcement. iScored's public feed includes only
+The operator's approval cutoff is noon Eastern on the 1st. The public API
+cannot independently prove original submission time or pending-queue state. iScored's public feed includes only
 approved scores; it cannot independently prove that no pending scores remain.
-The recorded all_pending_resolved flag represents THIS EXPLICIT OPERATOR POLICY,
-not an API pending-queue query. Do not execute before the policy is fulfilled.
+Preview only until independent submission-time and approval-cutoff evidence
+exists. Do not treat a public feed timestamp as verified submission evidence.
 
 No sealed game selection is opened. Both files are committed in the same Git
 transaction before any push. Previously finalized results never change.
@@ -40,11 +40,11 @@ def finalize(rows, archive, ledger, final, now, enabled=False):
     now=now.astimezone(NY)
     report={'schema_version':1,'mode':'enabled' if enabled else 'preview',
             'status':'not_ready','scope':'previous_revealed_month_only',
-            'policy':'operator_all_submissions_approved_before_2nd_9AM_Eastern',
+            'policy':'approved_scores_as_of_1st_noon_Eastern',
             'no_pending_feed':'operator_responsibility_not_api_verified',
             'no_sealed_game_access':True,'no_push_sent':True,
             'participation_added':0,'awards_added':0}
-    if now.day!=2 or now.hour<9:return ledger,final,report,False
+    if now.day!=1 or now.hour<12:return ledger,final,report,False
     if ledger.get('schema_version')!=1 or not isinstance(ledger.get('awards'),list) or not isinstance(ledger.get('verified_plays'),list):
         raise ValueError('Invalid verified ledger')
     if final.get('schema_version')!=1 or not isinstance(final.get('months'),dict):
@@ -116,7 +116,7 @@ def finalize(rows, archive, ledger, final, now, enabled=False):
     final_record={'status':'final_verified',
                   'eligibility_source':'original_submission_timestamps_verified',
                   'all_pending_resolved':True,
-                  'approval_attestation':'operator_assumes_all_eligible_scores_approved_by_2nd_9am_ET',
+                  'approval_attestation':'operator_policy_approved_by_1st_noon_ET_not_independently_verified',
                   'game_id':gid,'game':game,'starting_record':record,
                   'locked_benchmark':target,'finalized_at':now.isoformat(),
                   'submission_cutoff_et':end.isoformat(),
@@ -189,7 +189,7 @@ def main():
         load('published-monthly-challenge-history.json',{'schema_version':1,'months':{}}),
         load('verified-challenge-awards.json',{'schema_version':1,'awards':[],'verified_plays':[]}),
         load('monthly-final-results.json',{'schema_version':1,'months':{}}),
-        now,enabled=True)
+        now,enabled=False)
     REPORT.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
     if changed:
         LEDGER.write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
