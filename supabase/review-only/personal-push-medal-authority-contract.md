@@ -23,3 +23,8 @@ The latest 100 `medals.json.alerts` entries are historical medal announcements, 
 - Added pure `personal-push-current-medals.js` and offline tests for deriving current best-score Top-3 ownership from the **full** iScored score response, including displaced medals and ties. It does not fetch the API, verify transport provenance, confirm approval semantics or integrate into the processor yet.
 - The existing score refresh treats rows in the read API as usable approved score data, but **approval semantics require explicit confirmation** before real personal sends. The new index's `verified:true` is conditional on caller-provided trusted-source status and is not independent proof of admin approval.
 - Do not set `authoritativeMedalOwnership:true` in production based on this pure index alone. A trusted server-side fetch, completeness/freshness checks, approval contract and per-event resolution remain required.
+
+## December 1 follow-up — draft preflight
+- Added `personal-push-score-source-preflight.js` and offline tests to reject stale/future fetches, wrong HTTPS origin/path, missing or empty feeds, invalid rows and duplicate score IDs.
+- **This validator is not wired into the processor yet.** Its `approvalSemanticsConfirmed` parameter must not be set true until an independent review establishes that the API excludes unapproved submissions. The caller also must establish that the payload actually came from the specified HTTPS source; a URL string is not cryptographic proof.
+- User reports that second player **VJG successfully signed in** via Player Pass. This is a user-reported sign-in milestone, not verification of push binding or delivery; do not copy any credentials or subscription identifiers.
