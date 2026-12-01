@@ -46,6 +46,11 @@ jobs:
           assert '42 */2 * * *' in crons(launch)
           assert '0,5,10,15,20,25,30,35,40,45,50,55 16-18 1 * *' in crons(snapshot)
           assert snapshot['permissions']['contents']=='write'
+          capture_workflow=(root/'monthly-candidate-snapshot.yml').read_text()
+          assert 'git cat-file -e "origin/main:$snapshot_path"' in capture_workflow
+          assert 'git rebase origin/main' in capture_workflow
+          assert 'git push origin HEAD:main' in capture_workflow
+          assert 'git pull --rebase' not in capture_workflow
           steps = snapshot['jobs']['snapshot']['steps']
           assert any('python tools/monthly_results_candidate.py' in step.get('run','') for step in steps)
           assert not any('send_monthly_notification' in step.get('run','') or 'monthly_finalization' in step.get('run','') for step in steps)
