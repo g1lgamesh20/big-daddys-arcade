@@ -1,0 +1,63 @@
+name: Personalized Achievement Push Pipeline
+on:
+  schedule:
+    - cron: '18,48 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: arcade-personal-achievement-push
+  cancel-in-progress: false
+jobs:
+  achievements:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout verified committed ledger
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check activation settings
+        env:
+          ENQUEUE_ENABLED: ${{ vars.PERSONAL_PUSH_ACHIEVEMENT_ENQUEUE_ENABLED }}
+          ENQUEUE_APPROVED: ${{ vars.PERSONAL_PUSH_PRODUCTION_ENQUEUE_APPROVED }}
+          SEND_ENABLED: ${{ vars.PERSONAL_PUSH_SEND_ENABLED }}
+          SEND_APPROVED: ${{ vars.PERSONAL_PUSH_PRODUCTION_SEND_APPROVED }}
+          DELIVERY_APPROVED: ${{ vars.PERSONAL_PUSH_ACHIEVEMENT_DELIVERY_APPROVED }}
+          ACTIVATED_AT: ${{ vars.PERSONAL_PUSH_ACTIVATED_AT }}
+        run: |
+          set -euo pipefail
+          if [[ "$ENQUEUE_ENABLED" != "true" || "$ENQUEUE_APPROVED" != "true" ||
+                "$SEND_ENABLED" != "true" || "$SEND_APPROVED" != "true" ||
+                "$DELIVERY_APPROVED" != "true" ]]; then
+            echo "Automatic personal achievement pushes remain OFF (all five approvals required)."
+            exit 0
+          fi
+          if [[ -z "$ACTIVATED_AT" ]]; then echo "Missing activation cutoff"; exit 1; fi
+          node -e 'if(!Number.isFinite(Date.parse(process.env.ACTIVATED_AT)))process.exit(1)'
+      - name: Enqueue committed verified achievements
+        if: ${{ vars.PERSONAL_PUSH_ACHIEVEMENT_ENQUEUE_ENABLED == 'true' && vars.PERSONAL_PUSH_PRODUCTION_ENQUEUE_APPROVED == 'true' && vars.PERSONAL_PUSH_SEND_ENABLED == 'true' && vars.PERSONAL_PUSH_PRODUCTION_SEND_APPROVED == 'true' && vars.PERSONAL_PUSH_ACHIEVEMENT_DELIVERY_APPROVED == 'true' }}
+        env:
+          PERSONAL_PUSH_ACHIEVEMENT_ENQUEUE_ENABLED: 'true'
+          PERSONAL_PUSH_PRODUCTION_ENQUEUE_APPROVED: 'true'
+          PERSONAL_PUSH_ACTIVATED_AT: ${{ vars.PERSONAL_PUSH_ACTIVATED_AT }}
+          PERSONAL_PUSH_ALLOWED_PROJECT_REF: jrqzwlowxofnyqpmjgkg
+          SUPABASE_URL: https://jrqzwlowxofnyqpmjgkg.supabase.co
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: node tools/personal_push_committed_award_enqueue.mjs
+      - name: Deliver one queued verified achievement
+        if: ${{ vars.PERSONAL_PUSH_ACHIEVEMENT_ENQUEUE_ENABLED == 'true' && vars.PERSONAL_PUSH_PRODUCTION_ENQUEUE_APPROVED == 'true' && vars.PERSONAL_PUSH_SEND_ENABLED == 'true' && vars.PERSONAL_PUSH_PRODUCTION_SEND_APPROVED == 'true' && vars.PERSONAL_PUSH_ACHIEVEMENT_DELIVERY_APPROVED == 'true' }}
+        env:
+          WORKER_SECRET: ${{ secrets.PERSONAL_PUSH_WORKER_SECRET }}
+        run: |
+          set -euo pipefail
+          test -n "$WORKER_SECRET"
+          curl --fail-with-body --silent --show-error --max-time 45 \
+            --request POST --header "x-worker-secret: ${WORKER_SECRET}" \
+            --header "Content-Type: application/json" --data '{}' \
+            'https://jrqzwlowxofnyqpmjgkg.supabase.co/functions/v1/personal-push-worker'
