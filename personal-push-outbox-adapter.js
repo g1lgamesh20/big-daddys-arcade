@@ -151,3 +151,40 @@ export async function enqueueNewVerifiedLedgerAchievements({
     throw new Error("Verified award notification enqueue rejected; retain ledger checkpoint");
   return result;
 }
+
+/* Small-arcade recovery-safe achievement scan.
+ * Read the server-owned permanent award ledger on every scheduled run.
+ * The private outbox deduplicates immutable event keys, so a committed award
+ * cannot be missed merely because the Git baseline advanced first.
+ * Do not call from browsers or allow callers to submit their own ledger.
+ * No independent iScored fetch is needed: this consumes the verified ledger.
+ */
+export function planCommittedVerifiedLedgerAchievements({ledger,cutoff}={}) {
+  if(!validTime(cutoff)||ledger?.schema_version!==1||!Array.isArray(ledger.awards))
+    throw new Error("Trusted committed award ledger and activation cutoff required");
+  const ids=new Set(),events=[];
+  for(const award of ledger.awards) {
+    if(!award||typeof award.id!=="string"||ids.has(award.id))
+      throw new Error("Invalid or duplicate committed award");
+    ids.add(award.id);
+    // A player-claimed discovery is a valid on-screen trophy, but it is not
+    // independently verified ownership evidence for a personal push.
+    const method=award.verification_method;
+    if(typeof method!=="string"||
+       !(/approved_iscored|iscored_approved|operator_confirmed_iscored|permanent_verified_event_history|operator_verified_daily_play_ledger|gold_observed_24h_apart/.test(method)))
+      continue;
+    const event=planVerifiedLedgerAchievement(award,cutoff);
+    if(event) events.push(event);
+  }
+  return events;
+}
+export async function enqueueCommittedVerifiedLedgerAchievements({
+  ledger,cutoff,db,enabled=false
+}={}) {
+  if(!enabled)return {mode:"disabled",attempted:0,inserted:0,duplicates:0,rejected:0};
+  const events=planCommittedVerifiedLedgerAchievements({ledger,cutoff});
+  const result=await enqueueVerifiedPersonalPushEvents({events,cutoff,db,enabled:true});
+  if(result.rejected!==0)
+    throw new Error("Committed award notification enqueue rejected; retry after review");
+  return result;
+}
