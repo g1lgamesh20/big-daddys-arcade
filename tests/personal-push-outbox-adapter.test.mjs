@@ -127,3 +127,12 @@ test("achievement planner requires timezone-aware timestamps",()=>{
   assert.equal(planVerifiedLedgerAchievement(award,cutoff),null);
   assert.equal(planVerifiedLedgerAchievement({...award,verified_at:"2026-12-02T15:00:00Z"},"2026-12-01T00:00:00"),null);
 });
+
+test("unchanged historical award with reordered JSON keys is accepted",()=>{
+  const old={id:"old",player:"DON",name:"Old",verified_at:"2026-11-20T00:00:00Z",verification_method:"approved_iscored_score"};
+  const reordered={verification_method:old.verification_method,verified_at:old.verified_at,name:old.name,player:old.player,id:old.id};
+  assert.deepEqual(planNewVerifiedLedgerAchievements({
+    previousLedger:{schema_version:1,awards:[old]},
+    currentLedger:{schema_version:1,awards:[reordered]},cutoff
+  }),[]);
+});
