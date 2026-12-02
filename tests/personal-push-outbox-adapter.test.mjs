@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 const source=await readFile(new URL("../personal-push-outbox-adapter.js",import.meta.url),"utf8");
-const {toPersonalPushEnqueueArgs,enqueueVerifiedPersonalPushEvents,planVerifiedLedgerAchievement,planNewVerifiedLedgerAchievements}=await import(
+const {toPersonalPushEnqueueArgs,enqueueVerifiedPersonalPushEvents,planVerifiedLedgerAchievement,planNewVerifiedLedgerAchievements,enqueueNewVerifiedLedgerAchievements}=await import(
   "data:text/javascript,"+encodeURIComponent(source));
 const cutoff="2026-12-01T00:00:00Z";
 const event={event_key:"medal-trash-talk:comment:44",recipient_handle:"DON",
@@ -85,4 +85,33 @@ test("ledger delta refuses missing baseline, removed history and duplicate IDs",
   assert.throws(()=>planNewVerifiedLedgerAchievements({currentLedger:base,cutoff}));
   assert.throws(()=>planNewVerifiedLedgerAchievements({previousLedger:base,currentLedger:{schema_version:1,awards:[]},cutoff}));
   assert.throws(()=>planNewVerifiedLedgerAchievements({previousLedger:{schema_version:1,awards:[]},currentLedger:{schema_version:1,awards:[award,award]},cutoff}));
+});
+
+test("ledger integration is disabled by default and cannot touch database",async()=>{
+  const db={rpc(){throw Error("Unexpected DB call")}};
+  const result=await enqueueNewVerifiedLedgerAchievements({db});
+  assert.equal(result.mode,"disabled");
+});
+test("trusted new ledger award queues once and recognizes replay",async()=>{
+  const old={id:"daily_champion:old:DON",player:"DON",name:"Old",verified_at:"2026-11-20T00:00:00Z",verification_method:"approved_iscored_score"};
+  const fresh={id:"daily_champion:new:DON",player:"DON",name:"New",verified_at:"2026-12-02T15:00:00Z",verification_method:"approved_iscored_score"};
+  const previousLedger={schema_version:1,awards:[old]};
+  const currentLedger={schema_version:1,awards:[old,fresh]};
+  const calls=[];
+  const db={rpc:async(name,args)=>{calls.push({name,args});return {data:calls.length===1?"inserted":"duplicate",error:null}}};
+  const input={previousLedger,currentLedger,cutoff,db,enabled:true};
+  const first=await enqueueNewVerifiedLedgerAchievements(input);
+  const replay=await enqueueNewVerifiedLedgerAchievements(input);
+  assert.equal(first.inserted,1);
+  assert.equal(replay.duplicates,1);
+  assert.equal(calls.length,2);
+  assert.equal(calls[0].args.p_event_key,"achievement:"+fresh.id);
+});
+test("ledger integration fails closed on rejected recipient or changed payload",async()=>{
+  const award={id:"daily_champion:new:DON",player:"DON",name:"New",verified_at:"2026-12-02T15:00:00Z",verification_method:"approved_iscored_score"};
+  const db={rpc:async()=>({data:"rejected",error:null})};
+  await assert.rejects(enqueueNewVerifiedLedgerAchievements({
+    previousLedger:{schema_version:1,awards:[]},
+    currentLedger:{schema_version:1,awards:[award]},cutoff,db,enabled:true
+  }),/checkpoint/);
 });
