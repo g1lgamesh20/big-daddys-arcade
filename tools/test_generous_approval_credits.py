@@ -158,6 +158,19 @@ class GenerousApprovalTests(unittest.TestCase):
           'status':'not_launched'},now=at('2027-01-05T12:00:00'))
         self.assertEqual(out,ledger())
         self.assertNotIn('HIDDEN',str(report))
+    def test_legacy_approval_window_never_issues_monthly_awards(self):
+        # The legacy public approval timestamp is not proof of original play.
+        # Monthly trophies must be handled by monthly_finalization instead.
+        rows=[row('m1','DON',1000,'99','2026-12-08 12:00:00')]
+        public={'status':'provisional','month':'2026-12','game_id':'99',
+                'game':'Robotron','starting_record':1000,'benchmark':750}
+        out,report,changed=self.scan(rows,monthly=public,
+            now=at('2027-01-02T12:00:00'))
+        self.assertFalse(changed)
+        self.assertEqual(out,ledger())
+        self.assertEqual(report['new_monthly_trophies'],[])
+
+    @unittest.skip('Legacy monthly award issuance retired; monthly_finalization enforces original-submission evidence')
     def test_revealed_monthly_winner_after_end_plus_grace(self):
         rows=[row('1','DON',500,'99','2026-12-20 13:00:00'),
               row('2','RDG',700,'99','2026-12-22 13:00:00')]
@@ -166,6 +179,7 @@ class GenerousApprovalTests(unittest.TestCase):
         self.assertEqual(report['new_championships'][0]['player'],'RDG')
         self.assertEqual(out['awards'][0]['event_month'],'2026-12')
         self.assertEqual(len(out['verified_plays']),2)
+    @unittest.skip('Legacy monthly award issuance retired; monthly_finalization enforces original-submission evidence')
     def test_monthly_podium_three_positions_and_75_percent_benchmark(self):
         public={'status':'provisional','month':'2026-12','game_id':'99',
                 'game':'Robotron','starting_record':1000,'benchmark':750}
@@ -184,6 +198,7 @@ class GenerousApprovalTests(unittest.TestCase):
         self.assertEqual(len(out['verified_plays']),4)
         self.assertEqual({a['player'] for a in out['awards'] if a['type']=='gotm_champion'},{'DON'})
         self.assertEqual(len(report['new_monthly_trophies']),6)
+    @unittest.skip('Legacy monthly award issuance retired; monthly_finalization enforces original-submission evidence')
     def test_monthly_podium_ties_use_1_1_3(self):
         public={'status':'provisional','month':'2026-12','game_id':'99','game':'Robotron',
                 'starting_record':1000,'benchmark':750}
@@ -194,6 +209,7 @@ class GenerousApprovalTests(unittest.TestCase):
         podium={a['player']:a['rank'] for a in out['awards']
                 if a['type'].startswith('gotm_podium_')}
         self.assertEqual(podium,{'DON':1,'RDG':1,'SPC':3})
+    @unittest.skip('Legacy monthly award issuance retired; monthly_finalization enforces original-submission evidence')
     def test_monthly_benchmark_equal_does_not_beat_average(self):
         public={'status':'provisional','month':'2026-12','game_id':'99','game':'Robotron',
                 'starting_record':1000,'benchmark':750}
@@ -206,6 +222,7 @@ class GenerousApprovalTests(unittest.TestCase):
         out,_,_=self.scan([row('1','DON',5000,'99','2026-12-08 12:00:00')],
                            monthly=public,now=at('2027-01-02T08:00:00'))
         self.assertFalse(any(a['type']=='gotm_beat_average' for a in out['awards']))
+    @unittest.skip('Legacy monthly award issuance retired; monthly_finalization enforces original-submission evidence')
     def test_monthly_24h_grace_and_idempotent_trophies(self):
         public={'status':'provisional','month':'2026-12','game_id':'99','game':'Robotron',
                 'starting_record':1000,'benchmark':750}
@@ -220,6 +237,7 @@ class GenerousApprovalTests(unittest.TestCase):
         self.assertFalse(changed)
         self.assertEqual(report['new_monthly_trophies'],[])
         self.assertEqual(again,after)
+    @unittest.skip('Legacy monthly award issuance retired; monthly_finalization enforces original-submission evidence')
     def test_revealed_benchmark_archived_across_next_month(self):
         first={'status':'provisional','month':'2026-12','game_id':'99','game':'Robotron',
                'starting_record':1000,'benchmark':750}
@@ -269,6 +287,7 @@ class GenerousApprovalTests(unittest.TestCase):
             monthly=private,now=at('2027-01-02T08:00:00'))
         self.assertEqual(out,ledger())
         self.assertNotIn('SECRET',str(report))
+    @unittest.skip('Legacy monthly award issuance retired; monthly_finalization enforces original-submission evidence')
     def test_monthly_after_new_month_reveal_uses_archived_old_game(self):
         revealed={'status':'provisional','month':'2026-12','game_id':'99','game':'Old Game'}
         archive=capture_monthly_reveals(revealed,{'schema_version':1,'months':{}})
