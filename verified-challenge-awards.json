@@ -583,6 +583,21 @@
       "original_submitted_at_et": "2026-12-01T23:20:51-05:00",
       "verified_at": "2026-12-02T05:46:15.803228+00:00",
       "verification_method": "postcutover_approved_iscored_personal_best_evidence"
+    },
+    {
+      "id": "secret_treasure_hunter:DON",
+      "type": "secret_treasure_hunter",
+      "name": "TREASURE HUNTER",
+      "player": "DON",
+      "date": "2026-12-02",
+      "game": "mortal kombat 2",
+      "game_id": "73290",
+      "score_id": "392626",
+      "score": 2,
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
+      "observed_gold_at": "2026-12-02T20:12:06.485584+00:00",
+      "verified_at": "2026-12-02T20:12:07.184159+00:00",
+      "verification_method": "approved_first_gold_after_prospective_empty_game_observation"
     }
   ],
   "verified_plays": [

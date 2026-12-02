@@ -1,6 +1,17 @@
 {
-  "updated_at": "2026-12-02T19:01:15.188649+00:00",
+  "updated_at": "2026-12-02T20:12:06.473450+00:00",
   "records": [
+    {
+      "id": "392626",
+      "player": "DON",
+      "game": "mortal kombat 2",
+      "game_id": "73290",
+      "score": 2,
+      "date": "2026-12-02 14:03:16",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
     {
       "id": "392558",
       "player": "DON",

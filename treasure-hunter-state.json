@@ -181,11 +181,6 @@
       "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
       "confirmed_empty_at": "2026-11-30T01:31:10.143200+00:00"
     },
-    "73290": {
-      "game": "mortal kombat 2",
-      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
-      "confirmed_empty_at": "2026-11-30T01:31:10.143200+00:00"
-    },
     "73291": {
       "game": "Ultimate Mortal Kombat 3",
       "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
@@ -235,6 +230,24 @@
       ],
       "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
       "observed_gold_at": "2026-12-02T04:31:13.642416+00:00"
+    },
+    {
+      "game_id": "73290",
+      "game": "mortal kombat 2",
+      "score": 2,
+      "holders": [
+        "DON"
+      ],
+      "winning_scores": [
+        {
+          "player": "DON",
+          "score": 2,
+          "score_id": "392626",
+          "game": "mortal kombat 2"
+        }
+      ],
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
+      "observed_gold_at": "2026-12-02T20:12:06.485584+00:00"
     }
   ],
   "seen_scored_games": [
@@ -485,6 +498,7 @@
     "73284",
     "73288",
     "73289",
+    "73290",
     "73295",
     "73335",
     "73894",

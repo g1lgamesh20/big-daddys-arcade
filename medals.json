@@ -1,6 +1,16 @@
 {
-  "updated_at": "2026-12-02T19:01:15.188649+00:00",
+  "updated_at": "2026-12-02T20:12:06.473450+00:00",
   "alerts": [
+    {
+      "id": "392626",
+      "player": "DON",
+      "game": "mortal kombat 2",
+      "game_id": "73290",
+      "score": 2,
+      "date": "2026-12-02 14:03:16",
+      "rank": 1,
+      "medal": "gold"
+    },
     {
       "id": "392558",
       "player": "DON",
@@ -988,16 +998,6 @@
       "game_id": "106681",
       "score": 7617236,
       "date": "2026-11-12 22:05:07",
-      "rank": 1,
-      "medal": "gold"
-    },
-    {
-      "id": "384441",
-      "player": "SPC",
-      "game": "Bomb jack",
-      "game_id": "50221",
-      "score": 42280,
-      "date": "2026-11-12 22:04:43",
       "rank": 1,
       "medal": "gold"
     }

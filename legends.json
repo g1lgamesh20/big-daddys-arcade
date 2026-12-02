@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-02T19:01:15.188649+00:00",
+  "updated_at": "2026-12-02T20:12:06.473450+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
     {
       "player": "DON",
-      "points": 21752,
-      "games": 223,
-      "gold": 175,
+      "points": 21852,
+      "games": 224,
+      "gold": 176,
       "silver": 35,
       "bronze": 11
     },
@@ -1644,6 +1644,15 @@
       "score": 857000,
       "date": "2026-11-23 18:40:59",
       "score_id": "389429",
+      "rank": 1
+    },
+    {
+      "player": "DON",
+      "game": "mortal kombat 2",
+      "game_id": "73290",
+      "score": 2,
+      "date": "2026-12-02 14:03:16",
+      "score_id": "392626",
       "rank": 1
     },
     {
@@ -3877,6 +3886,15 @@
     {
       "kind": "recent",
       "player": "DON",
+      "game": "mortal kombat 2",
+      "game_id": "73290",
+      "score": 2,
+      "date": "2026-12-02 14:03:16",
+      "score_id": "392626"
+    },
+    {
+      "kind": "recent",
+      "player": "DON",
       "game": "Millipede",
       "game_id": "50052",
       "score": 22443,
@@ -3972,17 +3990,8 @@
       "score": 5600,
       "date": "2026-11-28 14:27:24",
       "score_id": "391584"
-    },
-    {
-      "kind": "recent",
-      "player": "VJG",
-      "game": "Battlezone",
-      "game_id": "50019",
-      "score": 11000,
-      "date": "2026-11-28 14:24:17",
-      "score_id": "391582"
     }
   ],
-  "total_games": 278,
+  "total_games": 279,
   "total_players": 15
 }

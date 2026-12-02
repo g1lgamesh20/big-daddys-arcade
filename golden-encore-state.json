@@ -4205,6 +4205,21 @@
           "game": "Yie-Ar Kung Fu"
         }
       ]
+    },
+    "73290": {
+      "score": 2,
+      "holders": [
+        "DON"
+      ],
+      "game": "mortal kombat 2",
+      "winning_scores": [
+        {
+          "player": "DON",
+          "score": 2,
+          "score_id": "392626",
+          "game": "mortal kombat 2"
+        }
+      ]
     }
   },
   "improvements": [],
