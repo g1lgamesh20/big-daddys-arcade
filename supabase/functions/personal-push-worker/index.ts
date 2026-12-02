@@ -50,6 +50,23 @@ Deno.serve(async (req: Request) => {
     }
     return true;
   }
+  // Social pushes require an explicitly initialized, enabled preference.
+  // Missing preference, lookup error, or a disabled toggle must fail closed.
+  // Achievement sends remain blocked by the independent verification barrier above.
+  if (event.kind==="medal_trash_talk" || event.kind==="medal_props") {
+    const {data:allowed,error:preferenceError}=await db.rpc("arcade_personal_push_preference",{
+      p_player_id:event.recipient_player_id,p_kind:event.kind,
+    });
+    if (preferenceError) {
+      await finish("failed",null,"Preference lookup failed");
+      return json(503,{error:"Preference lookup failed"});
+    }
+    if (allowed !== true) {
+      if (!(await finish("suppressed",null,"Personal push preference disabled or unknown")))
+        return json(503,{error:"Unable to record preference suppression"});
+      return json(200,{ok:true,sent:0,suppressed:true});
+    }
+  }
   const {data:rows,error:targetError}=await db.rpc("arcade_personal_push_targets",{
     p_player_id:event.recipient_player_id,
   });
