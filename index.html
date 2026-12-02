@@ -265,17 +265,64 @@
 .legends-hub-inbox-title{color:#ff65be;font:900 21px system-ui,sans-serif}
 .legends-hub-news-button{background:#250d29;border:2px solid #ff54b4;border-radius:12px;color:#fff;padding:14px 22px;font:800 14px system-ui,sans-serif;cursor:pointer}
 
-.legends-inbox-award{border-left-color:#b68aff}.legends-inbox-award .legends-inbox-item-title{color:#b68aff}\n/* Legends Hub inbox: visual-only filters, no changes to read state or push */
-#legends-hub-inbox-panel .legends-inbox-filters{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px;width:100%;max-width:100%;box-sizing:border-box;margin:15px 0 20px;align-items:stretch;justify-items:stretch}
-#legends-hub-inbox-panel .legends-inbox-filters>.legends-inbox-filter{display:flex!important;width:100%;max-width:100%;box-sizing:border-box;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:66px;padding:9px 3px;background:#171725;border:1px solid #3d3d53;border-radius:12px;color:#d4d4df;font:800 clamp(9px,2.3vw,12px) system-ui,sans-serif;cursor:pointer;overflow-wrap:anywhere}
-.legends-inbox-filter span{font-size:23px;line-height:1.1}
-.legends-inbox-filter.is-active{border:2px solid var(--filter-color);background:#2a2a40;color:var(--filter-color);box-shadow:0 0 11px color-mix(in srgb,var(--filter-color) 25%,transparent)}
-.legends-inbox-filter:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.legends-inbox-award{border-left-color:#b68aff}
+.legends-inbox-award .legends-inbox-item-title{color:#b68aff}
+/* Compact neon Inbox categories: three columns on every screen size. */
+#legends-hub-inbox-panel .legends-inbox-filters{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-auto-flow:row!important;
+  gap:8px!important;
+  width:100%!important;
+  max-width:100%!important;
+  box-sizing:border-box;
+  margin:12px 0 16px;
+  align-items:stretch;
+  justify-items:stretch;
+}
+#legends-hub-inbox-panel .legends-inbox-filters>.legends-inbox-filter{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:4px!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  min-height:62px!important;
+  height:auto!important;
+  margin:0!important;
+  padding:8px 3px!important;
+  box-sizing:border-box!important;
+  background:#171725!important;
+  border:2px solid var(--filter-color)!important;
+  border-radius:11px!important;
+  color:var(--filter-color)!important;
+  font:800 clamp(9px,2.1vw,12px) system-ui,sans-serif!important;
+  line-height:1.15!important;
+  text-align:center!important;
+  text-shadow:0 0 8px var(--filter-color);
+  cursor:pointer;
+  overflow-wrap:anywhere;
+  box-shadow:inset 0 0 9px #0008,0 0 5px var(--filter-color);
+}
+#legends-hub-inbox-panel .legends-inbox-filters>.legends-inbox-filter span{
+  font-size:20px!important;
+  line-height:1.1!important;
+}
+#legends-hub-inbox-panel .legends-inbox-filters>.legends-inbox-filter.is-active{
+  background:#30233e!important;
+  border-color:var(--filter-color)!important;
+  box-shadow:0 0 0 1px var(--filter-color),0 0 15px var(--filter-color),inset 0 0 12px #ffffff0c!important;
+}
+#legends-hub-inbox-panel .legends-inbox-filters>.legends-inbox-filter:focus-visible{
+  outline:2px solid #fff!important;
+  outline-offset:2px;
+}
 .legends-inbox-item{text-align:left;background:#191929;border-left:4px solid #ff72c7;border-radius:10px;padding:15px;margin:0 0 12px}
 .legends-inbox-item-title{color:#ff72c7;font-weight:900}
 .legends-inbox-item p{margin:8px 0 13px}
 .legends-inbox-empty{color:#c5c5d0;margin:22px 0}
-@media(min-width:600px){#legends-hub-inbox-panel .legends-inbox-filters{grid-template-columns:repeat(6,minmax(0,1fr))!important}}
 </style></head><body><div class="cosmos" aria-hidden="true"><div class="stars stars-near"></div><div class="stars stars-far"></div><div class="nebula"></div><div class="horizon"></div><div class="retro-grid"></div></div><main class="shell"><div class="scanlines" aria-hidden="true"></div><header class="top"><span class="status"><span class="dot"></span> HALL OF LEGENDS</span><span class="arcade-header-actions"><button type="button" id="arcade-notification-bell" class="arcade-notification-bell" aria-label="Enable push notifications" title="Enable push notifications">🔔</button><button type="button" id="arcade-news-open" class="arcade-news-icon" aria-label="Open Arcade News" title="Arcade News">📰<span id="arcade-news-unread" class="arcade-news-unread" hidden>●</span></button></span></header><section class="hero" aria-label="Big Daddy's Arcade"><div class="neon-frame"><svg class="neon-tracers" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="trace-path trace-green" x="1" y="1" width="98" height="98" rx="3" pathLength="100"/><rect class="trace-path trace-pink" x="1" y="1" width="98" height="98" rx="3" pathLength="100"/></svg><img class="logo" src="assets/arcade-logo.png" alt="Big Daddy's Arcade neon green and pink Space Invader logo"></div><div class="subtitle">★ HALL OF LEGENDS ★</div><p class="tag">YOUR SCORE. YOUR LEGACY.</p></section><section class="actions"><a id="enter" class="primary pinball-entry" href="https://www.iScored.info/?mode=public&amp;user=G1LGAMESH" rel="noopener noreferrer"><span class="pinball-grid" aria-hidden="true"></span><span class="pinball-title enter-title"><span class="pinball-top-line"><span class="pinball-arrow" aria-hidden="true">➜</span><span class="pinball-enter">ENTER THE</span><span class="pinball-arrow pinball-arrow-left" aria-hidden="true">➜</span></span><span class="pinball-desktop-line">HALL OF LEGENDS</span></span><span class="pinball-subtitle enter-subtext">TO SUBMIT &amp; VIEW SCORES</span></a><button type="button" id="arcade-rules-reminder" class="arcade-rules-reminder">📋 HIGH SCORE RULES</button><section class="legends arcade-showcase" aria-label="Arcade Showcase" id="arcade-showcase"><div class="arcade-showcase-slide" id="showcase-champion"><h2>⚔️ BEAT THE CHAMPION ⚔️</h2><p class="arcade-showcase-kicker">TODAY'S FEATURED GAME</p><div id="champion-spotlight" class="legend-spotlight" aria-live="polite"><p class="legend-detail">LOADING TODAY'S CHALLENGE...</p></div><a class="arcade-champion-link" href="https://www.iScored.info/?mode=public&amp;user=G1LGAMESH" target="_blank" rel="noopener noreferrer">🪙 TAKE THE CHALLENGE</a><p class="legends-note" id="champion-source">A NEW GAME IS FEATURED EACH DAY • EASTERN TIME • ONE CREDIT ONLY</p></div><div class="arcade-showcase-slide" id="showcase-monthly" hidden><h2>🏆 GAME OF THE MONTH 🏆</h2><p class="arcade-showcase-kicker">A NEW ARCADE SHOWDOWN IS COMING</p><div class="legend-spotlight"><p class="legend-headline">MYSTERY GAME REVEAL</p><p id="monthly-countdown" class="legend-score" aria-live="off">COUNTDOWN LOADING…</p><p class="legend-detail">ONE GAME. ONE MONTH. ONE LEGEND. • REVEAL ON THE 1ST AT 9 AM EASTERN</p></div><p class="legends-note">ONE CREDIT ONLY! NO CONTINUES! • GAME REVEALED AT LAUNCH</p></div><div class="arcade-showcase-slide" id="showcase-legends" hidden><h2 id="legends-title">★ TODAY'S LEGENDS ★</h2><div id="legend-spotlight" class="legend-spotlight" aria-live="polite"><p class="legend-headline">AWAITING THE NEXT LEGEND</p><p class="legend-detail">REAL SCORES WILL APPEAR HERE WHEN A VERIFIED DATA FEED IS CONFIGURED.</p></div><div class="legend-controls" id="legend-controls" hidden><button type="button" id="legend-prev" aria-label="Previous legend">◀</button><span id="legend-counter"></span><button type="button" id="legend-next" aria-label="Next legend">▶</button></div><p class="legends-note" id="legend-source">Scores remain available on iScored while data access is being configured.</p></div><div class="arcade-showcase-slide" id="showcase-records" hidden><h2>🥇 NEW ARCADE RECORDS 🥇</h2><div id="records-spotlight" class="legend-spotlight" aria-live="polite"><p class="legend-detail">LOADING ARCADE RECORD HISTORY...</p></div><div class="legend-controls" id="records-controls"><button type="button" id="records-prev" aria-label="Previous arcade record">◀</button><span id="records-counter"></span><button type="button" id="records-next" aria-label="Next arcade record">▶</button></div><p class="legends-note" id="records-source">FIRST-PLACE HISTORY NEVER EXPIRES</p></div><div class="arcade-showcase-slide" id="showcase-trophy-hunters" hidden><section id="trophy-hunters-section" class="trophy-hunters-section" aria-labelledby="trophy-hunters-title">
 <h2 id="trophy-hunters-title">🏆 TROPHY HUNTERS 🏆</h2>
 <p class="trophy-hunters-subtitle">PERMANENT VERIFIED ACHIEVEMENTS • NO EMPTY RANKS</p>
