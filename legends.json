@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-02T03:16:11.516202+00:00",
+  "updated_at": "2026-12-02T04:31:13.630087+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
     {
       "player": "DON",
-      "points": 21652,
-      "games": 222,
-      "gold": 174,
+      "points": 21752,
+      "games": 223,
+      "gold": 175,
       "silver": 35,
       "bronze": 11
     },
@@ -2647,6 +2647,15 @@
     },
     {
       "player": "DON",
+      "game": "Yie-Ar Kung Fu",
+      "game_id": "50330",
+      "score": 21900,
+      "date": "2026-12-01 21:00:50",
+      "score_id": "392558",
+      "rank": 1
+    },
+    {
+      "player": "DON",
       "game": "Zaxxon",
       "game_id": "50176",
       "score": 10950,
@@ -3867,6 +3876,15 @@
     },
     {
       "kind": "recent",
+      "player": "DON",
+      "game": "Yie-Ar Kung Fu",
+      "game_id": "50330",
+      "score": 21900,
+      "date": "2026-12-01 21:00:50",
+      "score_id": "392558"
+    },
+    {
+      "kind": "recent",
       "player": "VJG",
       "game": "Bubbles",
       "game_id": "114095",
@@ -3963,17 +3981,8 @@
       "score": 3350,
       "date": "2026-11-28 14:14:10",
       "score_id": "391576"
-    },
-    {
-      "kind": "recent",
-      "player": "VJG",
-      "game": "afterburner",
-      "game_id": "70343",
-      "score": 14000,
-      "date": "2026-11-28 14:01:12",
-      "score_id": "391565"
     }
   ],
-  "total_games": 277,
+  "total_games": 278,
   "total_players": 15
 }

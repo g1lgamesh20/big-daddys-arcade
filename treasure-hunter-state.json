@@ -96,11 +96,6 @@
       "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
       "confirmed_empty_at": "2026-11-30T01:31:10.143200+00:00"
     },
-    "50330": {
-      "game": "Yie-Ar Kung Fu",
-      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
-      "confirmed_empty_at": "2026-11-30T01:31:10.143200+00:00"
-    },
     "50331": {
       "game": "up n down",
       "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
@@ -222,7 +217,26 @@
       "confirmed_empty_at": "2026-11-30T01:31:10.143200+00:00"
     }
   },
-  "first_gold": [],
+  "first_gold": [
+    {
+      "game_id": "50330",
+      "game": "Yie-Ar Kung Fu",
+      "score": 21900,
+      "holders": [
+        "DON"
+      ],
+      "winning_scores": [
+        {
+          "player": "DON",
+          "score": 21900,
+          "score_id": "392558",
+          "game": "Yie-Ar Kung Fu"
+        }
+      ],
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
+      "observed_gold_at": "2026-12-02T04:31:13.642416+00:00"
+    }
+  ],
   "seen_scored_games": [
     "1",
     "101598",
@@ -411,6 +425,7 @@
     "50327",
     "50328",
     "50329",
+    "50330",
     "50333",
     "50336",
     "50339",

@@ -4190,6 +4190,21 @@
           "game": "Michael Jackson's Moonwalker"
         }
       ]
+    },
+    "50330": {
+      "score": 21900,
+      "holders": [
+        "DON"
+      ],
+      "game": "Yie-Ar Kung Fu",
+      "winning_scores": [
+        {
+          "player": "DON",
+          "score": 21900,
+          "score_id": "392558",
+          "game": "Yie-Ar Kung Fu"
+        }
+      ]
     }
   },
   "improvements": [],

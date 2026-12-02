@@ -1,6 +1,16 @@
 {
-  "updated_at": "2026-12-02T03:16:11.516202+00:00",
+  "updated_at": "2026-12-02T04:31:13.630087+00:00",
   "alerts": [
+    {
+      "id": "392558",
+      "player": "DON",
+      "game": "Yie-Ar Kung Fu",
+      "game_id": "50330",
+      "score": 21900,
+      "date": "2026-12-01 21:00:50",
+      "rank": 1,
+      "medal": "gold"
+    },
     {
       "id": "392026",
       "player": "VJG",
@@ -988,16 +998,6 @@
       "game_id": "50221",
       "score": 42280,
       "date": "2026-11-12 22:04:43",
-      "rank": 1,
-      "medal": "gold"
-    },
-    {
-      "id": "384444",
-      "player": "DAY",
-      "game": "Batman Forever",
-      "game_id": "112923",
-      "score": 319845820,
-      "date": "2026-11-12 22:04:35",
       "rank": 1,
       "medal": "gold"
     }
