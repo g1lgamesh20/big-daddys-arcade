@@ -79,7 +79,7 @@ jobs:
         run: python tools/test_seasonal_holiday_awards.py
       - name: Test Wave 2 Holiday Legends and Holy Thursday Olympics (offline)
         run: python tools/test_holiday_legends_wave2.py
-      - name: Download scores and update medal feed
+      - name: Test read-only personal achievement delta preview (offline)\n        run: python -m unittest discover -s tools -p 'test_personal_push_achievement_preview.py'\n      - name: Download scores and update medal feed
         id: score_download
         run: python tools/update_legends.py
       - name: Preview Gold history secret evidence (NO awards or pushes)
@@ -181,7 +181,7 @@ jobs:
         if: ${{ github.ref == 'refs/heads/main' }}
         continue-on-error: true
         run: python tools/social_trophy_sync.py
-      - name: Record successful refresh and scheduler freshness gap
+      - name: Preview prospective personal achievement notifications (NO sends)\n        if: ${{ github.ref == 'refs/heads/main' }}\n        run: python tools/personal_push_achievement_preview.py\n      - name: Record successful refresh and scheduler freshness gap
         if: ${{ github.ref == 'refs/heads/main' }}
         env:
           GITHUB_EVENT_NAME: ${{ github.event_name }}
