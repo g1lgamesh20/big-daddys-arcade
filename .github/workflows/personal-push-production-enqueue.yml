@@ -1,0 +1,31 @@
+name: Queue Verified Personal Achievements
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: arcade-personal-achievement-enqueue
+  cancel-in-progress: false
+jobs:
+  enqueue:
+    if: ${{ github.ref == 'refs/heads/main' && vars.PERSONAL_PUSH_ACHIEVEMENT_ENQUEUE_ENABLED == 'true' && vars.PERSONAL_PUSH_PRODUCTION_ENQUEUE_APPROVED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify trusted enqueue adapter and production gate (offline)
+        run: node --test tests/personal-push-outbox-adapter.test.mjs tests/personal-push-committed-award-enqueue.test.mjs tests/personal-push-committed-award-integration.test.mjs tests/personal-push-runner-transport.test.mjs
+      - name: Queue only new verified trophy events (NO OneSignal sends)
+        env:
+          PERSONAL_PUSH_ACHIEVEMENT_ENQUEUE_ENABLED: ${{ vars.PERSONAL_PUSH_ACHIEVEMENT_ENQUEUE_ENABLED }}
+          PERSONAL_PUSH_PRODUCTION_ENQUEUE_APPROVED: ${{ vars.PERSONAL_PUSH_PRODUCTION_ENQUEUE_APPROVED }}
+          PERSONAL_PUSH_ACTIVATED_AT: ${{ vars.PERSONAL_PUSH_ACTIVATED_AT }}
+          PERSONAL_PUSH_ALLOWED_PROJECT_REF: jrqzwlowxofnyqpmjgkg
+          SUPABASE_URL: https://jrqzwlowxofnyqpmjgkg.supabase.co
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: node tools/personal_push_committed_award_enqueue.mjs
