@@ -1,7 +1,7 @@
 // REVIEW ONLY — staging-only, NOT deployed. Authenticated Player Pass / OneSignal binding.
 // Requires private schema migration and end-to-end revocation tests.
 import { createClient } from "npm:@supabase/supabase-js@2";
-const origin = Deno.env.get("PERSONAL_PUSH_STAGING_ORIGIN");
+const origin = Deno.env.get("PERSONAL_PUSH_STAGING_ORIGIN") ?? "";
 const STAGING_URL = "https://ndpqwuqphxezbrvqboyw.supabase.co";
 const cors = {
   "Access-Control-Allow-Origin": origin,
