@@ -9,6 +9,7 @@ export function startAutomaticPlayerPushBinding({ supabase, oneSignal, endpoint,
 
   let disposed = false;
   let generation = 0;
+  let pending = Promise.resolve();
   let lastSuccessful = "";
   let lastBound = null;
   const push = oneSignal.User.PushSubscription;
@@ -21,8 +22,8 @@ export function startAutomaticPlayerPushBinding({ supabase, oneSignal, endpoint,
       body: JSON.stringify({ action, subscription_id: subscriptionId }),
     });
   }
-  async function refresh() {
-    const current = ++generation;
+  async function refreshOnce() {
+    const current = generation;
     if (disposed) return false;
     const { data: sessionData, error } = await supabase.auth.getSession();
     if (disposed || current !== generation) return false;
@@ -52,10 +53,20 @@ export function startAutomaticPlayerPushBinding({ supabase, oneSignal, endpoint,
       return true;
     }
     const response = await requestBinding("bind", subscriptionId, token);
-    if (disposed || current !== generation || !response.ok) return false;
+    if (!response.ok) return false;
+    // Remember a successful bind even if destroy happened during the request;
+    // the next live session must explicitly revoke it on account change.
     lastBound = { userId, subscriptionId, token };
     lastSuccessful = key;
-    return true;
+    return !disposed && current === generation;
+  }
+  // Serialize binding transitions: a slower previous bind must never complete
+  // after a newer account-switch refresh and leave the old owner attached.
+  function refresh() {
+    if (disposed) return Promise.resolve(false);
+    const next = pending.then(() => refreshOnce());
+    pending = next.catch(() => false);
+    return next;
   }
   const onPlayerPass = () => { void refresh().catch(() => {}); };
   const onPushChange = () => { void refresh().catch(() => {}); };
