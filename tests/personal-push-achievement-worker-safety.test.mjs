@@ -17,3 +17,9 @@ test("staging worker only claims verified achievement kind",()=>{
   assert.match(worker,/include_subscription_ids:targets/);
   assert.doesNotMatch(worker,/included_segments/);
 });
+
+test("worker event guard is valid source text, not a literal escaped newline",()=>{
+  assert.doesNotMatch(worker,/;\\n\s*if\s*\(/);
+  assert.match(worker,/if \(!event\) return json\(200,\{ok:true,sent:0\}\);\s*if \(event\.kind !== "achievement"\)/);
+  assert.match(worker,/return json\(503,\{error:"Personal push verification not yet integrated"\}\)/);
+});
