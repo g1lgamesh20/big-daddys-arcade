@@ -115,3 +115,15 @@ test("ledger integration fails closed on rejected recipient or changed payload",
     currentLedger:{schema_version:1,awards:[award]},cutoff,db,enabled:true
   }),/checkpoint/);
 });
+
+test("JS queue and Python preview both reject historical evidence rewrites",()=>{
+  const old={id:"old",player:"DON",name:"Old",verified_at:"2026-11-20T00:00:00Z",verification_method:"approved_iscored_score"};
+  const previousLedger={schema_version:1,awards:[old]};
+  const currentLedger={schema_version:1,awards:[{...old,name:"Altered"}]};
+  assert.throws(()=>planNewVerifiedLedgerAchievements({previousLedger,currentLedger,cutoff}),/history changed/);
+});
+test("achievement planner requires timezone-aware timestamps",()=>{
+  const award={id:"new",player:"DON",name:"New",verified_at:"2026-12-02T15:00:00",verification_method:"approved_iscored_score"};
+  assert.equal(planVerifiedLedgerAchievement(award,cutoff),null);
+  assert.equal(planVerifiedLedgerAchievement({...award,verified_at:"2026-12-02T15:00:00Z"},"2026-12-01T00:00:00"),null);
+});
