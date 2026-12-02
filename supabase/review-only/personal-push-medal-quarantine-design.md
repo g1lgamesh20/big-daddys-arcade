@@ -1,48 +1,35 @@
-# Personal Push — Unresolved Medal Event Reconciliation (REVIEW ONLY)
+# Personal Push — Small-Arcade Exception Review (REVIEW ONLY)
 
-**Status:** Design checkpoint, not an implemented quarantine service. Do not deploy or enable delivery.
+**Scale:** Approximately 15 personally verified players. Operator verifies Player Pass registration directly by code or phone. Keep administration minimal.
 
-## Why this exists
-A social event may reference a score absent from the current verified Top-3
-snapshot. That absence does not establish whether the score is pending iScored
-approval, removed, displaced by a newer score, or missing because the feed was
-incomplete. Advancing the cursor would permanently discard potentially valid
-events. Blindly waiting forever could stall the entire stream.
+**Status:** Documentation only. No delivery activation, database changes, or production rollout.
 
-## Safe current behavior
-- Stop the affected stream before enqueue or cursor advance.
-- Preserve the event ID and cursor; do not send, suppress, or requeue it.
-- Other streams already checkpointed independently are not rolled back.
-- Do not classify an absent score as approved, rejected, or displaced based on
-  an untrusted client snapshot or historical medals.json alert.
+## Minimal safe approach
 
-## Proposed review-only quarantine design
-1. Trusted server captures a bounded event and source provenance (source fetch
-   time, verified feed digest, approval contract, moderation state), with no
-   device secrets or notification credentials.
-2. Persist an immutable quarantine record keyed by stream + event ID. States:
-   pending_review, verified_eligible, verified_ineligible, needs_operator.
-3. Only a trusted reconciliation job can resolve the event using independently
-   authenticated complete iScored data and current moderation.
-4. For verified_eligible: enqueue idempotently, then advance the cursor.
-5. For verified_ineligible: record reason and authoritative evidence before
-   advancing the cursor; never send.
-6. For ambiguous evidence: hold cursor or require explicit operator decision.
-   Never auto-skip on elapsed time alone.
-7. Checkpoint and quarantine state changes need atomic transactional semantics
-   or an idempotent replay protocol; otherwise crashes can lose events.
-8. Before delivery, independently recheck active Player Pass, current
-   subscription, user preference, score approval, medal ownership, moderation,
-   and actor != recipient.
+1. Continue using existing Player Pass identity and per-player notification toggles. No new registration system, dashboard, or multi-state quarantine service.
+2. Trusted backend must verify approved iScored scores, current medal ownership, and comment/reaction moderation before enqueuing.
+3. If a social event references an unresolved score, **hold that stream cursor**. Do not send or silently skip the event.
+4. Record only a minimal operator-facing diagnostic: event stream, event ID, score ID, and a reason code. Never log credentials, OneSignal subscription IDs, or personal registration codes.
+5. Operator reviews the exception when convenient. If approval or medal ownership is confirmed, process idempotently. If the event is definitively ineligible, an explicit operator-reviewed skip can advance the cursor. Unknown remains held.
+6. No automatic retries of uncertain OneSignal sends. Keep deterministic event keys and the existing outbox duplicate protection.
+7. Keep Give Props two-hour digest out of the sender until implemented; don't turn on individual Props pushes as a shortcut.
 
-## Required verification before implementation
-- Confirm exact iScored API semantics for approved versus pending scores.
-- Confirm whether the full feed includes historical/displaced scores and
-  whether deletion/rejection can be distinguished.
-- Confirm score IDs are immutable and score ownership is stable.
-- Test delayed approvals, displacement, hidden comments, deleted reactions,
-  self-notifications, duplicate events, concurrent workers, and crash recovery.
-- Preserve two-hour Give Props batching; the current worker does not send Props.
+## No unnecessary complexity
+- No new quarantine table or workflow in this phase.
+- No automated case management or additional player login.
+- No automatic timeout that discards unresolved events.
+- No production migration until the operator approves controlled rollout.
 
-**Release gate:** No live sends or production schema changes until operator
-approval, staging tests, and explicit evidence of trusted source semantics.
+## Open prerequisite
+Verify iScored's exact approval and full-feed semantics. A score absent from
+the current Top-3 index may be pending, displaced, rejected, or missing.
+The operator must have authoritative evidence before skipping it.
+
+## Later, only if actually needed
+If held events repeatedly block the stream, add a tiny operator-only
+review mechanism with an auditable decision and safe cursor advance.
+Do not implement a general-purpose quarantine system for ~15 players.
+
+**Release gate:** Keep the draft worker's verification barrier in place until
+source authenticity, approval status, moderation, recipient binding, and
+preferences are independently checked. No live sends without approval.
