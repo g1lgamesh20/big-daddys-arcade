@@ -127,6 +127,6 @@ test("unresolved medal score holds cursor and does not enqueue",async()=>{
  const {db,calls}=mock({comments:[{...comment,score_id:999}]});
  await assert.rejects(processPersonalPushSocialPage({db,currentScores,scoreSource,cutoff,
    commentCursor:9,reactionCursor:0,trustedSource:true,
-   authoritativeMedalOwnership:true,enabled:true}),/Unresolved current medal ownership/);
+   authoritativeMedalOwnership:true,enabled:true}),/stream=comments, event_id=10, score_id=999/);
  assert.equal(calls.length,0);
 });
