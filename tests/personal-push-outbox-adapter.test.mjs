@@ -63,7 +63,7 @@ test("trusted verified award after activation maps to one prospective achievemen
 });
 test("ledger planner rejects historical, unverified, self-entered and invalid awards",()=>{
   const award={id:"daily_champion:2026-12-02:DON",player:"DON",name:"Daily Champion",
-    verified_at:"2026-12-02T15:00:00Z",verification_method:"approved_iscored_score"};
+    verified_at:"2026-12-02T15:00:00Z",verification_method:"iscored_postfix_submission_time_and_locked_prestart_baseline"};
   assert.equal(planVerifiedLedgerAchievement({...award,verified_at:"2026-11-01T00:00:00Z"},cutoff),null);
   assert.equal(planVerifiedLedgerAchievement({...award,verification_method:"prospective_server_recorded_social_event_self_entered_initials"},cutoff),null);
   assert.equal(planVerifiedLedgerAchievement({...award,verification_method:"preview_only"},cutoff),null);
@@ -72,15 +72,15 @@ test("ledger planner rejects historical, unverified, self-entered and invalid aw
 });
 
 test("ledger delta plans only newly verified awards after activation",()=>{
-  const old={id:"daily_champion:old:DON",player:"DON",name:"Old",verified_at:"2026-11-20T00:00:00Z",verification_method:"approved_iscored_score"};
-  const fresh={id:"daily_champion:new:DON",player:"DON",name:"New",verified_at:"2026-12-02T15:00:00Z",verification_method:"approved_iscored_score"};
+  const old={id:"daily_champion:old:DON",player:"DON",name:"Old",verified_at:"2026-11-20T00:00:00Z",verification_method:"iscored_postfix_submission_time_and_locked_prestart_baseline"};
+  const fresh={id:"daily_champion:new:DON",player:"DON",name:"New",verified_at:"2026-12-02T15:00:00Z",verification_method:"iscored_postfix_submission_time_and_locked_prestart_baseline"};
   const previousLedger={schema_version:1,awards:[old]};
   const currentLedger={schema_version:1,awards:[old,fresh]};
   assert.deepEqual(planNewVerifiedLedgerAchievements({previousLedger,currentLedger,cutoff}).map(e=>e.event_key),["achievement:"+fresh.id]);
   assert.deepEqual(planNewVerifiedLedgerAchievements({previousLedger:currentLedger,currentLedger,cutoff}),[]);
 });
 test("ledger delta refuses missing baseline, removed history and duplicate IDs",()=>{
-  const award={id:"daily_champion:old:DON",player:"DON",name:"Old",verified_at:"2026-11-20T00:00:00Z",verification_method:"approved_iscored_score"};
+  const award={id:"daily_champion:old:DON",player:"DON",name:"Old",verified_at:"2026-11-20T00:00:00Z",verification_method:"iscored_postfix_submission_time_and_locked_prestart_baseline"};
   const base={schema_version:1,awards:[award]};
   assert.throws(()=>planNewVerifiedLedgerAchievements({currentLedger:base,cutoff}));
   assert.throws(()=>planNewVerifiedLedgerAchievements({previousLedger:base,currentLedger:{schema_version:1,awards:[]},cutoff}));
@@ -93,8 +93,8 @@ test("ledger integration is disabled by default and cannot touch database",async
   assert.equal(result.mode,"disabled");
 });
 test("trusted new ledger award queues once and recognizes replay",async()=>{
-  const old={id:"daily_champion:old:DON",player:"DON",name:"Old",verified_at:"2026-11-20T00:00:00Z",verification_method:"approved_iscored_score"};
-  const fresh={id:"daily_champion:new:DON",player:"DON",name:"New",verified_at:"2026-12-02T15:00:00Z",verification_method:"approved_iscored_score"};
+  const old={id:"daily_champion:old:DON",player:"DON",name:"Old",verified_at:"2026-11-20T00:00:00Z",verification_method:"iscored_postfix_submission_time_and_locked_prestart_baseline"};
+  const fresh={id:"daily_champion:new:DON",player:"DON",name:"New",verified_at:"2026-12-02T15:00:00Z",verification_method:"iscored_postfix_submission_time_and_locked_prestart_baseline"};
   const previousLedger={schema_version:1,awards:[old]};
   const currentLedger={schema_version:1,awards:[old,fresh]};
   const calls=[];
@@ -108,7 +108,7 @@ test("trusted new ledger award queues once and recognizes replay",async()=>{
   assert.equal(calls[0].args.p_event_key,"achievement:"+fresh.id);
 });
 test("ledger integration fails closed on rejected recipient or changed payload",async()=>{
-  const award={id:"daily_champion:new:DON",player:"DON",name:"New",verified_at:"2026-12-02T15:00:00Z",verification_method:"approved_iscored_score"};
+  const award={id:"daily_champion:new:DON",player:"DON",name:"New",verified_at:"2026-12-02T15:00:00Z",verification_method:"iscored_postfix_submission_time_and_locked_prestart_baseline"};
   const db={rpc:async()=>({data:"rejected",error:null})};
   await assert.rejects(enqueueNewVerifiedLedgerAchievements({
     previousLedger:{schema_version:1,awards:[]},
@@ -117,19 +117,19 @@ test("ledger integration fails closed on rejected recipient or changed payload",
 });
 
 test("JS queue and Python preview both reject historical evidence rewrites",()=>{
-  const old={id:"old",player:"DON",name:"Old",verified_at:"2026-11-20T00:00:00Z",verification_method:"approved_iscored_score"};
+  const old={id:"old",player:"DON",name:"Old",verified_at:"2026-11-20T00:00:00Z",verification_method:"iscored_postfix_submission_time_and_locked_prestart_baseline"};
   const previousLedger={schema_version:1,awards:[old]};
   const currentLedger={schema_version:1,awards:[{...old,name:"Altered"}]};
   assert.throws(()=>planNewVerifiedLedgerAchievements({previousLedger,currentLedger,cutoff}),/history changed/);
 });
 test("achievement planner requires timezone-aware timestamps",()=>{
-  const award={id:"new",player:"DON",name:"New",verified_at:"2026-12-02T15:00:00",verification_method:"approved_iscored_score"};
+  const award={id:"new",player:"DON",name:"New",verified_at:"2026-12-02T15:00:00",verification_method:"iscored_postfix_submission_time_and_locked_prestart_baseline"};
   assert.equal(planVerifiedLedgerAchievement(award,cutoff),null);
   assert.equal(planVerifiedLedgerAchievement({...award,verified_at:"2026-12-02T15:00:00Z"},"2026-12-01T00:00:00"),null);
 });
 
 test("unchanged historical award with reordered JSON keys is accepted",()=>{
-  const old={id:"old",player:"DON",name:"Old",verified_at:"2026-11-20T00:00:00Z",verification_method:"approved_iscored_score"};
+  const old={id:"old",player:"DON",name:"Old",verified_at:"2026-11-20T00:00:00Z",verification_method:"iscored_postfix_submission_time_and_locked_prestart_baseline"};
   const reordered={verification_method:old.verification_method,verified_at:old.verified_at,name:old.name,player:old.player,id:old.id};
   assert.deepEqual(planNewVerifiedLedgerAchievements({
     previousLedger:{schema_version:1,awards:[old]},
@@ -139,7 +139,7 @@ test("unchanged historical award with reordered JSON keys is accepted",()=>{
 
 test("committed ledger scan includes approved awards without previous Git baseline",()=>{
  const award={id:"daily_champion:new:DON",player:"DON",name:"Daily Champion",
-   verified_at:"2026-12-02T15:00:00Z",verification_method:"approved_iscored_score"};
+   verified_at:"2026-12-02T15:00:00Z",verification_method:"iscored_postfix_submission_time_and_locked_prestart_baseline"};
  const ledger={schema_version:1,awards:[award]};
  assert.deepEqual(planCommittedVerifiedLedgerAchievements({ledger,cutoff}).map(x=>x.event_key),
    ["achievement:"+award.id]);
@@ -156,7 +156,7 @@ test("player-claimed secret and unverified methods never trigger personal push",
 });
 test("committed ledger scan is idempotent across scheduled runs",async()=>{
  const award={id:"daily_champion:new:DON",player:"DON",name:"Daily Champion",
-   verified_at:"2026-12-02T15:00:00Z",verification_method:"approved_iscored_score"};
+   verified_at:"2026-12-02T15:00:00Z",verification_method:"iscored_postfix_submission_time_and_locked_prestart_baseline"};
  const ledger={schema_version:1,awards:[award]};
  let count=0;
  const db={rpc:async()=>({data:++count===1?"inserted":"duplicate",error:null})};
@@ -167,7 +167,7 @@ test("committed ledger scan is idempotent across scheduled runs",async()=>{
 });
 test("committed ledger scan fails closed on duplicate IDs or rejection",async()=>{
  const award={id:"daily_champion:new:DON",player:"DON",name:"Daily Champion",
-   verified_at:"2026-12-02T15:00:00Z",verification_method:"approved_iscored_score"};
+   verified_at:"2026-12-02T15:00:00Z",verification_method:"iscored_postfix_submission_time_and_locked_prestart_baseline"};
  assert.throws(()=>planCommittedVerifiedLedgerAchievements({
    ledger:{schema_version:1,awards:[award,award]},cutoff
  }),/duplicate/);
