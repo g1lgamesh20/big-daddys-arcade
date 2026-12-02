@@ -2,9 +2,12 @@
 -- Do not apply to production until endpoint, revocation and recipient-isolation
 -- tests are reviewed. This does not enable notification sending.
 -- The schema must NOT be exposed through Supabase Data API.
+-- Matches the existing staging table (UUID row id + unique subscription_id).
+-- CREATE TABLE IF NOT EXISTS does not validate an existing table: inspect constraints first.
 create table if not exists arcade_private.player_push_subscriptions (
+  id uuid primary key default gen_random_uuid(),
   device_id uuid not null references arcade_private.player_pass_devices(id) on delete cascade,
-  subscription_id text primary key check (subscription_id ~ '^[a-zA-Z0-9-]{8,200}$'),
+  subscription_id text not null unique constraint subscription_id_shape check (length(subscription_id) between 8 and 200),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   revoked_at timestamptz
