@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 const source=await readFile(new URL("../personal-push-outbox-adapter.js",import.meta.url),"utf8");
-const {toPersonalPushEnqueueArgs,enqueueVerifiedPersonalPushEvents,planVerifiedLedgerAchievement,planNewVerifiedLedgerAchievements,enqueueNewVerifiedLedgerAchievements}=await import(
+const {toPersonalPushEnqueueArgs,enqueueVerifiedPersonalPushEvents,planVerifiedLedgerAchievement,planNewVerifiedLedgerAchievements,enqueueNewVerifiedLedgerAchievements,planCommittedVerifiedLedgerAchievements,enqueueCommittedVerifiedLedgerAchievements}=await import(
   "data:text/javascript,"+encodeURIComponent(source));
 const cutoff="2026-12-01T00:00:00Z";
 const event={event_key:"medal-trash-talk:comment:44",recipient_handle:"DON",
@@ -135,4 +135,44 @@ test("unchanged historical award with reordered JSON keys is accepted",()=>{
     previousLedger:{schema_version:1,awards:[old]},
     currentLedger:{schema_version:1,awards:[reordered]},cutoff
   }),[]);
+});
+
+test("committed ledger scan includes approved awards without previous Git baseline",()=>{
+ const award={id:"daily_champion:new:DON",player:"DON",name:"Daily Champion",
+   verified_at:"2026-12-02T15:00:00Z",verification_method:"approved_iscored_score"};
+ const ledger={schema_version:1,awards:[award]};
+ assert.deepEqual(planCommittedVerifiedLedgerAchievements({ledger,cutoff}).map(x=>x.event_key),
+   ["achievement:"+award.id]);
+});
+test("player-claimed secret and unverified methods never trigger personal push",()=>{
+ const base={player:"DON",name:"Easter Egg",verified_at:"2026-12-02T15:00:00Z"};
+ const ledger={schema_version:1,awards:[
+   {...base,id:"easter_egg:DON",verification_method:"player_claimed_secret_discovery_no_identity_verification"},
+   {...base,id:"unverified:DON",verification_method:"manual_claim"},
+   {...base,id:"approved:DON",verification_method:"operator_confirmed_iscored_approved_photo_and_time"}
+ ]};
+ assert.deepEqual(planCommittedVerifiedLedgerAchievements({ledger,cutoff}).map(x=>x.event_key),
+   ["achievement:approved:DON"]);
+});
+test("committed ledger scan is idempotent across scheduled runs",async()=>{
+ const award={id:"daily_champion:new:DON",player:"DON",name:"Daily Champion",
+   verified_at:"2026-12-02T15:00:00Z",verification_method:"approved_iscored_score"};
+ const ledger={schema_version:1,awards:[award]};
+ let count=0;
+ const db={rpc:async()=>({data:++count===1?"inserted":"duplicate",error:null})};
+ const args={ledger,cutoff,db,enabled:true};
+ assert.equal((await enqueueCommittedVerifiedLedgerAchievements(args)).inserted,1);
+ assert.equal((await enqueueCommittedVerifiedLedgerAchievements(args)).duplicates,1);
+ assert.equal(count,2);
+});
+test("committed ledger scan fails closed on duplicate IDs or rejection",async()=>{
+ const award={id:"daily_champion:new:DON",player:"DON",name:"Daily Champion",
+   verified_at:"2026-12-02T15:00:00Z",verification_method:"approved_iscored_score"};
+ assert.throws(()=>planCommittedVerifiedLedgerAchievements({
+   ledger:{schema_version:1,awards:[award,award]},cutoff
+ }),/duplicate/);
+ const db={rpc:async()=>({data:"rejected",error:null})};
+ await assert.rejects(enqueueCommittedVerifiedLedgerAchievements({
+   ledger:{schema_version:1,awards:[award]},cutoff,db,enabled:true
+ }),/retry after review/);
 });
