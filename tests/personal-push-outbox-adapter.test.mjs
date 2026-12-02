@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 const source=await readFile(new URL("../personal-push-outbox-adapter.js",import.meta.url),"utf8");
-const {toPersonalPushEnqueueArgs,enqueueVerifiedPersonalPushEvents,planVerifiedLedgerAchievement}=await import(
+const {toPersonalPushEnqueueArgs,enqueueVerifiedPersonalPushEvents,planVerifiedLedgerAchievement,planNewVerifiedLedgerAchievements}=await import(
   "data:text/javascript,"+encodeURIComponent(source));
 const cutoff="2026-12-01T00:00:00Z";
 const event={event_key:"medal-trash-talk:comment:44",recipient_handle:"DON",
@@ -69,4 +69,20 @@ test("ledger planner rejects historical, unverified, self-entered and invalid aw
   assert.equal(planVerifiedLedgerAchievement({...award,verification_method:"preview_only"},cutoff),null);
   assert.equal(planVerifiedLedgerAchievement({...award,id:"unsafe/award"},cutoff),null);
   assert.equal(planVerifiedLedgerAchievement({...award,name:""},cutoff),null);
+});
+
+test("ledger delta plans only newly verified awards after activation",()=>{
+  const old={id:"daily_champion:old:DON",player:"DON",name:"Old",verified_at:"2026-11-20T00:00:00Z",verification_method:"approved_iscored_score"};
+  const fresh={id:"daily_champion:new:DON",player:"DON",name:"New",verified_at:"2026-12-02T15:00:00Z",verification_method:"approved_iscored_score"};
+  const previousLedger={schema_version:1,awards:[old]};
+  const currentLedger={schema_version:1,awards:[old,fresh]};
+  assert.deepEqual(planNewVerifiedLedgerAchievements({previousLedger,currentLedger,cutoff}).map(e=>e.event_key),["achievement:"+fresh.id]);
+  assert.deepEqual(planNewVerifiedLedgerAchievements({previousLedger:currentLedger,currentLedger,cutoff}),[]);
+});
+test("ledger delta refuses missing baseline, removed history and duplicate IDs",()=>{
+  const award={id:"daily_champion:old:DON",player:"DON",name:"Old",verified_at:"2026-11-20T00:00:00Z",verification_method:"approved_iscored_score"};
+  const base={schema_version:1,awards:[award]};
+  assert.throws(()=>planNewVerifiedLedgerAchievements({currentLedger:base,cutoff}));
+  assert.throws(()=>planNewVerifiedLedgerAchievements({previousLedger:base,currentLedger:{schema_version:1,awards:[]},cutoff}));
+  assert.throws(()=>planNewVerifiedLedgerAchievements({previousLedger:{schema_version:1,awards:[]},currentLedger:{schema_version:1,awards:[award,award]},cutoff}));
 });
