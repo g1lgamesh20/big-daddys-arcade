@@ -86,3 +86,37 @@ export function planVerifiedLedgerAchievement(award,cutoff) {
   };
   return toPersonalPushEnqueueArgs(event,cutoff) ? event : null;
 }
+
+
+/* Compare two trusted snapshots of the permanent award ledger.
+ * Only newly committed IDs qualify, and only after the activation cutoff.
+ * This intentionally requires the previous snapshot: a full-ledger scan on
+ * startup must never generate historical notifications.
+ * Caller MUST authenticate both snapshots as server-owned ledger data.
+ */
+export function planNewVerifiedLedgerAchievements({previousLedger,currentLedger,cutoff}={}) {
+  if (!validTime(cutoff) ||
+      previousLedger?.schema_version!==1 || currentLedger?.schema_version!==1 ||
+      !Array.isArray(previousLedger.awards) || !Array.isArray(currentLedger.awards))
+    throw new Error("Trusted previous/current award ledgers and activation cutoff required");
+  const previousIds=new Set();
+  for (const award of previousLedger.awards) {
+    if (!award || typeof award.id!=="string" || previousIds.has(award.id))
+      throw new Error("Invalid previous award ledger");
+    previousIds.add(award.id);
+  }
+  const currentIds=new Set();
+  const events=[];
+  for (const award of currentLedger.awards) {
+    if (!award || typeof award.id!=="string" || currentIds.has(award.id))
+      throw new Error("Invalid current award ledger");
+    currentIds.add(award.id);
+    if (previousIds.has(award.id)) continue;
+    const event=planVerifiedLedgerAchievement(award,cutoff);
+    if (event) events.push(event);
+  }
+  // A missing prior ID indicates an incomplete or rewritten source snapshot.
+  for (const id of previousIds) if (!currentIds.has(id))
+    throw new Error("Award ledger history changed; notification batch rejected");
+  return events;
+}
