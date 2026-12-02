@@ -45,10 +45,19 @@ export async function processPersonalPushSocialPage({
     // An unresolved score may be pending approval, removed from a partial feed,
     // or no longer in the Top 3. We cannot distinguish those cases yet.
     // Hold this stream cursor rather than permanently discarding its events.
-    // A future explicit quarantine/reconciliation policy may classify them.
+    // A small-arcade operator can inspect this diagnostic; no extra table needed.
     for(const row of rows) {
-      if(!resolveCurrentMedal(currentMedals,row.score_id))
-        throw new Error("Unresolved current medal ownership; cursor held");
+      if(!resolveCurrentMedal(currentMedals,row.score_id)) {
+        // Only validated numeric identifiers appear here, never player names,
+        // registration codes, device identifiers, or push credentials.
+        const eventId=Number.isSafeInteger(row.id)&&row.id>0?row.id:"invalid";
+        const scoreId=Number.isSafeInteger(row.score_id)&&row.score_id>0
+          ? row.score_id:"invalid";
+        throw new Error(
+          "Unresolved current medal ownership; cursor held "+
+          "(stream="+stream+", event_id="+eventId+", score_id="+scoreId+")"
+        );
+      }
     }
     const prepared=prepareTrustedMedalSocialBatch({
       currentScores,comments:stream==="comments"?rows:[],
