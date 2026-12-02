@@ -37,7 +37,8 @@ const audit = readFileSync(new URL("../supabase/review-only/personal-push-produc
 test("private subscription registry denies direct browser access", () => {
   assert.match(registry, /enable row level security/);
   assert.match(registry, /revoke all on table arcade_private\.player_push_subscriptions from public, anon, authenticated/);
-  assert.match(registry, /subscription_id text primary key/);
+  assert.match(registry, /id uuid primary key/);
+  assert.match(registry, /subscription_id text not null unique/);
 });
 
 test("recipient lookup excludes revoked devices and revoked subscriptions", () => {
