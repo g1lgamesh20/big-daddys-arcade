@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 const source=await readFile(new URL("../personal-push-outbox-adapter.js",import.meta.url),"utf8");
-const {toPersonalPushEnqueueArgs,enqueueVerifiedPersonalPushEvents}=await import(
+const {toPersonalPushEnqueueArgs,enqueueVerifiedPersonalPushEvents,planVerifiedLedgerAchievement}=await import(
   "data:text/javascript,"+encodeURIComponent(source));
 const cutoff="2026-12-01T00:00:00Z";
 const event={event_key:"medal-trash-talk:comment:44",recipient_handle:"DON",
@@ -49,4 +49,24 @@ test("matching server replay is safe but rejection is not",async()=>{
   const rejectedDb={rpc:async()=>({data:"rejected",error:null})};
   const rejected=await enqueueVerifiedPersonalPushEvents({events:[event],cutoff,db:rejectedDb,enabled:true});
   assert.equal(rejected.rejected,1);
+});
+
+test("trusted verified award after activation maps to one prospective achievement event",()=>{
+  const award={id:"daily_champion:2026-12-02:DON",player:"DON",name:"Daily Champion",
+    verified_at:"2026-12-02T15:00:00Z",
+    verification_method:"iscored_postfix_submission_time_and_locked_prestart_baseline"};
+  const planned=planVerifiedLedgerAchievement(award,cutoff);
+  assert.equal(planned.recipient_handle,"DON");
+  assert.equal(planned.kind,"achievement");
+  assert.equal(planned.event_key,"achievement:"+award.id);
+  assert.equal(toPersonalPushEnqueueArgs(planned,cutoff).p_score_id,null);
+});
+test("ledger planner rejects historical, unverified, self-entered and invalid awards",()=>{
+  const award={id:"daily_champion:2026-12-02:DON",player:"DON",name:"Daily Champion",
+    verified_at:"2026-12-02T15:00:00Z",verification_method:"approved_iscored_score"};
+  assert.equal(planVerifiedLedgerAchievement({...award,verified_at:"2026-11-01T00:00:00Z"},cutoff),null);
+  assert.equal(planVerifiedLedgerAchievement({...award,verification_method:"prospective_server_recorded_social_event_self_entered_initials"},cutoff),null);
+  assert.equal(planVerifiedLedgerAchievement({...award,verification_method:"preview_only"},cutoff),null);
+  assert.equal(planVerifiedLedgerAchievement({...award,id:"unsafe/award"},cutoff),null);
+  assert.equal(planVerifiedLedgerAchievement({...award,name:""},cutoff),null);
 });
