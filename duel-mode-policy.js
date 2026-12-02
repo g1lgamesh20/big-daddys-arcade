@@ -17,7 +17,7 @@ export const DUEL_REACTIONS=Object.freeze({
 // Deadline is midnight Eastern *after* the target Thursday. The timestamp
 // is exclusive; Thursday 23:59:59.999 ET is valid, Friday 00:00 ET is not.
 export function duelSchedule(issuedAt) {
- if(!date(issuedAt)||!/(Z|[+-]\\d{2}:\\d{2})$/.test(issuedAt))
+ if(!date(issuedAt)||!/(Z|[+-]\d{2}:\d{2})$/.test(issuedAt))
   return {ok:false,reason:"invalid-issued-at"};
  const d=new Date(issuedAt);
  const parts=Object.fromEntries(new Intl.DateTimeFormat("en-US",{
@@ -36,7 +36,7 @@ export function duelSchedule(issuedAt) {
  const tz=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",
   timeZoneName:"shortOffset"}).formatToParts(probe)
   .find(p=>p.type==="timeZoneName")?.value;
- const match=/^GMT([+-])(\\d{1,2})(?::(\\d{2}))?$/.exec(tz||"");
+ const match=/^GMT([+-])(\d{1,2})(?::(\d{2}))?$/.exec(tz||"");
  if(!match)return {ok:false,reason:"unsupported-timezone-offset"};
  const offset=(match[1]==="+"?1:-1)*(Number(match[2])*60+Number(match[3]||0));
  const deadline=new Date(Date.parse(friday+"T00:00:00Z")-offset*60000);
