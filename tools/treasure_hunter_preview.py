@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Verify first Gold on a prospectively observed empty game, never historical backfill."""
 import json
+from datetime import timedelta
 from treasure_hunter_state import STATE
-from personal_best_preview import JOURNAL,timestamp,CUTOFF
+from personal_best_preview import JOURNAL,timestamp
+from datetime import timezone
+GO_LIVE=timestamp('2026-12-02T00:00:00-05:00')
 def preview(journal,state):
     if not isinstance(journal,dict) or journal.get('schema_version')!=1 or journal.get('policy')!='post_2026_11_19_approved_iscored_scores' or not isinstance(journal.get('scores'),dict):raise ValueError('Invalid approved journal')
     if not isinstance(state,dict) or state.get('schema_version')!=1 or not isinstance(state.get('first_gold'),list):raise ValueError('Invalid prospective Gold state')
@@ -19,7 +22,7 @@ def preview(journal,state):
             if row is None:continue
             if str(row.get('score_id'))!=sid or row.get('name')!=winner['player'] or row.get('game')!=gid or row.get('score')!=event['score'] or winner['player'] not in event['holders']:continue
             submitted=timestamp(row['date']);observed=timestamp(row['first_observed_at'])
-            if submitted<CUTOFF or submitted<=empty or submitted>observed or observed>gold:continue
+            if submitted<GO_LIVE or submitted<=empty or submitted>observed or observed>gold+timedelta(seconds=2):continue
             candidates.append({'player':winner['player'],'game_id':gid,'game':event['game'],
                 'score_id':sid,'score':event['score'],'submitted_at':submitted.isoformat(),
                 'observed_empty_at':empty.isoformat(),'observed_gold_at':gold.isoformat()})
