@@ -12,9 +12,10 @@ const verified=new Set([
   "postcutover_approved_iscored_personal_best_evidence",
   "postfix_approved_iscored_original_submission_time",
   "operator_verified_daily_play_ledger",
-  "gold_observed_24h_apart_no_recorded_loss"
+  "gold_observed_24h_apart_no_recorded_loss",
+  "approved_first_gold_after_prospective_empty_game_observation"
 ]);
-const expected=ledger.awards.filter(a=>verified.has(a.verification_method)).length;
+const expected=ledger.awards.filter(a=>verified.has(a.verification_method) && typeof a.date==="string" && a.date>="2026-12-02").length;
 function execute(mockResult,{production=false,approved=false}={}){
   // Node preload replaces fetch before the REAL runner starts. It cannot make
   // network requests: every call is intercepted and validated.
