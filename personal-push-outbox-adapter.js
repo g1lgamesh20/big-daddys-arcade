@@ -94,6 +94,13 @@ export function planVerifiedLedgerAchievement(award,cutoff) {
  * startup must never generate historical notifications.
  * Caller MUST authenticate both snapshots as server-owned ledger data.
  */
+// Compare JSON ledger records independent of object key insertion order.
+const canonicalLedgerValue=value=>{
+  if (Array.isArray(value)) return value.map(canonicalLedgerValue);
+  if (value && typeof value==="object")
+    return Object.fromEntries(Object.keys(value).sort().map(k=>[k,canonicalLedgerValue(value[k])]));
+  return value;
+};
 export function planNewVerifiedLedgerAchievements({previousLedger,currentLedger,cutoff}={}) {
   if (!validTime(cutoff) ||
       previousLedger?.schema_version!==1 || currentLedger?.schema_version!==1 ||
@@ -115,7 +122,7 @@ export function planNewVerifiedLedgerAchievements({previousLedger,currentLedger,
     if (previousIds.has(award.id)) {
       // Existing awards are immutable. Reject rewritten evidence rather than
       // silently treating a modified historical award as already processed.
-      if (JSON.stringify(previousById.get(award.id))!==JSON.stringify(award))
+      if (JSON.stringify(canonicalLedgerValue(previousById.get(award.id)))!==JSON.stringify(canonicalLedgerValue(award)))
         throw new Error("Award ledger history changed; notification batch rejected");
       continue;
     }
