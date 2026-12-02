@@ -58,7 +58,9 @@ export function validateDuelProposal({
   return reject("invalid-or-unavailable-game");
  if(!date(createdAt)||!/^\d{4}-\d{2}-\d{2}$/.test(targetThursday||""))
   return reject("invalid-schedule");
- const schedule=duelSchedule(createdAt);\n if(!schedule.ok||schedule.targetThursday!==targetThursday)return reject("incorrect-deadline");\n const day=new Date(targetThursday+"T12:00:00Z");
+ const schedule=duelSchedule(createdAt);
+ if(!schedule.ok||schedule.targetThursday!==targetThursday)return reject("incorrect-deadline");
+ const day=new Date(targetThursday+"T12:00:00Z");
  if(!Number.isFinite(day.getTime())||day.toISOString().slice(0,10)!==targetThursday||
     day.getUTCDay()!==4)return reject("not-a-thursday");
  if(oathAccepted!==true)return reject("honor-oath-required");
