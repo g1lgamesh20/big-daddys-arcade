@@ -170,9 +170,18 @@ export function planCommittedVerifiedLedgerAchievements({ledger,cutoff}={}) {
     // A player-claimed discovery is a valid on-screen trophy, but it is not
     // independently verified ownership evidence for a personal push.
     const method=award.verification_method;
-    if(typeof method!=="string"||
-       !(/approved_iscored|iscored_approved|operator_confirmed_iscored|permanent_verified_event_history|operator_verified_daily_play_ledger|gold_observed_24h_apart/.test(method)))
-      continue;
+    // Explicit methods observed in the permanent server-maintained ledger.
+    // Never treat a partial substring as proof (e.g. "unverified_approved_iscored").
+    const verifiedMethods=new Set([
+      "operator_confirmed_iscored_approved_photo_and_time",
+      "iscored_postfix_submission_time_and_locked_prestart_baseline",
+      "permanent_verified_event_history",
+      "postcutover_approved_iscored_personal_best_evidence",
+      "postfix_approved_iscored_original_submission_time",
+      "operator_verified_daily_play_ledger",
+      "gold_observed_24h_apart_no_recorded_loss"
+    ]);
+    if(!verifiedMethods.has(method)) continue;
     const event=planVerifiedLedgerAchievement(award,cutoff);
     if(event) events.push(event);
   }
