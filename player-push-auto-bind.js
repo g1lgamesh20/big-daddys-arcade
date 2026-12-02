@@ -32,20 +32,28 @@ export function startAutomaticPlayerPushBinding({ supabase, oneSignal, endpoint,
     // Unbind old subscriptions when opt-out, subscription rotation or account change
     // occurs while the previous authenticated session is still available.
     if (lastBound && (!token || lastBound.userId !== userId || lastBound.subscriptionId !== subscriptionId)) {
+      // Use the OLD owner's captured access token, never the new account's.
+      // A failed revocation blocks replacement and retains the old binding
+      // for a later retry. This cannot guarantee cleanup after token expiry;
+      // server-side revocation is still required for that case.
       const old = lastBound;
+      let removal;
+      try { removal = await requestBinding("unbind", old.subscriptionId, old.token); }
+      catch { return false; }
+      if (disposed || current !== generation || !removal.ok) return false;
       lastBound = null;
       lastSuccessful = "";
-      if (token && old.userId === userId) {
-        const removal = await requestBinding("unbind", old.subscriptionId, token);
-        if (!removal.ok) return false;
-      }
     }
     if (!token || !subscriptionId) return false;
     const key = userId + ":" + subscriptionId;
-    if (lastSuccessful === key) return true;
+    if (lastSuccessful === key) {
+      // Keep a fresh token for a future opt-out or account switch.
+      if (lastBound) lastBound.token = token;
+      return true;
+    }
     const response = await requestBinding("bind", subscriptionId, token);
     if (disposed || current !== generation || !response.ok) return false;
-    lastBound = { userId, subscriptionId };
+    lastBound = { userId, subscriptionId, token };
     lastSuccessful = key;
     return true;
   }
