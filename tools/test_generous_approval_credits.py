@@ -169,6 +169,7 @@ class GenerousApprovalTests(unittest.TestCase):
         self.assertFalse(changed)
         self.assertEqual(out,ledger())
         self.assertEqual(report['new_monthly_trophies'],[])
+        self.assertEqual(report['new_participation_credits'],0)
 
     @unittest.skip('Legacy monthly award issuance retired; monthly_finalization enforces original-submission evidence')
     def test_revealed_monthly_winner_after_end_plus_grace(self):
