@@ -1,0 +1,25 @@
+name: Draft Committed Trophy Push Preview
+on:
+  workflow_dispatch:
+    inputs:
+      activation_cutoff:
+        description: 'UTC cutoff ISO timestamp; empty means OFF'
+        required: false
+        type: string
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test committed award planner (offline)
+        run: node --test tests/personal-push-outbox-adapter.test.mjs
+      - name: Preview committed verified trophy notifications (no sends)
+        env:
+          PERSONAL_PUSH_ACTIVATED_AT: ${{ inputs.activation_cutoff }}
+        run: node tools/personal_push_committed_award_preview.mjs
