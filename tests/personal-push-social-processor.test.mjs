@@ -16,6 +16,7 @@ const checkpoint=url(await load("personal-push-cursor-checkpoint.js"));
 const preflight=url(await load("personal-push-score-source-preflight.js"));
 const processor=url((await load("personal-push-social-processor.js"))
   .replace('"./personal-push-score-source-preflight.js"',JSON.stringify(preflight))
+  .replace('"./personal-push-current-medals.js"',JSON.stringify(medal))
   .replace('"./personal-push-social-collector.js"',JSON.stringify(collector))
   .replace('"./personal-push-social-bridge.js"',JSON.stringify(bridge))
   .replace('"./personal-push-outbox-adapter.js"',JSON.stringify(outbox))
@@ -120,4 +121,12 @@ test("untrusted metadata cannot replace authoritative score payload",async()=>{
    cutoff,commentCursor:9,reactionCursor:0,trustedSource:true,
    authoritativeMedalOwnership:true,enabled:true}),/missing-or-empty-scores/);
  assert.equal(reads,0);assert.equal(calls.length,0);
+});
+
+test("unresolved medal score holds cursor and does not enqueue",async()=>{
+ const {db,calls}=mock({comments:[{...comment,score_id:999}]});
+ await assert.rejects(processPersonalPushSocialPage({db,currentScores,scoreSource,cutoff,
+   commentCursor:9,reactionCursor:0,trustedSource:true,
+   authoritativeMedalOwnership:true,enabled:true}),/Unresolved current medal ownership/);
+ assert.equal(calls.length,0);
 });
