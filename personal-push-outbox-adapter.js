@@ -56,3 +56,33 @@ export async function enqueueVerifiedPersonalPushEvents({events,cutoff,db,enable
   }
   return {mode:"enabled",attempted,inserted,duplicates,rejected};
 }
+
+
+/* Convert an award from the trusted, permanent verified-challenge-awards.json
+ * ledger to an achievement event. This is a pure planner, NOT a ledger fetcher,
+ * publisher, or proof that an untrusted caller supplied genuine awards.
+ * Only the trusted server-side award pipeline may invoke it, after reading its
+ * own committed ledger. Activation cutoff prevents replay of old trophies.
+ */
+export function planVerifiedLedgerAchievement(award,cutoff) {
+  if (!award || !validTime(cutoff) || !validTime(award.verified_at) ||
+      Date.parse(award.verified_at)<Date.parse(cutoff) ||
+      typeof award.id!=="string" || !/^[A-Za-z0-9:_-]{1,145}$/.test(award.id) ||
+      !validHandle(award.player) || typeof award.name!=="string" ||
+      !award.name.trim() || typeof award.verification_method!=="string" ||
+      !award.verification_method.trim() ||
+      /self.entered|unverified|preview|prospective/i.test(award.verification_method))
+    return null;
+  const title="🏆 ACHIEVEMENT UNLOCKED!";
+  const body="You earned "+award.name.trim()+" in the Hall of Legends!";
+  const event={
+    event_key:"achievement:"+award.id,
+    recipient_handle:award.player,
+    kind:"achievement",
+    title,body,
+    target_url:"https://g1lgamesh20.github.io/big-daddys-arcade/#achievements",
+    occurred_at:award.verified_at,
+    due_at:award.verified_at,
+  };
+  return toPersonalPushEnqueueArgs(event,cutoff) ? event : null;
+}
