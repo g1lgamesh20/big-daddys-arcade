@@ -15,11 +15,12 @@ const verified=new Set([
   "gold_observed_24h_apart_no_recorded_loss"
 ]);
 const expected=ledger.awards.filter(a=>verified.has(a.verification_method)).length;
-function execute(mockResult){
+function execute(mockResult,{production=false,approved=false}={}){
   // Node preload replaces fetch before the REAL runner starts. It cannot make
   // network requests: every call is intercepted and validated.
+  const project=production?"jrqzwlowxofnyqpmjgkg":"ndpqwuqphxezbrvqboyw";
   const preload=`globalThis.fetch=async (url,options)=>{
-    if(url!=="https://ndpqwuqphxezbrvqboyw.supabase.co/rest/v1/rpc/arcade_personal_push_enqueue_v2"||
+    if(url!=="https://${project}.supabase.co/rest/v1/rpc/arcade_personal_push_enqueue_v2"||
        options.method!=="POST"||
        options.headers.apikey!=="SYNTHETIC_NOT_A_SECRET")
       throw Error("Unexpected outbound request");
@@ -34,10 +35,11 @@ function execute(mockResult){
     encoding:"utf8",timeout:10000,env:{
       ...process.env,
       PERSONAL_PUSH_ACHIEVEMENT_ENQUEUE_ENABLED:"true",
-      SUPABASE_URL:"https://ndpqwuqphxezbrvqboyw.supabase.co",
+      SUPABASE_URL:`https://${project}.supabase.co`,
       SUPABASE_SERVICE_ROLE_KEY:"SYNTHETIC_NOT_A_SECRET",
       PERSONAL_PUSH_ACTIVATED_AT:"2020-01-01T00:00:00Z",
-      PERSONAL_PUSH_ALLOWED_PROJECT_REF:"ndpqwuqphxezbrvqboyw"
+      PERSONAL_PUSH_ALLOWED_PROJECT_REF:project,
+      PERSONAL_PUSH_PRODUCTION_ENQUEUE_APPROVED:approved?"true":"false"
     }
   });
 }
@@ -54,4 +56,19 @@ test("real runner fails closed if staging RPC rejects an award",()=>{
   const r=execute("rejected");
   assert.notEqual(r.status,0);
   assert.match(r.stderr,/retry after review/);
+});
+
+test("production transport stays blocked without independent approval flag",()=>{
+  const r=execute("inserted",{production:true,approved:false});
+  assert.notEqual(r.status,0);
+  assert.match(r.stderr,/not explicitly allowed/);
+});
+test("explicitly approved production runner enqueues verified events but never sends",()=>{
+  const r=execute("inserted",{production:true,approved:true});
+  assert.equal(r.status,0,r.stderr);
+  const out=JSON.parse(r.stdout);
+  assert.equal(out.mode,"production-enqueue-only");
+  assert.equal(out.attempted,expected);
+  assert.equal(out.inserted,expected);
+  assert.equal(out.providerSends,0);
 });
