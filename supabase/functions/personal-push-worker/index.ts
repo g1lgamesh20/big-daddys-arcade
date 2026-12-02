@@ -86,6 +86,9 @@ Deno.serve(async (req: Request) => {
     await finish("failed",null,"Provider rejected request");
     return json(502,{error:"Provider rejected request"});
   }
-  await finish("sent",result.id);
+  // A provider acceptance is not a successful local delivery record until
+  // the outbox transition is durably committed. Never report success otherwise.
+  if (!(await finish("sent",result.id)))
+    return json(503,{error:"Provider accepted; delivery record needs reconciliation"});
   return json(200,{ok:true,sent:1});
 });
