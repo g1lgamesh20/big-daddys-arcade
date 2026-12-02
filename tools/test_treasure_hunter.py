@@ -34,6 +34,14 @@ class TreasureTests(unittest.TestCase):
   self.assertNotIn('A',x['empty_games'])
  def test_first_gold(self):self.assertEqual(len(seeded()['first_gold']),1)
  def test_preview(self):self.assertEqual(len(preview(journal(),seeded())['candidates']),1)
+ def test_same_refresh_gold_before_journal_observation(self):
+  state=seeded()
+  state['first_gold'][0]['observed_gold_at']='2026-11-25T14:00:00+00:00'
+  self.assertEqual(len(preview(journal(),state)['candidates']),1)
+ def test_observation_much_later_than_gold_rejected(self):
+  state=seeded()
+  state['first_gold'][0]['observed_gold_at']='2026-11-25T13:59:57+00:00'
+  self.assertEqual(preview(journal(),state)['candidates'],[])
  def test_award(self):
   _,added=activate(journal(),seeded(),ledger(),T0+timedelta(hours=3),enabled=True)
   self.assertEqual(len(added),1)
