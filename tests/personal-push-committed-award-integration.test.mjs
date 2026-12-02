@@ -8,7 +8,7 @@ const {enqueueCommittedVerifiedLedgerAchievements}=await import(
 );
 const cutoff="2026-12-02T00:00:00Z";
 const trophy=(id,verified_at="2026-12-02T12:00:00Z",method="operator_confirmed_iscored_approved_photo_and_time")=>({
-  id,player:"TESTPLAYER",name:"Daily Champion",verified_at,verification_method:method
+  id,player:"TESTPLAYER",name:"Daily Champion",date:"2026-12-02",verified_at,verification_method:method
 });
 function syntheticOutbox(){
   const rows=new Map(),calls=[];
@@ -92,4 +92,18 @@ test("substring lookalikes and prospective awards are never considered verified"
   const result=await enqueueCommittedVerifiedLedgerAchievements({ledger,cutoff,db:q.db,enabled:true});
   assert.equal(result.attempted,0);
   assert.equal(q.calls.length,0);
+});
+
+test("prelaunch earned trophy approved after launch is not sent",async()=>{
+  const q=syntheticOutbox();
+  const award={...trophy("qa_prelaunch_late_approval"),date:"2026-12-01"};
+  const result=await enqueueCommittedVerifiedLedgerAchievements({ledger:{schema_version:1,awards:[award]},cutoff,db:q.db,enabled:true});
+  assert.equal(result.attempted,0);
+  assert.equal(q.calls.length,0);
+});
+test("first-Gold Treasure Hunter is a trusted achievement after launch",async()=>{
+  const q=syntheticOutbox();
+  const award=trophy("secret_treasure_hunter:DON",undefined,"approved_first_gold_after_prospective_empty_game_observation");
+  const result=await enqueueCommittedVerifiedLedgerAchievements({ledger:{schema_version:1,awards:[award]},cutoff,db:q.db,enabled:true});
+  assert.equal(result.inserted,1);
 });
