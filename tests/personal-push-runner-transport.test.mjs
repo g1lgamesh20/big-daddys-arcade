@@ -1,7 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
-import {readFileSync} from "node:fs";
+import {readFileSync,mkdtempSync,mkdirSync,copyFileSync,writeFileSync,rmSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
 
 const runner=new URL("../tools/personal_push_committed_award_enqueue.mjs",import.meta.url);
 const ledger=JSON.parse(readFileSync(new URL("../verified-challenge-awards.json",import.meta.url),"utf8"));
@@ -16,7 +18,7 @@ const verified=new Set([
   "approved_first_gold_after_prospective_empty_game_observation"
 ]);
 const expected=ledger.awards.filter(a=>verified.has(a.verification_method) && typeof a.date==="string" && a.date>="2026-12-02").length;
-function execute(mockResult,{production=false,approved=false}={}){
+function execute(mockResult,{production=false,approved=false,syntheticAward=false}={}){
   // Node preload replaces fetch before the REAL runner starts. It cannot make
   // network requests: every call is intercepted and validated.
   const project=production?"jrqzwlowxofnyqpmjgkg":"ndpqwuqphxezbrvqboyw";
@@ -32,7 +34,21 @@ function execute(mockResult,{production=false,approved=false}={}){
     return {ok:true,json:async()=>${JSON.stringify(mockResult)}};
   };`;
   const importUrl="data:text/javascript,"+encodeURIComponent(preload);
-  return spawnSync(process.execPath,["--import",importUrl,runner.pathname],{
+  // Real ledger may contain no eligible postlaunch awards. Inject one isolated,
+  // synthetic fixture so rejection-path tests actually exercise the RPC.
+  const temp=syntheticAward?mkdtempSync(join(tmpdir(),"arcade-push-test-")):null;
+  let runnerPath=runner.pathname;
+  if(temp){
+    mkdirSync(join(temp,"tools"));
+    copyFileSync(runner,join(temp,"tools","personal_push_committed_award_enqueue.mjs"));
+    copyFileSync(new URL("../personal-push-outbox-adapter.js",import.meta.url),join(temp,"personal-push-outbox-adapter.js"));
+    writeFileSync(join(temp,"verified-challenge-awards.json"),JSON.stringify({schema_version:1,awards:[{
+      id:"qa_transport_rejection",player:"TESTPLAYER",name:"Daily Champion",date:"2026-12-02",
+      verified_at:"2026-12-02T12:00:00Z",verification_method:"operator_confirmed_iscored_approved_photo_and_time"
+    }]}));
+    runnerPath=join(temp,"tools","personal_push_committed_award_enqueue.mjs");
+  }
+  try{return spawnSync(process.execPath,["--import",importUrl,runnerPath],{
     encoding:"utf8",timeout:10000,env:{
       ...process.env,
       PERSONAL_PUSH_ACHIEVEMENT_ENQUEUE_ENABLED:"true",
@@ -42,7 +58,7 @@ function execute(mockResult,{production=false,approved=false}={}){
       PERSONAL_PUSH_ALLOWED_PROJECT_REF:project,
       PERSONAL_PUSH_PRODUCTION_ENQUEUE_APPROVED:approved?"true":"false"
     }
-  });
+  });}finally{if(temp)rmSync(temp,{recursive:true,force:true});}
 }
 test("real staging-locked runner sends correct RPC payloads through intercepted transport",()=>{
   const r=execute("inserted");
@@ -54,7 +70,7 @@ test("real staging-locked runner sends correct RPC payloads through intercepted 
   assert.equal(out.providerSends,0);
 });
 test("real runner fails closed if staging RPC rejects an award",()=>{
-  const r=execute("rejected");
+  const r=execute("rejected",{syntheticAward:true});
   assert.notEqual(r.status,0);
   assert.match(r.stderr,/retry after review/);
 });

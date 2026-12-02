@@ -103,7 +103,7 @@ test("prelaunch earned trophy approved after launch is not sent",async()=>{
 });
 test("first-Gold Treasure Hunter is a trusted achievement after launch",async()=>{
   const q=syntheticOutbox();
-  const award=trophy("secret_treasure_hunter:DON",undefined,"approved_first_gold_after_prospective_empty_game_observation");
+  const award=trophy("secret_treasure_hunter:TESTPLAYER",undefined,"approved_first_gold_after_prospective_empty_game_observation");
   const result=await enqueueCommittedVerifiedLedgerAchievements({ledger:{schema_version:1,awards:[award]},cutoff,db:q.db,enabled:true});
   assert.equal(result.inserted,1);
 });
