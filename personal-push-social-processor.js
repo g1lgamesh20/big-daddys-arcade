@@ -4,6 +4,7 @@
  * privileged server DB client and operator-approved activation cursors.
  */
 import {validateCurrentScoreSource} from "./personal-push-score-source-preflight.js";
+import {buildCurrentMedalIndex,resolveCurrentMedal} from "./personal-push-current-medals.js";
 import {collectSocialEvents} from "./personal-push-social-collector.js";
 import {prepareTrustedMedalSocialBatch} from "./personal-push-social-bridge.js";
 import {enqueueVerifiedPersonalPushEvents} from "./personal-push-outbox-adapter.js";
@@ -28,6 +29,7 @@ export async function processPersonalPushSocialPage({
     ...scoreSource,payload:currentScores
   });
   if(!preflight.ok) throw new Error("Current iScored source rejected: "+preflight.reason);
+  const currentMedals=buildCurrentMedalIndex(currentScores,{trustedSource:true});
   const page=await collectSocialEvents({
     db,commentCursor,reactionCursor,limit,enabled:true
   });
@@ -40,6 +42,14 @@ export async function processPersonalPushSocialPage({
     ["reactions",page.reactions,reactionCursor,page.nextReactionCursor]
   ]) {
     if(!rows.length) continue;
+    // An unresolved score may be pending approval, removed from a partial feed,
+    // or no longer in the Top 3. We cannot distinguish those cases yet.
+    // Hold this stream cursor rather than permanently discarding its events.
+    // A future explicit quarantine/reconciliation policy may classify them.
+    for(const row of rows) {
+      if(!resolveCurrentMedal(currentMedals,row.score_id))
+        throw new Error("Unresolved current medal ownership; cursor held");
+    }
     const prepared=prepareTrustedMedalSocialBatch({
       currentScores,comments:stream==="comments"?rows:[],
       reactions:stream==="reactions"?rows:[],cutoff,trustedSource:true
