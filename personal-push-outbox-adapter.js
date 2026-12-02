@@ -183,6 +183,9 @@ export function planCommittedVerifiedLedgerAchievements({ledger,cutoff}={}) {
       "approved_first_gold_after_prospective_empty_game_observation"
     ]);
     if(!verifiedMethods.has(method)) continue;
+    // Launch-day eligibility uses the earned date, not a later approval time.
+    // Otherwise pre-launch trophies approved after midnight could notify everyone.
+    if(typeof award.date!=="string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(award.date) || award.date<"2026-12-02") continue;
     const event=planVerifiedLedgerAchievement(award,cutoff);
     if(event) events.push(event);
   }
