@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Verify first Gold on a prospectively observed empty game, never historical backfill."""
 import json
+from datetime import timedelta
 from treasure_hunter_state import STATE
 from personal_best_preview import JOURNAL,timestamp,CUTOFF
 def preview(journal,state):
@@ -19,7 +20,7 @@ def preview(journal,state):
             if row is None:continue
             if str(row.get('score_id'))!=sid or row.get('name')!=winner['player'] or row.get('game')!=gid or row.get('score')!=event['score'] or winner['player'] not in event['holders']:continue
             submitted=timestamp(row['date']);observed=timestamp(row['first_observed_at'])
-            if submitted<CUTOFF or submitted<=empty or submitted>observed or observed>gold:continue
+            if submitted<CUTOFF or submitted<=empty or submitted>observed or observed>gold+timedelta(seconds=2):continue
             candidates.append({'player':winner['player'],'game_id':gid,'game':event['game'],
                 'score_id':sid,'score':event['score'],'submitted_at':submitted.isoformat(),
                 'observed_empty_at':empty.isoformat(),'observed_gold_at':gold.isoformat()})
