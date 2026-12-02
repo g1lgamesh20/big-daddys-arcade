@@ -120,3 +120,20 @@ export function planNewVerifiedLedgerAchievements({previousLedger,currentLedger,
     throw new Error("Award ledger history changed; notification batch rejected");
   return events;
 }
+
+
+/* Trusted backend integration point for the award pipeline.
+ * The caller supplies two authenticated, immutable snapshots taken around a
+ * successful ledger commit. No file/network access or scheduler is included.
+ * Disabled by default; never mark a snapshot processed on an RPC rejection.
+ */
+export async function enqueueNewVerifiedLedgerAchievements({
+  previousLedger,currentLedger,cutoff,db,enabled=false
+}={}) {
+  if (!enabled) return {mode:"disabled",attempted:0,inserted:0,duplicates:0,rejected:0};
+  const events=planNewVerifiedLedgerAchievements({previousLedger,currentLedger,cutoff});
+  const result=await enqueueVerifiedPersonalPushEvents({events,cutoff,db,enabled:true});
+  if (result.rejected!==0)
+    throw new Error("Verified award notification enqueue rejected; retain ledger checkpoint");
+  return result;
+}
