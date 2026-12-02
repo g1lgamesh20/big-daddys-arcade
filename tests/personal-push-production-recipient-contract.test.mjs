@@ -29,3 +29,26 @@ test("binding requires authenticated Player Pass identity and rejects subscripti
   assert.match(rpc, /to service_role/);
   assert.match(endpoint, /auth\.getUser\(/);
 });
+
+const registry = readFileSync(new URL("../supabase/review-only/personal-push-subscription-registry.sql", import.meta.url), "utf8");
+const targets = readFileSync(new URL("../supabase/review-only/personal-push-targets-rpc.sql", import.meta.url), "utf8");
+const audit = readFileSync(new URL("../supabase/review-only/personal-push-production-isolation-audit.sql", import.meta.url), "utf8");
+
+test("private subscription registry denies direct browser access", () => {
+  assert.match(registry, /enable row level security/);
+  assert.match(registry, /revoke all on table arcade_private\.player_push_subscriptions from public, anon, authenticated/);
+  assert.match(registry, /subscription_id text primary key/);
+});
+
+test("recipient lookup excludes revoked devices and revoked subscriptions", () => {
+  assert.match(targets, /d\.revoked_at is null/);
+  assert.match(targets, /s\.revoked_at is null/);
+  assert.match(targets, /p\.id=p_player_id/);
+  assert.match(targets, /revoke all on function public\.arcade_personal_push_targets/);
+});
+
+test("production audit detects cross-player collisions without exposing identifiers", () => {
+  assert.match(audit, /count\(distinct iscored_handle\)>1/);
+  assert.match(audit, /cross_player_subscription_conflicts/);
+  assert.doesNotMatch(audit, /select\s+\*\s+from\s+arcade_private\.player_push_subscriptions/i);
+});
