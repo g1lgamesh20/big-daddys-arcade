@@ -29,7 +29,7 @@ test("enabled runner refuses project not on explicit allowlist",()=>{
   assert.match(r.stderr,/not explicitly allowed/);
 });
 
-test("production remains blocked even when explicitly allowlisted",()=>{
+test("production remains blocked without independent approval even when allowlisted",()=>{
   const r=run({
     PERSONAL_PUSH_ACHIEVEMENT_ENQUEUE_ENABLED:"true",
     SUPABASE_URL:"https://jrqzwlowxofnyqpmjgkg.supabase.co",
@@ -53,4 +53,17 @@ test("staging runner with future cutoff has no eligible trophy and makes no requ
   assert.equal(data.attempted,0);
   assert.equal(data.inserted,0);
   assert.equal(data.providerSends,0);
+});
+
+test("production runner refuses missing service credential even with approval",()=>{
+  const r=run({
+    PERSONAL_PUSH_ACHIEVEMENT_ENQUEUE_ENABLED:"true",
+    SUPABASE_URL:"https://jrqzwlowxofnyqpmjgkg.supabase.co",
+    SUPABASE_SERVICE_ROLE_KEY:"",
+    PERSONAL_PUSH_ACTIVATED_AT:"2026-12-02T00:00:00Z",
+    PERSONAL_PUSH_ALLOWED_PROJECT_REF:"jrqzwlowxofnyqpmjgkg",
+    PERSONAL_PUSH_PRODUCTION_ENQUEUE_APPROVED:"true"
+  });
+  assert.notEqual(r.status,0);
+  assert.match(r.stderr,/Missing server-only/);
 });
