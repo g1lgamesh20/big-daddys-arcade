@@ -3,7 +3,7 @@
  * A service-role client may be supplied only by a trusted backend.
  */
 const kinds=new Set(["achievement","medal_trash_talk","medal_props"]);
-const validTime=s=>typeof s==="string" && /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$/.test(s) && Number.isFinite(Date.parse(s));
+const validTime=s=>typeof s==="string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(s) && Number.isFinite(Date.parse(s));
 const validKey=s=>typeof s==="string" && /^[a-zA-Z0-9:_-]{1,160}$/.test(s);
 const validHandle=s=>typeof s==="string" && /^[A-Z0-9 ]{1,24}$/.test(s);
 const validUrl=s=>typeof s==="string" &&
