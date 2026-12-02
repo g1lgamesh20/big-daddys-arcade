@@ -23,7 +23,8 @@ const parsed=new URL(url);
 if(parsed.protocol!=="https:"||!/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(url))
   throw new Error("Invalid Supabase project URL");
 const allowedProject=process.env.PERSONAL_PUSH_ALLOWED_PROJECT_REF;
-if(allowedProject!=="ndpqwuqphxezbrvqboyw"||\n   parsed.hostname!=="ndpqwuqphxezbrvqboyw.supabase.co")
+if(allowedProject!=="ndpqwuqphxezbrvqboyw"||
+   parsed.hostname!=="ndpqwuqphxezbrvqboyw.supabase.co")
   throw new Error("Supabase project not explicitly allowed");
 const ledger=JSON.parse(readFileSync(new URL("../verified-challenge-awards.json",import.meta.url),"utf8"));
 const db={async rpc(name,args){
