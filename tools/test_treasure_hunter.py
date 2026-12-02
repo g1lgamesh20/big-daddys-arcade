@@ -3,11 +3,11 @@ from datetime import datetime,timezone,timedelta
 from treasure_hunter_state import evaluate
 from treasure_hunter_preview import preview
 from treasure_hunter_activate import activate
-T0=datetime(2026,11,25,12,tzinfo=timezone.utc)
+T0=datetime(2026,12,2,12,tzinfo=timezone.utc)
 def catalog():return {'games':{'A':'Robotron','B':'Galaga','C':'Test Game'}}
 def rows():return [{'id':'10','name':'DON','game':'A','gameName':'Robotron','score':1000}]
-def journal(date='2026-11-25T13:00:00+00:00'):
- return {'schema_version':1,'policy':'post_2026_11_19_approved_iscored_scores','scores':{'10':{'score_id':'10','name':'DON','game':'A','score':1000,'date':date,'first_observed_at':'2026-11-25T14:00:00+00:00'}}}
+def journal(date='2026-12-02T13:00:00+00:00'):
+ return {'schema_version':1,'policy':'post_2026_11_19_approved_iscored_scores','scores':{'10':{'score_id':'10','name':'DON','game':'A','score':1000,'date':date,'first_observed_at':'2026-12-02T14:00:00+00:00'}}}
 def ledger():return {'schema_version':1,'awards':[],'verified_plays':[]}
 def seeded():
  empty=evaluate([],catalog(),None,T0)
@@ -36,11 +36,11 @@ class TreasureTests(unittest.TestCase):
  def test_preview(self):self.assertEqual(len(preview(journal(),seeded())['candidates']),1)
  def test_same_refresh_gold_before_journal_observation(self):
   state=seeded()
-  state['first_gold'][0]['observed_gold_at']='2026-11-25T14:00:00+00:00'
+  state['first_gold'][0]['observed_gold_at']='2026-12-02T14:00:00+00:00'
   self.assertEqual(len(preview(journal(),state)['candidates']),1)
  def test_observation_much_later_than_gold_rejected(self):
   state=seeded()
-  state['first_gold'][0]['observed_gold_at']='2026-11-25T13:59:57+00:00'
+  state['first_gold'][0]['observed_gold_at']='2026-12-02T13:59:57+00:00'
   self.assertEqual(preview(journal(),state)['candidates'],[])
  def test_award(self):
   _,added=activate(journal(),seeded(),ledger(),T0+timedelta(hours=3),enabled=True)
@@ -49,7 +49,9 @@ class TreasureTests(unittest.TestCase):
   result,_=activate(journal(),seeded(),ledger(),T0+timedelta(hours=3),enabled=True)
   same,added=activate(journal(),seeded(),result,T0+timedelta(hours=3),enabled=True)
   self.assertEqual(added,[]);self.assertEqual(same,result)
- def test_before_empty_no_award(self):self.assertEqual(preview(journal('2026-11-25T11:00:00+00:00'),seeded())['candidates'],[])
+ def test_before_empty_no_award(self):self.assertEqual(preview(journal('2026-12-02T11:00:00+00:00'),seeded())['candidates'],[])
+ def test_prelaunch_submission_not_eligible(self):
+  self.assertEqual(preview(journal('2026-12-01T23:59:59-05:00'),seeded())['candidates'],[])
  def test_missing_approved_no_award(self):
   j=journal();j['scores']={}
   self.assertEqual(preview(j,seeded())['candidates'],[])
@@ -70,5 +72,5 @@ class TreasureTests(unittest.TestCase):
   j=journal();s=seeded();l=ledger();before=copy.deepcopy((j,s,l))
   activate(j,s,l,T0,enabled=True);self.assertEqual((j,s,l),before)
  def test_naive(self):
-  with self.assertRaises(ValueError):activate(journal(),seeded(),ledger(),datetime(2026,11,25),enabled=True)
+  with self.assertRaises(ValueError):activate(journal(),seeded(),ledger(),datetime(2026,12,2),enabled=True)
 if __name__=='__main__':unittest.main()
