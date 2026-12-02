@@ -52,3 +52,12 @@ test("production audit detects cross-player collisions without exposing identifi
   assert.match(audit, /cross_player_subscription_conflicts/);
   assert.doesNotMatch(audit, /select\s+\*\s+from\s+arcade_private\.player_push_subscriptions/i);
 });
+
+
+test("revoking a Player Pass device retires its subscriptions on the server", () => {
+  assert.match(registry, /create trigger player_push_revoke_device/);
+  assert.match(registry, /after update of revoked_at on arcade_private\.player_pass_devices/);
+  assert.match(registry, /old\.revoked_at is null and new\.revoked_at is not null/);
+  assert.match(registry, /where s\.device_id=new\.id and s\.revoked_at is null/);
+  assert.match(registry, /revoke all on function arcade_private\.revoke_player_push_on_device_revocation/);
+});
