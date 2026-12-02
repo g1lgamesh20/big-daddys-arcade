@@ -44,7 +44,8 @@ Deno.serve(async (req: Request) => {
   const {data:claimed,error:claimError}=await db.rpc("arcade_personal_push_claim",{p_cutoff:cutoff});
   if (claimError) return json(503,{error:"Unable to claim event"});
   const event=claimed?.[0];
-  if (!event) return json(200,{ok:true,sent:0});\n  if (event.kind !== "achievement") return json(503,{error:"Non-achievement delivery disabled"});
+  if (!event) return json(200,{ok:true,sent:0});
+  if (event.kind !== "achievement") return json(503,{error:"Non-achievement delivery disabled"});
   async function finish(status:string,providerId:string|null=null,error:string|null=null) {
     const result=await db.rpc("arcade_personal_push_finish",{
       p_id:event.id,p_status:status,p_provider_id:providerId,p_error:error,
