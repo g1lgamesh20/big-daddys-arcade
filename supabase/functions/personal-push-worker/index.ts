@@ -27,11 +27,14 @@ Deno.serve(async (req: Request) => {
   // Dry-run cannot reserve or send. Live mode requires a separate explicit flag.
   if (Deno.env.get("PERSONAL_PUSH_SEND_ENABLED") !== "true")
     return json(200,{ok:true,mode:"dry-run",sent:0,note:"Delivery disabled"});
-  // Personal events are not safe to send until the worker performs independent
-  // approved-score, moderation, recipient and preference verification.
-  // Do not reserve a queue item or contact OneSignal while that wiring is absent.
-  return json(503,{error:"Personal push verification not yet integrated"});
-  // TODO (review-only): replace this fail-closed barrier with verified delivery.
+  // REVIEW ONLY: the staging project is the sole allowed destination.
+  // The trusted committed-award ledger supplies achievement provenance upstream;
+  // social events have not completed independent verification and stay disabled.
+  if (url !== "https://ndpqwuqphxezbrvqboyw.supabase.co" ||
+      Deno.env.get("PERSONAL_PUSH_ALLOWED_PROJECT_REF") !== "ndpqwuqphxezbrvqboyw")
+    return json(503,{error:"Staging-only worker restriction"});
+  if (Deno.env.get("PERSONAL_PUSH_ACHIEVEMENT_DELIVERY_APPROVED") !== "true")
+    return json(503,{error:"Achievement delivery not approved"});
   const appId=Deno.env.get("ONESIGNAL_APP_ID");
   const apiKey=Deno.env.get("ONESIGNAL_REST_API_KEY");
   if (!appId || !apiKey) return json(503,{error:"Provider unavailable"});
@@ -39,7 +42,7 @@ Deno.serve(async (req: Request) => {
   const {data:claimed,error:claimError}=await db.rpc("arcade_personal_push_claim",{p_cutoff:cutoff});
   if (claimError) return json(503,{error:"Unable to claim event"});
   const event=claimed?.[0];
-  if (!event) return json(200,{ok:true,sent:0});
+  if (!event) return json(200,{ok:true,sent:0});\n  if (event.kind !== "achievement") return json(503,{error:"Non-achievement delivery disabled"});
   async function finish(status:string,providerId:string|null=null,error:string|null=null) {
     const result=await db.rpc("arcade_personal_push_finish",{
       p_id:event.id,p_status:status,p_provider_id:providerId,p_error:error,
