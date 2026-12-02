@@ -18,7 +18,7 @@ jobs:
         with:
           node-version: '22'
       - name: Test committed award planner (offline)
-        run: node --test tests/personal-push-outbox-adapter.test.mjs tests/personal-push-committed-award-preview.test.mjs tests/personal-push-committed-award-enqueue.test.mjs tests/personal-push-committed-award-integration.test.mjs tests/personal-push-runner-transport.test.mjs tests/personal-push-achievement-worker-safety.test.mjs tests/personal-push-bind-staging-safety.test.mjs tests/personal-push-production-recipient-contract.test.mjs
+        run: node --test tests/personal-push-outbox-adapter.test.mjs tests/personal-push-committed-award-preview.test.mjs tests/personal-push-committed-award-enqueue.test.mjs tests/personal-push-committed-award-integration.test.mjs tests/personal-push-runner-transport.test.mjs tests/personal-push-achievement-worker-safety.test.mjs tests/personal-push-bind-staging-safety.test.mjs tests/personal-push-production-recipient-contract.test.mjs tests/personal-push-account-switch.test.mjs
       - name: Preview committed verified trophy notifications (no sends)
         env:
           PERSONAL_PUSH_ACTIVATED_AT: ${{ inputs.activation_cutoff }}
