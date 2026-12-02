@@ -1,0 +1,22 @@
+name: Personal Achievement Launch Tests
+on:
+  pull_request:
+    paths:
+      - 'personal-push-outbox-adapter.js'
+      - 'tools/personal_push_committed_award_enqueue.mjs'
+      - 'tests/personal-push-*.test.mjs'
+      - '.github/workflows/personal-push-production-*.yml'
+      - '.github/workflows/personal-achievement-launch-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/personal-push-outbox-adapter.test.mjs tests/personal-push-committed-award-enqueue.test.mjs tests/personal-push-committed-award-integration.test.mjs tests/personal-push-runner-transport.test.mjs

@@ -1,0 +1,30 @@
+name: Deliver Verified Personal Achievements
+on:
+  schedule:
+    - cron: '11,26,41,56 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: arcade-personal-achievement-delivery
+  cancel-in-progress: false
+jobs:
+  deliver:
+    if: ${{ github.ref == 'refs/heads/main' && vars.PERSONAL_PUSH_SEND_ENABLED == 'true' && vars.PERSONAL_PUSH_PRODUCTION_SEND_APPROVED == 'true' && vars.PERSONAL_PUSH_ACHIEVEMENT_DELIVERY_APPROVED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Request one achievement-only worker delivery
+        env:
+          WORKER_SECRET: ${{ secrets.PERSONAL_PUSH_WORKER_SECRET }}
+        run: |
+          if [ -z "$WORKER_SECRET" ]; then
+            echo 'Worker secret is not configured' >&2
+            exit 1
+          fi
+          curl --fail-with-body --silent --show-error --max-time 25 \
+            --request POST \
+            --header "x-worker-secret: $WORKER_SECRET" \
+            --header "Content-Type: application/json" \
+            --data '{}' \
+            'https://jrqzwlowxofnyqpmjgkg.supabase.co/functions/v1/personal-push-worker'
