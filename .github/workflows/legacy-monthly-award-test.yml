@@ -1,0 +1,21 @@
+name: Test Challenge Awards Repair
+on:
+  pull_request:
+    paths:
+      - 'tools/test_generous_approval_credits.py'
+      - '.github/workflows/legacy-monthly-award-test.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Legacy award boundary and baseline tests
+        run: python tools/test_generous_approval_credits.py
+      - name: Monthly finalization ownership tests
+        run: python tools/test_monthly_finalization.py
