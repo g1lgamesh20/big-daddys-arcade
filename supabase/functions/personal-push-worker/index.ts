@@ -27,9 +27,11 @@ Deno.serve(async (req: Request) => {
   // Dry-run cannot reserve or send. Live mode requires a separate explicit flag.
   if (Deno.env.get("PERSONAL_PUSH_SEND_ENABLED") !== "true")
     return json(200,{ok:true,mode:"dry-run",sent:0,note:"Delivery disabled"});
-  // REVIEW ONLY: the staging project is the sole allowed destination.
-  // The trusted committed-award ledger supplies achievement provenance upstream;
-  // social events have not completed independent verification and stay disabled.
+  // Retain the hard stop until recipient device registration and a real
+  // credential-backed staging send have been independently verified.
+  return json(503,{error:"Personal push verification not yet integrated"});
+  // TODO (review-only): remove only after end-to-end device test and approval.
+  // Staging-only guard is intentionally preserved behind this barrier.
   if (url !== "https://ndpqwuqphxezbrvqboyw.supabase.co" ||
       Deno.env.get("PERSONAL_PUSH_ALLOWED_PROJECT_REF") !== "ndpqwuqphxezbrvqboyw")
     return json(503,{error:"Staging-only worker restriction"});
