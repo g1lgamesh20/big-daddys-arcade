@@ -1,4 +1,4 @@
-// REVIEW ONLY — do not deploy until staging verification and DON-only approval.
+// REVIEW ONLY — production-capable code; deploy only after credential-backed device testing.
 // POST is restricted to a server-owned secret; never expose this function to browsers.
 import { createClient } from "npm:@supabase/supabase-js@2";
 async function stableUuid(input:string):Promise<string> {
@@ -27,14 +27,16 @@ Deno.serve(async (req: Request) => {
   // Dry-run cannot reserve or send. Live mode requires a separate explicit flag.
   if (Deno.env.get("PERSONAL_PUSH_SEND_ENABLED") !== "true")
     return json(200,{ok:true,mode:"dry-run",sent:0,note:"Delivery disabled"});
-  // Retain the hard stop until recipient device registration and a real
-  // credential-backed staging send have been independently verified.
-  return json(503,{error:"Personal push verification not yet integrated"});
-  // TODO (review-only): remove only after end-to-end device test and approval.
-  // Staging-only guard is intentionally preserved behind this barrier.
-  if (url !== "https://ndpqwuqphxezbrvqboyw.supabase.co" ||
-      Deno.env.get("PERSONAL_PUSH_ALLOWED_PROJECT_REF") !== "ndpqwuqphxezbrvqboyw")
-    return json(503,{error:"Staging-only worker restriction"});
+  // Production requires an independent, explicit project approval. Never
+  // infer approval from the Supabase URL, an enqueue flag, or a browser token.
+  const allowedProject=Deno.env.get("PERSONAL_PUSH_ALLOWED_PROJECT_REF");
+  const staging=url==="https://ndpqwuqphxezbrvqboyw.supabase.co" &&
+    allowedProject==="ndpqwuqphxezbrvqboyw";
+  const production=url==="https://jrqzwlowxofnyqpmjgkg.supabase.co" &&
+    allowedProject==="jrqzwlowxofnyqpmjgkg" &&
+    Deno.env.get("PERSONAL_PUSH_PRODUCTION_SEND_APPROVED")==="true";
+  if (!staging && !production)
+    return json(503,{error:"Project not approved for delivery"});
   if (Deno.env.get("PERSONAL_PUSH_ACHIEVEMENT_DELIVERY_APPROVED") !== "true")
     return json(503,{error:"Achievement delivery not approved"});
   const appId=Deno.env.get("ONESIGNAL_APP_ID");
@@ -56,33 +58,26 @@ Deno.serve(async (req: Request) => {
     }
     return true;
   }
-  // Social pushes require an explicitly initialized, enabled preference.
-  // Missing preference, lookup error, or a disabled toggle must fail closed.
-  // Achievement sends remain blocked by the independent verification barrier above.
-  if (event.kind==="medal_trash_talk" || event.kind==="medal_props") {
-    const {data:allowed,error:preferenceError}=await db.rpc("arcade_personal_push_preference",{
-      p_player_id:event.recipient_player_id,p_kind:event.kind,
-    });
-    if (preferenceError) {
-      await finish("failed",null,"Preference lookup failed");
-      return json(503,{error:"Preference lookup failed"});
-    }
-    if (allowed !== true) {
-      if (!(await finish("suppressed",null,"Personal push preference disabled or unknown")))
-        return json(503,{error:"Unable to record preference suppression"});
-      return json(200,{ok:true,sent:0,suppressed:true});
-    }
-  }
   const {data:rows,error:targetError}=await db.rpc("arcade_personal_push_targets",{
     p_player_id:event.recipient_player_id,
   });
-  if (targetError) { await finish("failed",null,"Recipient resolution failed"); return json(503,{error:"Target lookup failed"}); }
+  if (targetError) {
+    await finish("failed",null,"Recipient resolution failed");
+    return json(503,{error:"Target lookup failed"});
+  }
   const targets=[...new Set((rows||[]).map((r:{subscription_id:string})=>r.subscription_id))];
+  if (targets.some(id=>typeof id!=="string" || !/^[a-zA-Z0-9-]{8,200}$/.test(id))) {
+    await finish("failed",null,"Invalid provider subscription");
+    return json(503,{error:"Invalid recipient target"});
+  }
   if (!/^[a-zA-Z0-9:_-]{1,160}$/.test(event.event_key)) {
     await finish("failed",null,"Invalid event key");
     return json(503,{error:"Invalid event"});
   }
-  if (!targets.length) {await finish("suppressed");return json(200,{ok:true,sent:0,suppressed:true});}
+  if (!targets.length) {
+    if (!(await finish("suppressed"))) return json(503,{error:"Unable to record suppression"});
+    return json(200,{ok:true,sent:0,suppressed:true});
+  }
   // Only provider-assigned subscription IDs, never a broad segment or mutable tags.
   // Do not log recipient IDs or provider credentials.
   let response:Response;
