@@ -1,0 +1,76 @@
+/* Production DON-only pilot. Server enforces Player Pass ownership and pilot eligibility. */
+export function startAutomaticPlayerPushBinding({ supabase, oneSignal, endpoint, enabled = false }) {
+  if (!enabled) return { refresh: async () => false, destroy() {} };
+  if (!supabase?.auth || !oneSignal?.User?.PushSubscription || !endpoint)
+    throw new Error("Player Push prerequisites missing");
+
+  let disposed = false;
+  let generation = 0;
+  let lastSuccessful = "";
+  let lastBound = null;
+  const push = oneSignal.User.PushSubscription;
+
+  async function requestBinding(action, subscriptionId, token) {
+    return fetch((endpoint.endsWith("/") ? endpoint.slice(0, -1) : endpoint) + "/player-push-bind", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token,
+        "apikey": supabase.supabaseKey },
+      body: JSON.stringify({ action, subscription_id: subscriptionId }),
+    });
+  }
+  async function refresh() {
+    const current = ++generation;
+    if (disposed) return false;
+    const { data: sessionData, error } = await supabase.auth.getSession();
+    if (disposed || current !== generation) return false;
+    const token = !error && sessionData?.session?.access_token;
+    const userId = sessionData?.session?.user?.id;
+    const subscriptionId = push.optedIn && push.id ? String(push.id) : "";
+    // Unbind old subscriptions when opt-out, subscription rotation or account change
+    // occurs while the previous authenticated session is still available.
+    if (lastBound && (!token || lastBound.userId !== userId || lastBound.subscriptionId !== subscriptionId)) {
+      // Use the OLD owner's captured access token, never the new account's.
+      // A failed revocation blocks replacement and retains the old binding
+      // for a later retry. This cannot guarantee cleanup after token expiry;
+      // server-side revocation is still required for that case.
+      const old = lastBound;
+      let removal;
+      try { removal = await requestBinding("unbind", old.subscriptionId, old.token); }
+      catch { return false; }
+      if (disposed || current !== generation || !removal.ok) return false;
+      lastBound = null;
+      lastSuccessful = "";
+    }
+    if (!token || !subscriptionId) return false;
+    const key = userId + ":" + subscriptionId;
+    if (lastSuccessful === key) {
+      // Keep a fresh token for a future opt-out or account switch.
+      if (lastBound) lastBound.token = token;
+      return true;
+    }
+    const response = await requestBinding("bind", subscriptionId, token);
+    if (disposed || current !== generation || !response.ok) return false;
+    lastBound = { userId, subscriptionId, token };
+    lastSuccessful = key;
+    return true;
+  }
+  const onPlayerPass = () => { void refresh().catch(() => {}); };
+  const onPushChange = () => { void refresh().catch(() => {}); };
+  window.addEventListener("arcade-player-pass-activated", onPlayerPass);
+  push.addEventListener?.("change", onPushChange);
+  const subscription = supabase.auth.onAuthStateChange?.(() => {
+    queueMicrotask(() => { if (!disposed) void refresh().catch(() => {}); });
+  })?.data?.subscription;
+  void refresh().catch(() => {});
+  return {
+    refresh,
+    destroy() {
+      disposed = true;
+      ++generation;
+      window.removeEventListener("arcade-player-pass-activated", onPlayerPass);
+      push.removeEventListener?.("change", onPushChange);
+      subscription?.unsubscribe();
+      lastSuccessful = "";
+    },
+  };
+}
