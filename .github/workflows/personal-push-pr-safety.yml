@@ -1,0 +1,25 @@
+name: Personal Push PR Safety Tests
+on:
+  pull_request:
+    paths:
+      - 'player-push-auto-bind.js'
+      - 'player-pass-startup.js'
+      - 'supabase/functions/player-push-bind/**'
+      - 'supabase/functions/personal-push-worker/**'
+      - 'supabase/review-only/personal-push-*.sql'
+      - 'tests/personal-push-*.test.mjs'
+      - '.github/workflows/personal-push-pr-safety.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-safety:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run offline recipient isolation and account switch tests
+        run: node --test tests/personal-push-bind-staging-safety.test.mjs tests/personal-push-production-recipient-contract.test.mjs tests/personal-push-account-switch.test.mjs

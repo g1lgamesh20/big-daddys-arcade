@@ -136,7 +136,7 @@ export async function mountArcadePlayerPass({
       operatorHost.replaceChildren();
       shortcut.destroy();
       login.element.remove();
-      pass.remove();
+        pass.remove();
       host.remove();
     },
   };

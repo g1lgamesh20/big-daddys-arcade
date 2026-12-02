@@ -1,0 +1,199 @@
+/* Server-only outbox adapter. No credentials, fetches, or browser entrypoint.
+ * Caller MUST already verify iScored ownership and event provenance.
+ * A service-role client may be supplied only by a trusted backend.
+ */
+const kinds=new Set(["achievement","medal_trash_talk","medal_props"]);
+const validTime=s=>typeof s==="string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(s) && Number.isFinite(Date.parse(s));
+const validKey=s=>typeof s==="string" && /^[a-zA-Z0-9:_-]{1,160}$/.test(s);
+const validHandle=s=>typeof s==="string" && /^[A-Z0-9 ]{1,24}$/.test(s);
+const validUrl=s=>typeof s==="string" &&
+  /^https:\/\/g1lgamesh20\.github\.io\/big-daddys-arcade\/(?:#[a-z-]+)?$/.test(s);
+
+export function toPersonalPushEnqueueArgs(event,cutoff) {
+  if (!event || !validTime(cutoff) || !validTime(event.occurred_at) ||
+      !validTime(event.due_at) || Date.parse(event.occurred_at)<Date.parse(cutoff) ||
+      Date.parse(event.due_at)<Date.parse(event.occurred_at) ||
+      !validKey(event.event_key) || !validHandle(event.recipient_handle) ||
+      !kinds.has(event.kind) ||
+      typeof event.title!=="string" || !event.title.length || event.title.length>120 ||
+      typeof event.body!=="string" || !event.body.length || event.body.length>250 ||
+      !validUrl(event.target_url) ||
+      (event.kind!=="achievement" &&
+       (!Number.isSafeInteger(event.score_id) || event.score_id<=0))) return null;
+  return {
+    p_event_key:event.event_key,
+    p_recipient_handle:event.recipient_handle,
+    p_kind:event.kind,
+    p_score_id:event.kind==="achievement"?null:event.score_id,
+    p_title:event.title,
+    p_body:event.body,
+    p_target_url:event.target_url,
+    p_occurred_at:event.occurred_at,
+    p_due_at:event.due_at,
+    p_activation_cutoff:cutoff,
+  };
+}
+
+export async function enqueueVerifiedPersonalPushEvents({events,cutoff,db,enabled=false}={}) {
+  if (!enabled) return {mode:"disabled",attempted:0,inserted:0,duplicates:0,rejected:0};
+  if (!Array.isArray(events) || !db || typeof db.rpc!=="function")
+    throw new Error("Trusted server database client and event list required");
+  let attempted=0,inserted=0,duplicates=0,rejected=0;
+  const seen=new Set();
+  for (const event of events) {
+    const args=toPersonalPushEnqueueArgs(event,cutoff);
+    if (!args || seen.has(args.p_event_key+":"+args.p_recipient_handle)) {
+      if (!args) rejected++; else duplicates++;
+      continue;
+    }
+    seen.add(args.p_event_key+":"+args.p_recipient_handle);
+    attempted++;
+    const {data,error}=await db.rpc("arcade_personal_push_enqueue_v2",args);
+    if (error) throw new Error("Personal push enqueue failed");
+    if (data==="inserted") inserted++;
+    else if (data==="duplicate") duplicates++;
+    else rejected++; // Invalid or ambiguous recipient, mismatched duplicate, or schema issue.
+  }
+  return {mode:"enabled",attempted,inserted,duplicates,rejected};
+}
+
+
+/* Convert an award from the trusted, permanent verified-challenge-awards.json
+ * ledger to an achievement event. This is a pure planner, NOT a ledger fetcher,
+ * publisher, or proof that an untrusted caller supplied genuine awards.
+ * Only the trusted server-side award pipeline may invoke it, after reading its
+ * own committed ledger. Activation cutoff prevents replay of old trophies.
+ */
+export function planVerifiedLedgerAchievement(award,cutoff) {
+  if (!award || !validTime(cutoff) || !validTime(award.verified_at) ||
+      Date.parse(award.verified_at)<Date.parse(cutoff) ||
+      typeof award.id!=="string" || !/^[A-Za-z0-9:_-]{1,145}$/.test(award.id) ||
+      !validHandle(award.player) || typeof award.name!=="string" ||
+      !award.name.trim() || typeof award.verification_method!=="string" ||
+      !award.verification_method.trim() ||
+      /self.entered|unverified|preview|prospective/i.test(award.verification_method))
+    return null;
+  const title="🏆 ACHIEVEMENT UNLOCKED!";
+  const body="You earned "+award.name.trim()+" in the Hall of Legends!";
+  const event={
+    event_key:"achievement:"+award.id,
+    recipient_handle:award.player,
+    kind:"achievement",
+    title,body,
+    target_url:"https://g1lgamesh20.github.io/big-daddys-arcade/#achievements",
+    occurred_at:award.verified_at,
+    due_at:award.verified_at,
+  };
+  return toPersonalPushEnqueueArgs(event,cutoff) ? event : null;
+}
+
+
+/* Compare two trusted snapshots of the permanent award ledger.
+ * Only newly committed IDs qualify, and only after the activation cutoff.
+ * This intentionally requires the previous snapshot: a full-ledger scan on
+ * startup must never generate historical notifications.
+ * Caller MUST authenticate both snapshots as server-owned ledger data.
+ */
+// Compare JSON ledger records independent of object key insertion order.
+const canonicalLedgerValue=value=>{
+  if (Array.isArray(value)) return value.map(canonicalLedgerValue);
+  if (value && typeof value==="object")
+    return Object.fromEntries(Object.keys(value).sort().map(k=>[k,canonicalLedgerValue(value[k])]));
+  return value;
+};
+export function planNewVerifiedLedgerAchievements({previousLedger,currentLedger,cutoff}={}) {
+  if (!validTime(cutoff) ||
+      previousLedger?.schema_version!==1 || currentLedger?.schema_version!==1 ||
+      !Array.isArray(previousLedger.awards) || !Array.isArray(currentLedger.awards))
+    throw new Error("Trusted previous/current award ledgers and activation cutoff required");
+  const previousIds=new Set();
+  for (const award of previousLedger.awards) {
+    if (!award || typeof award.id!=="string" || previousIds.has(award.id))
+      throw new Error("Invalid previous award ledger");
+    previousIds.add(award.id);
+  }
+  const currentIds=new Set();
+  const events=[];
+  const previousById=new Map(previousLedger.awards.map(a=>[a.id,a]));
+  for (const award of currentLedger.awards) {
+    if (!award || typeof award.id!=="string" || currentIds.has(award.id))
+      throw new Error("Invalid current award ledger");
+    currentIds.add(award.id);
+    if (previousIds.has(award.id)) {
+      // Existing awards are immutable. Reject rewritten evidence rather than
+      // silently treating a modified historical award as already processed.
+      if (JSON.stringify(canonicalLedgerValue(previousById.get(award.id)))!==JSON.stringify(canonicalLedgerValue(award)))
+        throw new Error("Award ledger history changed; notification batch rejected");
+      continue;
+    }
+    const event=planVerifiedLedgerAchievement(award,cutoff);
+    if (event) events.push(event);
+  }
+  // A missing prior ID indicates an incomplete or rewritten source snapshot.
+  for (const id of previousIds) if (!currentIds.has(id))
+    throw new Error("Award ledger history changed; notification batch rejected");
+  return events;
+}
+
+
+/* Trusted backend integration point for the award pipeline.
+ * The caller supplies two authenticated, immutable snapshots taken around a
+ * successful ledger commit. No file/network access or scheduler is included.
+ * Disabled by default; never mark a snapshot processed on an RPC rejection.
+ */
+export async function enqueueNewVerifiedLedgerAchievements({
+  previousLedger,currentLedger,cutoff,db,enabled=false
+}={}) {
+  if (!enabled) return {mode:"disabled",attempted:0,inserted:0,duplicates:0,rejected:0};
+  const events=planNewVerifiedLedgerAchievements({previousLedger,currentLedger,cutoff});
+  const result=await enqueueVerifiedPersonalPushEvents({events,cutoff,db,enabled:true});
+  if (result.rejected!==0)
+    throw new Error("Verified award notification enqueue rejected; retain ledger checkpoint");
+  return result;
+}
+
+/* Small-arcade recovery-safe achievement scan.
+ * Read the server-owned permanent award ledger on every scheduled run.
+ * The private outbox deduplicates immutable event keys, so a committed award
+ * cannot be missed merely because the Git baseline advanced first.
+ * Do not call from browsers or allow callers to submit their own ledger.
+ * No independent iScored fetch is needed: this consumes the verified ledger.
+ */
+export function planCommittedVerifiedLedgerAchievements({ledger,cutoff}={}) {
+  if(!validTime(cutoff)||ledger?.schema_version!==1||!Array.isArray(ledger.awards))
+    throw new Error("Trusted committed award ledger and activation cutoff required");
+  const ids=new Set(),events=[];
+  for(const award of ledger.awards) {
+    if(!award||typeof award.id!=="string"||ids.has(award.id))
+      throw new Error("Invalid or duplicate committed award");
+    ids.add(award.id);
+    // A player-claimed discovery is a valid on-screen trophy, but it is not
+    // independently verified ownership evidence for a personal push.
+    const method=award.verification_method;
+    // Explicit methods observed in the permanent server-maintained ledger.
+    // Never treat a partial substring as proof (e.g. "unverified_approved_iscored").
+    const verifiedMethods=new Set([
+      "operator_confirmed_iscored_approved_photo_and_time",
+      "iscored_postfix_submission_time_and_locked_prestart_baseline",
+      "permanent_verified_event_history",
+      "postcutover_approved_iscored_personal_best_evidence",
+      "postfix_approved_iscored_original_submission_time",
+      "operator_verified_daily_play_ledger",
+      "gold_observed_24h_apart_no_recorded_loss"
+    ]);
+    if(!verifiedMethods.has(method)) continue;
+    const event=planVerifiedLedgerAchievement(award,cutoff);
+    if(event) events.push(event);
+  }
+  return events;
+}
+export async function enqueueCommittedVerifiedLedgerAchievements({
+  ledger,cutoff,db,enabled=false
+}={}) {
+  if(!enabled)return {mode:"disabled",attempted:0,inserted:0,duplicates:0,rejected:0};
+  const events=planCommittedVerifiedLedgerAchievements({ledger,cutoff});
+  const result=await enqueueVerifiedPersonalPushEvents({events,cutoff,db,enabled:true});
+  if(result.rejected!==0)
+    throw new Error("Committed award notification enqueue rejected; retry after review");
+  return result;
+}
