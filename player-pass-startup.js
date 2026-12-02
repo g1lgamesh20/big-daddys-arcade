@@ -1,5 +1,6 @@
 /* Production-only public configuration; NOT an Edge Function secret. */
 import { mountArcadePlayerPass } from "./player-pass-integration.js";
+import { startAutomaticPlayerPushBinding } from "./player-push-auto-bind.js";
 const URL = "https://jrqzwlowxofnyqpmjgkg.supabase.co";
 const KEY = "sb_publishable_AYOK3FB6Kw0Oun_Sugq1wQ_brAZ3VRi";
 const BASE = "https://g1lgamesh20.github.io/big-daddys-arcade/";
@@ -33,7 +34,7 @@ export async function startArcadePlayerPass({ createClient } = {}) {
     auth: { detectSessionInUrl:true, persistSession:true, autoRefreshToken:true,
       storageKey:"big-daddys-production-player-pass-session" },
   });
-  return mountArcadePlayerPass({
+  const mounted = await mountArcadePlayerPass({
     supabase, handles, endpoint: URL + "/functions/v1",
     turnstileSiteKey: siteKey,
     // Preserve the preview gate across GitHub OAuth redirects so Supabase can
@@ -41,4 +42,13 @@ export async function startArcadePlayerPass({ createClient } = {}) {
     redirectTo: new URLSearchParams(location.search).get("player_pass_preview") === "1"
       ? BASE + "?player_pass_preview=1" : BASE,
   });
+  // Pilot is limited to DON by the production Edge Function, not this browser flag.
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  window.OneSignalDeferred.push(async (oneSignal) => {
+    const binder = startAutomaticPlayerPushBinding({
+      supabase, oneSignal, endpoint: URL + "/functions/v1", enabled: true,
+    });
+    window.addEventListener("pagehide", () => binder.destroy(), { once: true });
+  });
+  return mounted;
 }
