@@ -63,3 +63,33 @@ test("disabled queue runner performs no database calls",async()=>{
   }});
   assert.equal(result.mode,"disabled");
 });
+
+test("all seven observed verified evidence methods are eligible",async()=>{
+  const methods=[
+    "operator_confirmed_iscored_approved_photo_and_time",
+    "iscored_postfix_submission_time_and_locked_prestart_baseline",
+    "permanent_verified_event_history",
+    "postcutover_approved_iscored_personal_best_evidence",
+    "postfix_approved_iscored_original_submission_time",
+    "operator_verified_daily_play_ledger",
+    "gold_observed_24h_apart_no_recorded_loss"
+  ];
+  const q=syntheticOutbox();
+  const ledger={schema_version:1,awards:methods.map((method,i)=>trophy("qa_method_"+i,undefined,method))};
+  const result=await enqueueCommittedVerifiedLedgerAchievements({ledger,cutoff,db:q.db,enabled:true});
+  assert.equal(result.inserted,7);
+  assert.equal(q.rows.size,7);
+});
+test("substring lookalikes and prospective awards are never considered verified",async()=>{
+  const methods=[
+    "unverified_approved_iscored",
+    "operator_confirmed_iscored_fake",
+    "prospective_server_recorded_social_event_self_entered_initials",
+    "player_claimed_secret_discovery_no_identity_verification"
+  ];
+  const q=syntheticOutbox();
+  const ledger={schema_version:1,awards:methods.map((method,i)=>trophy("qa_untrusted_"+i,undefined,method))};
+  const result=await enqueueCommittedVerifiedLedgerAchievements({ledger,cutoff,db:q.db,enabled:true});
+  assert.equal(result.attempted,0);
+  assert.equal(q.calls.length,0);
+});
