@@ -5,7 +5,10 @@
  * after operator approval and staging verification.
  */
 import {readFileSync} from "node:fs";
-import {enqueueCommittedVerifiedLedgerAchievements} from "../personal-push-outbox-adapter.js";
+const source=readFileSync(new URL("../personal-push-outbox-adapter.js",import.meta.url),"utf8");
+const {enqueueCommittedVerifiedLedgerAchievements}=await import(
+  "data:text/javascript,"+encodeURIComponent(source)
+);
 const enabled=process.env.PERSONAL_PUSH_ACHIEVEMENT_ENQUEUE_ENABLED==="true";
 if(!enabled){
   console.log("Committed achievement enqueue OFF; no database requests");
