@@ -22,6 +22,11 @@ begin
   from arcade_private.player_pass_devices d
   where d.auth_user_id=p_auth_user_id and d.revoked_at is null;
   if v_count <> 1 then raise exception 'Active Player Pass required'; end if;
+  -- Serialize replacement on this device and claims for this subscription.
+  -- The subscription row may not exist yet, so SELECT FOR UPDATE alone
+  -- cannot prevent two concurrent first-time claims from racing.
+  perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended('push-device:' || v_device_id::text, 0));
+  perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended('push-sub:' || p_subscription_id, 0));
   if p_action='unbind' then
     update arcade_private.player_push_subscriptions s
        set revoked_at=now(),updated_at=now()
