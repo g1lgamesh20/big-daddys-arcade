@@ -1,7 +1,8 @@
-// STAGED — not deployed. Authenticated Player Pass / OneSignal binding.
+// REVIEW ONLY — staging-only, NOT deployed. Authenticated Player Pass / OneSignal binding.
 // Requires private schema migration and end-to-end revocation tests.
 import { createClient } from "npm:@supabase/supabase-js@2";
-const origin = "https://g1lgamesh20.github.io";
+const origin = Deno.env.get("PERSONAL_PUSH_STAGING_ORIGIN");
+const STAGING_URL = "https://ndpqwuqphxezbrvqboyw.supabase.co";
 const cors = {
   "Access-Control-Allow-Origin": origin,
   "Access-Control-Allow-Methods": "POST, OPTIONS",
@@ -13,20 +14,23 @@ const cors = {
 const reply = (status: number, value: object) =>
   new Response(JSON.stringify(value), { status, headers: cors });
 Deno.serve(async (req: Request) => {
+  const url = Deno.env.get("SUPABASE_URL");
+  if (url !== STAGING_URL || Deno.env.get("PERSONAL_PUSH_ALLOWED_PROJECT_REF") !== "ndpqwuqphxezbrvqboyw" ||
+      !origin || !/^https:\\/\\/[a-z0-9.-]+(?::\\d+)?$/.test(origin))
+    return reply(503, { error: "Staging-only configuration required" });
+  if (req.headers.get("origin") !== origin) return reply(403, { error: "Origin denied" });
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
   if (req.method !== "POST") return reply(405, { error: "Method not allowed" });
-  if (req.headers.get("origin") !== origin) return reply(403, { error: "Origin denied" });
   if (!(req.headers.get("content-type") || "").startsWith("application/json"))
     return reply(415, { error: "JSON required" });
   const token = (req.headers.get("authorization") || "").match(/^Bearer\s+(\S+)$/i)?.[1];
   if (!token) return reply(401, { error: "Authentication required" });
-  const url = Deno.env.get("SUPABASE_URL");
   const anon = Deno.env.get("SUPABASE_ANON_KEY");
   const service = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   if (!url || !anon || !service) return reply(503, { error: "Unavailable" });
   const auth = createClient(url, anon, { auth: { persistSession: false, autoRefreshToken: false } });
   const { data: identity, error: authError } = await auth.auth.getUser(token);
-  if (authError || !identity.user) return reply(401, { error: "Authentication required" });
+  if (authError || !identity.user || identity.user.is_anonymous) return reply(401, { error: "Authentication required" });
   let body: { action?: unknown; subscription_id?: unknown };
   try {
     const raw = await req.text();
