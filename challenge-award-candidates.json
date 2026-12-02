@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "warning": "Pending evidence only: not verified trophies. Timestamps assumed Eastern; iScored approval status unconfirmed.",
-  "updated_at": "2026-12-01T07:20:06.536827+00:00",
+  "updated_at": "2026-12-02T06:11:12.779291+00:00",
   "unparseable_feed_dates": 0,
   "candidates": [
     {
@@ -391,6 +391,21 @@
       "submitted_at_assumed_et": "2026-11-28T21:49:02-05:00",
       "first_seen_at": "2026-11-29T13:48:58.532638+00:00",
       "last_seen_at": "2026-11-29T13:48:58.532638+00:00",
+      "verification": "pending_iscored_approval_and_timezone_review",
+      "awarded": false
+    },
+    {
+      "key": "daily:2026-12-01:50052:DON",
+      "kind": "daily",
+      "date": "2026-12-01",
+      "game_id": "50052",
+      "game": "Millipede",
+      "player": "DON",
+      "best_score": 22443,
+      "score_id": "392581",
+      "submitted_at_assumed_et": "2026-12-01T23:20:51-05:00",
+      "first_seen_at": "2026-12-02T06:11:12.779291+00:00",
+      "last_seen_at": "2026-12-02T06:11:12.779291+00:00",
       "verification": "pending_iscored_approval_and_timezone_review",
       "awarded": false
     }
