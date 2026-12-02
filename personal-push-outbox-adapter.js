@@ -71,7 +71,8 @@ export function planVerifiedLedgerAchievement(award,cutoff) {
       !validHandle(award.player) || typeof award.name!=="string" ||
       !award.name.trim() || typeof award.verification_method!=="string" ||
       !award.verification_method.trim() ||
-      /self.entered|unverified|preview|prospective/i.test(award.verification_method))
+      (/self.entered|unverified|preview|prospective/i.test(award.verification_method) &&
+       award.verification_method!=="approved_first_gold_after_prospective_empty_game_observation"))
     return null;
   const title="🏆 ACHIEVEMENT UNLOCKED!";
   const body="You earned "+award.name.trim()+" in the Hall of Legends!";
