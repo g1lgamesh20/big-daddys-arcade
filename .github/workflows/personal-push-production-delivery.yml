@@ -22,9 +22,9 @@ jobs:
             echo 'Worker secret is not configured' >&2
             exit 1
           fi
-          curl --fail-with-body --silent --show-error --max-time 25 \\
-            --request POST \\
-            --header "x-worker-secret: $WORKER_SECRET" \\
-            --header "Content-Type: application/json" \\
-            --data '{}' \\
+          curl --fail-with-body --silent --show-error --max-time 25 \
+            --request POST \
+            --header "x-worker-secret: $WORKER_SECRET" \
+            --header "Content-Type: application/json" \
+            --data '{}' \
             'https://jrqzwlowxofnyqpmjgkg.supabase.co/functions/v1/personal-push-worker'
