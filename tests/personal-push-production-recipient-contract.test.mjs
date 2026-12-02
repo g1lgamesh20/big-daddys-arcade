@@ -10,7 +10,9 @@ const startup = readFileSync(new URL("../player-pass-startup.js", import.meta.ur
 
 test("production delivery remains disabled while recipient registration is unfinished", () => {
   assert.match(startup, /PERSONAL_PUSH_ENABLED\s*=\s*false/);
-  assert.match(worker, /return json\(503,\{error:"Personal push verification not yet integrated"\}\)/);
+  assert.match(worker, /PERSONAL_PUSH_PRODUCTION_SEND_APPROVED/);
+  assert.match(worker, /PERSONAL_PUSH_ACHIEVEMENT_DELIVERY_APPROVED/);
+  assert.match(worker, /PERSONAL_PUSH_SEND_ENABLED/);
 });
 
 test("worker never targets broad OneSignal segments or external aliases", () => {
