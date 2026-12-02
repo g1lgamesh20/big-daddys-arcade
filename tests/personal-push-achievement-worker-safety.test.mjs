@@ -6,9 +6,11 @@ const claim=readFileSync(new URL("../supabase/review-only/personal-push-worker-r
 test("personal delivery remains disabled unless separately approved",()=>{
   assert.match(worker,/PERSONAL_PUSH_SEND_ENABLED/);
   assert.match(worker,/PERSONAL_PUSH_ACHIEVEMENT_DELIVERY_APPROVED/);
-  assert.match(worker,/Staging-only worker restriction/);
+  assert.match(worker,/PERSONAL_PUSH_PRODUCTION_SEND_APPROVED/);
+  assert.match(worker,/Project not approved for delivery/);
   assert.match(worker,/ndpqwuqphxezbrvqboyw\.supabase\.co/);
-  assert.doesNotMatch(worker,/jrqzwlowxofnyqpmjgkg/);
+  assert.match(worker,/jrqzwlowxofnyqpmjgkg/);
+  assert.match(worker,/PERSONAL_PUSH_ALLOWED_PROJECT_REF/);
 });
 test("staging worker only claims verified achievement kind",()=>{
   assert.match(claim,/o\.kind\s*=\s*'achievement'/);
@@ -21,5 +23,5 @@ test("staging worker only claims verified achievement kind",()=>{
 test("worker event guard is valid source text, not a literal escaped newline",()=>{
   assert.doesNotMatch(worker,/;\\n\s*if\s*\(/);
   assert.match(worker,/if \(!event\) return json\(200,\{ok:true,sent:0\}\);\s*if \(event\.kind !== "achievement"\)/);
-  assert.match(worker,/return json\(503,\{error:"Personal push verification not yet integrated"\}\)/);
+  assert.match(worker,/if \(!staging && !production\)/);
 });
