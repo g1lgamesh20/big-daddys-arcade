@@ -558,6 +558,19 @@
       "verification_method": "postcutover_approved_iscored_personal_best_evidence"
     },
     {
+      "id": "daily_participation:DON:10",
+      "event_key": "daily_participation:DON:10",
+      "type": "daily_participation_milestone",
+      "name": "Dedicated Challenger",
+      "date": "2026-12-01",
+      "player": "DON",
+      "game": "Beat the Champion",
+      "milestone": 10,
+      "verified_daily_days": 10,
+      "verified_at": "2026-12-02T13:31:12.257696-05:00",
+      "verification_method": "operator_verified_daily_play_ledger"
+    },
+    {
       "id": "personal_best_milestone:DON:1",
       "event_key": "personal_best:392581",
       "type": "personal_best_milestone",
@@ -916,6 +929,20 @@
       "verified_at": "2026-11-29T00:01:16.371376-05:00",
       "trophy_issued": false,
       "original_submitted_at_et": "2026-11-28T21:49:02-05:00",
+      "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
+    },
+    {
+      "kind": "daily",
+      "date": "2026-12-01",
+      "player": "DON",
+      "game_id": "50052",
+      "game": "Millipede",
+      "score": 22443,
+      "score_id": "392581",
+      "event_key": "daily:2026-12-01:50052:DON",
+      "verified_at": "2026-12-02T13:31:12.257696-05:00",
+      "trophy_issued": false,
+      "original_submitted_at_et": "2026-12-01T23:20:51-05:00",
       "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
     }
   ]

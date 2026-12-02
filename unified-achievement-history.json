@@ -603,11 +603,22 @@
       "game_id": "50052",
       "game": "Millipede",
       "schedule_source": "daily-champion-history.json",
-      "participants": [],
+      "participants": [
+        "DON"
+      ],
       "champions": [],
-      "verified_results": [],
+      "verified_results": [
+        {
+          "player": "DON",
+          "role": "participant",
+          "score": 22443,
+          "score_id": "392581",
+          "verified": true,
+          "evidence_source": "verified-challenge-awards.json:verified_plays"
+        }
+      ],
       "unverified_candidates": [],
-      "verified_participant_count": 0,
+      "verified_participant_count": 1,
       "verified_champion_count": 0
     },
     {
@@ -622,6 +633,20 @@
       "verified_results": [],
       "unverified_candidates": [],
       "provisional": true,
+      "verified_participant_count": 0,
+      "verified_champion_count": 0
+    },
+    {
+      "event_key": "daily:2026-12-02",
+      "kind": "daily",
+      "date": "2026-12-02",
+      "game_id": "72620",
+      "game": "Gauntlet",
+      "schedule_source": "daily-champion-history.json",
+      "participants": [],
+      "champions": [],
+      "verified_results": [],
+      "unverified_candidates": [],
       "verified_participant_count": 0,
       "verified_champion_count": 0
     }
@@ -663,7 +688,7 @@
     },
     "DON": {
       "participation": {
-        "daily": 9,
+        "daily": 10,
         "thursday": 2,
         "monthly": 0
       },
