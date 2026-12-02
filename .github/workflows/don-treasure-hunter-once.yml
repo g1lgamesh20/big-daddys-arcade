@@ -1,0 +1,28 @@
+name: One-Time DON Treasure Hunter Push
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: don-treasure-hunter-once
+  cancel-in-progress: false
+jobs:
+  send-don-only:
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Invoke restricted one-time DON notification
+        env:
+          WORKER_SECRET: ${{ secrets.PERSONAL_PUSH_WORKER_SECRET }}
+        run: |
+          set -euo pipefail
+          if [ -z "${WORKER_SECRET}" ]; then
+            echo "Worker secret missing"; exit 1
+          fi
+          curl --fail-with-body --silent --show-error --max-time 40 \
+            --request POST \
+            --header "x-worker-secret: ${WORKER_SECRET}" \
+            --header "Content-Type: application/json" \
+            --data '{}' \
+            'https://jrqzwlowxofnyqpmjgkg.supabase.co/functions/v1/don-treasure-hunter-once'
