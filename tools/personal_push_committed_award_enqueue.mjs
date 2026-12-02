@@ -2,7 +2,7 @@
 /* Server-only committed trophy -> private outbox bridge.
  * Intentionally OFF by default. Never sends OneSignal or claims outbox jobs.
  * Run only on a trusted GitHub Actions runner with a server-side service key,
- * after operator approval and staging verification.
+ * after explicit production enablement and verification.
  */
 import {readFileSync} from "node:fs";
 const source=readFileSync(new URL("../personal-push-outbox-adapter.js",import.meta.url),"utf8");
@@ -23,8 +23,12 @@ const parsed=new URL(url);
 if(parsed.protocol!=="https:"||!/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(url))
   throw new Error("Invalid Supabase project URL");
 const allowedProject=process.env.PERSONAL_PUSH_ALLOWED_PROJECT_REF;
-if(allowedProject!=="ndpqwuqphxezbrvqboyw"||
-   parsed.hostname!=="ndpqwuqphxezbrvqboyw.supabase.co")
+const isStaging=allowedProject==="ndpqwuqphxezbrvqboyw" &&
+  parsed.hostname==="ndpqwuqphxezbrvqboyw.supabase.co";
+const isProduction=allowedProject==="jrqzwlowxofnyqpmjgkg" &&
+  parsed.hostname==="jrqzwlowxofnyqpmjgkg.supabase.co" &&
+  process.env.PERSONAL_PUSH_PRODUCTION_ENQUEUE_APPROVED==="true";
+if(!isStaging&&!isProduction)
   throw new Error("Supabase project not explicitly allowed");
 const ledger=JSON.parse(readFileSync(new URL("../verified-challenge-awards.json",import.meta.url),"utf8"));
 const db={async rpc(name,args){
@@ -41,7 +45,7 @@ const result=await enqueueCommittedVerifiedLedgerAchievements({
   ledger,cutoff,db,enabled:true
 });
 console.log(JSON.stringify({
-  mode:"staging-enqueue-only",attempted:result.attempted,
+  mode:isProduction?"production-enqueue-only":"staging-enqueue-only",attempted:result.attempted,
   inserted:result.inserted,duplicates:result.duplicates,rejected:result.rejected,
   providerSends:0
 }));
