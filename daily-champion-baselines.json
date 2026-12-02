@@ -76,5 +76,11 @@
     "starting_champion_score": 2700,
     "observed_at": "2026-12-02T04:31:13.654831+00:00",
     "evidence": "pre_start_approved_iscored_score_snapshot"
+  },
+  "2026-12-03": {
+    "game_id": "50242",
+    "starting_champion_score": 56640,
+    "observed_at": "2026-12-02T05:46:14.550890+00:00",
+    "evidence": "pre_start_approved_iscored_score_snapshot"
   }
 }

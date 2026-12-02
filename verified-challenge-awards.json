@@ -556,6 +556,20 @@
       "original_submitted_at_et": "2026-11-28T16:14:22-05:00",
       "verified_at": "2026-11-30T00:24:23.213187+00:00",
       "verification_method": "postcutover_approved_iscored_personal_best_evidence"
+    },
+    {
+      "id": "personal_best_milestone:DON:1",
+      "event_key": "personal_best:392581",
+      "type": "personal_best_milestone",
+      "name": "Personal Best!",
+      "player": "DON",
+      "date": "2026-12-01",
+      "game": "Personal Best Challenge",
+      "milestone": 1,
+      "score_id": "392581",
+      "original_submitted_at_et": "2026-12-01T23:20:51-05:00",
+      "verified_at": "2026-12-02T05:46:15.803228+00:00",
+      "verification_method": "postcutover_approved_iscored_personal_best_evidence"
     }
   ],
   "verified_plays": [

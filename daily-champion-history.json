@@ -81,6 +81,11 @@
       "date": "2026-12-01",
       "game_id": "50052",
       "game": "Millipede"
+    },
+    {
+      "date": "2026-12-02",
+      "game_id": "72620",
+      "game": "Gauntlet"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T04:31:13.630087+00:00",
+  "updated_at": "2026-12-02T05:46:14.528710+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
@@ -3877,6 +3877,15 @@
     {
       "kind": "recent",
       "player": "DON",
+      "game": "Millipede",
+      "game_id": "50052",
+      "score": 22443,
+      "date": "2026-12-01 22:20:51",
+      "score_id": "392581"
+    },
+    {
+      "kind": "recent",
+      "player": "DON",
       "game": "Yie-Ar Kung Fu",
       "game_id": "50330",
       "score": 21900,
@@ -3972,15 +3981,6 @@
       "score": 11000,
       "date": "2026-11-28 14:24:17",
       "score_id": "391582"
-    },
-    {
-      "kind": "recent",
-      "player": "VJG",
-      "game": "Amidar",
-      "game_id": "50014",
-      "score": 3350,
-      "date": "2026-11-28 14:14:10",
-      "score_id": "391576"
     }
   ],
   "total_games": 278,
