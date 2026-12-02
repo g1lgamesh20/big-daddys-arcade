@@ -16,7 +16,7 @@ const reply = (status: number, value: object) =>
 Deno.serve(async (req: Request) => {
   const url = Deno.env.get("SUPABASE_URL");
   if (url !== STAGING_URL || Deno.env.get("PERSONAL_PUSH_ALLOWED_PROJECT_REF") !== "ndpqwuqphxezbrvqboyw" ||
-      !origin.startsWith("https://") || origin.includes("/") && origin.slice(8).includes("/"))
+      !origin || !origin.startsWith("https://") || origin.slice(8).includes("/"))
     return reply(503, { error: "Staging-only configuration required" });
   if (req.headers.get("origin") !== origin) return reply(403, { error: "Origin denied" });
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
