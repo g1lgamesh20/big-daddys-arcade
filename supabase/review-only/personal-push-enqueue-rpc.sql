@@ -2,7 +2,11 @@
 -- This is not callable by anon or authenticated roles.
 -- The trusted backend MUST derive payloads from iScored and the award pipeline,
 -- never accept client-generated event content.
--- Immutable achievement IDs must never be assigned to two different players.\ncreate unique index if not exists personal_push_outbox_event_key_unique\n  on arcade_private.personal_push_outbox(event_key);\n\ncreate or replace function public.arcade_personal_push_enqueue_v2(
+-- Immutable achievement IDs must never be assigned to two different players.
+create unique index if not exists personal_push_outbox_event_key_unique
+  on arcade_private.personal_push_outbox(event_key);
+
+create or replace function public.arcade_personal_push_enqueue_v2(
   p_event_key text,
   p_recipient_handle text,
   p_kind text,
@@ -42,7 +46,12 @@ begin
   from arcade_private.player_pass_players
   where upper(trim(iscored_handle))=upper(trim(p_recipient_handle));
   if v_matches <> 1 then return 'rejected'; end if;
-  -- Reject an event key already assigned to any other player.\n  if exists (select 1 from arcade_private.personal_push_outbox\n             where event_key=p_event_key and recipient_player_id<>v_player_id) then\n    return 'rejected';\n  end if;\n  insert into arcade_private.personal_push_outbox(
+  -- Reject an event key already assigned to any other player.
+  if exists (select 1 from arcade_private.personal_push_outbox
+             where event_key=p_event_key and recipient_player_id<>v_player_id) then
+    return 'rejected';
+  end if;
+  insert into arcade_private.personal_push_outbox(
     event_key,recipient_player_id,kind,score_id,title,body,
     target_url,occurred_at,due_at
   ) values (
