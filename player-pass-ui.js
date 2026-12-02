@@ -43,6 +43,7 @@ export function mountPlayerPass({ host, supabase, handles, endpoint, operatorHos
   let restoreGeneration = 0;
   async function restorePlayerPass() {
     const generation = ++restoreGeneration;
+    window.dispatchEvent(new CustomEvent("arcade-player-pass-verification-started"));
     form.hidden = true; // Fail closed while the session is checked.
     status.textContent = "Checking Player Pass…";
     retry.hidden = true;
@@ -149,6 +150,8 @@ export function mountPlayerPass({ host, supabase, handles, endpoint, operatorHos
       if (!result.activated) throw new Error("Activation could not be confirmed");
       status.textContent = "🏆 " + result.initials + " — PLAYER PASS ACTIVATED!";
       form.hidden = true;
+      // Verify ownership with the server role RPC before informing personal Inbox.
+      await restorePlayerPass();
     } catch (error) {
       status.textContent = error.message || "Activation unavailable. Ask Big Daddy for help.";
     } finally {
