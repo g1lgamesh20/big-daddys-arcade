@@ -3,7 +3,7 @@
  * A service-role client may be supplied only by a trusted backend.
  */
 const kinds=new Set(["achievement","medal_trash_talk","medal_props"]);
-const validTime=s=>typeof s==="string" && Number.isFinite(Date.parse(s));
+const validTime=s=>typeof s==="string" && /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$/.test(s) && Number.isFinite(Date.parse(s));
 const validKey=s=>typeof s==="string" && /^[a-zA-Z0-9:_-]{1,160}$/.test(s);
 const validHandle=s=>typeof s==="string" && /^[A-Z0-9 ]{1,24}$/.test(s);
 const validUrl=s=>typeof s==="string" &&
@@ -107,11 +107,18 @@ export function planNewVerifiedLedgerAchievements({previousLedger,currentLedger,
   }
   const currentIds=new Set();
   const events=[];
+  const previousById=new Map(previousLedger.awards.map(a=>[a.id,a]));
   for (const award of currentLedger.awards) {
     if (!award || typeof award.id!=="string" || currentIds.has(award.id))
       throw new Error("Invalid current award ledger");
     currentIds.add(award.id);
-    if (previousIds.has(award.id)) continue;
+    if (previousIds.has(award.id)) {
+      // Existing awards are immutable. Reject rewritten evidence rather than
+      // silently treating a modified historical award as already processed.
+      if (JSON.stringify(previousById.get(award.id))!==JSON.stringify(award))
+        throw new Error("Award ledger history changed; notification batch rejected");
+      continue;
+    }
     const event=planVerifiedLedgerAchievement(award,cutoff);
     if (event) events.push(event);
   }
