@@ -16,7 +16,7 @@ export function createDuelTestExperience({
   const root = documentRef.createElement("section");
   root.className = "duel-test-experience";
   root.setAttribute("aria-label", "Duel Mode test experience");
-  root.innerHTML = '<h2>⚔️ CHALLENGE YOUR RIVAL!!!</h2><p>ONE GAME. ONE CREDIT. ONE CHANCE.</p><p role="status" aria-live="polite" data-duel-session></p><div data-duel-composer></div>';
+  root.innerHTML = '<h2>⚔️ CHALLENGE YOUR RIVAL!!!</h2><p>ONE GAME. ONE CREDIT. ONE CHANCE.</p><p role="status" aria-live="polite" data-duel-session></p><p data-duel-challenger hidden></p><button type="button" data-duel-signin hidden>🔐 ACTIVATE PLAYER PASS TO CHALLENGE</button><div data-duel-composer></div>';
   mount.append(root);
   const status = root.querySelector("[data-duel-session]");
   const composer = createDuelInvitationComposer({
@@ -25,7 +25,16 @@ export function createDuelTestExperience({
   const inbox = createVerifiedDuelInbox({
     backend, mount: root, soundEnabled, documentRef, windowRef,
   });
+  const identity = root.querySelector("[data-duel-challenger]");
+  const signIn = root.querySelector("[data-duel-signin]");
+  function showIdentity(handle) {
+    identity.hidden = !handle;
+    identity.textContent = handle ? "CHALLENGING AS: " + handle + " (YOUR VERIFIED PLAYER PASS)" : "";
+    signIn.hidden = !!handle;
+  }
+  signIn.addEventListener("click", () => windowRef.dispatchEvent(new CustomEvent("arcade-duel-signin-requested")));
   let generation = 0, destroyed = false;
+  showIdentity(null);
   async function activate() {
     const ticket = ++generation;
     backend.revoke();
@@ -40,6 +49,7 @@ export function createDuelTestExperience({
       status.textContent = "Verified Player Pass required. Duel Mode is unavailable.";
       return false;
     }
+    showIdentity(backend.getVerifiedHandle());
     status.textContent = "Player Pass verified. Duel test mode ready.";
     await Promise.all([composer.refresh(), inbox.refresh({ newOpening: true })]);
     return !destroyed && ticket === generation && backend.isVerified();
@@ -49,7 +59,8 @@ export function createDuelTestExperience({
     backend.revoke();
     composer.deactivate();
     inbox.deactivate();
-    status.textContent = "Duel test mode locked.";
+    showIdentity(null);
+    status.textContent = "Activate your Player Pass to challenge a rival.";
   }
   function onVerificationStart() { deactivate(); }
   function onVerified() { void activate(); }
