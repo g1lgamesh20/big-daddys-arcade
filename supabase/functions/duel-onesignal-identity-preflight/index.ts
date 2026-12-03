@@ -1,10 +1,11 @@
-// DRAFT ONLY — NOT DEPLOYED. Fail-closed Player Pass identity preflight.
-// No OneSignal login token, secret, provider API call, or push send is implemented.
-// The OneSignal JWT signing contract must be verified before adding issuance.
+// DRAFT ONLY — NOT DEPLOYED. Staging-only Player Pass identity issuer.
+// Signing is OFF by default. No provider lookup or push send is implemented.
+// Never enable on the live Supabase project or live OneSignal app.
 import { createClient } from "npm:@supabase/supabase-js@2.95.0";
 import { SignJWT, importPKCS8 } from "npm:jose@5.10.0";
 
 const ALLOWED_ORIGIN = "https://g1lgamesh20.github.io";
+const STAGING_SUPABASE_ORIGIN = "https://ndpqwuqphxezbrvqboyw.supabase.co";
 const cors = {
   "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
   "Access-Control-Allow-Headers": "authorization, apikey, content-type",
@@ -27,7 +28,11 @@ Deno.serve(async (req: Request) => {
   if (!/^Bearer [^\s]+$/.test(auth)) return json(401, { error: "authentication_required" });
   const url = Deno.env.get("SUPABASE_URL");
   const key = Deno.env.get("SUPABASE_ANON_KEY");
-  if (!url || !key) return json(503, { error: "configuration_unavailable" });
+  // Hard project boundary: production Supabase must never issue Duel identity tokens.
+  if (url !== STAGING_SUPABASE_ORIGIN) {
+    return json(503, { error: "staging_project_required" });
+  }
+  if (!key) return json(503, { error: "configuration_unavailable" });
   try {
     const client = createClient(url, key, {
       global: { headers: { Authorization: auth } },
