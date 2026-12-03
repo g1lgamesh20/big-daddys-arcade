@@ -67,7 +67,22 @@ export function createDuelSupabaseBackend({supabase}={}){
   });
   if(error)return {ok:false};
   const result=Array.isArray(data)?data[0]:data;
-  return {ok:result?.ok===true,id:result?.id||null,replayed:result?.replayed===true};
+  let push="not-requested";
+  if(result?.ok===true&&result?.id&&!result.replayed){
+   try{
+    const {data:session}=await supabase.auth.getSession();
+    const jwt=session?.session?.access_token;
+    if(jwt){
+     const response=await fetch("https://jrqzwlowxofnyqpmjgkg.supabase.co/functions/v1/duel-private-invite-push",{
+      method:"POST",headers:{"Content-Type":"application/json",apikey:"sb_publishable_AYOK3FB6Kw0Oun_Sugq1wQ_brAZ3VRi",Authorization:"Bearer "+jwt},
+      body:JSON.stringify({duel_id:result.id})
+     });
+     const body=await response.json();
+     push=response.ok?(body.push||"not-delivered"):"unavailable";
+    }else push="no-session";
+   }catch{push="unavailable";}
+  }
+  return {ok:result?.ok===true,id:result?.id||null,replayed:result?.replayed===true,push};
  }
  return {verify,revoke,isVerified:()=>verified,getVerifiedHandle:()=>verified?verifiedHandle:null,listMine,respond,
   listEligibleOpponents,listEligibleGames,createInvitation};
