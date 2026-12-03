@@ -1,0 +1,19 @@
+/* Test-page-only presentation. Never included by the production arcade. */
+:root{--duel-pink:#ff54c8;--duel-green:#53ffc4;--duel-purple:#ab86ff}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(transparent 65%,rgba(83,255,196,.05)),repeating-linear-gradient(90deg,transparent 0 58px,rgba(83,255,196,.075) 59px 60px);mask-image:linear-gradient(transparent 10%,#000)}
+main{max-width:860px}
+main>h1{font-size:clamp(1.8rem,6vw,3.3rem);letter-spacing:.04em;text-align:center}
+main>p:first-of-type{text-align:center;color:var(--duel-green);letter-spacing:.12em;text-shadow:0 0 12px #35e9a2}
+fieldset,.duel-invite-composer{box-shadow:0 0 20px #6332b544;background:rgba(17,12,37,.86)}
+fieldset legend{font-weight:800;color:var(--duel-green);letter-spacing:.06em}
+.controls button:hover:not(:disabled),.duel-invite-composer button:hover:not(:disabled){box-shadow:0 0 14px #53ffc477;transform:translateY(-1px)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ffe681;outline-offset:3px}
+.duel-invite-composer form{display:grid;gap:.8rem}
+.duel-invite-composer label{font-weight:700;color:#f3ddff}
+.duel-invite-composer label select{display:block;width:100%;margin-top:.45rem}
+.duel-invite-composer input[type=checkbox]{width:1.1rem;height:1.1rem;accent-color:var(--duel-green)}
+.duel-invite-composer button[type=submit]{font-weight:900;letter-spacing:.07em;border:2px solid var(--duel-green)}
+#demo-status{min-height:1.5em;color:#ffe681}
+.duel-prompt-overlay:not([hidden]){z-index:9999}
+@media(max-width:600px){body{padding:.8rem}.controls{display:grid;grid-template-columns:1fr 1fr}.controls button{font-size:.82rem;padding:.65rem .3rem}.duel-invite-composer{padding:.8rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
