@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090615"><title>CHALLENGE YOUR RIVAL!!! — Big Daddy's Arcade</title>
+<link rel="stylesheet" href="./duel-offline-demo.css?v=pilot-20261203">
+<link rel="stylesheet" href="./duel-prompt.css?v=pilot-20261203">
+<style>
+body{margin:0;min-height:100vh;padding:20px 12px 50px;box-sizing:border-box;background:#090615;color:#fff;font:16px system-ui,sans-serif}
+main{max-width:760px;margin:auto}a{color:#5cffb4}.pilot-head{text-align:center;padding:16px}
+.pilot-head h1{color:#ff58c9;text-shadow:0 0 18px #f08;margin:10px 0}
+.pilot-note{border:1px solid #9354d2;border-radius:12px;padding:14px;background:#23122e;margin:16px 0}
+.duel-test-experience{border:1px solid #ff58c9;border-radius:14px;padding:14px;background:#170d25}
+button,select{max-width:100%}
+</style></head><body><main>
+<div class="pilot-head"><p><a href="./">← BACK TO THE HALL OF LEGENDS</a></p><h1>⚔️ CHALLENGE YOUR RIVAL!!!</h1><strong>ONE GAME. ONE CREDIT. ONE CHANCE.</strong></div>
+<div class="pilot-note"><strong>LIVE PRE-TEST PILOT</strong><p>Only active Player Pass holders can challenge each other. Activate your Player Pass on the main arcade page first, then return here. Invitations are stored securely and appear when your rival opens this page. Private push alerts are not yet enabled; check this page for invitations.</p><p>Response deadline: Thursday 9 PM Eastern. Scores close at midnight Eastern. One attempt, with photo proof and admin approval in iScored.</p></div>
+<div id="duel-mount" role="region" aria-label="Live Duel pilot">Connecting to Player Pass…</div>
+</main>
+<script type="module">
+import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
+import {createDuelTestExperience} from "./duel-test-experience.js?v=pilot-20261203";
+const mount=document.getElementById("duel-mount");
+try{
+ const supabase=createClient("https://jrqzwlowxofnyqpmjgkg.supabase.co","sb_publishable_AYOK3FB6Kw0Oun_Sugq1wQ_brAZ3VRi",{
+ auth:{detectSessionInUrl:false,persistSession:true,autoRefreshToken:true,storageKey:"big-daddys-production-player-pass-session"}
+ });
+ mount.textContent="";
+ const experience=createDuelTestExperience({mount,supabase,soundEnabled:()=>true});
+ await experience.activate();
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)void experience.activate();});
+ window.addEventListener("pageshow",()=>void experience.activate());
+}catch(_){mount.textContent="Duel pilot unavailable. Return to the Hall of Legends and try again.";}
+</script></body></html>
