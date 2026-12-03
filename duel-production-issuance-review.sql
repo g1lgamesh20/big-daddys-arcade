@@ -125,5 +125,5 @@ grant execute on function public.arcade_duel_create(uuid,bigint,boolean,uuid)
 
 -- REQUIRED REVIEW BEFORE DEPLOY: operator fair-notice policy, accepted game
 -- catalog sync, actual Player Pass device security, spam limits, outbox worker
--- private subscription filtering and shared-tablet exclusion, race tests.
+-- private subscription filtering by recipient player ID, race tests.
 -- Do NOT merge this with old staging auth.users-keyed Duel tables.
