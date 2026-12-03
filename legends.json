@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T21:45:56.581842+00:00",
+  "updated_at": "2026-12-03T23:01:11.616002+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
