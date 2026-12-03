@@ -31,6 +31,21 @@ export function createDuelSupabaseBackend({supabase}={}){
   if(!Array.isArray(data))throw new Error("Invalid Duel inbox response");
   return data;
  }
+ async function announcePublic(duelId,eventType){
+  // Server re-verifies the Player Pass, event ownership and event existence.
+  // Never trust caller-supplied names or push content.
+  try{
+   const {data:session}=await supabase.auth.getSession();
+   const jwt=session?.session?.access_token;
+   if(!jwt)return "no-session";
+   const response=await fetch("https://jrqzwlowxofnyqpmjgkg.supabase.co/functions/v1/duel-public-announcement-push",{
+    method:"POST",headers:{"Content-Type":"application/json",apikey:"sb_publishable_AYOK3FB6Kw0Oun_Sugq1wQ_brAZ3VRi",Authorization:"Bearer "+jwt},
+    body:JSON.stringify({duel_id:duelId,event_type:eventType})
+   });
+   const data=await response.json();
+   return response.ok?(data.push||"already-announced"):"unavailable";
+  }catch{return "unavailable";}
+ }
  async function respond({challengeId,action}={}){
   if(!verified||!sessionUserId||!['accept','decline'].includes(action)||
      typeof challengeId!=='string'||!/^[0-9a-f-]{36}$/i.test(challengeId))
@@ -40,6 +55,7 @@ export function createDuelSupabaseBackend({supabase}={}){
   });
   if(error)return {ok:false};
   const response=Array.isArray(data)?data[0]:data;
+  if(response?.ok===true)await announcePublic(challengeId,action==="accept"?"accepted":"declined");
   return {ok:response?.ok===true};
  }
  async function listEligibleOpponents(){
@@ -82,7 +98,9 @@ export function createDuelSupabaseBackend({supabase}={}){
     }else push="no-session";
    }catch{push="unavailable";}
   }
-  return {ok:result?.ok===true,id:result?.id||null,replayed:result?.replayed===true,push};
+  const publicPush=result?.ok===true&&result?.id&&!result.replayed
+   ?await announcePublic(result.id,"issued"):"not-requested";
+  return {ok:result?.ok===true,id:result?.id||null,replayed:result?.replayed===true,push,publicPush};
  }
  return {verify,revoke,isVerified:()=>verified,getVerifiedHandle:()=>verified?verifiedHandle:null,listMine,respond,
   listEligibleOpponents,listEligibleGames,createInvitation};
