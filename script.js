@@ -532,7 +532,7 @@ document.addEventListener('keydown',e=>{if(leadersDialog.hidden||!document.query
  catch(err){source.textContent=entries.length?'PREVIOUSLY SYNCED SCORES — LIVE UPDATE UNAVAILABLE':'SCORE FEED UNAVAILABLE — OPEN iSCORED FOR SCORES';}}
  await refresh();setInterval(()=>{if(!document.hidden&&activePage===2&&entries.length>1&&!reducedMotion()&&Date.now()-lastManualLegendBrowse>=30000)move(1)},8000);setInterval(refresh,10*60*1000);
   setInterval(()=>{if(!document.hidden)updateChampion();},60*1000);
-  setInterval(()=>{if(!document.hidden&&!reducedMotion()&&Date.now()-lastManualSwitch>=30000)switchPage(activePage+1);},10000);
+  setInterval(()=>{if(!document.hidden&&!document.body.classList.contains('deck-showcase-visible')&&!reducedMotion()&&Date.now()-lastManualSwitch>=30000)switchPage(activePage+1);},10000);
 })();
 
 // Read-only medal feed. Push notifications and public reactions are separate future features.
