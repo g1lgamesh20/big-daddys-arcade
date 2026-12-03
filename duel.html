@@ -14,6 +14,17 @@ button,select{max-width:100%}
 <div class="pilot-head"><p><a href="./">← BACK TO THE HALL OF LEGENDS</a></p><h1>⚔️ CHALLENGE YOUR RIVAL!!!</h1><strong>ONE GAME. ONE CREDIT. ONE CHANCE.</strong></div>
 <div class="pilot-note"><strong>LIVE PRE-TEST PILOT</strong><p>Only active Player Pass holders can challenge each other. Activate your Player Pass on the main arcade page first, then return here. Invitations are stored securely and appear when your rival opens this page. Private invitation pushes are now requested through the secure server, but delivery depends on an active Player Pass-linked OneSignal subscription. Keep this page open to test the inbox too.</p><p>Response deadline: Thursday 9 PM Eastern. Scores close at midnight Eastern. One attempt, with photo proof and admin approval in iScored.</p></div>
 <div id="duel-mount" role="region" aria-label="Live Duel pilot">Connecting to Player Pass…</div>
+<div id="duel-results-operator" class="pilot-note" hidden>
+<h2>🏆 OPERATOR — VERIFIED DUEL RESULTS</h2>
+<p>Only the verified arcade operator can publish results. Scores must be approved in iScored. Finalization is locked until the target Thursday's score deadline has passed.</p>
+<label>Duel ID <input id="duel-result-id" placeholder="Duel UUID" style="width:100%;box-sizing:border-box"></label>
+<label>Challenger score <input id="duel-result-a" type="number" min="0" step="1"></label>
+<label>Opponent score <input id="duel-result-b" type="number" min="0" step="1"></label>
+<label><input id="duel-result-confirm" type="checkbox"> I personally verified both submitted scores and photo proof in iScored.</label>
+<div><button type="button" id="duel-result-preview">CHECK RESULT ELIGIBILITY (NO PUSH)</button>
+<button type="button" id="duel-result-publish">PUBLISH VERIFIED RESULT + PUSH</button></div>
+<p id="duel-result-status" role="status"></p>
+</div>
 </main>
 <script type="module">
 import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
@@ -26,6 +37,33 @@ try{
  mount.textContent="";
  const experience=createDuelTestExperience({mount,supabase,soundEnabled:()=>true});
  await experience.activate();
+ const operator=document.getElementById("duel-results-operator");
+ const resultStatus=document.getElementById("duel-result-status");
+ const {data:{user}}=await supabase.auth.getUser();
+ // UI visibility is convenience only. Server independently enforces operator authorization.
+ if(user&&!user.is_anonymous&&user.app_metadata?.providers?.includes("github")){
+  const {data:isOperator}=await supabase.rpc("arcade_operator_is_active_admin",{p_auth_user_id:user.id});
+  if(isOperator===true)operator.hidden=false;
+ }
+ async function operatorRequest(preview){
+  resultStatus.textContent=preview?"Checking eligibility…":"Finalizing verified Duel…";
+  const {data:{session}}=await supabase.auth.getSession();
+  if(!session?.access_token){resultStatus.textContent="Operator sign-in required.";return;}
+  const id=document.getElementById("duel-result-id").value.trim();
+  const a=document.getElementById("duel-result-a").value,b=document.getElementById("duel-result-b").value;
+  if(!preview&&(!document.getElementById("duel-result-confirm").checked||a===""||b==="")){resultStatus.textContent="Verify scores and confirm photo proof first.";return;}
+  try{
+   const response=await fetch("https://jrqzwlowxofnyqpmjgkg.supabase.co/functions/v1/duel-operator-results",{
+    method:"POST",headers:{"Content-Type":"application/json",apikey:"sb_publishable_AYOK3FB6Kw0Oun_Sugq1wQ_brAZ3VRi",Authorization:"Bearer "+session.access_token},
+    body:JSON.stringify({duel_id:id,preview,challenger_score:preview?undefined:Number(a),opponent_score:preview?undefined:Number(b),confirm_verified:!preview})
+   });
+   const result=await response.json();
+   resultStatus.textContent=preview?(result.ok?"Status: "+result.status+" • Score deadline: "+result.score_deadline+" • Eligible: "+result.eligible:"Eligibility check failed."):(result.ok?"🏆 Verified results published! Push: "+result.push:"Not finalized: "+(result.reason||"operator authorization or score deadline"));
+  }catch{resultStatus.textContent="Results service unavailable. No result confirmed.";}
+ }
+ document.getElementById("duel-result-preview").addEventListener("click",()=>operatorRequest(true));
+ document.getElementById("duel-result-publish").addEventListener("click",()=>operatorRequest(false));
+
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)void experience.activate();});
  window.addEventListener("pageshow",()=>void experience.activate());
  setInterval(()=>{if(!document.hidden)void experience.refresh();},20000);
