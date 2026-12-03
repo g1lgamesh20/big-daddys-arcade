@@ -18,7 +18,7 @@ const json = (status: number, body: Record<string, unknown>) =>
     headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" },
   });
 
-Deno.serve(async (req: Request) => {
+export async function handleDuelIdentityPreflight(req: Request): Promise<Response> {
   if (req.headers.get("origin") !== ALLOWED_ORIGIN) {
     return json(403, { error: "origin_not_allowed" });
   }
@@ -81,4 +81,6 @@ Deno.serve(async (req: Request) => {
   } catch (_) {
     return json(503, { error: "preflight_unavailable" });
   }
-});
+}
+
+if (import.meta.main) Deno.serve(handleDuelIdentityPreflight);
