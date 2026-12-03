@@ -1,5 +1,8 @@
 name: Thursday Challenge Announcement
 on:
+  push:
+    paths:
+      - '.github/workflows/thursday-challenge.yml'
   schedule:
     # Both UTC hours cover 9 AM New York across daylight-saving changes.
     - cron: '0 13,14 * * 4,5'
