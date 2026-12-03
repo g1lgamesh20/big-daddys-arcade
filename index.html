@@ -1336,13 +1336,21 @@ if(window.__arcadeVerifiedPlayerPass)receiveVerifiedPlayerPass(window.__arcadeVe
 // cache without re-running the Player Pass module. Reverify on return instead
 // of leaving the cleared Inbox stuck on its activation prompt.
 window.addEventListener('pagehide',clearPersonalAwards);
-window.addEventListener('pageshow',event=>{
-  if(event.persisted)window.dispatchEvent(new Event('arcade-inbox-request-verified-player'));
-});
-document.addEventListener('visibilitychange',()=>{
-  if(!document.hidden&&!verifiedInboxPlayer&&hub.open&&!inboxPanel.hidden)
-    window.dispatchEvent(new Event('arcade-inbox-request-verified-player'));
-});
+// A suspended iPhone PWA may resume without a persisted pageshow event,
+// or before the Inbox is visible. Request a fresh server verification whenever
+// the page becomes active; never trust a cached handle as proof.
+let inboxResumeCheckAt=0;
+function reverifyInboxOnResume(){
+  if(document.hidden||verifiedInboxPlayer)return;
+  const now=Date.now();
+  if(now-inboxResumeCheckAt<1200)return;
+  inboxResumeCheckAt=now;
+  if(identityNote)identityNote.textContent='Checking Player Pass…';
+  window.dispatchEvent(new Event('arcade-inbox-request-verified-player'));
+}
+window.addEventListener('pageshow',reverifyInboxOnResume);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)reverifyInboxOnResume();});
+window.addEventListener('focus',reverifyInboxOnResume);
 window.addEventListener('hashchange',()=>{if(location.hash==='#legends-inbox'){select('inbox');hub.scrollIntoView({behavior:'smooth',block:'start'});}});
 if(location.hash==='#legends-inbox'){select('inbox');window.dispatchEvent(new Event('arcade-inbox-request-verified-player'));}
 }
