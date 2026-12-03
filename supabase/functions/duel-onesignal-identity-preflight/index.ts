@@ -60,7 +60,14 @@ Deno.serve(async (req: Request) => {
         status: "identity_issuance_disabled",
       });
     }
-    // Refuse signing for the existing production OneSignal app. This issuer\n    // is staging-only until a migration is approved and verified.\n    const appId = Deno.env.get("DUEL_STAGING_ONESIGNAL_APP_ID");\n    const productionAppId = "6aca5b1a-5845-489a-a739-4d979d7f7cb4";\n    if (!appId || appId.toLowerCase() === productionAppId ||\n        Deno.env.get("DUEL_STAGING_PROVIDER_VERIFICATION_CONFIRMED") !== "true") {\n      return json(503, { error: "staging_identity_verification_not_ready" });\n    }
+    // Refuse signing for the existing production OneSignal app.
+    // Staging-only until a migration is approved and verified.
+    const appId = Deno.env.get("DUEL_STAGING_ONESIGNAL_APP_ID");
+    const productionAppId = "6aca5b1a-5845-489a-a739-4d979d7f7cb4";
+    if (!appId || appId.toLowerCase() === productionAppId ||
+        Deno.env.get("DUEL_STAGING_PROVIDER_VERIFICATION_CONFIRMED") !== "true") {
+      return json(503, { error: "staging_identity_verification_not_ready" });
+    }
     const privatePem = Deno.env.get("ONESIGNAL_IDENTITY_VERIFICATION_PRIVATE_KEY");
     if (!appId || !/^[0-9a-f-]{36}$/i.test(appId) || !privatePem) {
       return json(503, { error: "identity_signing_unavailable" });
