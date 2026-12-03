@@ -297,6 +297,7 @@ export function mountPlayerPass({ host, supabase, handles, endpoint, operatorHos
   wrapper.remove = () => {
     ++restoreGeneration;
     restoreSubscription?.unsubscribe();
+    window.removeEventListener("arcade-inbox-request-verified-player", onInboxIdentityRequest);
     originalRemove();
   };
   return wrapper;
