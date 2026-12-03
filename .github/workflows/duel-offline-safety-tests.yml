@@ -14,6 +14,7 @@ on:
       - 'tests/test_duel_private_attestation_review.py'
       - 'tools/duel_onesignal_identity_review.py'
       - 'tests/test_duel_onesignal_identity_review.py'
+      - 'tests/duel_identity_preflight_http_test.ts'
       - 'tests/duel_identity_signing_test.ts'
       - 'supabase/functions/duel-onesignal-identity-preflight/identity-signing.ts'
       - 'tests/test_duel_es256_identity_contract.py'
@@ -39,6 +40,8 @@ jobs:
         run: deno check supabase/functions/duel-onesignal-identity-preflight/index.ts
       - name: Test actual TypeScript identity signer with ephemeral keys
         run: deno test tests/duel_identity_signing_test.ts
+      - name: Exercise real Edge Function HTTP and production-boundary guards (no network)
+        run: deno test --allow-env tests/duel_identity_preflight_http_test.ts
       - name: Install pinned offline cryptography test dependency
         run: python3 -m pip install cryptography==44.0.3
       - name: Verify ES256 signing and tamper rejection with ephemeral keys
