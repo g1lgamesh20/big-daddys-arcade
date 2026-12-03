@@ -22,3 +22,10 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .demo-howto summary{cursor:pointer;color:var(--duel-green);font-weight:900;letter-spacing:.04em}
 .demo-howto li{margin:.6rem 0;line-height:1.5}
 .demo-howto p{color:#ffe681}
+
+/* Native dropdowns vary by OS; disabled state remains semantic even when OS ignores color. */
+.duel-invite-composer select[name="opponent"] option:not(:disabled){color:#53ffc4;font-weight:800}
+.duel-invite-composer select[name="opponent"] option:disabled{color:#888391;background:#24202b}
+.duel-invite-composer [data-duel-roster-note]{color:#b6ffdc;font-size:.9rem}
+.duel-test-experience [data-duel-challenger]{color:#53ffc4;font-weight:900;text-shadow:0 0 10px #53ffc477}
+.duel-test-experience [data-duel-signin]{border:2px solid #ff54c8}
