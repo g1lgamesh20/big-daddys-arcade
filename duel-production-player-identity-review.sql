@@ -85,6 +85,6 @@ grant execute on function public.arcade_duel_respond(uuid,text) to authenticated
 -- enforce game catalog, oath, idempotency, concurrency and Eastern deadlines;
 -- write private outbox by opponent_player_id (not auth user ID).
 -- At push time resolve each opted-in private subscription for that player;
--- exclude shared arcade tablet; recheck revocation. Never send from browser.
+-- include only devices registered to recipient Player Pass (including personal tablet); recheck revocation. Never send from browser.
 -- DO NOT RUN old staging create SQL (arcade_test_player_pass_devices).
 -- Review definer permissions, anonymous auth, RLS, and existing table conflicts.
