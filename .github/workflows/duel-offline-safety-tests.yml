@@ -12,6 +12,8 @@ on:
       - 'tests/test_duel_private_delivery_rehearsal.py'
       - 'tools/duel_private_attestation_review.py'
       - 'tests/test_duel_private_attestation_review.py'
+      - 'tools/duel_onesignal_identity_review.py'
+      - 'tests/test_duel_onesignal_identity_review.py'
       - '.github/workflows/duel-offline-safety-tests.yml'
   workflow_dispatch:
 permissions:
@@ -33,6 +35,8 @@ jobs:
         run: python3 -m unittest discover -s tests -p 'test_duel_private_delivery_rehearsal.py' -v
       - name: Run offline evidence format tests
         run: python3 -m unittest discover -s tests -p 'test_duel_private_attestation_review.py' -v
+      - name: Run provider identity fixture validation tests
+        run: python3 -m unittest discover -s tests -p 'test_duel_onesignal_identity_review.py' -v
       - name: Compile review-only modules
-        run: python3 -m py_compile tools/duel_private_push_payload_review.py tools/duel_private_delivery_preview.py tools/duel_private_delivery_rehearsal.py tools/duel_private_attestation_review.py
+        run: python3 -m py_compile tools/duel_private_push_payload_review.py tools/duel_private_delivery_preview.py tools/duel_private_delivery_rehearsal.py tools/duel_private_attestation_review.py tools/duel_onesignal_identity_review.py
 # No OneSignal credentials, no Supabase credentials, no network sends.
