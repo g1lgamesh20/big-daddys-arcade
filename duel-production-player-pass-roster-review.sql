@@ -4,13 +4,18 @@
 -- arcade_private.player_pass_players(id,iscored_handle,display_name,created_at)
 -- public.arcade_my_player_pass_role() derives current active device using auth.uid().
 --
--- Read-only, server-verified rival roster. Unregistered players in the complete
--- iScored standings must be supplied by a separate trusted catalog; this draft
--- covers known Player Pass player records only.
+-- Full iScored standings roster from trusted legends.json sync, including unregistered players.
 -- Note: a player with multiple devices may have multiple auth_user_id values;
 -- pick a live nonrevoked device and target its auth user for current Duel schema.
 -- Before deployment, review multi-device routing and avoid sending private
 -- push notifications to shared arcade tablet subscriptions.
+
+create table if not exists public.arcade_duel_player_roster(
+ iscored_handle text primary key check(length(btrim(iscored_handle)) between 1 and 24),
+ synced_at timestamptz not null default now()
+);
+alter table public.arcade_duel_player_roster enable row level security;
+revoke all on public.arcade_duel_player_roster from public,anon,authenticated;
 
 create or replace function public.arcade_duel_eligible_opponents()
 returns table(id uuid,name text,eligible boolean,self boolean)
@@ -28,20 +33,19 @@ begin
  end if;
  return query
  select
-   case when p.id=v_player then null::uuid
-        else active_device.auth_user_id end as id,
-   p.iscored_handle::text as name,
-   (p.id<>v_player and active_device.auth_user_id is not null) as eligible,
-   (p.id=v_player) as self
- from arcade_private.player_pass_players p
+   case when p.id=v_player then null::uuid else active_device.auth_user_id end,
+   roster.iscored_handle::text,
+   (p.id is distinct from v_player and active_device.auth_user_id is not null),
+   (p.id=v_player)
+ from public.arcade_duel_player_roster roster
+ left join arcade_private.player_pass_players p on p.iscored_handle=roster.iscored_handle
  left join lateral (
-   select d.auth_user_id
-   from arcade_private.player_pass_devices d
+   select d.auth_user_id from arcade_private.player_pass_devices d
    where d.player_id=p.id and d.revoked_at is null
    order by d.activated_at desc limit 1
  ) active_device on true
- where nullif(btrim(p.iscored_handle),'') is not null
- order by eligible desc,p.iscored_handle
+ order by (p.id is distinct from v_player and active_device.auth_user_id is not null) desc,
+          roster.iscored_handle
  limit 100;
 end;
 $$;
