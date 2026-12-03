@@ -28,5 +28,6 @@ try{
  await experience.activate();
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)void experience.activate();});
  window.addEventListener("pageshow",()=>void experience.activate());
+ setInterval(()=>{if(!document.hidden)void experience.refresh();},20000);
 }catch(_){mount.textContent="Duel pilot unavailable. Return to the Hall of Legends and try again.";}
 </script></body></html>
