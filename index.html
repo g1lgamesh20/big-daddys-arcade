@@ -1456,7 +1456,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       const emphasis=document.createElement('strong');emphasis.textContent='👤 JUST ME';emphasis.className='legends-social-just-me';p.append(emphasis,document.createTextNode(' → Social.'));}
     const button=document.createElement('button');button.type='button';button.className='legends-hub-news-button';button.textContent='OPEN COMMUNITY FEED';button.addEventListener('click',()=>document.getElementById('legends-feed-tab')?.click());social.append(button);publicList.append(social);
    }
-   if(!publicList.children.length)publicList.append(card('medals','NO ACTIVITY TO DISPLAY','Waiting for the next verified arcade achievement.'));
+   if(!publicList.children.length)publicList.append(category==='challenges'?card('challenges','⚔️ THE DUEL ARENA IS QUIET','No public duels yet. The next confirmed challenge will appear here!'):card('medals','NO ACTIVITY TO DISPLAY','Waiting for the next verified arcade achievement.'));
   }else{
    const own=document.querySelector('#legends-inbox-medals-list');
    if(own){for(const item of own.querySelectorAll('.legends-inbox-item')){const heading=item.querySelector('.legends-inbox-item-title');if(heading&&!heading.querySelector('.legends-medal-icon'))decorateMedalHeading(heading);const match=events.find(e=>e.medalId&&item.textContent.includes(e.game)&&e.level&&item.textContent.includes(e.level.toUpperCase()));if(match&&item.dataset.scoreEnhanced!=='yes'){item.querySelector('p')?.append(document.createTextNode(' • '+fmt(match.score)+' POINTS'));item.dataset.scoreEnhanced='yes';}}}
