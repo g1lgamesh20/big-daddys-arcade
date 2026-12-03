@@ -43,6 +43,7 @@ export function mountPlayerPass({ host, supabase, handles, endpoint, operatorHos
   let restoreGeneration = 0;
   async function restorePlayerPass() {
     const generation = ++restoreGeneration;
+    window.__arcadeVerifiedPlayerPass = null;
     window.dispatchEvent(new CustomEvent("arcade-player-pass-verification-started"));
     form.hidden = true; // Fail closed while the session is checked.
     status.textContent = "Checking Player Pass…";
@@ -67,6 +68,8 @@ export function mountPlayerPass({ host, supabase, handles, endpoint, operatorHos
         form.hidden = true;
         status.textContent = "🏆 " + record.iscored_handle + " — PLAYER PASS ACTIVATED!" +
           (record.is_admin === true ? "\n🛡️ ADMINISTRATOR VERIFIED" : "");
+        // In-memory verified role snapshot for consumers that initialize after this event.
+        window.__arcadeVerifiedPlayerPass = { player: record.iscored_handle, source: "verified_session_restore" };
         window.dispatchEvent(new CustomEvent("arcade-player-pass-activated", {
           detail: { player: record.iscored_handle, source: "verified_session_restore" }
         }));
