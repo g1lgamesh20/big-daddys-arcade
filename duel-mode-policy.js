@@ -14,8 +14,10 @@ export const DUEL_REACTIONS=Object.freeze({
  no_show:{icon:"👻",effect:null,message:"LAST SEEN TALKING TRASH."},
  victory:{icon:"⚔️",effect:null,message:"CHALLENGE ACCEPTED. RIVAL DEFEATED."}
 });
-// Deadline is midnight Eastern *after* the target Thursday. The timestamp
-// is exclusive; Thursday 23:59:59.999 ET is valid, Friday 00:00 ET is not.
+// The Duel deadline is midnight Eastern at the END of target Thursday.
+// Challenges issued on Thursday target the FOLLOWING Thursday; challenges
+// issued Friday-Wednesday target the next upcoming Thursday.
+// Thursday 23:59:59.999 ET is valid; Friday 00:00 ET is not.
 export function duelSchedule(issuedAt) {
  if(!date(issuedAt)||!/(Z|[+-]\d{2}:\d{2})$/.test(issuedAt))
   return {ok:false,reason:"invalid-issued-at"};
@@ -40,7 +42,9 @@ export function duelSchedule(issuedAt) {
  if(!match)return {ok:false,reason:"unsupported-timezone-offset"};
  const offset=(match[1]==="+"?1:-1)*(Number(match[2])*60+Number(match[3]||0));
  const deadline=new Date(Date.parse(friday+"T00:00:00Z")-offset*60000);
+ const acceptanceDeadline=new Date(deadline.getTime()-3*60*60*1000);
  return {ok:true,targetThursday,deadlineExclusive:deadline.toISOString(),
+  acceptanceDeadlineExclusive:acceptanceDeadline.toISOString(),
   resultAnnouncementLocal:friday+" 09:00 America/New_York"};
 }
 export function duelScoreOnTime({submittedAt,deadlineExclusive}={}){
