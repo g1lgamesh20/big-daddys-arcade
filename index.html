@@ -1331,11 +1331,11 @@ function receiveVerifiedPlayerPass(detail){if(detail?.source!=='verified_session
 window.addEventListener('arcade-player-pass-activated',event=>receiveVerifiedPlayerPass(event.detail));
 // A fast verified restore can finish before the Inbox listener is installed.
 if(window.__arcadeVerifiedPlayerPass)receiveVerifiedPlayerPass(window.__arcadeVerifiedPlayerPass);
-// Clear personal cards when leaving the page; do not retain a cached handle.
-// iOS Safari can restore a sleeping/backgrounded page from the back-forward
-// cache without re-running the Player Pass module. Reverify on return instead
-// of leaving the cleared Inbox stuck on its activation prompt.
-window.addEventListener('pagehide',clearPersonalAwards);
+// Do not clear the Inbox on pagehide: iOS fires it when suspending the
+// installed PWA, and a resumed page may not reinitialize its verification
+// listeners. Personal cards remain only in this page's memory and are still
+// cleared by arcade-player-pass-verification-started on a real recheck.
+// A full navigation discards the document and its in-memory cards.
 // A suspended iPhone PWA may resume without a persisted pageshow event,
 // or before the Inbox is visible. Request a fresh server verification whenever
 // the page becomes active; never trust a cached handle as proof.
