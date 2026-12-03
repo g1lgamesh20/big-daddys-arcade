@@ -1,5 +1,7 @@
 -- DRAFT / STAGING ONLY. Requires duel-mode-staging-schema-review.sql first.
 -- Do not deploy until fair-notice and spam limits are approved.
+-- Idempotency: client must supply a fresh UUID per intentional challenge attempt.
+-- If a three-argument draft was previously installed, revoke and DROP it separately before exposing this revision.
 -- Catalog is an operator-controlled snapshot of real iScored games.
 begin;
 create table if not exists public.arcade_duel_game_catalog(
@@ -22,8 +24,22 @@ values(true,false) on conflict(singleton) do nothing;
 alter table public.arcade_duel_issuance_config enable row level security;
 revoke all on public.arcade_duel_issuance_config from public,anon,authenticated;
 
+alter table public.arcade_duels add column if not exists request_key uuid;
+create unique index if not exists arcade_duels_challenger_request_key_uq on public.arcade_duels(challenger_user_id,request_key) where request_key is not null;
+
+create table if not exists public.arcade_duel_notification_outbox(
+ event_key text primary key,
+ duel_id uuid not null references public.arcade_duels(id),
+ recipient_user_id uuid not null references auth.users(id),
+ event_type text not null check(event_type in ('duel-invitation')),
+ created_at timestamptz not null default now(),
+ delivered_at timestamptz
+);
+alter table public.arcade_duel_notification_outbox enable row level security;
+revoke all on public.arcade_duel_notification_outbox from public,anon,authenticated;
+
 create or replace function public.arcade_duel_create(
- p_opponent_id uuid,p_game_id bigint,p_oath_accepted boolean
+ p_opponent_id uuid,p_game_id bigint,p_oath_accepted boolean,p_request_key uuid
 ) returns jsonb
 language plpgsql security definer set search_path=''
 as $$
@@ -39,9 +55,11 @@ declare v_response timestamptz;
 declare v_score timestamptz;
 declare v_open integer;
 declare v_id uuid;
+declare v_existing public.arcade_duels%rowtype;
 begin
  if v_actor is null or p_opponent_id is null or p_game_id is null
-    or p_oath_accepted is distinct from true or p_opponent_id=v_actor then
+    or p_oath_accepted is distinct from true or p_opponent_id=v_actor
+    or p_request_key is null then
   return jsonb_build_object('ok',false,'reason','invalid-request');
  end if;
  select d.iscored_handle into v_actor_handle
@@ -64,6 +82,14 @@ begin
  end if;
  -- Serialize per challenger to enforce the configured open-duel limit.
  perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(v_actor::text,711));
+ select * into v_existing from public.arcade_duels d
+ where d.challenger_user_id=v_actor and d.request_key=p_request_key;
+ if found then
+  if v_existing.opponent_user_id=p_opponent_id and v_existing.game_id=p_game_id then
+   return jsonb_build_object('ok',true,'id',v_existing.id,'replayed',true);
+  end if;
+  return jsonb_build_object('ok',false,'reason','request-key-conflict');
+ end if;
  select count(*) into v_open from public.arcade_duels d
  where d.challenger_user_id=v_actor and d.status in ('pending','accepted','awaiting_scores')
  and d.score_deadline>now();
@@ -80,15 +106,17 @@ begin
   return jsonb_build_object('ok',false,'reason','insufficient-notice');
  end if;
  insert into public.arcade_duels(challenger_user_id,opponent_user_id,challenger_name,
-  game_id,game_name,target_thursday,response_deadline,score_deadline)
- values(v_actor,p_opponent_id,v_actor_handle,p_game_id,v_game,v_thursday,v_response,v_score)
+  game_id,game_name,target_thursday,response_deadline,score_deadline,request_key)
+ values(v_actor,p_opponent_id,v_actor_handle,p_game_id,v_game,v_thursday,v_response,v_score,p_request_key)
  returning id into v_id;
+ insert into public.arcade_duel_notification_outbox(event_key,duel_id,recipient_user_id,event_type)
+ values('duel-invitation:'||v_id::text,v_id,p_opponent_id,'duel-invitation');
  return jsonb_build_object('ok',true,'id',v_id);
 end;
 $$;
-revoke all on function public.arcade_duel_create(uuid,bigint,boolean) from public,anon,authenticated;
-grant execute on function public.arcade_duel_create(uuid,bigint,boolean) to authenticated;
+revoke all on function public.arcade_duel_create(uuid,bigint,boolean,uuid) from public,anon,authenticated;
+grant execute on function public.arcade_duel_create(uuid,bigint,boolean,uuid) to authenticated;
 commit;
 -- Intentionally no client INSERT/UPDATE privileges and no OneSignal side effects.
--- TODO: approved notice/limit policy, idempotency key, transactional outbox,
+-- TODO: approved notice/limit policy, secure outbox dispatcher,
 -- real iScored catalog sync, authoritative production Player Pass mapping.
