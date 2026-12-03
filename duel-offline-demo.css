@@ -17,3 +17,8 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .duel-prompt-overlay:not([hidden]){z-index:9999}
 @media(max-width:600px){body{padding:.8rem}.controls{display:grid;grid-template-columns:1fr 1fr}.controls button{font-size:.82rem;padding:.65rem .3rem}.duel-invite-composer{padding:.8rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+.demo-howto{border:1px solid var(--duel-purple);border-radius:12px;background:rgba(28,17,57,.8);padding:.8rem 1rem;margin:1rem 0}
+.demo-howto summary{cursor:pointer;color:var(--duel-green);font-weight:900;letter-spacing:.04em}
+.demo-howto li{margin:.6rem 0;line-height:1.5}
+.demo-howto p{color:#ffe681}
