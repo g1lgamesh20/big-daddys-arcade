@@ -14,7 +14,7 @@ const verify = (value: string, key = publicKey, issuer = appId, currentDate = ne
 
 Deno.test("actual issuer signs verified player identity and five-minute expiry", async () => {
   const result = await verify(token);
-  if (result.payload.identity?.external_id !== "arcade-pass:" + userId) throw Error("wrong identity");
+  if ((result.payload.identity as { external_id?: string } | undefined)?.external_id !== "arcade-pass:" + userId) throw Error("wrong identity");
   if (result.payload.exp !== now + 300) throw Error("wrong expiration");
 });
 
