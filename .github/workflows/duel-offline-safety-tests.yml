@@ -14,6 +14,8 @@ on:
       - 'tests/test_duel_private_attestation_review.py'
       - 'tools/duel_onesignal_identity_review.py'
       - 'tests/test_duel_onesignal_identity_review.py'
+      - 'duel-offline-demo.html'
+      - 'tests/test_duel_offline_demo_guards.py'
       - 'tests/duel_player_pass_adapter_test.js'
       - 'duel-mode-policy.js'
       - 'duel-prompt.js'
@@ -57,6 +59,8 @@ jobs:
       - name: Parse browser Duel modules without loading them
         run: |
           deno check duel-mode-policy.js duel-prompt.js duel-inbox-controller.js duel-supabase-adapter.js duel-invitation-composer.js duel-test-experience.js
+      - name: Verify browser demo has no live provider or persistent state
+        run: python3 -m unittest discover -s tests -p test_duel_offline_demo_guards.py -v
       - name: Install pinned offline cryptography test dependency
         run: python3 -m pip install cryptography==44.0.3
       - name: Verify ES256 signing and tamper rejection with ephemeral keys
