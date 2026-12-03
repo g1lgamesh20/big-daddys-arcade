@@ -20,6 +20,7 @@ on:
       - 'duel-production-player-pass-roster-review.sql'
       - 'duel-production-player-identity-review.sql'
       - 'duel-production-issuance-review.sql'
+      - 'duel-production-game-picker-review.sql'
       - 'tests/test_duel_production_issuance_draft.py'
       - 'duel-offline-demo.html'
       - 'duel-offline-demo.css'
