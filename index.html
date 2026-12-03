@@ -1188,7 +1188,7 @@ function openInboxTrophy(award){
   symbol.textContent=/champion|gold/i.test(name)?'🏆':/streak/i.test(name)?'🔥':'🏅';
   description.textContent=award.type==='easter_egg'?"It's a Secret to Everybody":secret?'A secret Hall of Legends achievement.':'Your verified Hall of Legends trophy.';
   trophyFacts.replaceChildren();
-  const facts=[['Player',verifiedInboxPlayer],['Awarded',award.date],['Game',secret?null:award.game],['Score',!secret&&Number.isFinite(Number(award.score))?Number(award.score).toLocaleString():null],['Starting champion',!secret&&Number.isFinite(Number(award.starting_champion_score))?Number(award.starting_champion_score).toLocaleString():null],['Milestone',!secret&&Number.isFinite(Number(award.milestone))?String(award.milestone):null]];
+  const facts=[['Player',verifiedInboxPlayer],['Awarded',award.date],['Game',secret?null:award.game],['Score',!secret&&award.score!=null&&Number.isFinite(Number(award.score))?Number(award.score).toLocaleString():null],['Starting champion',!secret&&award.starting_champion_score!=null&&Number.isFinite(Number(award.starting_champion_score))?Number(award.starting_champion_score).toLocaleString():null],['Milestone',!secret&&award.milestone!=null&&Number.isFinite(Number(award.milestone))?String(award.milestone):null]];
   for(const [label,value] of facts){if(value===null||value===undefined||value==='')continue;const dt=document.createElement('dt');dt.textContent=label;const dd=document.createElement('dd');dd.textContent=String(value);trophyFacts.append(dt,dd);}
   if(typeof trophyDialog.showModal==='function')trophyDialog.showModal();
 }
