@@ -35,7 +35,14 @@ begin
   where p.user_id=v_request.requester_user_id and p.active and p.revoked_at is null
  ) then return false; end if;
  if p_approve then
-  -- A revoked subscription is a tombstone: stale pending approval must not\n  -- silently reactivate an opted-out device. Explicit re-enrollment is future work.\n  if exists(\n   select 1 from public.arcade_duel_push_subscriptions s\n   where s.subscription_id=v_request.subscription_id\n     and (not s.active or s.revoked_at is not null)\n  ) then return false; end if;\n  -- Never reassign an already-mapped subscription to a different user.
+  -- A revoked subscription is a tombstone: stale pending approval must not
+  -- silently reactivate an opted-out device. Explicit re-enrollment is future work.
+  if exists(
+   select 1 from public.arcade_duel_push_subscriptions s
+   where s.subscription_id=v_request.subscription_id
+     and (not s.active or s.revoked_at is not null)
+  ) then return false; end if;
+  -- Never reassign an already-mapped subscription to a different user.
   if exists(
    select 1 from public.arcade_duel_push_subscriptions s
    where s.subscription_id=v_request.subscription_id
