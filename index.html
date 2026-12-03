@@ -1131,13 +1131,13 @@ See you on the leaderboard! 🏆`;
     observer.observe(document.body,{childList:true,subtree:true});
   }
 })();
-</script><script src="monthly-challenge-display.js?v=verified-logo-map-20261119" defer></script><script src="achievement-showcase.js?v=player-pass-welcome-20261201" defer></script><script src="easter-egg.js?v=player-pass-identity-20261201" defer></script><script src="monthly-challenge-display.js" defer></script><script type="module" src="player-pass-preview.js?v=player-pass-release-20261130"></script><script id="legends-hub-stage1b-script">
+</script><script src="monthly-challenge-display.js?v=verified-logo-map-20261119" defer></script><script src="achievement-showcase.js?v=player-pass-welcome-20261201" defer></script><script src="easter-egg.js?v=player-pass-identity-20261201" defer></script><script src="monthly-challenge-display.js" defer></script><script type="module" src="player-pass-preview.js?v=player-pass-inbox-20261202b"></script><script id="legends-hub-stage1b-script">
 (function(){
 function init(){
 const hub=document.getElementById('legends-hub-entry'),feed=document.getElementById('legends-feed-tab'),inbox=document.getElementById('legends-inbox-tab'),feedPanel=document.getElementById('legends-hub-feed-panel'),inboxPanel=document.getElementById('legends-hub-inbox-panel'),news=document.getElementById('arcade-news-open'),openNews=document.getElementById('legends-open-news');
 if(!hub||!feed||!inbox||!feedPanel||!inboxPanel||!news||!openNews)return;
 function select(tab){const isInbox=tab==='inbox';hub.open=true;feedPanel.hidden=isInbox;inboxPanel.hidden=!isInbox;feed.classList.toggle('is-active',!isInbox);inbox.classList.toggle('is-active',isInbox);feed.setAttribute('aria-pressed',String(!isInbox));inbox.setAttribute('aria-pressed',String(isInbox));}
-feed.addEventListener('click',()=>select('feed'));inbox.addEventListener('click',()=>select('inbox'));openNews.addEventListener('click',()=>news.click());
+feed.addEventListener('click',()=>select('feed'));inbox.addEventListener('click',()=>{select('inbox');window.dispatchEvent(new Event('arcade-inbox-request-verified-player'));});openNews.addEventListener('click',()=>news.click());
 // Filter only rendered inbox entries. No read/unread or notification side effects.
 const filterButtons=Array.from(inboxPanel.querySelectorAll('[data-inbox-filter]'));
 const inboxItems=()=>Array.from(inboxPanel.querySelectorAll('[data-inbox-category]'));
@@ -1211,7 +1211,7 @@ if(window.__arcadeVerifiedPlayerPass)receiveVerifiedPlayerPass(window.__arcadeVe
 // Clear personal cards when leaving the page; do not retain a cached handle.
 window.addEventListener('pagehide',clearPersonalAwards);
 window.addEventListener('hashchange',()=>{if(location.hash==='#legends-inbox'){select('inbox');hub.scrollIntoView({behavior:'smooth',block:'start'});}});
-if(location.hash==='#legends-inbox')select('inbox');
+if(location.hash==='#legends-inbox'){select('inbox');window.dispatchEvent(new Event('arcade-inbox-request-verified-player'));}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
