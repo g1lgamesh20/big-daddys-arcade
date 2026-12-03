@@ -27,6 +27,22 @@ class PrivatePushPayloadTests(unittest.TestCase):
             verified_private_ids=["private-device-1234"],
         )["idempotency_key"])
 
+    def test_no_custom_player_details_in_lock_screen(self):
+        with self.assertRaises(TypeError):
+            module.private_duel_payload(
+                event_key="duel-event-123456",
+                subscription_ids=["private-device-1234"],
+                verified_private_ids=["private-device-1234"],
+                notification_body="DON challenged PLAYER TWO on PAC-MAN",
+            )
+        p = module.private_duel_payload(
+            event_key="duel-event-123456",
+            subscription_ids=["private-device-1234"],
+            verified_private_ids=["private-device-1234"],
+        )
+        self.assertNotIn("DON", str(p))
+        self.assertNotIn("PAC-MAN", str(p))
+
     def test_zero_targets_never_broadcast(self):
         with self.assertRaises(ValueError):
             module.private_duel_payload(event_key="duel-event-123456",
