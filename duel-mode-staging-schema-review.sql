@@ -70,7 +70,7 @@ begin
  ) then
   raise exception 'verified Player Pass required' using errcode='42501';
  end if;
- if p_challenge_id is null or p_decision not in ('accept','decline') then
+ if p_challenge_id is null or p_decision is null or p_decision not in ('accept','decline') then
   return jsonb_build_object('ok',false);
  end if;
  update public.arcade_duels d
