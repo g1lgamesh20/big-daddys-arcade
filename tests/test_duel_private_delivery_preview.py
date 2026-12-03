@@ -71,6 +71,18 @@ class DeliveryPreviewTests(unittest.TestCase):
         p = self.base(); p["candidate_subscription_ids"] = ["*"]
         self.assertEqual(module.preview_delivery(**p)["reason"], "invalid-targets")
 
+    def test_hyphen_only_event_rejected(self):
+        p = self.base(); p["event_key"] = "duel-invitation:" + "-" * 36
+        self.assertEqual(module.preview_delivery(**p)["reason"], "invalid-event")
+
+    def test_noncanonical_uuid_rejected(self):
+        p = self.base(); p["event_key"] = "duel-invitation:123e4567e89b12d3a456426614174000"
+        self.assertEqual(module.preview_delivery(**p)["reason"], "invalid-event")
+
+    def test_naive_deadline_rejected(self):
+        p = self.base(); p["response_deadline"] = datetime.utcnow()
+        self.assertEqual(module.preview_delivery(**p)["reason"], "invalid-deadline")
+
     def test_empty_targets_skipped(self):
         p = self.base(); p["candidate_subscription_ids"] = []
         self.assertEqual(module.preview_delivery(**p)["decision"], "SKIP")
