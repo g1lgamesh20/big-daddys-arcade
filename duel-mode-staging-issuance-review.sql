@@ -68,7 +68,16 @@ begin
  if v_actor_handle is null then
   raise exception 'verified Player Pass required' using errcode='42501';
  end if;
- select * into v_config from public.arcade_duel_issuance_config where singleton=true;
+ -- Serialize per challenger to enforce the configured open-duel limit.
+ perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(v_actor::text,711));
+ select * into v_existing from public.arcade_duels d
+ where d.challenger_user_id=v_actor and d.request_key=p_request_key;
+ if found then
+  if v_existing.opponent_user_id=p_opponent_id and v_existing.game_id=p_game_id then
+   return jsonb_build_object('ok',true,'id',v_existing.id,'replayed',true);
+  end if;
+  return jsonb_build_object('ok',false,'reason','request-key-conflict');
+ end if; select * into v_config from public.arcade_duel_issuance_config where singleton=true;
  if not found or not v_config.enabled then
   return jsonb_build_object('ok',false,'reason','issuance-disabled');
  end if;
@@ -79,16 +88,6 @@ begin
  where g.game_id=p_game_id and g.eligible=true;
  if v_opponent_handle is null or v_game is null then
   return jsonb_build_object('ok',false,'reason','ineligible-choice');
- end if;
- -- Serialize per challenger to enforce the configured open-duel limit.
- perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(v_actor::text,711));
- select * into v_existing from public.arcade_duels d
- where d.challenger_user_id=v_actor and d.request_key=p_request_key;
- if found then
-  if v_existing.opponent_user_id=p_opponent_id and v_existing.game_id=p_game_id then
-   return jsonb_build_object('ok',true,'id',v_existing.id,'replayed',true);
-  end if;
-  return jsonb_build_object('ok',false,'reason','request-key-conflict');
  end if;
  select count(*) into v_open from public.arcade_duels d
  where d.challenger_user_id=v_actor and d.status in ('pending','accepted','awaiting_scores')
