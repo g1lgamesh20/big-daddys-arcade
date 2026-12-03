@@ -253,6 +253,16 @@
 .legends-hub-entry[open] .legends-hub-portal{min-height:0;padding:15px 10px;gap:5px}.legends-hub-entry[open] .legends-hub-emblem,.legends-hub-entry[open] .legends-hub-tagline,.legends-hub-entry[open] .legends-hub-caption,.legends-hub-entry[open] .legends-hub-kicker{display:none}
 .legends-hub-entry[open] .legends-hub-enter{font-size:11px;padding:6px 12px}.legends-hub-content{padding-top:18px}
 @media(prefers-reduced-motion:no-preference){.legends-hub-entry:not([open]) .legends-hub-enter{animation:hubGlow 3s ease-in-out infinite}@keyframes hubGlow{50%{box-shadow:0 0 19px #8dff6e99}}}
+</style><style id="legends-hub-neon-green-frame-v1">
+/* Neon green illumination in the existing black gutter between the outer Hub frame and artwork.
+   Preserve the original banner image and pink border. */
+.legends-hub-section{
+  background:radial-gradient(ellipse at 50% 50%,#69ff461e 0%,#69ff4609 60%,transparent 85%),#080b0f!important;
+  box-shadow:inset 0 0 13px 3px #6aff4c80,inset 0 0 25px 6px #6aff4c40,0 0 12px #6aff4c38!important;
+}
+.legends-hub-section .legends-hub-artwork{
+  box-shadow:0 0 8px 2px #7dff5c88,0 0 17px 5px #60ff3e60!important;
+}
 </style><style id="legends-hub-stage1b">
 .legends-hub-artwork{padding:0!important;min-height:0!important;border:0!important;background:none!important;box-shadow:none!important;display:block!important;overflow:hidden;border-radius:16px!important}
 .legends-hub-artwork img{width:100%;height:auto;display:block;border-radius:16px}
