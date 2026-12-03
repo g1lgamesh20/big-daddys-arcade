@@ -19,6 +19,8 @@ on:
       - 'tests/test_duel_production_identity_draft.py'
       - 'duel-production-player-pass-roster-review.sql'
       - 'duel-production-player-identity-review.sql'
+      - 'duel-production-issuance-review.sql'
+      - 'tests/test_duel_production_issuance_draft.py'
       - 'duel-offline-demo.html'
       - 'duel-offline-demo.css'
       - 'tests/test_duel_offline_demo_guards.py'
@@ -69,6 +71,8 @@ jobs:
         run: python3 -m unittest discover -s tests -p test_duel_roster_generator.py -v
       - name: Guard player-level Duel identity drafts (no database access)
         run: python3 -m unittest discover -s tests -p test_duel_production_identity_draft.py -v
+      - name: Check production-aware issuance contract (no sends)
+        run: python3 -m unittest discover -s tests -p test_duel_production_issuance_draft.py -v
       - name: Verify browser demo has no live provider or persistent state
         run: python3 -m unittest discover -s tests -p test_duel_offline_demo_guards.py -v
       - name: Install pinned offline cryptography test dependency
