@@ -11,6 +11,10 @@ class IdentityIssuerSafetyGuards(unittest.TestCase):
     def test_separate_staging_app_required(self):
         self.assertIn('Deno.env.get("DUEL_STAGING_ONESIGNAL_APP_ID")', SOURCE)
         self.assertIn('appId.toLowerCase() === productionAppId', SOURCE)
+    def test_staging_supabase_project_required(self):
+        self.assertIn('const STAGING_SUPABASE_ORIGIN = "https://ndpqwuqphxezbrvqboyw.supabase.co"', SOURCE)
+        self.assertIn("url !== STAGING_SUPABASE_ORIGIN", SOURCE)
+        self.assertIn('error: "staging_project_required"', SOURCE)
     def test_provider_toggle_gate(self):
         self.assertIn('Deno.env.get("DUEL_STAGING_PROVIDER_VERIFICATION_CONFIRMED") !== "true"', SOURCE)
     def test_auth_and_revocation_required(self):
