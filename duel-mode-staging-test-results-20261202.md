@@ -24,3 +24,17 @@
 - Test browser auth flow, notifications, inbox rendering, and scores.
 
 **Note:** These tests used a simulated JWT subject through SQL session settings; they do not replace a real browser authentication or penetration test.
+
+## Additional rolled-back authorization tests (continuation)
+
+All of the following passed using simulated SQL role/JWT sessions and temporary staging records:
+
+- A verified challenger could not respond to the opponent's Duel.
+- Invalid response strings and SQL NULL decisions were rejected.
+- A Duel with a response deadline already in the past rejected acceptance.
+- Revoking the challenged player's Player Pass blocked both pending-list and response RPCs.
+- The `anon` database role was denied EXECUTE on both RPCs.
+
+The first non-owner test attempt was corrected to use a test UUID stored in a transaction-local setting; direct table SELECT was correctly blocked by table privileges. The corrected test passed.
+
+**Still unverified:** real browser sessions, concurrent response races, exact Eastern cutoff/DST calculation at issuance, challenge creation, direct-write matrix, notification delivery and production identity compatibility.
