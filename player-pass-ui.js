@@ -95,6 +95,9 @@ export function mountPlayerPass({ host, supabase, handles, endpoint, operatorHos
   retry.addEventListener("click", () => { retry.hidden = true; void restorePlayerPass(); });
   wrapper.append(retry);
   void restorePlayerPass();
+  // Inbox may mount after verification. Recheck the server role on demand.
+  const onInboxIdentityRequest = () => { void restorePlayerPass(); };
+  window.addEventListener("arcade-inbox-request-verified-player", onInboxIdentityRequest);
   const restoreSubscription = supabase.auth.onAuthStateChange?.(() => {
     // Defer Supabase calls until the auth callback releases its internal lock.
     queueMicrotask(() => { void restorePlayerPass(); });
