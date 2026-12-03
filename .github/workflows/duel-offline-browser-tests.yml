@@ -1,0 +1,42 @@
+name: Duel Offline Chromium UI (NO SEND)
+on:
+  push:
+    branches: [duel-mode-phase1-20261201]
+    paths:
+      - 'duel-offline-demo.html'
+      - 'duel-offline-demo.css'
+      - 'duel-test-experience.js'
+      - 'duel-invitation-composer.js'
+      - 'duel-inbox-controller.js'
+      - 'duel-prompt.js'
+      - 'duel-prompt.css'
+      - 'duel-supabase-adapter.js'
+      - 'tests/duel_offline_browser.spec.cjs'
+      - '.github/workflows/duel-offline-browser-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chromium-demo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated browser test dependencies
+        run: npm install --no-save --no-package-lock @playwright/test@1.58.2
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Serve fictional demo on loopback only
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/duel-demo-http.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8765/duel-offline-demo.html > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          exit 1
+      - name: Exercise fictional Duel UI in Chromium
+        run: npx playwright test tests/duel_offline_browser.spec.cjs --workers=1 --reporter=line
+# No production URL, Supabase credentials, OneSignal keys or notification sends.

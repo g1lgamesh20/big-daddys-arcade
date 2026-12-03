@@ -1,0 +1,21 @@
+-- REVIEW ONLY / NO SEND: verify recipient routing against actual production schema.
+-- Confirmed Dec 3 2026: player_push_subscriptions(device_id,subscription_id,revoked_at);
+-- player_pass_devices(id,player_id,auth_user_id,revoked_at).
+-- Recipient identity MUST be stable player_id; one player may have many devices.
+-- Operator's own personal tablet is ALLOWED if subscribed under their Player Pass.
+-- Do not log or expose subscription_id to the client.
+--
+-- Query to be executed ONLY by a trusted server-side dispatcher, never via
+-- public RPC or client credentials:
+-- SELECT DISTINCT s.subscription_id
+-- FROM arcade_private.player_push_subscriptions s
+-- JOIN arcade_private.player_pass_devices d ON d.id=s.device_id
+-- WHERE d.player_id=:recipient_player_id
+--   AND d.revoked_at IS NULL AND s.revoked_at IS NULL
+--   AND NULLIF(BTRIM(s.subscription_id),'') IS NOT NULL;
+--
+-- The dispatcher must authenticate service role, validate outbox recipient,
+-- confirm opt-in, deduplicate subscriptions, claim each event atomically,
+-- record delivery and avoid resending on retries. No automatic broadcasts.
+-- Do not enable until OneSignal credentials and safe send implementation
+-- have been reviewed and a single consenting device test has passed.

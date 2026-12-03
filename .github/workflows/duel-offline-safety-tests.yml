@@ -1,0 +1,105 @@
+name: Duel Mode — Offline Safety Tests (NO SEND)
+on:
+  push:
+    branches:
+      - duel-mode-phase1-20261201
+    paths:
+      - 'tools/duel_private_push_payload_review.py'
+      - 'tests/test_duel_private_push_payload.py'
+      - 'tools/duel_private_delivery_preview.py'
+      - 'tests/test_duel_private_delivery_preview.py'
+      - 'tools/duel_private_delivery_rehearsal.py'
+      - 'tests/test_duel_private_delivery_rehearsal.py'
+      - 'tools/duel_private_attestation_review.py'
+      - 'tests/test_duel_private_attestation_review.py'
+      - 'tools/duel_onesignal_identity_review.py'
+      - 'tests/test_duel_onesignal_identity_review.py'
+      - 'scripts/build_duel_roster_sql.py'
+      - 'scripts/build_duel_game_catalog_sql.py'
+      - 'tests/test_duel_game_catalog_generator.py'
+      - 'tests/test_duel_roster_generator.py'
+      - 'tests/test_duel_production_identity_draft.py'
+      - 'duel-production-player-pass-roster-review.sql'
+      - 'duel-production-player-identity-review.sql'
+      - 'duel-production-issuance-review.sql'
+      - 'duel-production-game-picker-review.sql'
+      - 'duel-production-readonly-preflight.sql'
+      - 'tests/test_duel_production_preflight.py'
+      - 'tests/test_duel_production_issuance_draft.py'
+      - 'duel-offline-demo.html'
+      - 'duel-offline-demo.css'
+      - 'tests/test_duel_offline_demo_guards.py'
+      - 'tests/duel_player_pass_adapter_test.js'
+      - 'duel-mode-policy.js'
+      - 'duel-prompt.js'
+      - 'duel-inbox-controller.js'
+      - 'duel-supabase-adapter.js'
+      - 'duel-invitation-composer.js'
+      - 'duel-test-experience.js'
+      - 'tests/duel_gameplay_policy_test.js'
+      - 'tests/duel_identity_preflight_http_test.ts'
+      - 'tests/duel_identity_signing_test.ts'
+      - 'supabase/functions/duel-onesignal-identity-preflight/identity-signing.ts'
+      - 'tests/test_duel_es256_identity_contract.py'
+      - 'tests/test_duel_identity_issuer_static_guards.py'
+      - 'supabase/functions/duel-onesignal-identity-preflight/index.ts'
+      - '.github/workflows/duel-offline-safety-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test-private-push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Type-check actual staging identity Edge Function (no deployment)
+        run: deno check supabase/functions/duel-onesignal-identity-preflight/index.ts
+      - name: Test actual TypeScript identity signer with ephemeral keys
+        run: deno test tests/duel_identity_signing_test.ts
+      - name: Exercise real Edge Function HTTP and production-boundary guards (no network)
+        run: deno test --allow-env tests/duel_identity_preflight_http_test.ts
+      - name: Test gameplay schedule, DST and opponent-only responses (no backend)
+        run: deno test tests/duel_gameplay_policy_test.js
+      - name: Test Player Pass adapter with synthetic RPC and revocation races
+        run: deno test tests/duel_player_pass_adapter_test.js
+      - name: Parse browser Duel modules without loading them
+        run: |
+          deno check duel-mode-policy.js duel-prompt.js duel-inbox-controller.js duel-supabase-adapter.js duel-invitation-composer.js duel-test-experience.js
+      - name: Test iScored roster SQL generator without database access
+        run: python3 -m unittest discover -s tests -p test_duel_roster_generator.py -v
+      - name: Test trusted iScored Duel game catalog generator (no database access)
+        run: python3 -m unittest discover -s tests -p test_duel_game_catalog_generator.py -v
+      - name: Guard read-only production preflight (no database access)
+        run: python3 -m unittest discover -s tests -p test_duel_production_preflight.py -v
+      - name: Guard player-level Duel identity drafts (no database access)
+        run: python3 -m unittest discover -s tests -p test_duel_production_identity_draft.py -v
+      - name: Check production-aware issuance contract (no sends)
+        run: python3 -m unittest discover -s tests -p test_duel_production_issuance_draft.py -v
+      - name: Verify browser demo has no live provider or persistent state
+        run: python3 -m unittest discover -s tests -p test_duel_offline_demo_guards.py -v
+      - name: Install pinned offline cryptography test dependency
+        run: python3 -m pip install cryptography==44.0.3
+      - name: Verify ES256 signing and tamper rejection with ephemeral keys
+        run: python3 -m unittest discover -s tests -p 'test_duel_es256_identity_contract.py' -v
+      - name: Run offline private-target safety tests
+        run: python3 -m unittest discover -s tests -p 'test_duel_private_push_payload.py' -v
+      - name: Run offline delivery decision tests
+        run: python3 -m unittest discover -s tests -p 'test_duel_private_delivery_preview.py' -v
+      - name: Run offline end-to-end no-send rehearsal tests
+        run: python3 -m unittest discover -s tests -p 'test_duel_private_delivery_rehearsal.py' -v
+      - name: Run offline evidence format tests
+        run: python3 -m unittest discover -s tests -p 'test_duel_private_attestation_review.py' -v
+      - name: Run provider identity fixture validation tests
+        run: python3 -m unittest discover -s tests -p 'test_duel_onesignal_identity_review.py' -v
+      - name: Verify dormant identity issuer staging guards (static only)
+        run: python3 -m unittest discover -s tests -p 'test_duel_identity_issuer_static_guards.py' -v
+      - name: Compile review-only modules
+        run: python3 -m py_compile tools/duel_private_push_payload_review.py tools/duel_private_delivery_preview.py tools/duel_private_delivery_rehearsal.py tools/duel_private_attestation_review.py tools/duel_onesignal_identity_review.py
+# No OneSignal credentials, no Supabase credentials, no network sends.
