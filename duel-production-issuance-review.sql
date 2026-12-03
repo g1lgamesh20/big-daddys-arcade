@@ -125,7 +125,10 @@ revoke all on function public.arcade_duel_create(uuid,bigint,boolean,uuid)
 grant execute on function public.arcade_duel_create(uuid,bigint,boolean,uuid)
  to authenticated;
 
--- REQUIRED REVIEW BEFORE DEPLOY: verify that the production Player Pass\n-- authentication model matches the browser adapter's anonymous-user policy.\n-- Check race-safe recipient revocation again at push delivery time.\n-- REQUIRED REVIEW BEFORE DEPLOY: operator fair-notice policy, accepted game
+-- REQUIRED REVIEW BEFORE DEPLOY: verify that the production Player Pass
+-- authentication model matches the browser adapter's anonymous-user policy.
+-- Check race-safe recipient revocation again at push delivery time.
+-- REQUIRED REVIEW BEFORE DEPLOY: operator fair-notice policy, accepted game
 -- catalog sync, actual Player Pass device security, spam limits, outbox worker
 -- private subscription filtering by recipient player ID, race tests.
 -- Do NOT merge this with old staging auth.users-keyed Duel tables.
