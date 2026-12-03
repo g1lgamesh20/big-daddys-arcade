@@ -34,7 +34,7 @@ Deno.test("anonymous Supabase auth with active Player Pass is valid",async()=>{
  check(calls.some(x=>x.name==="arcade_my_player_pass_role"),"missing verified role check");
 });
 Deno.test("absent verified handle cannot unlock",async()=>{
- for(const opts of [{handle:""},{failRole:true}]{
+ for(const opts of [{handle:""},{failRole:true}]){
   const {backend}=fixture(opts);
   check(!await backend.verify(),"unverified pass accepted");
   check(!backend.isVerified(),"unverified pass marked verified");
