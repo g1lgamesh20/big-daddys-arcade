@@ -2,6 +2,9 @@
 """Offline-only Duel delivery preview. No HTTP, SDK, credentials or sending."""
 from datetime import datetime, timezone
 import hashlib
+import re
+
+EVENT_KEY = re.compile(r"^duel-invitation:[0-9a-fA-F-]{36}$")
 
 def preview_delivery(*, event_key, recipient_user_id, duel_opponent_user_id,
                      duel_status, response_deadline, lease_valid,
@@ -10,11 +13,11 @@ def preview_delivery(*, event_key, recipient_user_id, duel_opponent_user_id,
     """Redacted decision. Inputs must come from a trusted server, not browser."""
     def denied(reason):
         return {"decision": "SKIP", "reason": reason, "recipient_count": 0}
-    if not isinstance(event_key, str) or not event_key.startswith("duel-invitation:"):
+    if not isinstance(event_key, str) or not EVENT_KEY.fullmatch(event_key):
         return denied("invalid-event")
-    if not lease_valid:
+    if lease_valid is not True:
         return denied("invalid-lease")
-    if not recipient_user_id or recipient_user_id != duel_opponent_user_id:
+    if not isinstance(recipient_user_id, str) or not recipient_user_id or recipient_user_id != duel_opponent_user_id:
         return denied("recipient-mismatch")
     if duel_status != "pending":
         return denied("duel-not-pending")
@@ -22,13 +25,17 @@ def preview_delivery(*, event_key, recipient_user_id, duel_opponent_user_id,
         return denied("invalid-deadline")
     if response_deadline <= datetime.now(timezone.utc):
         return denied("expired")
-    if not identity_verified or not provider_ownership_verified or not consent_active:
+    if any(flag is not True for flag in (identity_verified, provider_ownership_verified, consent_active)):
         return denied("verification-or-consent-missing")
     if not isinstance(candidate_subscription_ids, (list, tuple)) or not isinstance(
         trusted_private_subscription_ids, (list, tuple, set, frozenset)
     ):
         return denied("invalid-targets")
     if not candidate_subscription_ids or len(candidate_subscription_ids) > 20:
+        return denied("invalid-targets")
+    if any(not isinstance(s, str) or not re.fullmatch(r"[A-Za-z0-9_-]{8,200}", s) for s in candidate_subscription_ids):
+        return denied("invalid-targets")
+    if any(not isinstance(s, str) for s in trusted_private_subscription_ids):
         return denied("invalid-targets")
     if len(set(candidate_subscription_ids)) != len(candidate_subscription_ids):
         return denied("duplicate-targets")
