@@ -59,7 +59,9 @@ begin
  if exists (
   select 1 from public.arcade_duel_push_enrollment_requests r
   where r.requester_user_id=v_actor and r.subscription_id=p_subscription_id
- ) then return true; end if;
+ ) then return exists (select 1 from public.arcade_duel_push_enrollment_requests r
+    where r.requester_user_id=v_actor and r.subscription_id=p_subscription_id
+      and r.status in ('pending','approved')); end if;
  if (select count(*) from public.arcade_duel_push_enrollment_requests r
      where r.requester_user_id=v_actor
        and r.requested_at>=now()-interval '24 hours')>=5 then
