@@ -26,18 +26,18 @@ export function createVerifiedDuelInbox({
     typeof backend?.isVerified!=="function")
   throw new TypeError("Authenticated Duel backend adapter required");
  let destroyed=false,active=false,generation=0,pending=[],dismissed=new Set();
- const popup=createDuelPrompt({mount,soundEnabled,onLater:(id)=>{dismissed.add(id);queueMicrotask(showNext);},onDecision:async ({challengeId,action})=>{
+ const popup=createDuelPrompt({mount,soundEnabled,onLater:(id)=>{dismissed.add(id);queueMicrotask(showNext);},onResolved:()=>{showNext();},onDecision:async ({challengeId,action})=>{
   if(destroyed||!active||!backend.isVerified())return {ok:false};
   // Backend must authorize verified actor, challenge ownership and deadline.
   const result=await backend.respond({challengeId,action});
   if(result?.ok===true){pending=pending.filter(x=>x.id!==challengeId);dismissed.delete(challengeId);}
   return result;
  }});
- const showNext=()=>{
+ function showNext(){
   if(destroyed||!active||!backend.isVerified())return;
   const next=pending.find(x=>!dismissed.has(x.id));
   if(next)popup.show(next);
- };
+ }
  async function refresh({newOpening=false}={}){
   if(destroyed)return;
   const ticket=++generation;
@@ -48,6 +48,7 @@ export function createVerifiedDuelInbox({
    const rows=await backend.listMine();
    if(ticket!==generation||destroyed||!backend.isVerified())return;
    pending=Array.isArray(rows)?rows.map(x=>normalizePendingDuel(x,clock())).filter(Boolean):[];
+   // Avoid reopening a dismissed prompt on background refresh.
    showNext();
   }catch{
    if(ticket===generation){active=false;popup.close();pending=[];}
