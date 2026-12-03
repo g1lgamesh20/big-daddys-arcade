@@ -5,7 +5,8 @@
 -- public.arcade_my_player_pass_role() derives current active device using auth.uid().
 --
 -- Full iScored standings roster from trusted legends.json sync, including unregistered players.
--- Stable rival IDs are player_pass_players.id, NOT per-device auth_user_id.\n-- All active devices of the same player resolve to the same Duel participant.
+-- Stable rival IDs are player_pass_players.id, NOT per-device auth_user_id.
+-- All active devices of the same player resolve to the same Duel participant.
 -- Private pushes may reach the operator's personally registered tablet.
 -- Only active devices belonging to the intended Player Pass may receive them.
 
