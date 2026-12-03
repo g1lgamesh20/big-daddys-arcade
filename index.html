@@ -1204,7 +1204,10 @@ async function loadPersonalAwards(player){
   }
 }
 window.addEventListener('arcade-player-pass-verification-started',clearPersonalAwards);
-window.addEventListener('arcade-player-pass-activated',event=>{const player=String(event.detail?.player||'').trim().toUpperCase();if(!/^[A-Z0-9 ]{1,3}$/.test(player)){clearPersonalAwards();return;}verifiedInboxPlayer=player;if(identityNote)identityNote.textContent='Activate your Player Pass to view your personal awards.';void loadPersonalAwards(player);});
+function receiveVerifiedPlayerPass(detail){if(detail?.source!=='verified_session_restore')return;const player=String(detail.player||'').trim().toUpperCase();if(!/^[A-Z0-9 ]{1,3}$/.test(player)){clearPersonalAwards();return;}verifiedInboxPlayer=player;if(identityNote)identityNote.textContent='Activate your Player Pass to view your personal awards.';void loadPersonalAwards(player);}
+window.addEventListener('arcade-player-pass-activated',event=>receiveVerifiedPlayerPass(event.detail));
+// A fast verified restore can finish before the Inbox listener is installed.
+if(window.__arcadeVerifiedPlayerPass)receiveVerifiedPlayerPass(window.__arcadeVerifiedPlayerPass);
 // Clear personal cards when leaving the page; do not retain a cached handle.
 window.addEventListener('pagehide',clearPersonalAwards);
 window.addEventListener('hashchange',()=>{if(location.hash==='#legends-inbox'){select('inbox');hub.scrollIntoView({behavior:'smooth',block:'start'});}});
