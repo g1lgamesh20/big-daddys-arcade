@@ -29,7 +29,7 @@ export function createDuelInvitationComposer({mount,backend,documentRef=document
  root.setAttribute("aria-label","Challenge Your Rival");
  root.innerHTML=`<h2>⚔️ CHALLENGE YOUR RIVAL!!!</h2>
  <p>ONE GAME. ONE CREDIT. ONE CHANCE.</p>
- <form><label>YOUR RIVAL <select name="opponent" required><option value="">SELECT A RIVAL</option></select></label>
+ <form><p data-duel-roster-note>Only players with an active Player Pass can be challenged.</p><label>YOUR RIVAL <select name="opponent" required><option value="">SELECT A RIVAL</option></select></label>
  <label>THE BATTLEGROUND <select name="game" required><option value="">SELECT A GAME</option></select></label>
  <label><input name="oath" type="checkbox" required> <span data-duel-oath></span></label>
  <button type="submit" disabled>⚔️ ISSUE CHALLENGE</button>
@@ -48,6 +48,18 @@ export function createDuelInvitationComposer({mount,backend,documentRef=document
    const option=documentRef.createElement("option");
    option.value=String(item.id);option.textContent=item.name;
    select.append(option);
+  }
+ }
+ function fillRivals(items){
+  opponent.length=1;
+  const ordered=[...items].sort((a,b)=>Number(b.eligible===true)-Number(a.eligible===true)||a.name.localeCompare(b.name));
+  for(const item of ordered){
+   const option=documentRef.createElement("option");
+   option.value=item.eligible===true?item.id:"";
+   option.disabled=item.eligible!==true;
+   option.textContent=item.eligible===true?"⚔️ "+item.name+" — READY TO CHALLENGE":
+    "🔒 "+item.name+(item.self===true?" — YOU":" — PLAYER PASS REQUIRED");
+   opponent.append(option);
   }
  }
  function selected(){
@@ -69,9 +81,9 @@ export function createDuelInvitationComposer({mount,backend,documentRef=document
    ]);
    if(destroyed||ticket!==generation||!backend.isVerified())return;
    if(!Array.isArray(rivals)||!Array.isArray(availableGames))throw new Error("Invalid catalog");
-   opponents=rivals.filter(p=>isUuid(p?.id)&&p.eligible===true&&cleanLabel(p.name));
+   opponents=rivals.filter(p=>cleanLabel(p?.name)&&(p.eligible===true?isUuid(p.id):true));
    games=availableGames.filter(g=>Number.isSafeInteger(g?.id)&&g.id>0&&g.eligible===true&&cleanLabel(g.name));
-   fill(opponent,opponents);fill(game,games);
+   fillRivals(opponents);fill(game,games);
    message("Choose your rival, game, and swear the oath.");
    update();
   }catch{
