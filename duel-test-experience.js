@@ -35,17 +35,14 @@ export function createDuelTestExperience({
     let verified = false;
     try { verified = await backend.verify(); }
     catch { verified = false; }
-    if (destroyed || ticket !== generation) {
-      backend.revoke();
-      return false;
-    }
+    if (destroyed || ticket !== generation) return false;
     if (!verified) {
       status.textContent = "Verified Player Pass required. Duel Mode is unavailable.";
       return false;
     }
     status.textContent = "Player Pass verified. Duel test mode ready.";
     await Promise.all([composer.refresh(), inbox.refresh({ newOpening: true })]);
-    return true;
+    return !destroyed && ticket === generation && backend.isVerified();
   }
   function deactivate() {
     ++generation;
