@@ -17,7 +17,7 @@ class GameCatalogTests(unittest.TestCase):
   with self.assertRaises(ValueError):
    build({"champions":[{"game_id":"42","game":"A"},{"game_id":"42","game":"B"}]})
  def test_skips_invalid_records(self):
-  sql=build({"champions":[{"game_id":"2","game":"Valid"},{"game_id":"3","game":"\nBad"}]})
+  sql=build({"champions":[{"game_id":"2","game":"Valid"},{"game_id":"3","game":"Bad\u0000Name"}]})
   self.assertIn("Valid",sql)
   self.assertNotIn("Bad",sql)
 if __name__=="__main__":unittest.main()
