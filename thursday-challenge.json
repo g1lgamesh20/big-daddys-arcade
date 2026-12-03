@@ -1,13 +1,13 @@
 {
-  "week": "2026-11-26",
-  "game_id": "50244",
-  "game": "Pac-Land",
-  "thursday_date": "2026-11-26",
+  "week": "2026-12-03",
+  "game_id": "50240",
+  "game": "NIBBLER",
+  "thursday_date": "2026-12-03",
   "cutoff": "Thursday 11:59 PM America/New_York",
-  "status": "final",
+  "status": "live",
   "winner": null,
   "standings": [],
   "eligible_scores": 0,
   "unparseable_game_dates": 0,
-  "updated_at": "2026-12-02T21:58:56.817170+00:00"
+  "updated_at": "2026-12-03T16:10:58.365738+00:00"
 }
