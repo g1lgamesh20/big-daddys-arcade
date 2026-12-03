@@ -9,6 +9,12 @@ on:
     # Refresh standings and finalize Thursday winners through the week.
     - cron: '37 */2 * * *'
   workflow_dispatch:
+    inputs:
+      send_missed_thursday_push:
+        description: 'Send missed Thursday announcement today (9 AM–midnight ET only; deduplicated)'
+        type: boolean
+        required: false
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -24,8 +30,9 @@ jobs:
           python-version: '3.12'
       - name: Build or refresh featured game
         run: python tools/thursday_challenge.py
-      - name: Send once at 9 AM Eastern
+      - name: Send once at 9 AM Eastern or explicit same-day recovery
         env:
+          THURSDAY_RECOVERY_SEND: ${{ inputs.send_missed_thursday_push || 'false' }}
           ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
         run: python tools/send_thursday_notification.py
       - name: Send Friday champion notification at 9 AM Eastern
