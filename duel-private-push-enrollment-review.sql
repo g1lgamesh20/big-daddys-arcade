@@ -39,7 +39,11 @@ begin
  ) then return false; end if;
  -- Serialize submissions for the same ID, including cross-account requests.
  perform pg_advisory_xact_lock(hashtextextended('duel-push:'||p_subscription_id,0));
- -- Revoked subscriptions require an explicit trusted re-enrollment workflow.\n if exists (select 1 from public.arcade_duel_push_subscriptions s\n   where s.subscription_id=p_subscription_id\n     and (not s.active or s.revoked_at is not null)) then return false; end if;\n -- A subscription ID already owned by another user must not be transferred
+ -- Revoked subscriptions require an explicit trusted re-enrollment workflow.
+ if exists (select 1 from public.arcade_duel_push_subscriptions s
+   where s.subscription_id=p_subscription_id
+     and (not s.active or s.revoked_at is not null)) then return false; end if;
+ -- A subscription ID already owned by another user must not be transferred
  -- merely by submitting its ID.
  if exists (
   select 1 from public.arcade_duel_push_subscriptions s
