@@ -19,6 +19,7 @@ def _load(filename, name):
 
 preview = _load("duel_private_delivery_preview.py", "duel_delivery_preview")
 payload = _load("duel_private_push_payload_review.py", "duel_payload")
+attestation = _load("duel_private_attestation_review.py", "duel_attestation")
 
 
 def rehearse_private_duel_delivery(**snapshot):
@@ -42,6 +43,36 @@ def rehearse_private_duel_delivery(**snapshot):
         "recipient_count": result["recipient_count"],
         "event_fingerprint": result["event_fingerprint"],
     }
+
+
+def rehearse_with_attestations(*, attestations, **snapshot):
+    """Fail closed unless every target has a fresh matching evidence-shaped record.
+
+    This is a fixture-only contract, not cryptographic authentication. Caller
+    supplied evidence can be forged. There is intentionally NO send path.
+    """
+    def skip(reason):
+        return {"decision": "SKIP", "reason": reason, "recipient_count": 0}
+    if not isinstance(attestations, (list, tuple)):
+        return skip("invalid-evidence")
+    targets = snapshot.get("candidate_subscription_ids")
+    if not isinstance(targets, (list, tuple)) or not targets or len(attestations) != len(targets):
+        return skip("evidence-target-count-mismatch")
+    if any(not isinstance(record, dict) for record in attestations):
+        return skip("invalid-evidence")
+    # Require exact one-to-one target coverage; never silently drop targets or
+    # fall back to broadcast if a single device lacks fresh evidence.
+    ids = [record.get("subscription_id") for record in attestations]
+    if len(set(ids)) != len(ids) or set(ids) != set(targets):
+        return skip("evidence-target-mismatch")
+    for record in attestations:
+        if not attestation.validate_attestation(
+            record=record,
+            recipient_user_id=snapshot.get("recipient_user_id"),
+            subscription_id=record["subscription_id"],
+        ):
+            return skip("invalid-or-expired-evidence")
+    return rehearse_private_duel_delivery(**snapshot)
 
 
 if __name__ == "__main__":
