@@ -77,7 +77,8 @@ begin
    return jsonb_build_object('ok',true,'id',v_existing.id,'replayed',true);
   end if;
   return jsonb_build_object('ok',false,'reason','request-key-conflict');
- end if; select * into v_config from public.arcade_duel_issuance_config where singleton=true;
+ end if;
+ select * into v_config from public.arcade_duel_issuance_config where singleton=true;
  if not found or not v_config.enabled then
   return jsonb_build_object('ok',false,'reason','issuance-disabled');
  end if;
