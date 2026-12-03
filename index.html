@@ -272,6 +272,19 @@
 .legends-inbox-medals .legends-inbox-item-title{color:#f5c84b}
 .legends-inbox-challenges{border-left-color:#b68aff}
 .legends-inbox-challenges .legends-inbox-item-title{color:#b68aff}
+#legends-inbox-trophy-dialog{max-width:min(480px,92vw);width:92vw;box-sizing:border-box;border:2px solid #b68aff;border-radius:18px;background:radial-gradient(ellipse at top,#301746,#100d22 75%);color:#fff;box-shadow:0 0 34px #b68aff88;padding:22px}
+#legends-inbox-trophy-dialog::backdrop{background:#02010bdc}
+.legends-inbox-trophy-content{text-align:center;position:relative}
+#legends-inbox-trophy-close{position:absolute;right:0;top:0;background:transparent;border:1px solid #a7a0c5;color:white;border-radius:8px;padding:7px 12px;cursor:pointer}
+#legends-inbox-trophy-symbol{font-size:68px;margin:15px 0 8px;filter:drop-shadow(0 0 14px #b68aff);animation:legendsTrophyReveal .6s ease-out both}
+@keyframes legendsTrophyReveal{from{opacity:0;transform:scale(.55) rotate(-12deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+#legends-inbox-trophy-title{color:#b68aff;text-shadow:0 0 12px #b68aff;font-size:1.35rem;margin:8px 0}
+#legends-inbox-trophy-description{line-height:1.5}
+#legends-inbox-trophy-facts{display:grid;grid-template-columns: minmax(90px,1fr) 2fr;text-align:left;gap:10px;border-top:1px solid #6a4c8a;padding-top:14px}
+#legends-inbox-trophy-facts dt{color:#b68aff;font-weight:700}
+#legends-inbox-trophy-facts dd{margin:0;overflow-wrap:anywhere}
+.legends-inbox-trophy-trigger{cursor:pointer}
+.legends-inbox-trophy-trigger:focus-visible{outline:3px solid #86ff63;outline-offset:3px}
 .legends-inbox-award .legends-inbox-item-title{color:#b68aff}
 /* Compact neon Inbox categories: three columns on every screen size. */
 #legends-hub-inbox-panel .legends-inbox-filters{
@@ -1160,6 +1173,33 @@ let awardsRequest=0;
 function clearPersonalAwards(){++awardsRequest;verifiedInboxPlayer='';if(awardsList)awardsList.replaceChildren();if(medalsList)medalsList.replaceChildren();if(identityNote)identityNote.hidden=false;const selected=filterButtons.find(b=>b.getAttribute('aria-pressed')==='true');applyInboxFilter(selected?selected.dataset.inboxFilter:'all');}
 const medalsList=inboxPanel.querySelector('#legends-inbox-medals-list');
 function inboxCard(category,title,detail){const card=document.createElement('article');card.className='legends-inbox-item legends-inbox-'+category;card.dataset.inboxCategory=category;const heading=document.createElement('div');heading.className='legends-inbox-item-title';heading.textContent=title;const description=document.createElement('p');description.textContent=detail;card.append(heading,description);return card;}
+const trophyDialog=document.getElementById('legends-inbox-trophy-dialog');
+const trophyClose=document.getElementById('legends-inbox-trophy-close');
+const trophyFacts=document.getElementById('legends-inbox-trophy-facts');
+trophyClose?.addEventListener('click',()=>trophyDialog?.close());
+function openInboxTrophy(award){
+  if(!trophyDialog||!trophyFacts||!award||!verifiedInboxPlayer||String(award.player||'').trim().toUpperCase()!==verifiedInboxPlayer)return;
+  const secret=String(award.type||'').startsWith('secret_')||award.type==='easter_egg';
+  const name=String(award.name||'Verified Achievement');
+  const title=document.getElementById('legends-inbox-trophy-title');
+  const symbol=document.getElementById('legends-inbox-trophy-symbol');
+  const description=document.getElementById('legends-inbox-trophy-description');
+  title.textContent=name;
+  symbol.textContent=/champion|gold/i.test(name)?'🏆':/streak/i.test(name)?'🔥':'🏅';
+  description.textContent=award.type==='easter_egg'?"It's a Secret to Everybody":secret?'A secret Hall of Legends achievement.':'Your verified Hall of Legends trophy.';
+  trophyFacts.replaceChildren();
+  const facts=[['Player',verifiedInboxPlayer],['Awarded',award.date],['Game',secret?null:award.game],['Score',!secret&&Number.isFinite(Number(award.score))?Number(award.score).toLocaleString():null],['Starting champion',!secret&&Number.isFinite(Number(award.starting_champion_score))?Number(award.starting_champion_score).toLocaleString():null],['Milestone',!secret&&Number.isFinite(Number(award.milestone))?String(award.milestone):null]];
+  for(const [label,value] of facts){if(value===null||value===undefined||value==='')continue;const dt=document.createElement('dt');dt.textContent=label;const dd=document.createElement('dd');dd.textContent=String(value);trophyFacts.append(dt,dd);}
+  if(typeof trophyDialog.showModal==='function')trophyDialog.showModal();
+}
+function makeTrophyInteractive(card,award){
+  card.classList.add('legends-inbox-trophy-trigger');
+  card.setAttribute('role','button');card.setAttribute('tabindex','0');
+  card.setAttribute('aria-label','View trophy: '+String(award.name||'Achievement'));
+  const open=()=>openInboxTrophy(award);
+  card.addEventListener('click',open);
+  card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();open();}});
+}
 function refreshInboxSelection(){const selected=filterButtons.find(b=>b.getAttribute('aria-pressed')==='true');applyInboxFilter(selected?selected.dataset.inboxFilter:'all');}
 async function loadPersonalAwards(player){
   const request=++awardsRequest;
@@ -1184,7 +1224,7 @@ async function loadPersonalAwards(player){
       const challenge=/^(daily|thursday|monthly)_/.test(String(award.type||''));
       const category=challenge?'challenges':'achievements';
       const title=(challenge?'🎮 ':'🏆 ')+String(award.name||'Verified Achievement');
-      awardsList.append(inboxCard(category,title,[award.game,award.date].filter(Boolean).join(' • ')));
+      const card=inboxCard(category,title,[award.game,award.date].filter(Boolean).join(' • '));makeTrophyInteractive(card,award);awardsList.append(card);
     }
     const seenMedals=new Set();
     for(const medal of medals){
@@ -1215,4 +1255,4 @@ if(location.hash==='#legends-inbox'){select('inbox');window.dispatchEvent(new Ev
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
-</script></body></html>
+</script><dialog id="legends-inbox-trophy-dialog" aria-label="Achievement details"><div class="legends-inbox-trophy-content"><button type="button" id="legends-inbox-trophy-close" aria-label="Close trophy details">✕</button><div id="legends-inbox-trophy-symbol" aria-hidden="true">🏆</div><h3 id="legends-inbox-trophy-title"></h3><p id="legends-inbox-trophy-description"></p><dl id="legends-inbox-trophy-facts"></dl></div></dialog></body></html>
