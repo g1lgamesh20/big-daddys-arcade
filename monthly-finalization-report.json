@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "mode": "preview",
+  "status": "not_ready",
+  "scope": "previous_revealed_month_only",
+  "policy": "approved_scores_as_of_1st_noon_Eastern",
+  "no_pending_feed": "operator_responsibility_not_api_verified",
+  "no_sealed_game_access": true,
+  "no_push_sent": true,
+  "participation_added": 0,
+  "awards_added": 0
+}
