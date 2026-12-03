@@ -1408,6 +1408,17 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  const filters=[...panel.querySelectorAll('[data-inbox-filter]')];
  let scope='everyone',category='all',events=[];
  const validScore=x=>x&&typeof x.player==='string'&&typeof x.game==='string'&&Number.isFinite(Number(x.score));
+ const duelFeedUrl='https://jrqzwlowxofnyqpmjgkg.supabase.co/rest/v1/arcade_duel_public_events?select=event_key,event_type,challenger_name,opponent_name,game_name,winner_name,result_detail,occurred_at&order=occurred_at.desc&limit=100';
+ const duelPublicKey='sb_publishable_AYOK3FB6Kw0Oun_Sugq1wQ_brAZ3VRi';
+ function duelEvent(row){
+  if(!row||!['issued','accepted','declined','completed'].includes(row.event_type))return null;
+  const a=String(row.challenger_name||'').slice(0,30).toUpperCase(),b=String(row.opponent_name||'').slice(0,30).toUpperCase(),g=String(row.game_name||'').slice(0,100);
+  if(!a||!b||!g)return null;
+  const type=row.event_type;
+  const title=type==='issued'?'🚨 DUEL ALERT!':type==='accepted'?'⚔️ CHALLENGE ACCEPTED!':type==='declined'?'🐔 CHICKEN OUT!':'🏆 DUEL COMPLETE!';
+  const detail=type==='issued'?a+' challenged '+b+' to a Duel at '+g+'! Will they accept or CHICKEN OUT? 🐔':type==='accepted'?b+' accepted '+a+'\'s '+g+' challenge! IT\'S ON!':type==='declined'?b+' chickened out of '+a+'\'s '+g+' challenge!':String(row.result_detail||'Verified duel result').slice(0,220);
+  return {kind:'challenges',date:String(row.occurred_at||''),title,detail};
+ }
  const fmt=x=>Number(x).toLocaleString('en-US');
  function card(kind,title,detail){
   const node=document.createElement('article');node.className='legends-inbox-item legends-inbox-'+kind;node.dataset.activityKind=kind;
@@ -1428,7 +1439,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   publicList.hidden=!everyone;privateList.hidden=everyone;
   note.textContent=everyone?'PUBLIC VERIFIED ARCADE ACTIVITY':'YOUR PERSONAL PLAYER PASS ACTIVITY';
   scopes.forEach(b=>{const selected=b.dataset.activityScope===scope;b.classList.toggle('is-active',selected);b.setAttribute('aria-pressed',String(selected));});
-  for(const b of filters){const k=b.dataset.inboxFilter;b.hidden=everyone&&!['all','news','medals','achievements','social'].includes(k);}
+  for(const b of filters){const k=b.dataset.inboxFilter;b.hidden=everyone&&!['all','news','medals','achievements','social','challenges'].includes(k);}
   if(everyone){
    publicList.replaceChildren();
    const selected=events.filter(x=>category==='all'||x.kind===category);
@@ -1486,6 +1497,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     const id=String(item.event_key||item.id||'');if(id&&awardSeen.has(id))continue;if(id)awardSeen.add(id);
     output.push({kind:'achievements',date:String(item.verified_at||item.date||''),title:'🏆 '+item.name,detail:String(item.player).toUpperCase()+' • '+[item.game,item.date].filter(Boolean).join(' • ')});
    }
+   // Public Duel events are server-authored from verified Player Pass state changes.
+   // A failed network read must never hide the existing medals and achievements.
+   try{
+    const dr=await fetch(duelFeedUrl,{headers:{apikey:duelPublicKey},cache:'no-store'});
+    if(dr.ok){const rows=await dr.json();if(Array.isArray(rows))for(const row of rows){const event=duelEvent(row);if(event)output.push(event);}}
+   }catch(_){}
    output.sort((x,y)=>String(y.date).localeCompare(String(x.date)));
    events=output;render();
   }catch(_){if(scope==='everyone'){publicList.replaceChildren(card('medals','FEED TEMPORARILY UNAVAILABLE','Existing personal Inbox and showcase remain available.'));}}
