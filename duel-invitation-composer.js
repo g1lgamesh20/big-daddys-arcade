@@ -40,6 +40,7 @@ export function createDuelInvitationComposer({mount,backend,documentRef=document
   game=form.elements.namedItem("game"),oath=form.elements.namedItem("oath"),
   submit=form.querySelector('button[type="submit"]'),status=root.querySelector("[data-duel-status]");
  let opponents=[],games=[],generation=0,destroyed=false,busy=false;
+ let requestKey=null,requestFingerprint=null;
  function message(text){status.textContent=text;}
  function fill(select,items){
   select.length=1;
@@ -82,15 +83,22 @@ export function createDuelInvitationComposer({mount,backend,documentRef=document
   if(destroyed||busy||!backend.isVerified())return;
   const values=selected(),validation=validateInvitationSelection(values);
   if(!validation.ok){message(validation.reason);update();return;}
+  const fingerprint=values.opponentId+":"+values.gameId;
+  if(requestFingerprint!==fingerprint){requestKey=null;requestFingerprint=fingerprint;}
+  if(!requestKey){
+   if(!globalThis.crypto?.randomUUID){message("Secure challenge creation is unavailable on this device.");return;}
+   requestKey=globalThis.crypto.randomUUID();
+  }
   busy=true;update();message("Issuing challenge…");
   try{
    // Only IDs and oath are sent. Server computes authoritative dates, actor,
    // verified eligibility, rate limits, and idempotency.
    const result=await backend.createInvitation({
-    opponentId:values.opponentId,gameId:values.gameId,oathAccepted:true
+    opponentId:values.opponentId,gameId:values.gameId,oathAccepted:true,requestKey
    });
    if(destroyed)return;
    if(result?.ok!==true)throw new Error("Server refused invitation");
+   requestKey=null;requestFingerprint=null;
    oath.checked=false;opponent.value="";game.value="";
    message("⚔️ CHALLENGE ISSUED! Waiting for your rival's response.");
   }catch{
@@ -99,6 +107,6 @@ export function createDuelInvitationComposer({mount,backend,documentRef=document
  }
  form.addEventListener("change",update);
  form.addEventListener("submit",onSubmit);
- return {element:root,refresh,deactivate(){++generation;opponents=[];games=[];fill(opponent,[]);fill(game,[]);submit.disabled=true;message("Verified Player Pass required.");},
+ return {element:root,refresh,deactivate(){++generation;requestKey=null;requestFingerprint=null;opponents=[];games=[];fill(opponent,[]);fill(game,[]);submit.disabled=true;message("Verified Player Pass required.");},
  destroy(){destroyed=true;++generation;root.remove();}};
 }
