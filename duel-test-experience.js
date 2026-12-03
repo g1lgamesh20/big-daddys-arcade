@@ -2,7 +2,7 @@
  * Explicitly mounted by a test page. NEVER auto-load on the production arcade.
  * Backend RPCs and staging schema must be deployed/reviewed before real use.
  */
-import { createDuelSupabaseBackend } from "./duel-supabase-adapter.js";
+import { createDuelSupabaseBackend } from "./duel-supabase-adapter.js?v=public-arena-20261203";
 import { createDuelInvitationComposer } from "./duel-invitation-composer.js";
 import { createVerifiedDuelInbox } from "./duel-inbox-controller.js";
 
