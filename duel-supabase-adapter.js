@@ -9,19 +9,20 @@ export function createDuelSupabaseBackend({supabase}={}){
   throw new TypeError("A configured Supabase auth client is required");
  let verified=false;
  let sessionUserId=null;
+ let verifiedHandle=null;
  let generation=0;
  async function verify(){
   const ticket=++generation;
-  verified=false;sessionUserId=null;
+  verified=false;sessionUserId=null;verifiedHandle=null;
   const {data:userData,error:userError}=await supabase.auth.getUser();
   if(ticket!==generation||userError||!userData?.user?.id||userData.user.is_anonymous)return false;
   const {data:roleData,error:roleError}=await supabase.rpc("arcade_my_player_pass_role");
   if(ticket!==generation||roleError)return false;
   const role=Array.isArray(roleData)?roleData[0]:roleData;
   if(!role?.iscored_handle)return false;
-  sessionUserId=userData.user.id;verified=true;return true;
+  sessionUserId=userData.user.id;verifiedHandle=role.iscored_handle;verified=true;return true;
  }
- function revoke(){++generation;verified=false;sessionUserId=null;}
+ function revoke(){++generation;verified=false;sessionUserId=null;verifiedHandle=null;}
  async function listMine(){
   if(!verified||!sessionUserId)throw new Error("Verified Player Pass required");
   const {data,error}=await supabase.rpc("arcade_duel_my_pending");
@@ -67,6 +68,6 @@ export function createDuelSupabaseBackend({supabase}={}){
   const result=Array.isArray(data)?data[0]:data;
   return {ok:result?.ok===true,id:result?.id||null,replayed:result?.replayed===true};
  }
- return {verify,revoke,isVerified:()=>verified,listMine,respond,
+ return {verify,revoke,isVerified:()=>verified,getVerifiedHandle:()=>verified?verifiedHandle:null,listMine,respond,
   listEligibleOpponents,listEligibleGames,createInvitation};
 }
