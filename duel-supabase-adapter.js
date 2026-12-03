@@ -1,7 +1,7 @@
 /* Duel Mode — Supabase Player Pass adapter (DRAFT, NOT LOADED).
  * The two RPC endpoints below must be implemented and security-reviewed
  * before this module is mounted. This module never trusts browser initials.
- * Server must derive auth.uid(), verify active Player Pass, enforce opponent
+ * Anonymous Supabase sessions are permitted ONLY with an active server-verified Player Pass.\n * Server must derive auth.uid(), verify active Player Pass, enforce opponent
  * ownership, deadlines, status transitions and idempotency atomically.
  */
 export function createDuelSupabaseBackend({supabase}={}){
@@ -15,7 +15,7 @@ export function createDuelSupabaseBackend({supabase}={}){
   const ticket=++generation;
   verified=false;sessionUserId=null;verifiedHandle=null;
   const {data:userData,error:userError}=await supabase.auth.getUser();
-  if(ticket!==generation||userError||!userData?.user?.id||userData.user.is_anonymous)return false;
+  if(ticket!==generation||userError||!userData?.user?.id )return false;
   const {data:roleData,error:roleError}=await supabase.rpc("arcade_my_player_pass_role");
   if(ticket!==generation||roleError)return false;
   const role=Array.isArray(roleData)?roleData[0]:roleData;
