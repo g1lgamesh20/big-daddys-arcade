@@ -1400,6 +1400,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  const panel=document.getElementById('legends-hub-inbox-panel');
  const publicList=document.getElementById('legends-community-activity');
  const privateList=document.getElementById('legends-inbox-items');
+ const newsList=document.getElementById('legends-inbox-news-list');
  const note=document.getElementById('legends-activity-note');
  if(!panel||!publicList||!privateList)return;
  const scopes=[...panel.querySelectorAll('[data-activity-scope]')];
@@ -1426,12 +1427,21 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   publicList.hidden=!everyone;privateList.hidden=everyone;
   note.textContent=everyone?'PUBLIC VERIFIED ARCADE ACTIVITY':'YOUR PERSONAL PLAYER PASS ACTIVITY';
   scopes.forEach(b=>{const selected=b.dataset.activityScope===scope;b.classList.toggle('is-active',selected);b.setAttribute('aria-pressed',String(selected));});
-  for(const b of filters){const k=b.dataset.inboxFilter;b.hidden=everyone&&!['all','medals','achievements'].includes(k);}
+  for(const b of filters){const k=b.dataset.inboxFilter;b.hidden=everyone&&!['all','news','medals','achievements','social'].includes(k);}
   if(everyone){
    publicList.replaceChildren();
    const selected=events.filter(x=>category==='all'||x.kind===category);
-   if(!selected.length)publicList.append(card('medals','NO ACTIVITY TO DISPLAY','Waiting for the next verified arcade achievement.'));
    for(const event of selected.slice(0,80))publicList.append(card(event.kind,event.title,event.detail));
+   if(category==='all'||category==='news'){
+    if(newsList){for(const entry of newsList.querySelectorAll('[data-inbox-category="news"]'))publicList.append(entry.cloneNode(true));}
+    const newsLauncher=card('news','📰 ARCADE NEWS','Open the complete bulletin archive.');
+    const button=document.createElement('button');button.type='button';button.className='legends-hub-news-button';button.textContent='OPEN ARCADE NEWS';button.addEventListener('click',()=>document.getElementById('arcade-news-open')?.click());newsLauncher.append(button);publicList.append(newsLauncher);
+   }
+   if(category==='all'||category==='social'){
+    const social=card('social','💬 COMMUNITY TRASH TALK','Community-wide Trash Talk remains in the Legends Feed. Personal reactions and comments are available under Just Me → Social.');
+    const button=document.createElement('button');button.type='button';button.className='legends-hub-news-button';button.textContent='OPEN COMMUNITY FEED';button.addEventListener('click',()=>document.getElementById('legends-feed-tab')?.click());social.append(button);publicList.append(social);
+   }
+   if(!publicList.children.length)publicList.append(card('medals','NO ACTIVITY TO DISPLAY','Waiting for the next verified arcade achievement.'));
   }else{
    const own=document.querySelector('#legends-inbox-medals-list');
    if(own){for(const item of own.querySelectorAll('.legends-inbox-item')){const heading=item.querySelector('.legends-inbox-item-title');if(heading&&!heading.querySelector('.legends-medal-icon'))decorateMedalHeading(heading);const match=events.find(e=>e.medalId&&item.textContent.includes(e.game)&&e.level&&item.textContent.includes(e.level.toUpperCase()));if(match&&item.dataset.scoreEnhanced!=='yes'){item.querySelector('p')?.append(document.createTextNode(' • '+fmt(match.score)+' POINTS'));item.dataset.scoreEnhanced='yes';}}}
@@ -1483,5 +1493,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  render();load();setInterval(load,10*60*1000);
  const observer=new MutationObserver(()=>{if(scope==='mine')render();});
  const medalsList=panel.querySelector('#legends-inbox-medals-list');if(medalsList)observer.observe(medalsList,{childList:true});
+ if(newsList){const newsObserver=new MutationObserver(()=>{if(scope==='everyone')render();});newsObserver.observe(newsList,{childList:true});}
 })();
 </script></body></html>
