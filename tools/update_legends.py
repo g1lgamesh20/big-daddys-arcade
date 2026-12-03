@@ -82,7 +82,7 @@ def build(raw):
             'scoring_note':'PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.',
             'standings':standings,
             'champions':champions,
-            'entries': [{'kind':'champion',**row} for row in champions[:120]] + [{'kind':'recent',**row} for row in recent],
+            'entries': [{'kind':'champion',**row} for row in champions] + [{'kind':'recent',**row} for row in recent],
             'total_games':len(games),'total_players':len(per_player)}
 
 
