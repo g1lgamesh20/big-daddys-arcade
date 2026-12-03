@@ -85,7 +85,9 @@ begin
  end if;
  if not exists(
   select 1 from arcade_private.player_pass_devices d
+  join arcade_private.player_pass_players p on p.id=d.player_id
   where d.player_id=p_opponent_id and d.revoked_at is null
+    and p.iscored_handle<>v_handle
  ) then return jsonb_build_object('ok',false,'reason','opponent-inactive'); end if;
  select g.game_name into v_game from public.arcade_duel_game_catalog g
  where g.game_id=p_game_id and g.eligible is true;
@@ -123,7 +125,7 @@ revoke all on function public.arcade_duel_create(uuid,bigint,boolean,uuid)
 grant execute on function public.arcade_duel_create(uuid,bigint,boolean,uuid)
  to authenticated;
 
--- REQUIRED REVIEW BEFORE DEPLOY: operator fair-notice policy, accepted game
+-- REQUIRED REVIEW BEFORE DEPLOY: verify that the production Player Pass\n-- authentication model matches the browser adapter's anonymous-user policy.\n-- Check race-safe recipient revocation again at push delivery time.\n-- REQUIRED REVIEW BEFORE DEPLOY: operator fair-notice policy, accepted game
 -- catalog sync, actual Player Pass device security, spam limits, outbox worker
 -- private subscription filtering by recipient player ID, race tests.
 -- Do NOT merge this with old staging auth.users-keyed Duel tables.
