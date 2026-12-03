@@ -1145,7 +1145,7 @@ See you on the leaderboard! 🏆`;
     observer.observe(document.body,{childList:true,subtree:true});
   }
 })();
-</script><script src="monthly-challenge-display.js?v=verified-logo-map-20261119" defer></script><script src="achievement-showcase.js?v=player-pass-welcome-20261201" defer></script><script src="easter-egg.js?v=player-pass-identity-20261201" defer></script><script src="monthly-challenge-display.js" defer></script><script type="module" src="player-pass-preview.js?v=player-pass-inbox-20261202b"></script><dialog id="legends-inbox-trophy-dialog" aria-label="Achievement details"><div class="legends-inbox-trophy-content"><form method="dialog" id="legends-inbox-trophy-close-form"><button type="submit" id="legends-inbox-trophy-close" aria-label="Close trophy details">✕</button></form><div id="legends-inbox-trophy-symbol" aria-hidden="true">🏆</div><h3 id="legends-inbox-trophy-title"></h3><p id="legends-inbox-trophy-description"></p><dl id="legends-inbox-trophy-facts"></dl></div></dialog><script id="legends-hub-stage1b-script">
+</script><script src="monthly-challenge-display.js?v=verified-logo-map-20261119" defer></script><script src="achievement-showcase.js?v=inbox-trophy-conditions-20261202" defer></script><script src="easter-egg.js?v=player-pass-identity-20261201" defer></script><script src="monthly-challenge-display.js" defer></script><script type="module" src="player-pass-preview.js?v=player-pass-inbox-20261202b"></script><dialog id="legends-inbox-trophy-dialog" aria-label="Achievement details"><div class="legends-inbox-trophy-content"><form method="dialog" id="legends-inbox-trophy-close-form"><button type="submit" id="legends-inbox-trophy-close" aria-label="Close trophy details">✕</button></form><div id="legends-inbox-trophy-symbol" aria-hidden="true">🏆</div><h3 id="legends-inbox-trophy-title"></h3><p id="legends-inbox-trophy-description"></p><dl id="legends-inbox-trophy-facts"></dl></div></dialog><script id="legends-hub-stage1b-script">
 (function(){
 function init(){
 const hub=document.getElementById('legends-hub-entry'),feed=document.getElementById('legends-feed-tab'),inbox=document.getElementById('legends-inbox-tab'),feedPanel=document.getElementById('legends-hub-feed-panel'),inboxPanel=document.getElementById('legends-hub-inbox-panel'),news=document.getElementById('arcade-news-open'),openNews=document.getElementById('legends-open-news');
@@ -1183,14 +1183,21 @@ function openInboxTrophy(award){
   if(!trophyDialog||!trophyFacts||!award||!verifiedInboxPlayer||String(award.player||'').trim().toUpperCase()!==verifiedInboxPlayer)return;
   const secret=String(award.type||'').startsWith('secret_')||award.type==='easter_egg';
   const name=String(award.name||'Verified Achievement');
+  const type=String(award.type||'');
+  const milestone=award.milestone;
+  const catalogId=type==='daily_participation_milestone'?'daily_participation:'+milestone:
+    type==='personal_best_milestone'?'personal_best_milestone:'+milestone:
+    type==='daily_streak'?'daily_streak:'+milestone:
+    (type==='social_give_props'||type==='social_trash_talk')&&milestone!=null?type+':'+milestone:type;
+  const publicTrophy=window.arcadePublicAchievementCatalog?.[catalogId];
   const title=document.getElementById('legends-inbox-trophy-title');
   const symbol=document.getElementById('legends-inbox-trophy-symbol');
   const description=document.getElementById('legends-inbox-trophy-description');
   title.textContent=name;
-  symbol.textContent=/champion|gold/i.test(name)?'🏆':/streak/i.test(name)?'🔥':'🏅';
-  description.textContent=award.type==='easter_egg'?"It's a Secret to Everybody":secret?'A secret Hall of Legends achievement.':'Your verified Hall of Legends trophy.';
+  symbol.textContent=publicTrophy?.emoji||(/champion|gold/i.test(name)?'🏆':/streak/i.test(name)?'🔥':'🏅');
+  description.textContent=publicTrophy?.description||(secret?'A secret Hall of Legends achievement.':'Unlock conditions are not yet listed for this award.');
   trophyFacts.replaceChildren();
-  const facts=[['Player',verifiedInboxPlayer],['Awarded',award.date],['Game',secret?null:award.game],['Score',!secret&&award.score!=null&&Number.isFinite(Number(award.score))?Number(award.score).toLocaleString():null],['Starting champion',!secret&&award.starting_champion_score!=null&&Number.isFinite(Number(award.starting_champion_score))?Number(award.starting_champion_score).toLocaleString():null],['Milestone',!secret&&award.milestone!=null&&Number.isFinite(Number(award.milestone))?String(award.milestone):null]];
+  const facts=[['Rarity',publicTrophy?.rarity?publicTrophy.rarity.toUpperCase():null],['Player',verifiedInboxPlayer],['Awarded',award.date],['Game',secret?null:award.game],['Score',!secret&&award.score!=null&&Number.isFinite(Number(award.score))?Number(award.score).toLocaleString():null],['Starting champion',!secret&&award.starting_champion_score!=null&&Number.isFinite(Number(award.starting_champion_score))?Number(award.starting_champion_score).toLocaleString():null],['Milestone',!secret&&award.milestone!=null&&Number.isFinite(Number(award.milestone))?String(award.milestone):null]];
   for(const [label,value] of facts){if(value===null||value===undefined||value==='')continue;const dt=document.createElement('dt');dt.textContent=label;const dd=document.createElement('dd');dd.textContent=String(value);trophyFacts.append(dt,dd);}
   if(typeof trophyDialog.showModal==='function')trophyDialog.showModal();
 }
