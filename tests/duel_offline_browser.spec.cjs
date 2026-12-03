@@ -78,3 +78,12 @@ test("Player Pass locks challenger identity and routes unsigned users to activat
  await expect(activation).toBeVisible();
  await expect(page.locator(".duel-invite-composer button[type=submit]")).toBeDisabled();
 });
+
+test("registered rivals stand out; unregistered and self are disabled",async({page})=>{
+ await page.goto("http://127.0.0.1:8765/duel-offline-demo.html");
+ await page.getByRole("button",{name:"Verify simulated Player Pass"}).click();
+ const choices=page.locator('.duel-invite-composer select[name="opponent"] option');
+ await expect(choices.filter({hasText:"BLAZE — READY TO CHALLENGE"})).toBeEnabled();
+ await expect(choices.filter({hasText:"PIXEL — PLAYER PASS REQUIRED"})).toBeDisabled();
+ await expect(choices.filter({hasText:"ACE — YOU"})).toBeDisabled();
+});
