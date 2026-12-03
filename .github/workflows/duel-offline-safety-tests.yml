@@ -30,6 +30,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Type-check actual staging identity Edge Function (no deployment)
+        run: deno check supabase/functions/duel-onesignal-identity-preflight/index.ts
       - name: Install pinned offline cryptography test dependency
         run: python3 -m pip install cryptography==44.0.3
       - name: Verify ES256 signing and tamper rejection with ephemeral keys
