@@ -15,6 +15,7 @@ on:
       - 'tools/duel_onesignal_identity_review.py'
       - 'tests/test_duel_onesignal_identity_review.py'
       - 'duel-offline-demo.html'
+      - 'duel-offline-demo.css'
       - 'tests/test_duel_offline_demo_guards.py'
       - 'tests/duel_player_pass_adapter_test.js'
       - 'duel-mode-policy.js'
