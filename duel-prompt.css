@@ -1,0 +1,20 @@
+/* CHALLENGE YOUR RIVAL — standalone draft popup styles */
+.duel-prompt-overlay[hidden]{display:none!important}
+.duel-prompt-overlay{position:fixed;inset:0;z-index:100020;display:grid;place-items:center;padding:16px;background:#040212e8;backdrop-filter:blur(7px)}
+.duel-prompt{box-sizing:border-box;width:min(100%,480px);max-height:90dvh;overflow:auto;padding:25px 18px;text-align:center;border:3px solid #ff4dbf;border-radius:22px;background:radial-gradient(ellipse at top,#332051,#09071b 78%);box-shadow:0 0 30px #ff39c499;color:white;font-family:system-ui,sans-serif}
+.duel-prompt-eyebrow{font-size:11px;letter-spacing:2px;color:#73ff54;font-weight:900}
+.duel-prompt h2{color:#ff6ad0;font:900 clamp(22px,6vw,32px)/1.1 Impact,'Arial Black',sans-serif;text-shadow:0 0 13px #ff4cba}
+.duel-prompt-callout{color:#fff;font-weight:900;font-size:clamp(17px,4vw,22px)}
+.duel-prompt-game{padding:18px 8px;border:1px solid #5beeff;border-radius:12px;background:#07132c}
+.duel-prompt-game span{display:block;color:#65eaff;font-size:11px;letter-spacing:1px}
+.duel-prompt-game strong{display:block;color:#ffda67;font-size:clamp(24px,6vw,34px);overflow-wrap:anywhere}
+.duel-prompt-oath{color:#83ff5b;font-weight:900}
+.duel-prompt-deadline{font-size:12px;color:#d9c9ff;line-height:1.7}
+.duel-prompt-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.duel-prompt button{min-height:50px;border-radius:10px;font-weight:900;cursor:pointer;touch-action:manipulation}
+.duel-prompt [data-duel-action="accept"]{background:#1c6d38;color:white;border:2px solid #79ff88}
+.duel-prompt [data-duel-action="decline"]{background:#8a1c39;color:white;border:2px solid #ff9a96}
+.duel-prompt-later{margin-top:12px;width:100%;background:transparent;color:#c6eaff;border:1px solid #72dfff}
+.duel-prompt button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.duel-prompt-feedback{min-height:2em;color:#ffdf75;font-weight:900}
+@media(prefers-reduced-motion:reduce){.duel-prompt *{animation:none!important}}
