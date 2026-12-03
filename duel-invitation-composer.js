@@ -112,7 +112,7 @@ export function createDuelInvitationComposer({mount,backend,documentRef=document
    if(result?.ok!==true)throw new Error("Server refused invitation");
    requestKey=null;requestFingerprint=null;
    oath.checked=false;opponent.value="";game.value="";
-   message("⚔️ CHALLENGE ISSUED! Waiting for your rival's response.");
+   message("⚔️ CHALLENGE ISSUED! "+(result.push==="provider-accepted"?"Private push accepted by OneSignal.":result.push==="no-linked-subscription"?"Rival has no linked push subscription; ask them to check Duel Mode.":"Ask your rival to check Duel Mode for the invitation."));
   }catch{
    if(!destroyed)message("Challenge not confirmed. Please check before trying again.");
   }finally{busy=false;if(!destroyed)update();}
