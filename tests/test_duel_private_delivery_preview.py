@@ -10,7 +10,7 @@ spec.loader.exec_module(module)
 
 class DeliveryPreviewTests(unittest.TestCase):
     def base(self):
-        return dict(event_key="duel-invitation:example", recipient_user_id="player-b",
+        return dict(event_key="duel-invitation:123e4567-e89b-12d3-a456-426614174000", recipient_user_id="player-b",
                     duel_opponent_user_id="player-b", duel_status="pending",
                     response_deadline=datetime.now(timezone.utc) + timedelta(hours=3),
                     lease_valid=True, candidate_subscription_ids=["private-device-123"],
@@ -54,6 +54,22 @@ class DeliveryPreviewTests(unittest.TestCase):
     def test_missing_lease_skipped(self):
         p = self.base(); p["lease_valid"] = False
         self.assertEqual(module.preview_delivery(**p)["decision"], "SKIP")
+
+    def test_string_flags_are_not_proof(self):
+        p = self.base(); p["provider_ownership_verified"] = "true"
+        self.assertEqual(module.preview_delivery(**p)["decision"], "SKIP")
+
+    def test_numeric_lease_flag_is_not_proof(self):
+        p = self.base(); p["lease_valid"] = 1
+        self.assertEqual(module.preview_delivery(**p)["reason"], "invalid-lease")
+
+    def test_malformed_event_key_skipped(self):
+        p = self.base(); p["event_key"] = "duel-invitation:example"
+        self.assertEqual(module.preview_delivery(**p)["reason"], "invalid-event")
+
+    def test_malformed_target_skipped(self):
+        p = self.base(); p["candidate_subscription_ids"] = ["*"]
+        self.assertEqual(module.preview_delivery(**p)["reason"], "invalid-targets")
 
     def test_empty_targets_skipped(self):
         p = self.base(); p["candidate_subscription_ids"] = []
