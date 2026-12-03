@@ -28,7 +28,12 @@ Deno.test("verified Player Pass unlocks only server RPC catalog",async()=>{
  check(rivals.length===1&&games[0].id===42,"catalog incorrect");
  check(calls.some(x=>x.name==="arcade_my_player_pass_role"),"role RPC missing");
 });
-Deno.test("anonymous Supabase auth with active Player Pass is valid",async()=>{\n const {backend,calls}=fixture({anonymous:true});\n check(await backend.verify(),"legitimate anonymous-auth Player Pass rejected");\n check(calls.some(x=>x.name==="arcade_my_player_pass_role"),"missing verified role check");\n});\nDeno.test("absent verified handle cannot unlock",async()=>{
+Deno.test("anonymous Supabase auth with active Player Pass is valid",async()=>{
+ const {backend,calls}=fixture({anonymous:true});
+ check(await backend.verify(),"legitimate anonymous-auth Player Pass rejected");
+ check(calls.some(x=>x.name==="arcade_my_player_pass_role"),"missing verified role check");
+});
+Deno.test("absent verified handle cannot unlock",async()=>{
  for(const opts of [{handle:""},{failRole:true}]{
   const {backend}=fixture(opts);
   check(!await backend.verify(),"unverified pass accepted");
