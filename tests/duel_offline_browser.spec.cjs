@@ -57,3 +57,24 @@ test("decline and remind-later require explicit button clicks",async({page})=>{
  await prompt.getByRole("button",{name:/DECLINE DUEL/}).click();
  await expect(prompt).toContainText("BAWK!");
 });
+
+test("Player Pass locks challenger identity and routes unsigned users to activation",async({page})=>{
+ await page.goto("http://127.0.0.1:8765/duel-offline-demo.html");
+ const identity=page.locator("[data-duel-challenger]");
+ const activation=page.locator("[data-duel-signin]");
+ await expect(identity).toBeHidden();
+ await expect(activation).toBeVisible();
+ await expect(page.locator(".duel-invite-composer button[type=submit]")).toBeDisabled();
+ await activation.click();
+ await expect(page.locator("#demo-status")).toContainText("Activate your simulated Player Pass");
+ await expect(page.locator("#verify")).toBeFocused();
+ await page.locator("#verify").click();
+ await expect(identity).toContainText("CHALLENGING AS: ACE");
+ await expect(identity).toBeVisible();
+ await expect(activation).toBeHidden();
+ await expect(page.locator(".duel-invite-composer select[name=opponent]")).not.toContainText("ACE");
+ await page.locator("#logout").click();
+ await expect(identity).toBeHidden();
+ await expect(activation).toBeVisible();
+ await expect(page.locator(".duel-invite-composer button[type=submit]")).toBeDisabled();
+});
