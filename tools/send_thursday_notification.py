@@ -13,8 +13,12 @@ DATA=ROOT/'thursday-challenge.json'
 
 def main():
     now=datetime.now(timezone.utc).astimezone(ZoneInfo('America/New_York'))
-    if now.weekday()!=3 or now.hour!=9:
-        print('Outside Thursday 9 AM Eastern window; skipping');return
+    recovery=os.environ.get('THURSDAY_RECOVERY_SEND')=='true'
+    normal=now.weekday()==3 and now.hour==9
+    # Recovery is opt-in, Thursday only, after the scheduled announcement hour.
+    # Do not send on a different day or before the normal 9 AM window.
+    if not normal and not (recovery and now.weekday()==3 and 9<=now.hour<=23):
+        print('Outside Thursday announcement window; skipping');return
     data=json.loads(DATA.read_text())
     if data['week']!=now.date().isoformat():raise RuntimeError('Challenge week mismatch; not sending')
     sent=json.loads(STATE.read_text()) if STATE.exists() else {'announced_weeks':[]}
