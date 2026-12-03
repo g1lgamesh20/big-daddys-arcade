@@ -27,14 +27,14 @@ Deno.serve(async (req: Request) => {
   const auth = req.headers.get("authorization") ?? "";
   if (!/^Bearer [^\s]+$/.test(auth)) return json(401, { error: "authentication_required" });
   const url = Deno.env.get("SUPABASE_URL");
-  const key = Deno.env.get("SUPABASE_ANON_KEY");
+  const supabaseAnonKey = Deno.env.get("SUPABASE_ANON_KEY");
   // Hard project boundary: production Supabase must never issue Duel identity tokens.
   if (url !== STAGING_SUPABASE_ORIGIN) {
     return json(503, { error: "staging_project_required" });
   }
-  if (!key) return json(503, { error: "configuration_unavailable" });
+  if (!supabaseAnonKey) return json(503, { error: "configuration_unavailable" });
   try {
-    const client = createClient(url, key, {
+    const client = createClient(url, supabaseAnonKey, {
       global: { headers: { Authorization: auth } },
       auth: { persistSession: false, autoRefreshToken: false },
     });
@@ -75,12 +75,12 @@ Deno.serve(async (req: Request) => {
     // Stable per-player alias derived ONLY from server-authenticated user ID.
     // Do not use the public iScored handle as the OneSignal external ID.
     const externalId = "arcade-pass:" + userData.user.id;
-    const key = await importPKCS8(privatePem.replace(/\\n/g, "\n"), "ES256");
+    const signingKey = await importPKCS8(privatePem.replace(/\\n/g, "\n"), "ES256");
     const token = await new SignJWT({ identity: { external_id: externalId } })
       .setProtectedHeader({ alg: "ES256", typ: "JWT" })
       .setIssuer(appId)
       .setExpirationTime(Math.floor(Date.now() / 1000) + 300)
-      .sign(key);
+      .sign(signingKey);
     return json(200, { eligible: true, identity_token_issued: true,
       external_id: externalId, token, expires_in: 300 });
   } catch (_) {
