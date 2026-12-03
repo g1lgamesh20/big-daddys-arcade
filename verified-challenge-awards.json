@@ -959,6 +959,20 @@
       "trophy_issued": false,
       "original_submitted_at_et": "2026-12-01T23:20:51-05:00",
       "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
+    },
+    {
+      "kind": "daily",
+      "date": "2026-12-02",
+      "player": "DON",
+      "game_id": "72620",
+      "game": "Gauntlet",
+      "score": 1430,
+      "score_id": "392784",
+      "event_key": "daily:2026-12-02:72620:DON",
+      "verified_at": "2026-12-02T22:46:44.490360-05:00",
+      "trophy_issued": false,
+      "original_submitted_at_et": "2026-12-02T21:28:55-05:00",
+      "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
     }
   ]
 }
