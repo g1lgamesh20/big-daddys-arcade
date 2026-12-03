@@ -36,7 +36,9 @@ test("sign-out locks the composer and clears challenge popup",async({page})=>{
  await page.getByRole("button",{name:"Verify simulated Player Pass"}).click();
  await page.getByRole("button",{name:"Inject fictional incoming challenge"}).click();
  await expect(page.locator(".duel-prompt-overlay")).toBeVisible();
- // Simulate an external Player Pass revocation while the modal has focus.\n // A real user cannot click controls behind an accessible modal.\n await page.evaluate(() => document.getElementById("logout").click());
+ // Simulate an external Player Pass revocation while the modal has focus.
+ // A real user cannot click controls behind an accessible modal.
+ await page.evaluate(() => document.getElementById("logout").click());
  await expect(page.locator(".duel-prompt-overlay")).toBeHidden();
  await expect(page.locator(".duel-invite-composer button[type=submit]")).toBeDisabled();
 });
