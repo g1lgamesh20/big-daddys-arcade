@@ -5,6 +5,9 @@ import unittest
 SOURCE = (Path(__file__).resolve().parents[1] /
           "supabase/functions/duel-onesignal-identity-preflight/index.ts").read_text()
 
+SIGNER = (Path(__file__).resolve().parents[1] /
+          "supabase/functions/duel-onesignal-identity-preflight/identity-signing.ts").read_text()
+
 class IdentityIssuerSafetyGuards(unittest.TestCase):
     def test_signing_disabled_by_default(self):
         self.assertIn('Deno.env.get("DUEL_IDENTITY_ISSUANCE_ENABLED") !== "true"', SOURCE)
@@ -21,10 +24,11 @@ class IdentityIssuerSafetyGuards(unittest.TestCase):
         self.assertIn('client.auth.getUser(auth.slice(7))', SOURCE)
         self.assertIn('client.rpc("arcade_duel_my_verified_identity")', SOURCE)
     def test_signed_token_short_lived(self):
-        self.assertIn('new SignJWT({ identity: { external_id: externalId } })', SOURCE)
-        self.assertIn('.setIssuer(appId)', SOURCE)
-        self.assertIn('Math.floor(Date.now() / 1000) + 300', SOURCE)
-        self.assertIn('importPKCS8(', SOURCE)
+        self.assertIn('signDuelIdentityToken(privatePem, appId, userData.user.id)', SOURCE)
+        self.assertIn('new SignJWT({ identity: { external_id: "arcade-pass:" + verifiedUserId } })', SIGNER)
+        self.assertIn('.setIssuer(appId)', SIGNER)
+        self.assertIn('.setExpirationTime(nowSeconds + 300)', SIGNER)
+        self.assertIn('importPKCS8(', SIGNER)
     def test_no_broadcast_or_provider_send(self):
         self.assertNotIn("include_subscription_ids", SOURCE)
         self.assertNotIn("included_segments", SOURCE)
