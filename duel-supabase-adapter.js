@@ -45,7 +45,7 @@ export function createDuelSupabaseBackend({supabase}={}){
   if(!verified||!sessionUserId)throw new Error("Verified Player Pass required");
   const {data,error}=await supabase.rpc("arcade_duel_eligible_opponents");
   if(error||!Array.isArray(data))throw new Error("Unable to load Duel rivals");
-  return data.map(p=>({id:p.id,name:p.name,eligible:p.eligible===true}));
+  return data.map(p=>({id:p.id,name:p.name,eligible:p.eligible===true,self:p.self===true}));
  }
  async function listEligibleGames(){
   if(!verified||!sessionUserId)throw new Error("Verified Player Pass required");
