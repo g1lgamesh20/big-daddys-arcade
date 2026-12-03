@@ -1,12 +1,7 @@
 {
-  "updated_at": "2026-12-03T03:46:12.246970+00:00",
+  "updated_at": "2026-12-03T05:01:14.487784+00:00",
   "timezone": "America/New_York",
   "days": [
-    {
-      "date": "2026-12-01",
-      "game_id": "50052",
-      "game": "Millipede"
-    },
     {
       "date": "2026-12-02",
       "game_id": "72620",
@@ -16,6 +11,11 @@
       "date": "2026-12-03",
       "game_id": "50242",
       "game": "New Rally-X"
+    },
+    {
+      "date": "2026-12-04",
+      "game_id": "70364",
+      "game": "Fix it Felix Jr."
     }
   ]
 }
