@@ -17,6 +17,7 @@ select{max-width:100%;background:#1a1630;color:white;border:1px solid #9278cb}
 <h1>⚔️ CHALLENGE YOUR RIVAL!!!</h1>
 <p><strong>ONE GAME. ONE CREDIT. ONE CHANCE.</strong></p>
 <p class="notice"><strong>OFFLINE DEMO — FICTIONAL PLAYERS ONLY.</strong> No Supabase connection, no OneSignal, no real challenges, no score submissions, and no persistent data. Reload to reset.</p>
+<details class="demo-howto"><summary>▶ HOW TO TEST A DUEL (30 SECONDS)</summary><ol><li>Choose ACE and click <strong>Verify simulated Player Pass</strong>.</li><li>Choose BLAZE, choose PAC-MAN, swear the oath, then issue a challenge.</li><li>Switch to BLAZE and verify. The incoming challenge appears automatically.</li><li>Choose Accept, Decline, or Remind Me Later. Reload to start over.</li></ol><p>Tip: <strong>Inject fictional incoming challenge</strong> lets you test the popup without first issuing a challenge.</p></details>
 <fieldset><legend>Simulated Player Pass</legend>
 <label>Play as <select id="player"><option value="alpha">ACE (fictional)</option><option value="beta">BLAZE (fictional)</option><option value="guest">Unverified guest</option></select></label>
 <div class="controls"><button id="verify">Verify simulated Player Pass</button><button id="logout">Revoke / sign out</button><button id="incoming">Inject fictional incoming challenge</button><button id="refresh">Refresh demo</button></div>
