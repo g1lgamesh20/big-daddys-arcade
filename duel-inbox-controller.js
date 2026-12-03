@@ -58,7 +58,9 @@ export function createVerifiedDuelInbox({
  function deactivate(){++generation;active=false;pending=[];dismissed.clear();visibleId=null;popup.close();}
  function onVerified(){void refresh({newOpening:true});}
  function onVerificationStart(){deactivate();}
- // Tab focus and bfcache restore are NOT a new app session. Preserve\n // Remind Me Later dismissals until a real Player Pass activation or reload.\n function onForeground(){if(!documentRef.hidden)void refresh();}
+ // Tab focus and bfcache restore are NOT a new app session. Preserve
+ // Remind Me Later dismissals until a real Player Pass activation or reload.
+ function onForeground(){if(!documentRef.hidden)void refresh();}
  windowRef.addEventListener("arcade-player-pass-activated",onVerified);
  windowRef.addEventListener("arcade-player-pass-verification-started",onVerificationStart);
  windowRef.addEventListener("pageshow",onForeground);
