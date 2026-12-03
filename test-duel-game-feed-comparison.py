@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 """Offline regression tests for read-only Duel game catalog comparison."""
 import unittest
-from compare_duel_games_to_iscored import compare
+import importlib.util
+from pathlib import Path
+_spec=importlib.util.spec_from_file_location("duel_game_compare",Path(__file__).with_name("compare-duel-games-to-iscored.py"))
+_module=importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_module)
+compare=_module.compare
 
 class ComparisonTests(unittest.TestCase):
     def setUp(self):
