@@ -6,6 +6,8 @@ on:
     paths:
       - 'tools/duel_private_push_payload_review.py'
       - 'tests/test_duel_private_push_payload.py'
+      - 'tools/duel_private_delivery_preview.py'
+      - 'tests/test_duel_private_delivery_preview.py'
       - '.github/workflows/duel-offline-safety-tests.yml'
   workflow_dispatch:
 permissions:
@@ -21,6 +23,8 @@ jobs:
           python-version: '3.12'
       - name: Run offline private-target safety tests
         run: python3 -m unittest discover -s tests -p 'test_duel_private_push_payload.py' -v
-      - name: Compile review-only payload module
-        run: python3 -m py_compile tools/duel_private_push_payload_review.py
+      - name: Run offline delivery decision tests
+        run: python3 -m unittest discover -s tests -p 'test_duel_private_delivery_preview.py' -v
+      - name: Compile review-only modules
+        run: python3 -m py_compile tools/duel_private_push_payload_review.py tools/duel_private_delivery_preview.py
 # No OneSignal credentials, no Supabase credentials, no network sends.
