@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "warning": "Pending evidence only: not verified trophies. Timestamps assumed Eastern; iScored approval status unconfirmed.",
-  "updated_at": "2026-12-02T06:11:12.779291+00:00",
+  "updated_at": "2026-12-03T08:19:57.161767+00:00",
   "unparseable_feed_dates": 0,
   "candidates": [
     {
@@ -406,6 +406,21 @@
       "submitted_at_assumed_et": "2026-12-01T23:20:51-05:00",
       "first_seen_at": "2026-12-02T06:11:12.779291+00:00",
       "last_seen_at": "2026-12-02T06:11:12.779291+00:00",
+      "verification": "pending_iscored_approval_and_timezone_review",
+      "awarded": false
+    },
+    {
+      "key": "daily:2026-12-02:72620:DON",
+      "kind": "daily",
+      "date": "2026-12-02",
+      "game_id": "72620",
+      "game": "Gauntlet",
+      "player": "DON",
+      "best_score": 1430,
+      "score_id": "392784",
+      "submitted_at_assumed_et": "2026-12-02T21:28:55-05:00",
+      "first_seen_at": "2026-12-03T08:19:57.161767+00:00",
+      "last_seen_at": "2026-12-03T08:19:57.161767+00:00",
       "verification": "pending_iscored_approval_and_timezone_review",
       "awarded": false
     }
