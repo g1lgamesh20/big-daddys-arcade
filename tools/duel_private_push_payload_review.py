@@ -13,9 +13,7 @@ SUBSCRIPTION = re.compile(r"^[A-Za-z0-9_-]{8,200}$")
 EVENT = re.compile(r"^[A-Za-z0-9:_-]{8,200}$")
 
 
-def private_duel_payload(*, event_key, subscription_ids, verified_private_ids,
-                         notification_title="⚔️ YOU HAVE BEEN CHALLENGED!",
-                         notification_body="A rival awaits. Open Hall of Legends to respond."):
+def private_duel_payload(*, event_key, subscription_ids, verified_private_ids):
     """Fail closed. No player identity or score in lock-screen text."""
     if not isinstance(event_key, str) or not EVENT.fullmatch(event_key):
         raise ValueError("Invalid event key")
@@ -29,13 +27,13 @@ def private_duel_payload(*, event_key, subscription_ids, verified_private_ids,
         raise ValueError("Invalid subscription ID")
     if not set(subscription_ids).issubset(set(verified_private_ids)):
         raise ValueError("Unverified or shared-tablet subscription")
-    if not isinstance(notification_title, str) or not isinstance(notification_body, str):
-        raise ValueError("Invalid notification text")
+    # Generic lock-screen text only: no player names, games, scores, or
+    # caller-controlled notification text until privacy review is complete.
     return {
         "app_id": APP_ID,
         "include_subscription_ids": list(subscription_ids),
-        "headings": {"en": notification_title},
-        "contents": {"en": notification_body},
+        "headings": {"en": "⚔️ YOU HAVE BEEN CHALLENGED!"},
+        "contents": {"en": "A rival awaits. Open Hall of Legends to respond."},
         "url": ARCADE_URL,
         "idempotency_key": str(uuid.uuid5(uuid.NAMESPACE_URL, "big-daddys-arcade:duel:" + event_key)),
         "data": {"kind": "private_duel_invitation"},
