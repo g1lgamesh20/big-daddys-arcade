@@ -72,7 +72,7 @@ test("Player Pass locks challenger identity and routes unsigned users to activat
  await expect(identity).toContainText("CHALLENGING AS: ACE");
  await expect(identity).toBeVisible();
  await expect(activation).toBeHidden();
- await expect(page.locator(".duel-invite-composer select[name=opponent]")).not.toContainText("ACE");
+ await expect(page.locator(".duel-invite-composer select[name=opponent] option:checked")).not.toContainText("ACE");
  await page.locator("#logout").click();
  await expect(identity).toBeHidden();
  await expect(activation).toBeVisible();
@@ -84,6 +84,6 @@ test("registered rivals stand out; unregistered and self are disabled",async({pa
  await page.getByRole("button",{name:"Verify simulated Player Pass"}).click();
  const choices=page.locator('.duel-invite-composer select[name="opponent"] option');
  await expect(choices.filter({hasText:"BLAZE — READY TO CHALLENGE"})).toBeEnabled();
- await expect(choices.filter({hasText:"PIXEL — PLAYER PASS REQUIRED"})).toBeDisabled();
- await expect(choices.filter({hasText:"ACE — YOU"})).toBeDisabled();
+ await expect(choices.filter({hasText:"PIXEL — PLAYER PASS REQUIRED"})).toHaveAttribute("disabled","");
+ await expect(choices.filter({hasText:"ACE — YOU"})).toHaveAttribute("disabled","");
 });
