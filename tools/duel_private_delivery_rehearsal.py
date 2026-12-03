@@ -63,7 +63,7 @@ def rehearse_with_attestations(*, attestations, **snapshot):
     # Require exact one-to-one target coverage; never silently drop targets or
     # fall back to broadcast if a single device lacks fresh evidence.
     ids = [record.get("subscription_id") for record in attestations]
-    if len(set(ids)) != len(ids) or set(ids) != set(targets):
+    if any(not isinstance(item, str) for item in ids + list(targets)):\n        return skip("evidence-target-mismatch")\n    if len(set(ids)) != len(ids) or set(ids) != set(targets):
         return skip("evidence-target-mismatch")
     for record in attestations:
         if not attestation.validate_attestation(
