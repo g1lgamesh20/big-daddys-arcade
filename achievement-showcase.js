@@ -277,6 +277,11 @@
   if(unknownRarities.length||unusedRarities.length||entries.length!==90)
     throw new Error('Achievement rarity catalog mismatch: missing='+unknownRarities.map(entry=>entry.id).join(',')+' unused='+unusedRarities.join(',')+' count='+entries.length);
 
+  // Public, read-only achievement descriptions for the verified Inbox trophy detail view.
+  // Never export SECRET_GOALS or operator-only reveal data.
+  window.arcadePublicAchievementCatalog=Object.freeze(Object.fromEntries(entries.map(entry=>[
+    entry.id,Object.freeze({name:entry.name,description:entry.description,emoji:entry.emoji,rarity:APPROVED_RARITY[entry.id]||null})
+  ])));
   // These are discovery hints only; no client-side action can award a trophy.
   const SECRET_GOALS={
     secret_high_five:'Submit approved scores on five different games in one Eastern day.',
