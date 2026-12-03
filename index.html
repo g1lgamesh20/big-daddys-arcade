@@ -1303,9 +1303,10 @@ async function loadPersonalAwards(player){
       const key=String(award.event_key||award.id||'');
       if(!key||seenAwards.has(key))continue;
       seenAwards.add(key);
-      const challenge=/^(daily|thursday|monthly)_/.test(String(award.type||''));
-      const category=challenge?'challenges':'achievements';
-      const title=(challenge?'🎮 ':'🏆 ')+String(award.name||'Verified Achievement');
+      // Challenge-related trophies are achievements, not player-to-player invitations.
+      // Reserve the purple CHALLENGES inbox category for actual Duel messages.
+      const category='achievements';
+      const title='🏆 '+String(award.name||'Verified Achievement');
       const card=inboxCard(category,title,[award.game,award.date].filter(Boolean).join(' • '));makeTrophyInteractive(card,award);awardsList.append(card);
     }
     const seenMedals=new Set();
