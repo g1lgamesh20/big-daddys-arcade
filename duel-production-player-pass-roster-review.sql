@@ -5,8 +5,7 @@
 -- public.arcade_my_player_pass_role() derives current active device using auth.uid().
 --
 -- Full iScored standings roster from trusted legends.json sync, including unregistered players.
--- Note: a player with multiple devices may have multiple auth_user_id values;
--- pick a live nonrevoked device and target its auth user for current Duel schema.
+-- Stable rival IDs are player_pass_players.id, NOT per-device auth_user_id.\n-- All active devices of the same player resolve to the same Duel participant.
 -- Before deployment, review multi-device routing and avoid sending private
 -- push notifications to shared arcade tablet subscriptions.
 
@@ -33,18 +32,18 @@ begin
  end if;
  return query
  select
-   case when p.id=v_player then null::uuid else active_device.auth_user_id end,
+   p.id,
    roster.iscored_handle::text,
-   (p.id is distinct from v_player and active_device.auth_user_id is not null),
+   (p.id is distinct from v_player and active_device.player_id is not null),
    (p.id=v_player)
  from public.arcade_duel_player_roster roster
  left join arcade_private.player_pass_players p on p.iscored_handle=roster.iscored_handle
  left join lateral (
-   select d.auth_user_id from arcade_private.player_pass_devices d
+   select d.player_id from arcade_private.player_pass_devices d
    where d.player_id=p.id and d.revoked_at is null
    order by d.activated_at desc limit 1
  ) active_device on true
- order by (p.id is distinct from v_player and active_device.auth_user_id is not null) desc,
+ order by (p.id is distinct from v_player and active_device.player_id is not null) desc,
           roster.iscored_handle
  limit 100;
 end;
@@ -54,7 +53,7 @@ grant execute on function public.arcade_duel_eligible_opponents() to authenticat
 
 -- REQUIRED BEFORE DEPLOY:
 -- 1. Resolve full iScored standings roster, including never-enrolled players.
--- 2. Confirm active device auth user is appropriate duel recipient identity.
+-- 2. Migrate Duel tables/RPCs to player-level UUIDs, not auth-user UUIDs.
 -- 3. Check no shared-tablet subscriptions receive personal Duel pushes.
 -- 4. Review access, revoke behavior, and privacy with two real opted-in players.
 -- 5. Adapt arcade_duel_create and other Duel RPCs to this same identity schema.
