@@ -427,7 +427,7 @@ document.addEventListener('keydown',e=>{if(leadersDialog.hidden||!document.query
  let entries=[],position=0,updatedAt=null;
   let lastManualLegendBrowse=0;
   const showcase=document.querySelector('#arcade-showcase');
-  const slides=[document.querySelector('#showcase-champion'),document.querySelector('#showcase-monthly'),document.querySelector('#showcase-legends'),document.querySelector('#showcase-records'),document.querySelector('#showcase-trophy-hunters')];
+  const slides=[document.querySelector('#showcase-champion'),document.querySelector('#showcase-monthly'),document.querySelector('#showcase-legends'),document.querySelector('#showcase-trophy-hunters')];
   let activePage=0, lastManualSwitch=0;
   const reducedMotion=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function switchPage(page,manual=false){
@@ -477,7 +477,7 @@ document.addEventListener('keydown',e=>{if(leadersDialog.hidden||!document.query
     }catch(_){if(!records.length)showRecord();recordSource.textContent='AWAITING RECORD HISTORY SYNC';}
   }
   refreshRecords();setInterval(refreshRecords,10*60*1000);
-  setInterval(()=>{if(!document.hidden&&activePage===3&&records.length>1&&!reducedMotion()&&Date.now()-lastManualRecordBrowse>=30000)moveRecord(1)},8000);
+  setInterval(()=>{if(!document.hidden&&false&&records.length>1&&!reducedMotion()&&Date.now()-lastManualRecordBrowse>=30000)moveRecord(1)},8000);
   function easternDay(){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
   let championSchedule=[], allChampions=[], dailyGoldBaselines={};
   async function refreshChampionSchedule(){
