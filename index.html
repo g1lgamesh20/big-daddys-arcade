@@ -275,7 +275,8 @@
 #legends-inbox-trophy-dialog{max-width:min(480px,92vw);width:92vw;box-sizing:border-box;border:2px solid #b68aff;border-radius:18px;background:radial-gradient(ellipse at top,#301746,#100d22 75%);color:#fff;box-shadow:0 0 34px #b68aff88;padding:22px}
 #legends-inbox-trophy-dialog::backdrop{background:#02010bdc}
 .legends-inbox-trophy-content{text-align:center;position:relative}
-#legends-inbox-trophy-close{position:absolute;right:0;top:0;background:transparent;border:1px solid #a7a0c5;color:white;border-radius:8px;padding:7px 12px;cursor:pointer}
+#legends-inbox-trophy-close-form{position:absolute;right:0;top:0;margin:0;z-index:2}
+#legends-inbox-trophy-close{position:relative;background:transparent;border:1px solid #a7a0c5;color:white;border-radius:8px;padding:7px 12px;cursor:pointer}
 #legends-inbox-trophy-symbol{font-size:68px;margin:15px 0 8px;filter:drop-shadow(0 0 14px #b68aff);animation:legendsTrophyReveal .6s ease-out both}
 @keyframes legendsTrophyReveal{from{opacity:0;transform:scale(.55) rotate(-12deg)}to{opacity:1;transform:scale(1) rotate(0)}}
 #legends-inbox-trophy-title{color:#b68aff;text-shadow:0 0 12px #b68aff;font-size:1.35rem;margin:8px 0}
@@ -1144,7 +1145,7 @@ See you on the leaderboard! 🏆`;
     observer.observe(document.body,{childList:true,subtree:true});
   }
 })();
-</script><script src="monthly-challenge-display.js?v=verified-logo-map-20261119" defer></script><script src="achievement-showcase.js?v=player-pass-welcome-20261201" defer></script><script src="easter-egg.js?v=player-pass-identity-20261201" defer></script><script src="monthly-challenge-display.js" defer></script><script type="module" src="player-pass-preview.js?v=player-pass-inbox-20261202b"></script><dialog id="legends-inbox-trophy-dialog" aria-label="Achievement details"><div class="legends-inbox-trophy-content"><button type="button" id="legends-inbox-trophy-close" aria-label="Close trophy details">✕</button><div id="legends-inbox-trophy-symbol" aria-hidden="true">🏆</div><h3 id="legends-inbox-trophy-title"></h3><p id="legends-inbox-trophy-description"></p><dl id="legends-inbox-trophy-facts"></dl></div></dialog><script id="legends-hub-stage1b-script">
+</script><script src="monthly-challenge-display.js?v=verified-logo-map-20261119" defer></script><script src="achievement-showcase.js?v=player-pass-welcome-20261201" defer></script><script src="easter-egg.js?v=player-pass-identity-20261201" defer></script><script src="monthly-challenge-display.js" defer></script><script type="module" src="player-pass-preview.js?v=player-pass-inbox-20261202b"></script><dialog id="legends-inbox-trophy-dialog" aria-label="Achievement details"><div class="legends-inbox-trophy-content"><form method="dialog" id="legends-inbox-trophy-close-form"><button type="submit" id="legends-inbox-trophy-close" aria-label="Close trophy details">✕</button></form><div id="legends-inbox-trophy-symbol" aria-hidden="true">🏆</div><h3 id="legends-inbox-trophy-title"></h3><p id="legends-inbox-trophy-description"></p><dl id="legends-inbox-trophy-facts"></dl></div></dialog><script id="legends-hub-stage1b-script">
 (function(){
 function init(){
 const hub=document.getElementById('legends-hub-entry'),feed=document.getElementById('legends-feed-tab'),inbox=document.getElementById('legends-inbox-tab'),feedPanel=document.getElementById('legends-hub-feed-panel'),inboxPanel=document.getElementById('legends-hub-inbox-panel'),news=document.getElementById('arcade-news-open'),openNews=document.getElementById('legends-open-news');
@@ -1176,7 +1177,8 @@ function inboxCard(category,title,detail){const card=document.createElement('art
 const trophyDialog=document.getElementById('legends-inbox-trophy-dialog');
 const trophyClose=document.getElementById('legends-inbox-trophy-close');
 const trophyFacts=document.getElementById('legends-inbox-trophy-facts');
-trophyClose?.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();if(trophyDialog?.open)trophyDialog.close();});
+trophyClose?.addEventListener('click',event=>{event.stopPropagation();});
+trophyDialog?.addEventListener('close',()=>{trophyDialog.removeAttribute('open');});
 function openInboxTrophy(award){
   if(!trophyDialog||!trophyFacts||!award||!verifiedInboxPlayer||String(award.player||'').trim().toUpperCase()!==verifiedInboxPlayer)return;
   const secret=String(award.type||'').startsWith('secret_')||award.type==='easter_egg';
