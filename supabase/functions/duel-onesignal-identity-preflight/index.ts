@@ -2,6 +2,7 @@
 // No OneSignal login token, secret, provider API call, or push send is implemented.
 // The OneSignal JWT signing contract must be verified before adding issuance.
 import { createClient } from "npm:@supabase/supabase-js@2.95.0";
+import { SignJWT, importPKCS8 } from "npm:jose@5.10.0";
 
 const ALLOWED_ORIGIN = "https://g1lgamesh20.github.io";
 const cors = {
@@ -46,12 +47,30 @@ Deno.serve(async (req: Request) => {
     if (eligible !== true) {
       return json(403, { error: "verified_player_pass_required" });
     }
-    // No external ID or JWT returned until provider settings are verified.
-    return json(200, {
-      eligible: true,
-      identity_token_issued: false,
-      status: "provider_identity_verification_not_configured",
-    });
+    // Hard-disabled by default. Never turn on until private-device enrollment,
+    // provider API verification and existing anonymous push compatibility are tested.
+    if (Deno.env.get("DUEL_IDENTITY_ISSUANCE_ENABLED") !== "true") {
+      return json(200, {
+        eligible: true, identity_token_issued: false,
+        status: "identity_issuance_disabled",
+      });
+    }
+    const appId = Deno.env.get("ONESIGNAL_APP_ID");
+    const privatePem = Deno.env.get("ONESIGNAL_IDENTITY_VERIFICATION_PRIVATE_KEY");
+    if (!appId || !/^[0-9a-f-]{36}$/i.test(appId) || !privatePem) {
+      return json(503, { error: "identity_signing_unavailable" });
+    }
+    // Stable per-player alias derived ONLY from server-authenticated user ID.
+    // Do not use the public iScored handle as the OneSignal external ID.
+    const externalId = "arcade-pass:" + userData.user.id;
+    const key = await importPKCS8(privatePem.replace(/\\n/g, "\n"), "ES256");
+    const token = await new SignJWT({ identity: { external_id: externalId } })
+      .setProtectedHeader({ alg: "ES256", typ: "JWT" })
+      .setIssuer(appId)
+      .setExpirationTime(Math.floor(Date.now() / 1000) + 300)
+      .sign(key);
+    return json(200, { eligible: true, identity_token_issued: true,
+      external_id: externalId, token, expires_in: 300 });
   } catch (_) {
     return json(503, { error: "preflight_unavailable" });
   }
