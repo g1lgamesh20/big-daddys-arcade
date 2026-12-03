@@ -3,7 +3,7 @@
  * A future authenticated controller must supply server-verified challenge data,
  * handle action requests, and revalidate authorization on the server.
  */
-export function createDuelPrompt({mount=document.body,onDecision=()=>{},soundEnabled=()=>true}={}){
+export function createDuelPrompt({mount=document.body,onDecision=()=>{},onLater=()=>{},soundEnabled=()=>true}={}){
  const root=document.createElement("div");
  root.className="duel-prompt-overlay";root.hidden=true;
  root.setAttribute("role","presentation");
@@ -54,7 +54,7 @@ export function createDuelPrompt({mount=document.body,onDecision=()=>{},soundEna
  }
  async function decide(action){
   if(!current||busy)return;
-  if(action==="later"){close();return;}
+  if(action==="later"){onLater(current.id);close();return;}
   busy=true;
   for(const button of root.querySelectorAll("button"))button.disabled=true;
   try{
