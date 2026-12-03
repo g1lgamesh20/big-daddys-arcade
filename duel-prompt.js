@@ -46,7 +46,8 @@ export function createDuelPrompt({mount=document.body,onDecision=()=>{},onLater=
  function show(challenge){
   if(!challenge||typeof challenge.id!=="string"||!challenge.id||typeof challenge.challenger!=="string"||typeof challenge.game!=="string"||typeof challenge.acceptBy!=="string"||typeof challenge.submitBy!=="string")throw new TypeError("Incomplete verified duel prompt");
   if(!root.hidden)close();
-  epoch++;current={...challenge};previousFocus=document.activeElement;busy=false;\n  for(const button of root.querySelectorAll("button"))button.disabled=false;
+  epoch++;current={...challenge};previousFocus=document.activeElement;busy=false;
+  for(const button of root.querySelectorAll("button"))button.disabled=false;
   q(".duel-prompt-callout").textContent=challenge.challenger+" HAS CHALLENGED YOU TO A DUEL!!";
   q("[data-duel-game]").textContent=challenge.game;
   q("[data-duel-deadline]").textContent="RESPOND BY: "+challenge.acceptBy+" • SUBMIT BY: "+challenge.submitBy;
@@ -62,14 +63,16 @@ export function createDuelPrompt({mount=document.body,onDecision=()=>{},onLater=
   try{
    // Only a successful authenticated server response permits celebration.
    const result=await onDecision({challengeId:current.id,action});
-   if(decisionEpoch!==epoch)return; // Prompt was closed or replaced while awaiting.\n   if(result?.ok!==true)throw new Error("The Duel response could not be verified.");
+   if(decisionEpoch!==epoch)return; // Prompt was closed or replaced while awaiting.
+   if(result?.ok!==true)throw new Error("The Duel response could not be verified.");
    play(action);
    q("[data-duel-feedback]").textContent=action==="accept"?"⚔️ GET READY!... FIGHT!!!":"🐔 BAWK! BAWK! BAWK! YOU TALKED THE TALK… THEN BAWKED THE BAWK!";
    const resolvedId=current.id;
    current=null;
    finishTimer=setTimeout(()=>{finishTimer=null;close();onResolved(resolvedId);},1800);
   }catch{
-   if(decisionEpoch!==epoch)return;\n   q("[data-duel-feedback]").textContent="Unable to save your answer. Please try again.";
+   if(decisionEpoch!==epoch)return;
+   q("[data-duel-feedback]").textContent="Unable to save your answer. Please try again.";
    busy=false;
   }finally{
    if(decisionEpoch===epoch)for(const button of root.querySelectorAll("button"))button.disabled=false;
