@@ -1,0 +1,63 @@
+import importlib.util
+from pathlib import Path
+from datetime import datetime, timedelta, timezone
+import unittest
+
+path = Path(__file__).resolve().parents[1] / "tools" / "duel_private_delivery_preview.py"
+spec = importlib.util.spec_from_file_location("duel_delivery_preview", path)
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+
+class DeliveryPreviewTests(unittest.TestCase):
+    def base(self):
+        return dict(event_key="duel-invitation:example", recipient_user_id="player-b",
+                    duel_opponent_user_id="player-b", duel_status="pending",
+                    response_deadline=datetime.now(timezone.utc) + timedelta(hours=3),
+                    lease_valid=True, candidate_subscription_ids=["private-device-123"],
+                    trusted_private_subscription_ids=["private-device-123"],
+                    identity_verified=True, provider_ownership_verified=True,
+                    consent_active=True)
+
+    def test_preview_redacts_target(self):
+        result = module.preview_delivery(**self.base())
+        self.assertEqual(result["decision"], "PREVIEW_ONLY")
+        self.assertNotIn("private-device", str(result))
+
+    def test_revoked_target_skipped(self):
+        p = self.base(); p["trusted_private_subscription_ids"] = []
+        self.assertEqual(module.preview_delivery(**p)["reason"], "untrusted-target")
+
+    def test_shared_tablet_skipped(self):
+        p = self.base(); p["candidate_subscription_ids"] = ["shared-tablet-123"]
+        self.assertEqual(module.preview_delivery(**p)["decision"], "SKIP")
+
+    def test_expired_duel_skipped(self):
+        p = self.base(); p["response_deadline"] = datetime.now(timezone.utc) - timedelta(seconds=1)
+        self.assertEqual(module.preview_delivery(**p)["reason"], "expired")
+
+    def test_declined_duel_skipped(self):
+        p = self.base(); p["duel_status"] = "declined"
+        self.assertEqual(module.preview_delivery(**p)["reason"], "duel-not-pending")
+
+    def test_wrong_recipient_skipped(self):
+        p = self.base(); p["recipient_user_id"] = "player-c"
+        self.assertEqual(module.preview_delivery(**p)["reason"], "recipient-mismatch")
+
+    def test_missing_provider_verification_skipped(self):
+        p = self.base(); p["provider_ownership_verified"] = False
+        self.assertEqual(module.preview_delivery(**p)["decision"], "SKIP")
+
+    def test_opted_out_skipped(self):
+        p = self.base(); p["consent_active"] = False
+        self.assertEqual(module.preview_delivery(**p)["decision"], "SKIP")
+
+    def test_missing_lease_skipped(self):
+        p = self.base(); p["lease_valid"] = False
+        self.assertEqual(module.preview_delivery(**p)["decision"], "SKIP")
+
+    def test_empty_targets_skipped(self):
+        p = self.base(); p["candidate_subscription_ids"] = []
+        self.assertEqual(module.preview_delivery(**p)["decision"], "SKIP")
+
+if __name__ == "__main__":
+    unittest.main()
