@@ -38,13 +38,12 @@ Deno.serve(async (req: Request) => {
     if (userError || !userData?.user || userData.user.is_anonymous) {
       return json(401, { error: "authentication_required" });
     }
-    // The RPC must itself validate an active, nonrevoked Player Pass
-    // and derive its role from the authenticated database identity.
-    const { data, error } = await client.rpc("arcade_my_player_pass_role");
-    if (error) return json(503, { error: "player_pass_unavailable" });
-    const role = Array.isArray(data) ? data[0] : data;
-    if (!role?.iscored_handle || typeof role.iscored_handle !== "string" ||
-        !role.iscored_handle.trim()) {
+    // Dedicated user-scoped RPC requires active AND nonrevoked Player Pass.
+    // Fail closed until the reviewed RPC is deployed in staging.
+    const { data: eligible, error } =
+      await client.rpc("arcade_duel_my_verified_identity");
+    if (error) return json(503, { error: "player_pass_verification_unavailable" });
+    if (eligible !== true) {
       return json(403, { error: "verified_player_pass_required" });
     }
     // No external ID or JWT returned until provider settings are verified.
