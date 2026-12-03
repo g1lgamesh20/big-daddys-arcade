@@ -40,5 +40,33 @@ export function createDuelSupabaseBackend({supabase}={}){
   const response=Array.isArray(data)?data[0]:data;
   return {ok:response?.ok===true};
  }
- return {verify,revoke,isVerified:()=>verified,listMine,respond};
+ async function listEligibleOpponents(){
+  if(!verified||!sessionUserId)throw new Error("Verified Player Pass required");
+  const {data,error}=await supabase.rpc("arcade_duel_eligible_opponents");
+  if(error||!Array.isArray(data))throw new Error("Unable to load Duel rivals");
+  return data.map(p=>({id:p.id,name:p.name,eligible:p.eligible===true}));
+ }
+ async function listEligibleGames(){
+  if(!verified||!sessionUserId)throw new Error("Verified Player Pass required");
+  const {data,error}=await supabase.rpc("arcade_duel_eligible_games");
+  if(error||!Array.isArray(data))throw new Error("Unable to load Duel games");
+  return data.map(g=>({id:Number(g.id),name:g.name,eligible:g.eligible===true}));
+ }
+ async function createInvitation({opponentId,gameId,oathAccepted,requestKey}={}){
+  if(!verified||!sessionUserId||typeof opponentId!=="string"||
+     !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(opponentId)||
+     !Number.isSafeInteger(gameId)||gameId<=0||oathAccepted!==true||
+     typeof requestKey!=="string"||
+     !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(requestKey))
+   return {ok:false};
+  const {data,error}=await supabase.rpc("arcade_duel_create",{
+   p_opponent_id:opponentId,p_game_id:gameId,
+   p_oath_accepted:true,p_request_key:requestKey
+  });
+  if(error)return {ok:false};
+  const result=Array.isArray(data)?data[0]:data;
+  return {ok:result?.ok===true,id:result?.id||null,replayed:result?.replayed===true};
+ }
+ return {verify,revoke,isVerified:()=>verified,listMine,respond,
+  listEligibleOpponents,listEligibleGames,createInvitation};
 }
