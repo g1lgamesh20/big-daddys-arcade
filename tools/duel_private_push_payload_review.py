@@ -10,13 +10,19 @@ import uuid
 APP_ID = "6aca5b1a-5845-489a-a739-4d979d7f7cb4"
 ARCADE_URL = "https://g1lgamesh20.github.io/big-daddys-arcade/"
 SUBSCRIPTION = re.compile(r"^[A-Za-z0-9_-]{8,200}$")
-EVENT = re.compile(r"^[A-Za-z0-9:_-]{8,200}$")
+EVENT_PREFIX = "duel-invitation:"
 
 
 def private_duel_payload(*, event_key, subscription_ids, verified_private_ids):
     """Fail closed. No player identity or score in lock-screen text."""
-    if not isinstance(event_key, str) or not EVENT.fullmatch(event_key):
+    if not isinstance(event_key, str) or not event_key.startswith(EVENT_PREFIX):
         raise ValueError("Invalid event key")
+    try:
+        duel_id = event_key[len(EVENT_PREFIX):]
+        if str(uuid.UUID(duel_id)) != duel_id.lower():
+            raise ValueError("Noncanonical Duel UUID")
+    except (ValueError, AttributeError, TypeError) as exc:
+        raise ValueError("Invalid event key") from exc
     if not isinstance(subscription_ids, (list, tuple)) or not subscription_ids:
         raise ValueError("No private recipients; do not broadcast")
     if not isinstance(verified_private_ids, (list, tuple, set, frozenset)):
