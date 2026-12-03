@@ -6,8 +6,8 @@
 --
 -- Full iScored standings roster from trusted legends.json sync, including unregistered players.
 -- Stable rival IDs are player_pass_players.id, NOT per-device auth_user_id.\n-- All active devices of the same player resolve to the same Duel participant.
--- Before deployment, review multi-device routing and avoid sending private
--- push notifications to shared arcade tablet subscriptions.
+-- Private pushes may reach the operator's personally registered tablet.
+-- Only active devices belonging to the intended Player Pass may receive them.
 
 create table if not exists public.arcade_duel_player_roster(
  iscored_handle text primary key check(length(btrim(iscored_handle)) between 1 and 24),
@@ -54,6 +54,6 @@ grant execute on function public.arcade_duel_eligible_opponents() to authenticat
 -- REQUIRED BEFORE DEPLOY:
 -- 1. Resolve full iScored standings roster, including never-enrolled players.
 -- 2. Migrate Duel tables/RPCs to player-level UUIDs, not auth-user UUIDs.
--- 3. Check no shared-tablet subscriptions receive personal Duel pushes.
+-- 3. Verify recipient Player Pass identity on every subscribed device, including operator tablet.
 -- 4. Review access, revoke behavior, and privacy with two real opted-in players.
 -- 5. Adapt arcade_duel_create and other Duel RPCs to this same identity schema.
