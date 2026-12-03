@@ -14,6 +14,8 @@ on:
       - 'tests/test_duel_private_attestation_review.py'
       - 'tools/duel_onesignal_identity_review.py'
       - 'tests/test_duel_onesignal_identity_review.py'
+      - 'tests/test_duel_identity_issuer_static_guards.py'
+      - 'supabase/functions/duel-onesignal-identity-preflight/index.ts'
       - '.github/workflows/duel-offline-safety-tests.yml'
   workflow_dispatch:
 permissions:
