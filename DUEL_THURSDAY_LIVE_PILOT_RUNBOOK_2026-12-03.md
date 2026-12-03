@@ -9,7 +9,7 @@
 3. Approved Duel database schema, inbox and response RPCs must be deployed with explicit operator consent, RLS/grants reviewed, and tested with active/revoked Player Pass.
 4. A private OneSignal dispatcher must target opted-in personal subscriptions ONLY, never the shared arcade tablet. Test one explicitly opted-in recipient before wider send.
 5. Duel UI must be integrated with the existing production Player Pass client without overwriting the newer production index.html; branch's old index.html MUST NOT be merged wholesale.
-6. Confirm response/scheduling: Thursday-issued invites normally target NEXT Thursday, not tonight. If same-night challenges are desired, a separately approved pilot scheduling exception is needed; never silently bypass deadlines.
+6. Duel invitations are created and delivered ONLY when a player actively challenges someone. They may accept and play immediately, even when a Thursday-issued Duel targets the FOLLOWING Thursday. No pilot scheduling exception is needed. A Thursday Dec 3 invitation has through Thursday Dec 10 to play, with the previously specified response and score cutoffs. This is entirely separate from the recurring Thursday Arcade Challenge.
 
 ## Suggested first live test (after blockers and operator approval)
 - Operator + two consenting friends, each on their own phone, all using active Player Pass.
@@ -32,4 +32,4 @@
 
 ## Operator decision needed
 - Approve deployment to an isolated pilot environment and private test pushes to named, consenting personal devices.
-- Decide whether same-night play is a separate pilot exception or Thursday invitations should target December 10 under the normal schedule.
+- No schedule exception: Thursday Dec 3 Duel invitations target Thursday Dec 10, but play can begin immediately upon invitation. Confirm operator approval before any real deployment or private push.
