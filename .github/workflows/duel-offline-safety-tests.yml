@@ -14,6 +14,7 @@ on:
       - 'tests/test_duel_private_attestation_review.py'
       - 'tools/duel_onesignal_identity_review.py'
       - 'tests/test_duel_onesignal_identity_review.py'
+      - 'tests/duel_player_pass_adapter_test.js'
       - 'duel-mode-policy.js'
       - 'duel-prompt.js'
       - 'duel-inbox-controller.js'
@@ -51,6 +52,8 @@ jobs:
         run: deno test --allow-env tests/duel_identity_preflight_http_test.ts
       - name: Test gameplay schedule, DST and opponent-only responses (no backend)
         run: deno test tests/duel_gameplay_policy_test.js
+      - name: Test Player Pass adapter with synthetic RPC and revocation races
+        run: deno test tests/duel_player_pass_adapter_test.js
       - name: Parse browser Duel modules without loading them
         run: |
           deno check duel-mode-policy.js duel-prompt.js duel-inbox-controller.js duel-supabase-adapter.js duel-invitation-composer.js duel-test-experience.js
