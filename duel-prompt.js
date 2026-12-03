@@ -3,7 +3,7 @@
  * A future authenticated controller must supply server-verified challenge data,
  * handle action requests, and revalidate authorization on the server.
  */
-export function createDuelPrompt({mount=document.body,onDecision=()=>{},onLater=()=>{},soundEnabled=()=>true}={}){
+export function createDuelPrompt({mount=document.body,onDecision=()=>{},onLater=()=>{},onResolved=()=>{},soundEnabled=()=>true}={}){
  const root=document.createElement("div");
  root.className="duel-prompt-overlay";root.hidden=true;
  root.setAttribute("role","presentation");
@@ -21,7 +21,7 @@ export function createDuelPrompt({mount=document.body,onDecision=()=>{},onLater=
  <p data-duel-feedback class="duel-prompt-feedback" role="status" aria-live="polite"></p>
  </section>`;
  mount.append(root);
- let current=null,previousFocus=null,busy=false,audio=null;
+ let current=null,previousFocus=null,busy=false,audio=null,finishTimer=null;
  const q=s=>root.querySelector(s);
  function play(kind){
   if(!soundEnabled())return;
@@ -42,9 +42,10 @@ export function createDuelPrompt({mount=document.body,onDecision=()=>{},onLater=
    if(kind==="decline"){for(let i=0;i<3;i++){tone(480,t+i*.23,.18,"square");tone(310,t+i*.23+.09,.13,"square");}}
   }catch{/* audio is optional */}
  }
- function close(){root.hidden=true;current=null;busy=false;q("[data-duel-feedback]").textContent="";previousFocus?.focus?.();}
+ function close(){if(finishTimer!==null){clearTimeout(finishTimer);finishTimer=null;}root.hidden=true;current=null;busy=false;q("[data-duel-feedback]").textContent="";previousFocus?.focus?.();}
  function show(challenge){
   if(!challenge||typeof challenge.id!=="string"||!challenge.id||typeof challenge.challenger!=="string"||typeof challenge.game!=="string"||typeof challenge.acceptBy!=="string"||typeof challenge.submitBy!=="string")throw new TypeError("Incomplete verified duel prompt");
+  if(!root.hidden)close();
   current={...challenge};previousFocus=document.activeElement;busy=false;
   q(".duel-prompt-callout").textContent=challenge.challenger+" HAS CHALLENGED YOU TO A DUEL!!";
   q("[data-duel-game]").textContent=challenge.game;
@@ -63,8 +64,9 @@ export function createDuelPrompt({mount=document.body,onDecision=()=>{},onLater=
    if(result?.ok!==true)throw new Error("The Duel response could not be verified.");
    play(action);
    q("[data-duel-feedback]").textContent=action==="accept"?"⚔️ GET READY!... FIGHT!!!":"🐔 BAWK! BAWK! BAWK! YOU TALKED THE TALK… THEN BAWKED THE BAWK!";
+   const resolvedId=current.id;
    current=null;
-   setTimeout(close,1800);
+   finishTimer=setTimeout(()=>{finishTimer=null;close();onResolved(resolvedId);},1800);
   }catch{
    q("[data-duel-feedback]").textContent="Unable to save your answer. Please try again.";
    busy=false;
