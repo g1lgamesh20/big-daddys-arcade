@@ -5,7 +5,7 @@ begin;
 create or replace function public.arcade_duel_revoke_my_push(p_subscription_id text)
 returns boolean language plpgsql security definer set search_path=''
 as $$
-declare v_actor uuid:=auth.uid();
+declare v_actor uuid:=auth.uid(); v_cancelled boolean:=false;
 begin
  if auth.role() is distinct from 'authenticated' or v_actor is null then
   raise exception 'authenticated Player Pass required' using errcode='42501';
@@ -13,14 +13,21 @@ begin
  if p_subscription_id is null or length(p_subscription_id) not between 8 and 200 then
   return false;
  end if;
+ -- Cancel pending enrollment first, including requests not yet approved.
+ update public.arcade_duel_push_enrollment_requests r
+ set status='rejected',reviewed_at=now()
+ where r.subscription_id=p_subscription_id
+   and r.requester_user_id=v_actor and r.status='pending';
+ v_cancelled:=found;
+ -- Capture whether a pending request was cancelled.
  -- Do not allow a user to revoke someone else's subscription.
  update public.arcade_duel_push_subscriptions s
  set active=false,revoked_at=now()
  where s.subscription_id=p_subscription_id and s.user_id=v_actor
    and s.active and s.revoked_at is null;
- return found;
+ return found or v_cancelled;
 end;
-$$;
+$;
 revoke all on function public.arcade_duel_revoke_my_push(text) from public,anon,authenticated;
 grant execute on function public.arcade_duel_revoke_my_push(text) to authenticated;
 
