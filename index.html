@@ -1219,7 +1219,7 @@ async function loadInboxSocial(player,awards,medals,request){
   for(const entry of [...medals,...awards]){
     if(!entry||String(entry.player||'').trim().toUpperCase()!==player)continue;
     const id=String(entry.score_id||entry.id||'');
-    if(!/^[1-9]\\d{0,15}$/.test(id)||!Number.isSafeInteger(Number(id)))continue;
+    if(!/^[1-9][0-9]{0,15}$/.test(id)||!Number.isSafeInteger(Number(id)))continue;
     if(!scoreMap.has(id))scoreMap.set(id,String(entry.game||'Arcade score'));
   }
   // This first release covers verified medal and challenge score IDs; it does
@@ -1269,7 +1269,8 @@ async function loadInboxSocial(player,awards,medals,request){
   socialList.replaceChildren(...cards.slice(0,60));
   if(!cards.length&&failed){
     const note=document.createElement('p');
-    note.className='legends-inbox-empty';
+    note.className='legends-inbox-item';
+    note.dataset.inboxCategory='social';
     note.textContent='Social activity could not be loaded right now.';
     socialList.append(note);
   }
