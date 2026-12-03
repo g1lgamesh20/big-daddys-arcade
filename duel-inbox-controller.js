@@ -26,7 +26,7 @@ export function createVerifiedDuelInbox({
     typeof backend?.isVerified!=="function")
   throw new TypeError("Authenticated Duel backend adapter required");
  let destroyed=false,active=false,generation=0,pending=[],dismissed=new Set();
- const popup=createDuelPrompt({mount,soundEnabled,onDecision:async ({challengeId,action})=>{
+ const popup=createDuelPrompt({mount,soundEnabled,onLater:(id)=>{dismissed.add(id);queueMicrotask(showNext);},onDecision:async ({challengeId,action})=>{
   if(destroyed||!active||!backend.isVerified())return {ok:false};
   // Backend must authorize verified actor, challenge ownership and deadline.
   const result=await backend.respond({challengeId,action});
