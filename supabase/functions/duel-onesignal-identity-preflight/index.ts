@@ -2,7 +2,7 @@
 // Signing is OFF by default. No provider lookup or push send is implemented.
 // Never enable on the live Supabase project or live OneSignal app.
 import { createClient } from "npm:@supabase/supabase-js@2.95.0";
-import { SignJWT, importPKCS8 } from "npm:jose@5.10.0";
+import { signDuelIdentityToken } from "./identity-signing.ts";
 
 const ALLOWED_ORIGIN = "https://g1lgamesh20.github.io";
 const STAGING_SUPABASE_ORIGIN = "https://ndpqwuqphxezbrvqboyw.supabase.co";
@@ -75,12 +75,7 @@ Deno.serve(async (req: Request) => {
     // Stable per-player alias derived ONLY from server-authenticated user ID.
     // Do not use the public iScored handle as the OneSignal external ID.
     const externalId = "arcade-pass:" + userData.user.id;
-    const signingKey = await importPKCS8(privatePem.replace(/\\n/g, "\n"), "ES256");
-    const token = await new SignJWT({ identity: { external_id: externalId } })
-      .setProtectedHeader({ alg: "ES256", typ: "JWT" })
-      .setIssuer(appId)
-      .setExpirationTime(Math.floor(Date.now() / 1000) + 300)
-      .sign(signingKey);
+    const token = await signDuelIdentityToken(privatePem, appId, userData.user.id);
     return json(200, { eligible: true, identity_token_issued: true,
       external_id: externalId, token, expires_in: 300 });
   } catch (_) {
