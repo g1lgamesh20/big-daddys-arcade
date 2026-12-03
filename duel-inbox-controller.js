@@ -25,8 +25,8 @@ export function createVerifiedDuelInbox({
  if(typeof backend?.listMine!=="function"||typeof backend?.respond!=="function"||
     typeof backend?.isVerified!=="function")
   throw new TypeError("Authenticated Duel backend adapter required");
- let destroyed=false,active=false,generation=0,pending=[],dismissed=new Set();
- const popup=createDuelPrompt({mount,soundEnabled,onLater:(id)=>{dismissed.add(id);queueMicrotask(showNext);},onResolved:()=>{showNext();},onDecision:async ({challengeId,action})=>{
+ let destroyed=false,active=false,generation=0,pending=[],dismissed=new Set(),visibleId=null;
+ const popup=createDuelPrompt({mount,soundEnabled,onLater:(id)=>{dismissed.add(id);visibleId=null;queueMicrotask(showNext);},onResolved:()=>{visibleId=null;showNext();},onDecision:async ({challengeId,action})=>{
   if(destroyed||!active||!backend.isVerified())return {ok:false};
   // Backend must authorize verified actor, challenge ownership and deadline.
   const result=await backend.respond({challengeId,action});
@@ -36,25 +36,26 @@ export function createVerifiedDuelInbox({
  function showNext(){
   if(destroyed||!active||!backend.isVerified())return;
   const next=pending.find(x=>!dismissed.has(x.id));
-  if(next)popup.show(next);
+  if(next&&next.id!==visibleId){visibleId=next.id;popup.show(next);}
  }
  async function refresh({newOpening=false}={}){
   if(destroyed)return;
   const ticket=++generation;
-  if(newOpening){dismissed.clear();popup.close();}
+  if(newOpening){dismissed.clear();visibleId=null;popup.close();}
   if(!backend.isVerified()){active=false;popup.close();pending=[];return;}
   active=true;
   try{
    const rows=await backend.listMine();
    if(ticket!==generation||destroyed||!backend.isVerified())return;
    pending=Array.isArray(rows)?rows.map(x=>normalizePendingDuel(x,clock())).filter(Boolean):[];
+   if(visibleId&&!pending.some(x=>x.id===visibleId)){popup.close();visibleId=null;}
    // Avoid reopening a dismissed prompt on background refresh.
    showNext();
   }catch{
    if(ticket===generation){active=false;popup.close();pending=[];}
   }
  }
- function deactivate(){++generation;active=false;pending=[];dismissed.clear();popup.close();}
+ function deactivate(){++generation;active=false;pending=[];dismissed.clear();visibleId=null;popup.close();}
  function onVerified(){void refresh({newOpening:true});}
  function onVerificationStart(){deactivate();}
  function onForeground(){if(!documentRef.hidden)void refresh({newOpening:true});}
