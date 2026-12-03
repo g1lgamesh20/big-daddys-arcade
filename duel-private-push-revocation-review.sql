@@ -4,7 +4,7 @@
 begin;
 create or replace function public.arcade_duel_revoke_my_push(p_subscription_id text)
 returns boolean language plpgsql security definer set search_path=''
-as $$
+as $revoke$
 declare v_actor uuid:=auth.uid(); v_cancelled boolean:=false;
 begin
  if auth.role() is distinct from 'authenticated' or v_actor is null then
@@ -27,7 +27,7 @@ begin
    and s.active and s.revoked_at is null;
  return found or v_cancelled;
 end;
-$;
+$revoke$;
 revoke all on function public.arcade_duel_revoke_my_push(text) from public,anon,authenticated;
 grant execute on function public.arcade_duel_revoke_my_push(text) to authenticated;
 
