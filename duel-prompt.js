@@ -21,7 +21,7 @@ export function createDuelPrompt({mount=document.body,onDecision=()=>{},onLater=
  <p data-duel-feedback class="duel-prompt-feedback" role="status" aria-live="polite"></p>
  </section>`;
  mount.append(root);
- let current=null,previousFocus=null,busy=false,audio=null,finishTimer=null;
+ let current=null,previousFocus=null,busy=false,audio=null,finishTimer=null,epoch=0;
  const q=s=>root.querySelector(s);
  function play(kind){
   if(!soundEnabled())return;
@@ -42,11 +42,11 @@ export function createDuelPrompt({mount=document.body,onDecision=()=>{},onLater=
    if(kind==="decline"){for(let i=0;i<3;i++){tone(480,t+i*.23,.18,"square");tone(310,t+i*.23+.09,.13,"square");}}
   }catch{/* audio is optional */}
  }
- function close(){if(finishTimer!==null){clearTimeout(finishTimer);finishTimer=null;}root.hidden=true;current=null;busy=false;q("[data-duel-feedback]").textContent="";previousFocus?.focus?.();}
+ function close(){epoch++;if(finishTimer!==null){clearTimeout(finishTimer);finishTimer=null;}root.hidden=true;current=null;busy=false;q("[data-duel-feedback]").textContent="";previousFocus?.focus?.();}
  function show(challenge){
   if(!challenge||typeof challenge.id!=="string"||!challenge.id||typeof challenge.challenger!=="string"||typeof challenge.game!=="string"||typeof challenge.acceptBy!=="string"||typeof challenge.submitBy!=="string")throw new TypeError("Incomplete verified duel prompt");
   if(!root.hidden)close();
-  current={...challenge};previousFocus=document.activeElement;busy=false;
+  epoch++;current={...challenge};previousFocus=document.activeElement;busy=false;\n  for(const button of root.querySelectorAll("button"))button.disabled=false;
   q(".duel-prompt-callout").textContent=challenge.challenger+" HAS CHALLENGED YOU TO A DUEL!!";
   q("[data-duel-game]").textContent=challenge.game;
   q("[data-duel-deadline]").textContent="RESPOND BY: "+challenge.acceptBy+" • SUBMIT BY: "+challenge.submitBy;
@@ -57,21 +57,22 @@ export function createDuelPrompt({mount=document.body,onDecision=()=>{},onLater=
   if(!current||busy)return;
   if(action==="later"){onLater(current.id);close();return;}
   busy=true;
+  const decisionEpoch=epoch;
   for(const button of root.querySelectorAll("button"))button.disabled=true;
   try{
    // Only a successful authenticated server response permits celebration.
    const result=await onDecision({challengeId:current.id,action});
-   if(result?.ok!==true)throw new Error("The Duel response could not be verified.");
+   if(decisionEpoch!==epoch)return; // Prompt was closed or replaced while awaiting.\n   if(result?.ok!==true)throw new Error("The Duel response could not be verified.");
    play(action);
    q("[data-duel-feedback]").textContent=action==="accept"?"⚔️ GET READY!... FIGHT!!!":"🐔 BAWK! BAWK! BAWK! YOU TALKED THE TALK… THEN BAWKED THE BAWK!";
    const resolvedId=current.id;
    current=null;
    finishTimer=setTimeout(()=>{finishTimer=null;close();onResolved(resolvedId);},1800);
   }catch{
-   q("[data-duel-feedback]").textContent="Unable to save your answer. Please try again.";
+   if(decisionEpoch!==epoch)return;\n   q("[data-duel-feedback]").textContent="Unable to save your answer. Please try again.";
    busy=false;
   }finally{
-   for(const button of root.querySelectorAll("button"))button.disabled=false;
+   if(decisionEpoch===epoch)for(const button of root.querySelectorAll("button"))button.disabled=false;
   }
  }
  root.addEventListener("click",e=>{const action=e.target.closest("[data-duel-action]")?.dataset.duelAction;if(action)void decide(action);});
