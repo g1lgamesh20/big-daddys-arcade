@@ -3,8 +3,9 @@
 from datetime import datetime, timezone
 import hashlib
 import re
+import uuid
 
-EVENT_KEY = re.compile(r"^duel-invitation:[0-9a-fA-F-]{36}$")
+EVENT_PREFIX = "duel-invitation:"
 
 def preview_delivery(*, event_key, recipient_user_id, duel_opponent_user_id,
                      duel_status, response_deadline, lease_valid,
@@ -13,7 +14,14 @@ def preview_delivery(*, event_key, recipient_user_id, duel_opponent_user_id,
     """Redacted decision. Inputs must come from a trusted server, not browser."""
     def denied(reason):
         return {"decision": "SKIP", "reason": reason, "recipient_count": 0}
-    if not isinstance(event_key, str) or not EVENT_KEY.fullmatch(event_key):
+    if not isinstance(event_key, str) or not event_key.startswith(EVENT_PREFIX):
+        return denied("invalid-event")
+    try:
+        duel_id = event_key[len(EVENT_PREFIX):]
+        parsed = uuid.UUID(duel_id)
+        if str(parsed) != duel_id.lower():
+            return denied("invalid-event")
+    except (ValueError, AttributeError, TypeError):
         return denied("invalid-event")
     if lease_valid is not True:
         return denied("invalid-lease")
@@ -22,6 +30,8 @@ def preview_delivery(*, event_key, recipient_user_id, duel_opponent_user_id,
     if duel_status != "pending":
         return denied("duel-not-pending")
     if not isinstance(response_deadline, datetime) or response_deadline.tzinfo is None:
+        return denied("invalid-deadline")
+    if response_deadline.utcoffset() is None:
         return denied("invalid-deadline")
     if response_deadline <= datetime.now(timezone.utc):
         return denied("expired")
