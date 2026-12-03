@@ -38,7 +38,7 @@ const mockSupabase={
   const p=state.player;
   if(!state.active||p==="guest")return {data:null,error:{message:"Demo Player Pass locked"}};
   if(name==="arcade_my_player_pass_role")return {data:{iscored_handle:names[p]},error:null};
-  if(name==="arcade_duel_eligible_opponents"){const other=p==="alpha"?"beta":"alpha";return {data:[{id:ids[other],name:names[other],eligible:true}],error:null}}
+  if(name==="arcade_duel_eligible_opponents"){const other=p==="alpha"?"beta":"alpha";return {data:[{id:ids[other],name:names[other],eligible:true},{id:null,name:"PIXEL",eligible:false},{id:ids[p],name:names[p],eligible:false,self:true}],error:null}}
   if(name==="arcade_duel_eligible_games")return {data:[{id:42,name:"PAC-MAN",eligible:true},{id:81,name:"DONKEY KONG",eligible:true}],error:null};
   if(name==="arcade_duel_my_pending")return {data:state.invitations.filter(x=>x.opponent_player_id===ids[p]&&x.status==="pending"),error:null};
   if(name==="arcade_duel_create"){
