@@ -62,6 +62,7 @@ const mockSupabase={
  }
 };
 const experience=createDuelTestExperience({mount:$("duel-mount"),supabase:mockSupabase,soundEnabled:()=>false});
+window.addEventListener("arcade-duel-signin-requested",()=>{$("verify").focus();note("Activate your simulated Player Pass above to challenge.");});
 $("verify").addEventListener("click",async()=>{state.active=true;note("Verifying fictional Player Pass…");const ok=await experience.activate();note(ok?"Fictional Player Pass active. Create or receive a Duel.":"Demo Player Pass rejected.");});
 $("logout").addEventListener("click",()=>{state.active=false;experience.deactivate();note("Fictional Player Pass revoked.");});
 $("player").addEventListener("change",()=>{state.active=false;experience.deactivate();state.player=$("player").value;note("Player changed. Verify the new fictional Player Pass.");});
