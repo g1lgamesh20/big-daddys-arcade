@@ -23,7 +23,7 @@ Deno.serve(async req=>{
  const {data:duel,error:duelError}=await db.from("arcade_duels").select("id,status,challenger_name,game_id,game_name,created_at,score_deadline,opponent_player_id").eq("id",body.duel_id).maybeSingle();
  if(duelError||!duel)return reply(404,{ok:false});
  // Preview exposes no fabricated winner and sends no push.
- if(body.preview===true)return reply(200,{ok:true,preview:true,status:duel.status,score_deadline:duel.score_deadline,eligible:duel.status==="accepted"&&Date.now()>=Date.parse(duel.score_deadline)});
+ if(body.preview===true)return reply(200,{ok:true,preview:true,status:duel.status,score_deadline:duel.score_deadline,eligible:duel.status==="accepted"&&Number.isFinite(Date.parse(duel.score_deadline))&&Date.now()>=Date.parse(duel.score_deadline)+9*60*60*1000});
  // Friday result window: existing Duel deadlines are Friday 00:00 Eastern.
  // Friday has no DST transition, so 9 elapsed hours is 09:00 Eastern.
  // This is a release-time safeguard, NOT iScored evidence verification.
@@ -34,9 +34,17 @@ Deno.serve(async req=>{
  if(body.confirm_verified!==true||!Number.isSafeInteger(a)||!Number.isSafeInteger(b)||Number(a)<0||Number(b)<0)return reply(400,{ok:false,reason:"verified-scores-required"});
  // Fail closed: operator assertion alone is insufficient. Verify both original
  // on-time submissions against the currently approved iScored feed.
- const {data:acceptedEvent,error:opponentError}=await db.from("arcade_duel_public_events")
-   .select("opponent_name").eq("duel_id",body.duel_id).eq("event_type","accepted").maybeSingle();
- if(opponentError||!acceptedEvent?.opponent_name)return reply(409,{ok:false,reason:"opponent-handle-unavailable"});
+ // Canonical handle comes from the operator-only DB function, not an
+ // optional public accepted-event row (production has no such rows).
+ const {data:identities,error:identityError}=await db.rpc("arcade_duel_operator_evidence_identity",
+   {p_duel_id:body.duel_id,p_operator_id:user.id});
+ const identity=Array.isArray(identities)?identities[0]:null;
+ if(identityError||identities?.length!==1||!identity?.opponent_handle||
+    identity.status!=="accepted"||String(identity.game_id)!==String(duel.game_id)||
+    identity.challenger_name!==duel.challenger_name||
+    Date.parse(identity.created_at)!==Date.parse(duel.created_at)||
+    Date.parse(identity.score_deadline)!==Date.parse(duel.score_deadline))
+  return reply(409,{ok:false,reason:"duel-evidence-identity-unavailable"});
  let approvedRows:ApprovedRow[];
  try{
   const evidenceResponse=await fetch("https://www.iScored.info/api/G1LGAMESH/getAllScores",
@@ -49,7 +57,7 @@ Deno.serve(async req=>{
  let verification;
  try{
   verification=verifyOperatorScores({
-   challenger_name:duel.challenger_name,opponent_handle:acceptedEvent.opponent_name,
+   challenger_name:duel.challenger_name,opponent_handle:identity.opponent_handle,
    game_id:duel.game_id,created_at:duel.created_at,score_deadline:duel.score_deadline
   },approvedRows,Number(a),Number(b));
  }catch{return reply(409,{ok:false,reason:"iscored-evidence-ambiguous"})}
@@ -60,9 +68,9 @@ Deno.serve(async req=>{
   const eventKey="duel-public:"+body.duel_id+":completed";
   const roast=await completedRoast({
    event_key:eventKey,event_type:"completed",duel_id:body.duel_id,
-   challenger_name:duel.challenger_name,opponent_name:acceptedEvent.opponent_name,
+   challenger_name:duel.challenger_name,opponent_name:identity.opponent_handle,
    game_name:duel.game_name,challenger_score:Number(a),opponent_score:Number(b),
-   winner_name:Number(a)>Number(b)?duel.challenger_name:Number(b)>Number(a)?acceptedEvent.opponent_name:null,
+   winner_name:Number(a)>Number(b)?duel.challenger_name:Number(b)>Number(a)?identity.opponent_handle:null,
    push_claimed_at:null,push_delivered_at:null
   });
   return reply(200,{ok:true,dry_run:true,decision:"READY_FOR_OPERATOR_REVIEW",
