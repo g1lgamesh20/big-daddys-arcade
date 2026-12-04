@@ -19,7 +19,8 @@ const variants = {
 export type CompletedEvent = {
  event_key: string; event_type: string; duel_id: string;
  challenger_name: string; opponent_name: string; game_name: string;
- challenger_score: number; opponent_score: number; winner_name: string | null;
+ challenger_score: number | null; opponent_score: number | null; winner_name: string | null;
+ resolution_type?: string | null;
  push_delivered_at?: string | null; push_claimed_at?: string | null;
 };
 export async function completedRoast(event: CompletedEvent) {
@@ -32,7 +33,20 @@ export async function completedRoast(event: CompletedEvent) {
  if (![challenger, opponent, game].every(v => typeof v === "string" && v.trim()))
   throw new Error("missing participant or game");
  const a = event.challenger_score, b = event.opponent_score;
- if (![a,b].every(v => Number.isSafeInteger(v) && v >= 0))
+ const valid=(v:unknown):v is number=>typeof v==="number"&&Number.isSafeInteger(v)&&v>=0;
+ const kind=event.resolution_type;
+ if(kind && kind!=="played"){
+  let body:string;
+  if(kind==="challenger_no_show"&&a===null&&valid(b)&&event.winner_name===opponent)
+   body=`👻 ${opponent} BEATS THE GHOST! ${challenger} did not submit a qualifying score at ${game}. ${opponent}: ${b.toLocaleString("en-US")}.`;
+  else if(kind==="opponent_no_show"&&valid(a)&&b===null&&event.winner_name===challenger)
+   body=`👻 ${challenger} BEATS THE GHOST! ${opponent} did not submit a qualifying score at ${game}. ${challenger}: ${a.toLocaleString("en-US")}.`;
+  else if(kind==="double_no_show"&&a===null&&b===null&&event.winner_name===null)
+   body=`👻 DOUBLE GHOSTED! ${challenger} and ${opponent} both missed the Duel at ${game}. No winner.`;
+  else throw new Error("invalid reviewed no-show result");
+  return {title:"⚔️ BIG DADDY'S ARCADE — DUEL UPDATE!",body,outcome:kind,variant:0,event_key:expected};
+ }
+ if (!valid(a)||!valid(b))
   throw new Error("missing verified scores");
  const outcome = a > b ? "challenger_win" : b > a ? "opponent_win" : "tie";
  const winner = a > b ? challenger : b > a ? opponent : null;

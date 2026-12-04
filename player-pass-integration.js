@@ -8,6 +8,7 @@ import { mountPlayerPass } from "./player-pass-ui.js?v=inbox-20261202b";
 import { createPlayerPassTurnstile } from "./player-pass-turnstile.js";
 import { mountOperatorGitHubLogin } from "./player-pass-github-operator.js";
 import { installAdminControlRoomShortcut } from "./player-pass-admin-shortcut.js";
+import { mountDuelCutoffReview } from "./duel-cutoff-review.js?v=duel-cutoff-20261204";
 
 export async function mountArcadePlayerPass({
   supabase, handles, endpoint, getTurnstileToken, turnstileSiteKey,
@@ -69,6 +70,7 @@ export async function mountArcadePlayerPass({
         host: operatorHost, supabase, handles, endpoint, getTurnstileToken: tokenProvider,
         operatorHost, operatorEnabled: true, operatorSupabase: supabase,
       }).remove(); // Operator controls remain inside the guarded room.
+      mountDuelCutoffReview({host:operatorHost,supabase});
     } catch (_) {
       if (current === operatorGeneration) operatorHost.replaceChildren();
     }

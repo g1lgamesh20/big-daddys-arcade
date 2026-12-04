@@ -1,0 +1,25 @@
+name: Duel cutoff policy and worker tests
+on:
+  push:
+    paths:
+      - 'supabase/functions/duel-completion-worker/**'
+      - 'supabase/functions/duel-operator-cutoff-review/**'
+      - 'duel-cutoff-review.js'
+      - '.github/workflows/test-duel-cutoff.yml'
+  pull_request:
+    paths:
+      - 'supabase/functions/duel-completion-worker/**'
+      - 'supabase/functions/duel-operator-cutoff-review/**'
+      - 'duel-cutoff-review.js'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Offline only; no external requests, database writes or pushes
+        run: node --test supabase/functions/duel-completion-worker/cutoff.test.mjs supabase/functions/duel-completion-worker/worker.test.mjs supabase/functions/duel-operator-cutoff-review/review.test.mjs

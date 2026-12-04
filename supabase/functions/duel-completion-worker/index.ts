@@ -1,6 +1,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { firstEligible, type ApprovedRow } from "./verification.ts";
 import { completedRoast, type CompletedEvent } from "./roast.ts";
+import { cutoffState } from "./cutoff.ts";
 const reply=(status:number,data:object)=>new Response(JSON.stringify(data),{status,headers:{"Content-Type":"application/json","Cache-Control":"no-store"}});
 async function stableUuid(s:string){
  const b=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)));
@@ -23,7 +24,7 @@ Deno.serve(async req=>{
  if(typeof body?.dry_run!=="boolean"||body.dry_run!==(token.split(":")[2]==="1"))return reply(400,{ok:false});
  const dry=body.dry_run;
  const app=Deno.env.get("ONESIGNAL_APP_ID")||"6aca5b1a-5845-489a-a739-4d979d7f7cb4",pushKey=Deno.env.get("ONESIGNAL_REST_API_KEY");
- const {data:duels,error:duelError}=await db.from("arcade_duels").select("id,status,challenger_name,game_id,game_name,created_at,score_deadline").eq("status","accepted").order("created_at").limit(100);
+ const {data:duels,error:duelError}=await db.from("arcade_duels").select("id,status,challenger_name,game_id,game_name,created_at,score_deadline").in("status",["accepted","awaiting_scores"]).order("created_at").limit(100);
  if(duelError)return reply(503,{ok:false,reason:"duel-query-failed"});
  const results:object[]=[];
  let failed=false;
@@ -38,10 +39,18 @@ Deno.serve(async req=>{
    try{
     const {data:identities,error}=await db.rpc("arcade_duel_operator_evidence_identity",{p_duel_id:duel.id,p_operator_id:operator});
     const i=identities?.[0];
-    if(error||identities?.length!==1||!i?.opponent_handle||i.status!=="accepted"||String(i.game_id)!==String(duel.game_id)||i.challenger_name!==duel.challenger_name||Date.parse(i.created_at)!==Date.parse(duel.created_at)||Date.parse(i.score_deadline)!==Date.parse(duel.score_deadline)){failed=true;results.push({duel_id:duel.id,status:"identity-unavailable"});continue;}
+    if(error||identities?.length!==1||!i?.opponent_handle||i.status!==duel.status||String(i.game_id)!==String(duel.game_id)||i.challenger_name!==duel.challenger_name||Date.parse(i.created_at)!==Date.parse(duel.created_at)||Date.parse(i.score_deadline)!==Date.parse(duel.score_deadline)){failed=true;results.push({duel_id:duel.id,status:"identity-unavailable"});continue;}
     const a=firstEligible(rows,duel.challenger_name,duel.game_id,duel.created_at,duel.score_deadline);
     const b=firstEligible(rows,i.opponent_handle,duel.game_id,duel.created_at,duel.score_deadline);
-    if(!a||!b){results.push({duel_id:duel.id,status:"awaiting-scores"});continue;}
+    const state=cutoffState(a,b,duel.score_deadline,Date.now());
+    if(state!=="played"){
+     if(state==="cutoff-review-required"&&!dry&&duel.status==="accepted"){
+      const {data:marked,error:markError}=await db.rpc("arcade_duel_mark_awaiting_scores",{p_duel_id:duel.id,p_operator_id:operator});
+      if(markError||marked!==true){failed=true;results.push({duel_id:duel.id,status:"cutoff-transition-failed"});continue;}
+     }
+     results.push({duel_id:duel.id,status:state});continue;
+    }
+    if(!a||!b)throw Error("missing played evidence");
     const event:CompletedEvent={event_key:"duel-public:"+duel.id+":completed",event_type:"completed",duel_id:duel.id,challenger_name:duel.challenger_name,opponent_name:i.opponent_handle,game_name:duel.game_name,challenger_score:a.score,opponent_score:b.score,winner_name:a.score>b.score?duel.challenger_name:b.score>a.score?i.opponent_handle:null};
     const roast=await completedRoast(event);
     if(dry){results.push({duel_id:duel.id,status:"ready",score_ids:[a.id,b.id],winner:event.winner_name,announcement:roast});continue;}
@@ -55,7 +64,7 @@ Deno.serve(async req=>{
  if(!pushKey)return reply(503,{ok:false,reason:"push-not-configured",results});
  // Outbox scans completed events independently, including a prior run that
  // stopped after finalization. Unclaimed events and recent uncertain claims may send using the same idempotency key.
- const {data:events,error:eventError}=await db.from("arcade_duel_public_events").select("event_key,event_type,duel_id,challenger_name,opponent_name,game_name,challenger_score,opponent_score,winner_name,push_delivered_at,push_claimed_at").eq("event_type","completed").is("push_delivered_at",null).or("push_claimed_at.is.null,and(push_claimed_at.lt."+new Date(Date.now()-300000).toISOString()+",occurred_at.gt."+new Date(Date.now()-86400000).toISOString()+")").order("occurred_at").limit(100);
+ const {data:events,error:eventError}=await db.from("arcade_duel_public_events").select("event_key,event_type,duel_id,challenger_name,opponent_name,game_name,challenger_score,opponent_score,winner_name,resolution_type,push_delivered_at,push_claimed_at").eq("event_type","completed").is("push_delivered_at",null).or("push_claimed_at.is.null,and(push_claimed_at.lt."+new Date(Date.now()-300000).toISOString()+",occurred_at.gt."+new Date(Date.now()-86400000).toISOString()+")").order("occurred_at").limit(100);
  if(eventError)return reply(503,{ok:false,reason:"outbox-unavailable",results});
  for(const event of events||[]){
   try{
