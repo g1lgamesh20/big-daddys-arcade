@@ -649,6 +649,18 @@
       "milestone": 1
     },
     {
+      "id": "thursday_participation:DON:3",
+      "event_key": "thursday_participation:DON:3",
+      "type": "thursday_participation_milestone",
+      "name": "Thursday Regular",
+      "date": "2026-12-03",
+      "player": "DON",
+      "game": "Thursday Arcade Challenge",
+      "milestone": 3,
+      "verified_at": "2026-12-04T00:16:52.256862-05:00",
+      "verification_method": "permanent_verified_event_history"
+    },
+    {
       "id": "thursday_participation:RDG:3",
       "event_key": "thursday_participation:RDG:3",
       "type": "thursday_participation_milestone",
@@ -1066,6 +1078,20 @@
       "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
     },
     {
+      "kind": "daily",
+      "date": "2026-12-03",
+      "player": "RDG",
+      "game_id": "50242",
+      "game": "New Rally-X",
+      "score": 39060,
+      "score_id": "393195",
+      "event_key": "daily:2026-12-03:50242:RDG",
+      "verified_at": "2026-12-04T00:16:52.256862-05:00",
+      "trophy_issued": false,
+      "original_submitted_at_et": "2026-12-03T23:42:31-05:00",
+      "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
+    },
+    {
       "kind": "thursday",
       "date": "2026-12-03",
       "player": "DAY",
@@ -1077,6 +1103,20 @@
       "verified_at": "2026-12-03T22:46:12.606155-05:00",
       "trophy_issued": false,
       "original_submitted_at_et": "2026-12-03T20:41:41-05:00",
+      "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
+    },
+    {
+      "kind": "thursday",
+      "date": "2026-12-03",
+      "player": "DON",
+      "game_id": "50240",
+      "game": "NIBBLER",
+      "score": 16240,
+      "score_id": "393185",
+      "event_key": "thursday:2026-12-03:50240:DON",
+      "verified_at": "2026-12-04T00:16:52.256862-05:00",
+      "trophy_issued": false,
+      "original_submitted_at_et": "2026-12-03T23:22:34-05:00",
       "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
     },
     {
@@ -1133,6 +1173,20 @@
       "verified_at": "2026-12-03T22:46:12.606155-05:00",
       "trophy_issued": false,
       "original_submitted_at_et": "2026-12-03T20:37:33-05:00",
+      "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
+    },
+    {
+      "kind": "thursday",
+      "date": "2026-12-03",
+      "player": "SPC",
+      "game_id": "50240",
+      "game": "NIBBLER",
+      "score": 17580,
+      "score_id": "393183",
+      "event_key": "thursday:2026-12-03:50240:SPC",
+      "verified_at": "2026-12-04T00:16:52.256862-05:00",
+      "trophy_issued": false,
+      "original_submitted_at_et": "2026-12-03T23:18:48-05:00",
       "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
     }
   ]

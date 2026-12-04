@@ -669,7 +669,8 @@
       "game": "New Rally-X",
       "schedule_source": "daily-champion-history.json",
       "participants": [
-        "DON"
+        "DON",
+        "RDG"
       ],
       "champions": [],
       "verified_results": [
@@ -680,10 +681,18 @@
           "score_id": "393020",
           "verified": true,
           "evidence_source": "verified-challenge-awards.json:verified_plays"
+        },
+        {
+          "player": "RDG",
+          "role": "participant",
+          "score": 39060,
+          "score_id": "393195",
+          "verified": true,
+          "evidence_source": "verified-challenge-awards.json:verified_plays"
         }
       ],
       "unverified_candidates": [],
-      "verified_participant_count": 1,
+      "verified_participant_count": 2,
       "verified_champion_count": 0
     },
     {
@@ -695,10 +704,12 @@
       "schedule_source": "thursday-challenge-state.json",
       "participants": [
         "DAY",
+        "DON",
         "FO",
         "KAK",
         "POD",
-        "RDG"
+        "RDG",
+        "SPC"
       ],
       "champions": [],
       "verified_results": [
@@ -707,6 +718,14 @@
           "role": "participant",
           "score": 3720,
           "score_id": "393054",
+          "verified": true,
+          "evidence_source": "verified-challenge-awards.json:verified_plays"
+        },
+        {
+          "player": "DON",
+          "role": "participant",
+          "score": 16240,
+          "score_id": "393185",
           "verified": true,
           "evidence_source": "verified-challenge-awards.json:verified_plays"
         },
@@ -741,10 +760,32 @@
           "score_id": "393049",
           "verified": true,
           "evidence_source": "verified-challenge-awards.json:verified_plays"
+        },
+        {
+          "player": "SPC",
+          "role": "participant",
+          "score": 17580,
+          "score_id": "393183",
+          "verified": true,
+          "evidence_source": "verified-challenge-awards.json:verified_plays"
         }
       ],
       "unverified_candidates": [],
-      "verified_participant_count": 5,
+      "verified_participant_count": 7,
+      "verified_champion_count": 0
+    },
+    {
+      "event_key": "daily:2026-12-04",
+      "kind": "daily",
+      "date": "2026-12-04",
+      "game_id": "70364",
+      "game": "Fix it Felix Jr.",
+      "schedule_source": "daily-champion-history.json",
+      "participants": [],
+      "champions": [],
+      "verified_results": [],
+      "unverified_candidates": [],
+      "verified_participant_count": 0,
       "verified_champion_count": 0
     }
   ],
@@ -786,7 +827,7 @@
     "DON": {
       "participation": {
         "daily": 12,
-        "thursday": 2,
+        "thursday": 3,
         "monthly": 0
       },
       "championships": {
@@ -853,7 +894,7 @@
     },
     "RDG": {
       "participation": {
-        "daily": 1,
+        "daily": 2,
         "thursday": 3,
         "monthly": 0
       },
@@ -871,7 +912,7 @@
     "SPC": {
       "participation": {
         "daily": 2,
-        "thursday": 1,
+        "thursday": 2,
         "monthly": 0
       },
       "championships": {

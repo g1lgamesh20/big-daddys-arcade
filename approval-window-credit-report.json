@@ -4,49 +4,39 @@
   "policy": "approved_score_within_event_start_to_end_plus_24h",
   "approval_timezone_assumption": "America/Chicago for naive iScored API timestamps; verify with source",
   "caveat": "Approval timestamp is NOT original submission time. Grace policy can include scores not originally played during event.",
-  "matches": 34,
-  "new_participation_credits": 4,
+  "matches": 37,
+  "new_participation_credits": 3,
   "unparseable_dates": 0,
   "proposed_credits": [
     {
-      "kind": "thursday",
-      "date": "2026-12-03",
-      "player": "DAY",
-      "game_id": "50240",
-      "game": "NIBBLER",
-      "score": 3720,
-      "score_id": "393054",
-      "approved_at_policy_et": "2026-12-03T20:41:41-05:00"
-    },
-    {
-      "kind": "thursday",
-      "date": "2026-12-03",
-      "player": "FO",
-      "game_id": "50240",
-      "game": "NIBBLER",
-      "score": 2480,
-      "score_id": "393058",
-      "approved_at_policy_et": "2026-12-03T20:48:38-05:00"
-    },
-    {
-      "kind": "thursday",
-      "date": "2026-12-03",
-      "player": "POD",
-      "game_id": "50240",
-      "game": "NIBBLER",
-      "score": 990,
-      "score_id": "393053",
-      "approved_at_policy_et": "2026-12-03T20:40:41-05:00"
-    },
-    {
-      "kind": "thursday",
+      "kind": "daily",
       "date": "2026-12-03",
       "player": "RDG",
+      "game_id": "50242",
+      "game": "New Rally-X",
+      "score": 39060,
+      "score_id": "393195",
+      "approved_at_policy_et": "2026-12-03T23:42:31-05:00"
+    },
+    {
+      "kind": "thursday",
+      "date": "2026-12-03",
+      "player": "DON",
       "game_id": "50240",
       "game": "NIBBLER",
-      "score": 11210,
-      "score_id": "393049",
-      "approved_at_policy_et": "2026-12-03T20:37:33-05:00"
+      "score": 16240,
+      "score_id": "393185",
+      "approved_at_policy_et": "2026-12-03T23:22:34-05:00"
+    },
+    {
+      "kind": "thursday",
+      "date": "2026-12-03",
+      "player": "SPC",
+      "game_id": "50240",
+      "game": "NIBBLER",
+      "score": 17580,
+      "score_id": "393183",
+      "approved_at_policy_et": "2026-12-03T23:18:48-05:00"
     }
   ],
   "new_championships": [],
