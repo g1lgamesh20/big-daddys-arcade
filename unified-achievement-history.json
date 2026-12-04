@@ -694,10 +694,30 @@
       "game": "NIBBLER",
       "schedule_source": "thursday-challenge-state.json",
       "participants": [
-        "KAK"
+        "DAY",
+        "FO",
+        "KAK",
+        "POD",
+        "RDG"
       ],
       "champions": [],
       "verified_results": [
+        {
+          "player": "DAY",
+          "role": "participant",
+          "score": 3720,
+          "score_id": "393054",
+          "verified": true,
+          "evidence_source": "verified-challenge-awards.json:verified_plays"
+        },
+        {
+          "player": "FO",
+          "role": "participant",
+          "score": 2480,
+          "score_id": "393058",
+          "verified": true,
+          "evidence_source": "verified-challenge-awards.json:verified_plays"
+        },
         {
           "player": "KAK",
           "role": "participant",
@@ -705,10 +725,26 @@
           "score_id": "393046",
           "verified": true,
           "evidence_source": "verified-challenge-awards.json:verified_plays"
+        },
+        {
+          "player": "POD",
+          "role": "participant",
+          "score": 990,
+          "score_id": "393053",
+          "verified": true,
+          "evidence_source": "verified-challenge-awards.json:verified_plays"
+        },
+        {
+          "player": "RDG",
+          "role": "participant",
+          "score": 11210,
+          "score_id": "393049",
+          "verified": true,
+          "evidence_source": "verified-challenge-awards.json:verified_plays"
         }
       ],
       "unverified_candidates": [],
-      "verified_participant_count": 1,
+      "verified_participant_count": 5,
       "verified_champion_count": 0
     }
   ],
@@ -733,7 +769,7 @@
     "DAY": {
       "participation": {
         "daily": 0,
-        "thursday": 1,
+        "thursday": 2,
         "monthly": 0
       },
       "championships": {
@@ -767,7 +803,7 @@
     "FO": {
       "participation": {
         "daily": 0,
-        "thursday": 1,
+        "thursday": 2,
         "monthly": 0
       },
       "championships": {
@@ -801,7 +837,7 @@
     "POD": {
       "participation": {
         "daily": 0,
-        "thursday": 1,
+        "thursday": 2,
         "monthly": 0
       },
       "championships": {
@@ -818,7 +854,7 @@
     "RDG": {
       "participation": {
         "daily": 1,
-        "thursday": 2,
+        "thursday": 3,
         "monthly": 0
       },
       "championships": {

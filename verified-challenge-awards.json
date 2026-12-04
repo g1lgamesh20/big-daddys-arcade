@@ -632,6 +632,18 @@
       "date": "2026-12-03",
       "verification_method": "prospective_server_recorded_social_event_self_entered_initials",
       "milestone": 1
+    },
+    {
+      "id": "thursday_participation:RDG:3",
+      "event_key": "thursday_participation:RDG:3",
+      "type": "thursday_participation_milestone",
+      "name": "Thursday Regular",
+      "date": "2026-12-03",
+      "player": "RDG",
+      "game": "Thursday Arcade Challenge",
+      "milestone": 3,
+      "verified_at": "2026-12-03T22:46:12.606155-05:00",
+      "verification_method": "permanent_verified_event_history"
     }
   ],
   "verified_plays": [
@@ -1025,6 +1037,34 @@
     {
       "kind": "thursday",
       "date": "2026-12-03",
+      "player": "DAY",
+      "game_id": "50240",
+      "game": "NIBBLER",
+      "score": 3720,
+      "score_id": "393054",
+      "event_key": "thursday:2026-12-03:50240:DAY",
+      "verified_at": "2026-12-03T22:46:12.606155-05:00",
+      "trophy_issued": false,
+      "original_submitted_at_et": "2026-12-03T20:41:41-05:00",
+      "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
+    },
+    {
+      "kind": "thursday",
+      "date": "2026-12-03",
+      "player": "FO",
+      "game_id": "50240",
+      "game": "NIBBLER",
+      "score": 2480,
+      "score_id": "393058",
+      "event_key": "thursday:2026-12-03:50240:FO",
+      "verified_at": "2026-12-03T22:46:12.606155-05:00",
+      "trophy_issued": false,
+      "original_submitted_at_et": "2026-12-03T20:48:38-05:00",
+      "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
+    },
+    {
+      "kind": "thursday",
+      "date": "2026-12-03",
       "player": "KAK",
       "game_id": "50240",
       "game": "NIBBLER",
@@ -1034,6 +1074,34 @@
       "verified_at": "2026-12-03T21:01:16.627052-05:00",
       "trophy_issued": false,
       "original_submitted_at_et": "2026-12-03T20:31:05-05:00",
+      "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
+    },
+    {
+      "kind": "thursday",
+      "date": "2026-12-03",
+      "player": "POD",
+      "game_id": "50240",
+      "game": "NIBBLER",
+      "score": 990,
+      "score_id": "393053",
+      "event_key": "thursday:2026-12-03:50240:POD",
+      "verified_at": "2026-12-03T22:46:12.606155-05:00",
+      "trophy_issued": false,
+      "original_submitted_at_et": "2026-12-03T20:40:41-05:00",
+      "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
+    },
+    {
+      "kind": "thursday",
+      "date": "2026-12-03",
+      "player": "RDG",
+      "game_id": "50240",
+      "game": "NIBBLER",
+      "score": 11210,
+      "score_id": "393049",
+      "event_key": "thursday:2026-12-03:50240:RDG",
+      "verified_at": "2026-12-03T22:46:12.606155-05:00",
+      "trophy_issued": false,
+      "original_submitted_at_et": "2026-12-03T20:37:33-05:00",
       "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
     }
   ]
