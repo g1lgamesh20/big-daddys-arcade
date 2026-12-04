@@ -771,6 +771,8 @@
         }
       ],
       "unverified_candidates": [],
+      "result_status": "final",
+      "archived_winner_unverified_by_this_report": "SPC",
       "verified_participant_count": 7,
       "verified_champion_count": 0
     },
