@@ -14,11 +14,11 @@ def score(sid, name, game, points, time):
 
 
 class DuelPolicyTests(unittest.TestCase):
-    def decide(self, scores, now=BEFORE, game="50217", challenger="FO", opponent="RDG"):
+    def decide(self, scores, now=BEFORE, game="50217", challenger="FO", opponent="RDG", reconciled=False):
         return decide_result(challenger=challenger, opponent=opponent,
                              game_id=game, issued_at=ISSUED,
                              deadline=DEADLINE, now=now,
-                             approved_scores=scores)
+                             approved_scores=scores, approvals_reconciled=reconciled)
 
     def test_real_world_angler_dangler_eastern_normalized(self):
         scores = [
@@ -33,12 +33,12 @@ class DuelPolicyTests(unittest.TestCase):
         scores = [score(393078, "KAK", 50009, 16620, "2026-12-03T21:09:29-05:00")]
         kwargs = {"game": "50009", "challenger": "KAK", "opponent": "POD"}
         self.assertEqual(self.decide(scores, **kwargs)["status"], "pending")
-        result = self.decide(scores, now=AFTER, **kwargs)
+        self.assertEqual(self.decide(scores, now=AFTER, **kwargs)["reason"],\n                         "awaiting-approval-reconciliation")\n        result = self.decide(scores, now=AFTER, reconciled=True, **kwargs)
         self.assertEqual((result["reason"], result["winner"], result["opponent_score"]),
                          ("ghost", "KAK", None))
 
     def test_no_scores_expire_without_winner(self):
-        self.assertEqual(self.decide([], now=AFTER)["status"], "expired")
+        self.assertEqual(self.decide([], now=AFTER)["status"], "pending")\n        self.assertEqual(self.decide([], now=AFTER, reconciled=True)["status"], "expired")
 
     def test_first_attempt_not_later_improvement(self):
         scores = [score(2, "FO", 50217, 9000, "2026-12-03T21:22:00-05:00"),
