@@ -2,7 +2,9 @@ name: Test Verified Duel Policy (Offline)
 on:
   pull_request:
     paths:
-      - 'tools/duel_verified_policy.py'
+      - 'tools/duel_*.py'
+      - 'tools/test_duel*.py'
+      - 'tools/iscored_timestamp.py'
       - 'tools/test_duel_verified_policy.py'
       - 'tools/test_duel_verified_boundaries.py'
       - 'tools/duel_evidence_ingestion_preview.py'
