@@ -33,10 +33,9 @@ Deno.serve(async req=>{
  if(body.confirm_verified!==true||!Number.isSafeInteger(a)||!Number.isSafeInteger(b)||Number(a)<0||Number(b)<0)return reply(400,{ok:false,reason:"verified-scores-required"});
  // Fail closed: operator assertion alone is insufficient. Verify both original
  // on-time submissions against the currently approved iScored feed.
- const {data:opponent,error:opponentError}=await db.schema("arcade_private")
-   .from("player_pass_players").select("iscored_handle")
-   .eq("id",duel.opponent_player_id).maybeSingle();
- if(opponentError||!opponent?.iscored_handle)return reply(409,{ok:false,reason:"opponent-handle-unavailable"});
+ const {data:acceptedEvent,error:opponentError}=await db.from("arcade_duel_public_events")
+   .select("opponent_name").eq("duel_id",body.duel_id).eq("event_type","accepted").maybeSingle();
+ if(opponentError||!acceptedEvent?.opponent_name)return reply(409,{ok:false,reason:"opponent-handle-unavailable"});
  let approvedRows:ApprovedRow[];
  try{
   const evidenceResponse=await fetch("https://www.iScored.info/api/G1LGAMESH/getAllScores",
@@ -49,7 +48,7 @@ Deno.serve(async req=>{
  let verification;
  try{
   verification=verifyOperatorScores({
-   challenger_name:duel.challenger_name,opponent_handle:opponent.iscored_handle,
+   challenger_name:duel.challenger_name,opponent_handle:acceptedEvent.opponent_name,
    game_id:duel.game_id,created_at:duel.created_at,score_deadline:duel.score_deadline
   },approvedRows,Number(a),Number(b));
  }catch{return reply(409,{ok:false,reason:"iscored-evidence-ambiguous"})}
