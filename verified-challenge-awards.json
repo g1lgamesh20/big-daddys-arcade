@@ -649,6 +649,22 @@
       "milestone": 1
     },
     {
+      "id": "thursday_champion:2026-12-03",
+      "event_key": "thursday:2026-12-03:50240:SPC",
+      "type": "thursday_champion",
+      "name": "Thursday Champion",
+      "date": "2026-12-03",
+      "player": "SPC",
+      "game_id": "50240",
+      "game": "NIBBLER",
+      "score": 17580,
+      "score_id": "393183",
+      "verified_at": "2026-12-04T09:01:30.308325-05:00",
+      "original_submitted_at_et": "2026-12-03T23:18:48-05:00",
+      "verification_method": "iscored_postfix_submission_time_operator_9am_approval_cutoff",
+      "approval_cutoff_et": "2026-12-04T09:00:00-05:00"
+    },
+    {
       "id": "thursday_participation:DON:3",
       "event_key": "thursday_participation:DON:3",
       "type": "thursday_participation_milestone",
