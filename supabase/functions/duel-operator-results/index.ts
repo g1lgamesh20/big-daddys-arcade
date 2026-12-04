@@ -1,3 +1,4 @@
+import {completedRoast} from "./roast.ts";
 import {verifyOperatorScores, type ApprovedRow} from "./verification.ts";
 import {createClient} from "npm:@supabase/supabase-js@2";
 const origin="https://g1lgamesh20.github.io";
@@ -56,11 +57,15 @@ Deno.serve(async req=>{
  const {data:result,error:finalError}=await db.rpc("arcade_duel_finalize_verified",{p_duel_id:body.duel_id,p_challenger_score:a,p_opponent_score:b,p_operator_id:user.id});
  if(finalError||result?.ok!==true)return reply(409,{ok:false,reason:result?.reason||"finalization-unavailable"});
  const eventKey="duel-public:"+body.duel_id+":completed";
- const {data:event}=await db.from("arcade_duel_public_events").select("event_key,result_detail,push_delivered_at").eq("event_key",eventKey).maybeSingle();
+ const {data:event}=await db.from("arcade_duel_public_events").select("event_key,event_type,duel_id,challenger_name,opponent_name,game_name,challenger_score,opponent_score,winner_name,push_delivered_at,push_claimed_at").eq("event_key",eventKey).maybeSingle();
  if(!event||event.push_delivered_at)return reply(200,{ok:true,finalized:true,push:event?.push_delivered_at?"already-announced":"unavailable"});
+ // Use canonical persisted result scores and winner, never client-provided copy.
+ let roast;
+ try{roast=await completedRoast(event)}
+ catch{return reply(409,{ok:true,finalized:true,push:"roast-preview-requires-review"})}
  const app=Deno.env.get("ONESIGNAL_APP_ID"),pushKey=Deno.env.get("ONESIGNAL_REST_API_KEY");
  if(!app||!pushKey)return reply(200,{ok:true,finalized:true,push:"not-configured"});
- const res=await fetch("https://api.onesignal.com/notifications",{method:"POST",headers:{"Authorization":"Key "+pushKey,"Content-Type":"application/json"},body:JSON.stringify({app_id:app,target_channel:"push",included_segments:["Subscribed Users"],headings:{en:"🏆 DUEL RESULTS ARE IN!"},contents:{en:String(event.result_detail).slice(0,220)},url:"https://g1lgamesh20.github.io/big-daddys-arcade/",idempotency_key:await stableUuid(eventKey)})});
+ const res=await fetch("https://api.onesignal.com/notifications",{method:"POST",headers:{"Authorization":"Key "+pushKey,"Content-Type":"application/json"},body:JSON.stringify({app_id:app,target_channel:"push",included_segments:["Subscribed Users"],headings:{en:roast.title},contents:{en:roast.body.slice(0,220)},url:"https://g1lgamesh20.github.io/big-daddys-arcade/",idempotency_key:await stableUuid(eventKey)})});
  let response:{id?:string}={};try{response=await res.json()}catch{}
  if(!res.ok||!response.id)return reply(200,{ok:true,finalized:true,push:"provider-unavailable"});
  await db.from("arcade_duel_public_events").update({push_delivered_at:new Date().toISOString(),push_provider_id:response.id}).eq("event_key",eventKey).is("push_delivered_at",null);
