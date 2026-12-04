@@ -1582,18 +1582,24 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  if(!panel||!publicList||!privateList)return;
  const scopes=[...panel.querySelectorAll('[data-activity-scope]')];
  const filters=[...panel.querySelectorAll('[data-inbox-filter]')];
- let scope='everyone',category='all',events=[];
+ let scope='everyone',category='all',events=[],duelEvents=[],verifiedDuelPlayer='';
+ let duelLoadPromise=null,lastDuelLoadAt=0;
+ function verifiedDuelHandle(detail){
+  const handle=String(detail?.player||'').trim().toUpperCase();
+  return detail?.source==='verified_session_restore'&&/^[A-Z0-9 ]{1,3}$/.test(handle)?handle:'';
+ }
+ function myDuel(event){return !!verifiedDuelPlayer&&event.kind==='challenges'&&event.participants.includes(verifiedDuelPlayer);}
  const validScore=x=>x&&typeof x.player==='string'&&typeof x.game==='string'&&Number.isFinite(Number(x.score));
  const duelFeedUrl='https://jrqzwlowxofnyqpmjgkg.supabase.co/rest/v1/arcade_duel_public_events?select=event_key,event_type,challenger_name,opponent_name,game_name,winner_name,result_detail,occurred_at&order=occurred_at.desc&limit=100';
  const duelPublicKey='sb_publishable_AYOK3FB6Kw0Oun_Sugq1wQ_brAZ3VRi';
  function duelEvent(row){
   if(!row||!['issued','accepted','declined','completed'].includes(row.event_type))return null;
-  const a=String(row.challenger_name||'').slice(0,30).toUpperCase(),b=String(row.opponent_name||'').slice(0,30).toUpperCase(),g=String(row.game_name||'').slice(0,100);
+  const a=String(row.challenger_name||'').trim().slice(0,30).toUpperCase(),b=String(row.opponent_name||'').trim().slice(0,30).toUpperCase(),g=String(row.game_name||'').slice(0,100);
   if(!a||!b||!g)return null;
   const type=row.event_type;
   const title=type==='issued'?'🚨 DUEL ALERT!':type==='accepted'?'⚔️ CHALLENGE ACCEPTED!':type==='declined'?'🐔 CHICKEN OUT!':'🏆 DUEL COMPLETE!';
   const detail=type==='issued'?a+' challenged '+b+' to a Duel at '+g+'! Will they accept or CHICKEN OUT? 🐔':type==='accepted'?b+' accepted '+a+'\'s '+g+' challenge! IT\'S ON!':type==='declined'?b+' chickened out of '+a+'\'s '+g+' challenge!':String(row.result_detail||'Verified duel result').slice(0,220);
-  return {kind:'challenges',date:String(row.occurred_at||''),title,detail};
+  return {kind:'challenges',key:'duel:'+String(row.event_key||JSON.stringify([type,a,b,g,row.occurred_at])),participants:[a,b],date:String(row.occurred_at||''),title,detail};
  }
  const fmt=x=>Number(x).toLocaleString('en-US');
  function card(kind,title,detail){
@@ -1663,16 +1669,19 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    if(!matches(kind))continue;
    if(source.dataset.activityKey)personal.set(source.dataset.activityKey,source);
   }
-  if(everyone){
-   for(const event of events.filter(x=>matches(x.kind)).slice(0,80)){
-    const node=card(event.kind,event.title,event.detail);
-    const source=personal.get(event.key);
-    if(source?.classList.contains('legends-inbox-trophy-trigger'))linkTrophy(node,source);
-    if(source)personal.delete(event.key);
-    entries.push({node,date:event.date});
-   }
-   if(matches('news')&&newsList)for(const source of newsList.querySelectorAll('[data-inbox-category="news"]'))entries.push({node:mirror(source),date:source.dataset.activityDate});
+  // A Duel involves both participants, including its public challenge, acceptance/decline and result.
+  // Everyone includes the personal Duel events even if the community feed's normal cap is reached.
+  const allEvents=[...events,...duelEvents].sort(newestFirst);
+  const selected=allEvents.filter(x=>matches(x.kind)&&(everyone||myDuel(x)));
+  for(const [index,event] of selected.entries()){
+   if(everyone&&index>=80&&!myDuel(event))continue;
+   const node=card(event.kind,event.title,event.detail);
+   const source=personal.get(event.key);
+   if(source?.classList.contains('legends-inbox-trophy-trigger'))linkTrophy(node,source);
+   if(source)personal.delete(event.key);
+   entries.push({node,date:event.date});
   }
+  if(everyone&&matches('news')&&newsList)for(const source of newsList.querySelectorAll('[data-inbox-category="news"]'))entries.push({node:mirror(source),date:source.dataset.activityDate});
   for(const source of own){
    const kind=source.dataset.inboxCategory,key=source.dataset.activityKey;
    if(!matches(kind)||(everyone&&key&&!personal.has(key)))continue;
@@ -1705,7 +1714,25 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   if(!publicList.children.length)publicList.append(category==='challenges'?card('challenges','⚔️ THE DUEL ARENA IS QUIET','No duels to display in this view.'):card('medals','NO ACTIVITY TO DISPLAY','Waiting for the next verified arcade activity.'));
   const empty=panel.querySelector('#legends-inbox-empty');if(empty)empty.hidden=true;
  }
+ // Refresh Duels independently so a failed medal/award feed cannot hide a challenge.
+ async function loadDuels(){
+  if(duelLoadPromise)return duelLoadPromise;
+  if(Date.now()-lastDuelLoadAt<15000)return;
+  lastDuelLoadAt=Date.now();
+  duelLoadPromise=(async()=>{
+   try{
+    const dr=await fetch(duelFeedUrl,{headers:{apikey:duelPublicKey},cache:'no-store'});
+    if(!dr.ok)return;
+    const rows=await dr.json();if(!Array.isArray(rows))return;
+    const unique=new Map();
+    for(const row of rows){const event=duelEvent(row);if(event&&!unique.has(event.key))unique.set(event.key,event);}
+    duelEvents=[...unique.values()].sort(newestFirst);render();
+   }catch(_){/* Keep the last successful Duel feed on transient network errors. */}
+  })();
+  try{await duelLoadPromise;}finally{duelLoadPromise=null;}
+ }
  async function load(){
+  void loadDuels();
   try{
    const [mr,rr,ar]=await Promise.all([
     fetch('./medals.json?activity='+Date.now(),{cache:'no-store'}),
@@ -1738,25 +1765,22 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     const id=String(item.event_key||item.id||'');if(id&&awardSeen.has(id))continue;if(id)awardSeen.add(id);
     output.push({kind:'achievements',key:id?'award:'+id:null,date:String(item.verified_at||item.date||''),title:'🏆 '+item.name,detail:String(item.player).toUpperCase()+' • '+[item.game,item.date].filter(Boolean).join(' • ')});
    }
-   // Public Duel events are server-authored from verified Player Pass state changes.
-   // A failed network read must never hide the existing medals and achievements.
-   try{
-    const dr=await fetch(duelFeedUrl,{headers:{apikey:duelPublicKey},cache:'no-store'});
-    if(dr.ok){const rows=await dr.json();if(Array.isArray(rows))for(const row of rows){const event=duelEvent(row);if(event)output.push(event);}}
-   }catch(_){}
    output.sort(newestFirst);
    events=output;render();
   }catch(_){render();}
  }
  scopes.forEach(b=>b.addEventListener('click',()=>{scope=b.dataset.activityScope;try{localStorage.setItem('legends-activity-scope-v1',scope);}catch(_){}render();}));
  // Run after existing inbox filter listener; override only public feed visibility.
- filters.forEach(b=>b.addEventListener('click',()=>{category=b.dataset.inboxFilter;render();}));
+ filters.forEach(b=>b.addEventListener('click',()=>{category=b.dataset.inboxFilter;render();if(category==='challenges')void loadDuels();}));
+ document.getElementById('legends-inbox-tab')?.addEventListener('click',()=>void loadDuels());
  try{if(localStorage.getItem('legends-activity-scope-v1')==='mine')scope='mine';}catch(_){}
+ verifiedDuelPlayer=verifiedDuelHandle(window.__arcadeVerifiedPlayerPass);
  render();load();setInterval(load,10*60*1000);
  const observer=new MutationObserver(render);
  observer.observe(privateList,{childList:true,subtree:true});
  const identity=privateList.querySelector('#legends-inbox-identity-note');if(identity)observer.observe(identity,{attributes:true,attributeFilter:['hidden']});
  // Existing loader clears the source cards synchronously before this listener.
- window.addEventListener('arcade-player-pass-verification-started',render);
+ window.addEventListener('arcade-player-pass-verification-started',()=>{verifiedDuelPlayer='';render();});
+ window.addEventListener('arcade-player-pass-activated',event=>{verifiedDuelPlayer=verifiedDuelHandle(event.detail);render();});
 })();
 </script><script defer src="arcade-control-deck.js?v=20261203b"></script></body></html>
