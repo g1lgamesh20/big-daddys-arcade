@@ -24,3 +24,6 @@ jobs:
         run: python -m py_compile tools/duel_verified_policy.py
       - name: Run Duel verified-score regression tests
         run: python -m unittest discover -s tools -p 'test_duel*.py' -v
+      - name: Validate checked-in approved-score journal (read only)
+        run: python tools/duel_evidence_ingestion_preview.py secret-score-evidence.json
+
