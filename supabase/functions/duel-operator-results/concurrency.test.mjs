@@ -39,6 +39,8 @@ function makeEnvironment({providerFails=false}={}){
    const conditions=[];
    let updatePayload=null;
    const query={
+    // PostgREST builders are thenable even without .select().maybeSingle().
+    then(resolve,reject){return query.maybeSingle().then(resolve,reject)},
     select(){return query},
     eq(k,v){conditions.push([k,v]);return query},
     is(k,v){conditions.push([k,v]);return query},
