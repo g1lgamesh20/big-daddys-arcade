@@ -7,33 +7,43 @@
 import { mountPlayerPass } from "./player-pass-ui.js?v=inbox-20261202b";
 import { createPlayerPassTurnstile } from "./player-pass-turnstile.js";
 import { mountOperatorGitHubLogin } from "./player-pass-github-operator.js";
-import { installAdminControlRoomShortcut } from "./player-pass-admin-shortcut.js";
+import { installAdminControlRoomShortcut } from "./player-pass-admin-shortcut.js?v=rules-reset-room-20261204";
 import { mountDuelCutoffReview } from "./duel-cutoff-review.js?v=duel-cutoff-20261204";
 
 // The reset button is mounted only for the existing verified DON operator.
 // The database independently enforces DON's active GitHub-linked admin role.
 function mountScoreRulesReset({host,supabase}) {
-  const section=document.createElement("div");
-  const button=document.createElement("button");button.type="button";button.id="arcade-reset-score-rules";
-  button.textContent="📋 RESET HIGH SCORE RULES — ALL PLAYERS";
-  const status=document.createElement("p");status.setAttribute("role","status");status.setAttribute("aria-live","polite");
+  const button=host?.querySelector("#arcade-reset-score-rules");
+  const status=host?.querySelector("#arcade-reset-score-rules-status");
+  if(!button||!status)return ()=>{};
+  let active=true,busy=false;
+  button.disabled=false;
   status.textContent="Requires every device to agree again on its next Hall entry. No push notification is sent.";
-  section.append(button,status);host.append(section);
-  button.addEventListener("click",async()=>{
-    if(button.disabled||!section.isConnected)return;
+  const reset=async()=>{
+    if(!active||busy||button.disabled||!host.isConnected)return;
     if(!window.confirm("Require all players to agree to the High Score Rules again on their next Hall entry?"))return;
-    button.disabled=true;status.textContent="Resetting the shared rules agreement…";
+    busy=true;button.disabled=true;status.textContent="Resetting the shared rules agreement…";
     try {
-      // The trigger creates a fresh revision on the server; no client can reuse an old revision.
+      // The trigger rotates the revision; RLS independently requires verified DON.
       const {data,error}=await supabase.from("arcade_score_rules_state")
         .update({revision:crypto.randomUUID()}).eq("singleton",true).select("revision").single();
       if(error||!data?.revision)throw Error("Reset not confirmed");
       window.arcadeResetScoreRulesAcceptance?.();
-      if(section.isConnected)status.textContent="✅ Reset confirmed. Every device will see the rules again on its next Hall entry.";
+      if(active&&host.isConnected)status.textContent="✅ Reset confirmed. Every device will see the rules again on its next Hall entry.";
     } catch (_) {
-      if(section.isConnected)status.textContent="Reset could not be confirmed. Check your verified DON sign-in and try again.";
-    } finally { if(section.isConnected)button.disabled=false; }
-  });
+      if(active&&host.isConnected)status.textContent="Reset could not be confirmed. Check your verified DON sign-in and try again.";
+    } finally {
+      busy=false;
+      if(active&&host.isConnected)button.disabled=false;
+    }
+  };
+  button.addEventListener("click",reset);
+  return ()=>{
+    active=false;
+    button.removeEventListener("click",reset);
+    button.disabled=true;
+    status.textContent="Waiting for verified DON operator access.";
+  };
 }
 
 export async function mountArcadePlayerPass({
@@ -96,7 +106,6 @@ export async function mountArcadePlayerPass({
         host: operatorHost, supabase, handles, endpoint, getTurnstileToken: tokenProvider,
         operatorHost, operatorEnabled: true, operatorSupabase: supabase,
       }).remove(); // Operator controls remain inside the guarded room.
-      mountScoreRulesReset({host:operatorHost,supabase});
       mountDuelCutoffReview({host:operatorHost,supabase});
     } catch (_) {
       if (current === operatorGeneration) operatorHost.replaceChildren();
@@ -130,6 +139,7 @@ export async function mountArcadePlayerPass({
     await refreshOperator();
     shortcut = await installAdminControlRoomShortcut({
       supabase, controlPanel: panel,
+      onRoomOpened: inner => mountScoreRulesReset({host:inner.querySelector("#arcade-score-rules-reset-slot"),supabase}),
     });
     // Immediately conceal privileged controls on auth changes, then recheck
     // the current server role outside the synchronous Supabase auth callback.

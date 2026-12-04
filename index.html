@@ -543,7 +543,10 @@ body:not(.arcade-deck-modal-open) .thursday-challenge{display:none!important}
 <!-- Second secret: developer shortcuts are hidden inside the Test Lab,
      and reveal only after holding the robot for five seconds. -->
 <div id="arcade-developer-control" hidden style="display:none!important"></div><template id="arcade-developer-template"><details id="arcade-developer-control-inner" class="arcade-settings-item" hidden><summary>🤖 DEVELOPER CONTROL ROOM — ROBOT ONLY ▾</summary><div class="arcade-control-room"><p>Hidden operator shortcuts. This menu is not authentication. GitHub login is required to send announcements.</p>
-<!-- The verified DON reset control is mounted by Player Pass. -->
+<section id="arcade-score-rules-reset-slot" style="margin:12px 0;padding:10px;border:1px solid #6deeff;border-radius:9px;background:#170d2c;text-align:center">
+<button type="button" id="arcade-reset-score-rules" disabled aria-describedby="arcade-reset-score-rules-status" style="width:100%;padding:12px;border:1px solid #6deeff;border-radius:8px;background:#31134c;color:#8defff;font:800 13px system-ui,sans-serif;cursor:pointer">📋 RESET HIGH SCORE RULES — ALL PLAYERS</button>
+<p id="arcade-reset-score-rules-status" role="status" aria-live="polite" style="margin:9px 0 0">Waiting for verified DON operator access.</p>
+</section>
 <details id="monthly-pool-manager" style="margin:12px 0;padding:12px;border:1px solid #6deeff;border-radius:10px;background:#140d25;color:#fff">
 <summary style="cursor:pointer;color:#8cff7b;font-weight:700">🎮 MONTHLY GAME POOL — MANAGE ELIGIBILITY ▾</summary>
 <p style="font-size:12px">Check a game to exclude it from random event selection. Your existing exclusions are loaded from GitHub.</p>
@@ -1335,7 +1338,7 @@ See you on the leaderboard! 🏆`;
     observer.observe(document.body,{childList:true,subtree:true});
   }
 })();
-</script><script src="monthly-challenge-display.js?v=verified-logo-map-20261119" defer></script><script src="achievement-showcase.js?v=inbox-trophy-conditions-20261202" defer></script><script src="easter-egg.js?v=player-pass-identity-20261201" defer></script><script src="monthly-challenge-display.js" defer></script><script type="module" src="player-pass-preview.js?v=shared-rules-20261204"></script><dialog id="legends-inbox-trophy-dialog" aria-label="Achievement details"><div class="legends-inbox-trophy-content"><form method="dialog" id="legends-inbox-trophy-close-form"><button type="submit" id="legends-inbox-trophy-close" aria-label="Close trophy details">✕</button></form><div id="legends-inbox-trophy-symbol" aria-hidden="true">🏆</div><h3 id="legends-inbox-trophy-title"></h3><p id="legends-inbox-trophy-description"></p><dl id="legends-inbox-trophy-facts"></dl></div></dialog><script id="legends-hub-stage1b-script">
+</script><script src="monthly-challenge-display.js?v=verified-logo-map-20261119" defer></script><script src="achievement-showcase.js?v=inbox-trophy-conditions-20261202" defer></script><script src="easter-egg.js?v=player-pass-identity-20261201" defer></script><script src="monthly-challenge-display.js" defer></script><script type="module" src="player-pass-preview.js?v=rules-reset-room-20261204"></script><dialog id="legends-inbox-trophy-dialog" aria-label="Achievement details"><div class="legends-inbox-trophy-content"><form method="dialog" id="legends-inbox-trophy-close-form"><button type="submit" id="legends-inbox-trophy-close" aria-label="Close trophy details">✕</button></form><div id="legends-inbox-trophy-symbol" aria-hidden="true">🏆</div><h3 id="legends-inbox-trophy-title"></h3><p id="legends-inbox-trophy-description"></p><dl id="legends-inbox-trophy-facts"></dl></div></dialog><script id="legends-hub-stage1b-script">
 (function(){
 function init(){
 const hub=document.getElementById('legends-hub-entry'),feed=document.getElementById('legends-feed-tab'),inbox=document.getElementById('legends-inbox-tab'),feedPanel=document.getElementById('legends-hub-feed-panel'),inboxPanel=document.getElementById('legends-hub-inbox-panel'),news=document.getElementById('arcade-news-open'),openNews=document.getElementById('legends-open-news');

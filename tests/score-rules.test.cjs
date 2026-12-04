@@ -8,7 +8,7 @@ const integration=fs.readFileSync(path.join(root,'player-pass-integration.js'),'
 const op=integration.slice(integration.indexOf('function mountScoreRulesReset'),integration.indexOf('export async function mountArcadePlayerPass'));
 let revision='11111111-1111-4111-8111-111111111111';
 const key='big-daddys-arcade-score-rules-agreed-revision-v2';
-function element(){const handlers={};return {hidden:false,disabled:false,checked:false,textContent:'',isConnected:true,children:[],classList:{add(){},remove(){}},addEventListener:(n,f)=>{(handlers[n]??=[]).push(f)},dispatch:async(n,e={})=>{for(const f of handlers[n]||[])await f(e)},click(){return this.dispatch('click',{button:0,preventDefault(){this.defaultPrevented=true}})},focus(){},setAttribute(){},append(...nodes){this.children.push(...nodes)}}}
+function element(){const handlers={};return {hidden:false,disabled:false,checked:false,textContent:'',isConnected:true,children:[],classList:{add(){},remove(){}},addEventListener:(n,f)=>{(handlers[n]??=[]).push(f)},removeEventListener:(n,f)=>{handlers[n]=(handlers[n]||[]).filter(h=>h!==f)},dispatch:async(n,e={})=>{for(const f of handlers[n]||[])await f(e)},click(){return this.dispatch('click',{button:0,preventDefault(){this.defaultPrevented=true}})},focus(){},setAttribute(){},append(...nodes){this.children.push(...nodes)}}}
 function page(store=new Map(),opts={}){
  const e=Object.fromEntries(['arcade-rules-overlay','arcade-rules-accept','arcade-rules-continue','arcade-rules-cancel','arcade-rules-reminder','arcade-rules-status','enter'].map(id=>[id,element()]));
  e['arcade-rules-overlay'].hidden=true;e.enter.href='https://example.test/hall';
@@ -39,9 +39,32 @@ test('unavailable global revision never silently trusts cached agreement',async(
 });
 test('operator cancel/failed reset leave local agreement; confirmed server reset clears it',async()=>{
  let calls=0,local=0,confirmed=false,error=true;
- const host=element(),window={confirm:()=>confirmed,arcadeResetScoreRulesAcceptance:()=>local++},supabase={from:table=>{assert.equal(table,'arcade_score_rules_state');return {update:()=>{calls++;return {eq:()=>({select:()=>({single:async()=>error?{error:'denied'}:{data:{revision}}})})}}}}};
- vm.runInNewContext(op+'\nmountScoreRulesReset({host,supabase});',{document:{createElement:element},window,supabase,host,crypto:require('node:crypto')});
- const [btn,status]=host.children[0].children;
+ const host=element(),btn=element(),status=element();host.querySelector=id=>id==='#arcade-reset-score-rules'?btn:status;
+ const window={confirm:()=>confirmed,arcadeResetScoreRulesAcceptance:()=>local++},supabase={from:table=>{assert.equal(table,'arcade_score_rules_state');return {update:()=>{calls++;return {eq:()=>({select:()=>({single:async()=>error?{error:'denied'}:{data:{revision}}})})}}}}};
+ const dispose=vm.runInNewContext(op+'\nmountScoreRulesReset({host,supabase});',{window,supabase,host,crypto:require('node:crypto')});
+ assert.equal(btn.disabled,false);
  await btn.click();assert.equal(calls,0);confirmed=true;await btn.click();assert.equal(calls,1);assert.equal(local,0);assert.match(status.textContent,/could not be confirmed/);
  error=false;await btn.click();assert.equal(calls,2);assert.equal(local,1);assert.match(status.textContent,/Reset confirmed/);
+ dispose();assert(btn.disabled);await btn.click();assert.equal(calls,2);
+});
+
+test('reset is in its original top-of-room position and disabled until a verified open',async()=>{
+ const markup=html.slice(html.indexOf('<template id="arcade-developer-template"'),html.indexOf('</template>',html.indexOf('<template id="arcade-developer-template"')));
+ assert(markup.indexOf('id="arcade-reset-score-rules"')>0);
+ assert(markup.indexOf('id="arcade-reset-score-rules"')<markup.indexOf('id="monthly-pool-manager"'));
+ assert.match(markup,/id="arcade-reset-score-rules" disabled/);
+ const shortcutSource=fs.readFileSync(path.join(root,'player-pass-admin-shortcut.js'),'utf8').replace('export async function','async function');
+ const slot=element(),button=element(),status=element(),inner=element(),room=element(),panel=element();
+ button.disabled=true;slot.querySelector=id=>id==='#arcade-reset-score-rules'?button:status;
+ inner.querySelector=()=>slot;inner.scrollIntoView=()=>{};room.querySelector=()=>inner;
+ room.style={setProperty(){}};room.hidden=true;inner.hidden=true;inner.open=false;
+ let entry,role={iscored_handle:'DON',is_admin:true},authChange,mounted=0,disposed=0;
+ const document={getElementById(id){return {'arcade-developer-template':{content:element()},'arcade-developer-control':room,'arcade-developer-control-inner':inner}[id]},createElement(){entry=element();entry.style={};entry.remove=()=>{};return entry}};
+ const supabase={auth:{getSession:async()=>({data:{session:{access_token:'mock',expires_at:Date.now()/1000+1000,user:{id:'don'}}}}),getUser:async()=>({data:{user:{id:'don'}}}),onAuthStateChange(cb){authChange=cb;return {data:{subscription:{unsubscribe(){}}}}}},rpc:async()=>({data:[role]})};
+ const onRoomOpened=el=>{assert.equal(el,inner);assert(inner.open);mounted++;button.disabled=false;return ()=>{disposed++;button.disabled=true}};
+ const ctx={document,supabase,panel,onRoomOpened,queueMicrotask,Date};
+ await vm.runInNewContext(shortcutSource+'\ninstallAdminControlRoomShortcut({supabase,controlPanel:panel,onRoomOpened});',ctx);
+ assert(button.disabled);await entry.click();assert.equal(mounted,1);assert(!button.disabled);assert(!room.hidden);
+ role={iscored_handle:'FO',is_admin:false};authChange();assert(button.disabled);assert.equal(disposed,1);await new Promise(r=>setImmediate(r));await entry.click();assert.equal(mounted,1);assert(room.hidden);
+ role={iscored_handle:'DON',is_admin:true};authChange();await new Promise(r=>setImmediate(r));await entry.click();assert.equal(mounted,2);assert(!button.disabled);
 });

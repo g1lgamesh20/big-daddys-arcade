@@ -5,7 +5,7 @@
  * The Space Invader Test Lab is independent; never unlock admin via its robot.
  */
 export async function installAdminControlRoomShortcut({
-  supabase, controlPanel, refreshOnAuthChange = true,
+  supabase, controlPanel, refreshOnAuthChange = true, onRoomOpened = null,
 }) {
   if (!supabase?.auth || !controlPanel) throw new Error("Admin shortcut setup incomplete");
   const template = document.getElementById("arcade-developer-template");
@@ -27,8 +27,10 @@ export async function installAdminControlRoomShortcut({
   controlPanel.append(entry); // DON-only shortcut at bottom of Control Panel
 
   let verified = false;
-  let generation = 0;
+  let generation = 0, roomCleanup = null;
   function conceal() {
+    // Disconnect controls whenever authorization is being checked or the room is concealed.
+    roomCleanup?.();roomCleanup=null;
     verified = false;
     entry.hidden = true;
     entry.style.display = "none";
@@ -77,6 +79,10 @@ export async function installAdminControlRoomShortcut({
     room.style.setProperty("display", "block", "important");
     inner.hidden = false;
     inner.open = true;
+    if(typeof onRoomOpened === 'function'){
+      try { roomCleanup=onRoomOpened(inner)||null; }
+      catch (_) { /* static reset stays disabled; the room still opens */ }
+    }
     if (inner.open) inner.scrollIntoView({ behavior: "smooth", block: "nearest" });
   });
   let subscription;
