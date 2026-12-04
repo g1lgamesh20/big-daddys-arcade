@@ -23,13 +23,10 @@ Deno.serve(async req=>{
  const {data:duel,error:duelError}=await db.from("arcade_duels").select("id,status,challenger_name,game_id,game_name,created_at,score_deadline,opponent_player_id").eq("id",body.duel_id).maybeSingle();
  if(duelError||!duel)return reply(404,{ok:false});
  // Preview exposes no fabricated winner and sends no push.
- if(body.preview===true)return reply(200,{ok:true,preview:true,status:duel.status,score_deadline:duel.score_deadline,eligible:duel.status==="accepted"&&Number.isFinite(Date.parse(duel.score_deadline))&&Date.now()>=Date.parse(duel.score_deadline)+9*60*60*1000});
- // Friday result window: existing Duel deadlines are Friday 00:00 Eastern.
- // Friday has no DST transition, so 9 elapsed hours is 09:00 Eastern.
- // This is a release-time safeguard, NOT iScored evidence verification.
- const releaseAt=Date.parse(duel.score_deadline)+9*60*60*1000;
- if(!Number.isFinite(releaseAt))return reply(409,{ok:false,reason:"invalid-score-deadline"});
- if(Date.now()<releaseAt)return reply(409,{ok:false,reason:"friday-nine-eastern-not-reached"});
+ if(body.preview===true)return reply(200,{ok:true,preview:true,status:duel.status,score_deadline:duel.score_deadline,eligible:duel.status==="accepted"&&Number.isFinite(Date.parse(duel.score_deadline))});
+ // Both verified first qualifying submissions end the Duel immediately.
+ // score_deadline is the last eligible submission time, not a result-release gate.
+ if(!Number.isFinite(Date.parse(duel.score_deadline)))return reply(409,{ok:false,reason:"invalid-score-deadline"});
  const a=body.challenger_score,b=body.opponent_score;
  if(body.confirm_verified!==true||!Number.isSafeInteger(a)||!Number.isSafeInteger(b)||Number(a)<0||Number(b)<0)return reply(400,{ok:false,reason:"verified-scores-required"});
  // Fail closed: operator assertion alone is insufficient. Verify both original
