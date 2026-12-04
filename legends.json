@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T01:28:30.416973+00:00",
+  "updated_at": "2026-12-04T02:46:10.237034+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
@@ -13,10 +13,10 @@
     },
     {
       "player": "VJG",
-      "points": 7395,
+      "points": 7389,
       "games": 81,
       "gold": 18,
-      "silver": 50,
+      "silver": 49,
       "bronze": 5
     },
     {
@@ -29,27 +29,35 @@
     },
     {
       "player": "DAY",
-      "points": 3103,
-      "games": 34,
+      "points": 3186,
+      "games": 35,
       "gold": 14,
       "silver": 4,
       "bronze": 5
     },
     {
       "player": "KAK",
-      "points": 2712,
-      "games": 30,
+      "points": 2802,
+      "games": 31,
       "gold": 8,
-      "silver": 11,
+      "silver": 12,
       "bronze": 4
     },
     {
       "player": "RDG",
-      "points": 2168,
-      "games": 24,
+      "points": 2253,
+      "games": 25,
       "gold": 8,
       "silver": 4,
-      "bronze": 6
+      "bronze": 7
+    },
+    {
+      "player": "POD",
+      "points": 1966,
+      "games": 22,
+      "gold": 6,
+      "silver": 4,
+      "bronze": 5
     },
     {
       "player": "RPS",
@@ -60,17 +68,9 @@
       "bronze": 6
     },
     {
-      "player": "POD",
-      "points": 1885,
-      "games": 21,
-      "gold": 6,
-      "silver": 4,
-      "bronze": 5
-    },
-    {
       "player": "FO",
-      "points": 1241,
-      "games": 14,
+      "points": 1323,
+      "games": 15,
       "gold": 3,
       "silver": 2,
       "bronze": 5
@@ -5525,6 +5525,51 @@
     },
     {
       "kind": "recent",
+      "player": "FO",
+      "game": "NIBBLER",
+      "game_id": "50240",
+      "score": 2480,
+      "date": "2026-12-03 19:48:38",
+      "score_id": "393058"
+    },
+    {
+      "kind": "recent",
+      "player": "DAY",
+      "game": "NIBBLER",
+      "game_id": "50240",
+      "score": 3720,
+      "date": "2026-12-03 19:41:41",
+      "score_id": "393054"
+    },
+    {
+      "kind": "recent",
+      "player": "POD",
+      "game": "NIBBLER",
+      "game_id": "50240",
+      "score": 990,
+      "date": "2026-12-03 19:40:41",
+      "score_id": "393053"
+    },
+    {
+      "kind": "recent",
+      "player": "RDG",
+      "game": "NIBBLER",
+      "game_id": "50240",
+      "score": 11210,
+      "date": "2026-12-03 19:37:33",
+      "score_id": "393049"
+    },
+    {
+      "kind": "recent",
+      "player": "KAK",
+      "game": "NIBBLER",
+      "game_id": "50240",
+      "score": 12500,
+      "date": "2026-12-03 19:31:05",
+      "score_id": "393046"
+    },
+    {
+      "kind": "recent",
       "player": "DON",
       "game": "New Rally-X",
       "game_id": "50242",
@@ -5585,51 +5630,6 @@
       "score": 28930,
       "date": "2026-11-29 15:43:49",
       "score_id": "392025"
-    },
-    {
-      "kind": "recent",
-      "player": "DON",
-      "game": "Millipede",
-      "game_id": "50052",
-      "score": 11280,
-      "date": "2026-11-28 21:29:46",
-      "score_id": "391872"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "Millipede",
-      "game_id": "50052",
-      "score": 42461,
-      "date": "2026-11-28 20:49:02",
-      "score_id": "391852"
-    },
-    {
-      "kind": "recent",
-      "player": "VJG",
-      "game": "Carnival",
-      "game_id": "51765",
-      "score": 2170,
-      "date": "2026-11-28 15:14:22",
-      "score_id": "391617"
-    },
-    {
-      "kind": "recent",
-      "player": "VJG",
-      "game": "Carnival",
-      "game_id": "51765",
-      "score": 1850,
-      "date": "2026-11-28 14:44:06",
-      "score_id": "391598"
-    },
-    {
-      "kind": "recent",
-      "player": "VJG",
-      "game": "Buck Rogers",
-      "game_id": "50023",
-      "score": 4565,
-      "date": "2026-11-28 14:39:29",
-      "score_id": "391595"
     }
   ],
   "total_games": 279,

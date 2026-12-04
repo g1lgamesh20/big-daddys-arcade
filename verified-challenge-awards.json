@@ -614,6 +614,24 @@
       "submitted_at": "2026-12-03T19:29:03-05:00",
       "verified_at": "2026-12-04T01:28:31.241752+00:00",
       "verification_method": "approved_near_miss_within_1pct_after_observed_gold_baseline"
+    },
+    {
+      "id": "social_give_props:RDG:1",
+      "type": "social_give_props",
+      "name": "Props Giver",
+      "player": "RDG",
+      "date": "2026-12-03",
+      "verification_method": "prospective_server_recorded_social_event_self_entered_initials",
+      "milestone": 1
+    },
+    {
+      "id": "social_give_props:SPC:1",
+      "type": "social_give_props",
+      "name": "Props Giver",
+      "player": "SPC",
+      "date": "2026-12-03",
+      "verification_method": "prospective_server_recorded_social_event_self_entered_initials",
+      "milestone": 1
     }
   ],
   "verified_plays": [

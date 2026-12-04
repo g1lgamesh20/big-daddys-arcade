@@ -1,6 +1,26 @@
 {
-  "updated_at": "2026-12-04T01:28:30.416973+00:00",
+  "updated_at": "2026-12-04T02:46:10.237034+00:00",
   "alerts": [
+    {
+      "id": "393049",
+      "player": "RDG",
+      "game": "NIBBLER",
+      "game_id": "50240",
+      "score": 11210,
+      "date": "2026-12-03 19:37:33",
+      "rank": 3,
+      "medal": "bronze"
+    },
+    {
+      "id": "393046",
+      "player": "KAK",
+      "game": "NIBBLER",
+      "game_id": "50240",
+      "score": 12500,
+      "date": "2026-12-03 19:31:05",
+      "rank": 2,
+      "medal": "silver"
+    },
     {
       "id": "393020",
       "player": "DON",
@@ -980,26 +1000,6 @@
       "date": "2026-11-12 22:06:01",
       "rank": 1,
       "medal": "gold"
-    },
-    {
-      "id": "384432",
-      "player": "FO",
-      "game": "E.T.",
-      "game_id": "113221",
-      "score": 2096000,
-      "date": "2026-11-12 22:05:54",
-      "rank": 1,
-      "medal": "gold"
-    },
-    {
-      "id": "384434",
-      "player": "RDG",
-      "game": "After Burner Climax",
-      "game_id": "73126",
-      "score": 117130,
-      "date": "2026-11-12 22:05:36",
-      "rank": 2,
-      "medal": "silver"
     }
   ]
 }
