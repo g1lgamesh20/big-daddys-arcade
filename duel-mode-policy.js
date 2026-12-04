@@ -45,7 +45,8 @@ export function duelSchedule(issuedAt) {
  const acceptanceDeadline=new Date(deadline.getTime()-3*60*60*1000);
  return {ok:true,targetThursday,deadlineExclusive:deadline.toISOString(),
   acceptanceDeadlineExclusive:acceptanceDeadline.toISOString(),
-  resultAnnouncementLocal:friday+" 09:00 America/New_York"};
+  resultAnnouncementLocal:null,resultAnnouncementRule:"on-both-approved",
+  cutoffReviewLocal:friday+" 00:00 America/New_York"};
 }
 export function duelScoreOnTime({submittedAt,deadlineExclusive}={}){
  return date(submittedAt)&&date(deadlineExclusive)&&
