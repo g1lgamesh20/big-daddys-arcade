@@ -46,8 +46,8 @@ def first_approved_score(scores: list[dict[str, Any]], *, player: str,
 
 def decide_result(*, challenger: str, opponent: str, game_id: str,
                   issued_at: str, deadline: str, now: str,
-                  approved_scores: list[dict[str, Any]]) -> dict[str, Any]:
-    """Return pending/completed/expired decision; never mutate live state."""
+                  approved_scores: list[dict[str, Any]],\n                  approvals_reconciled: bool = False) -> dict[str, Any]:
+    """Return pending/completed/expired decision; never mutate live state.\n\n    After deadline, missing scores remain pending until an external, trusted\n    approval-reconciliation process explicitly confirms the grace period is\n    complete. The boolean is NOT proof by itself; callers must enforce it.\n    """
     current, close = instant(now), instant(deadline)
     a = first_approved_score(approved_scores, player=challenger,
                              game_id=game_id, issued_at=issued_at,
