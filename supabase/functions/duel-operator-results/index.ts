@@ -17,7 +17,7 @@ Deno.serve(async req=>{
  if(error||!user||user.id!==operatorId||user.is_anonymous===true||!user.app_metadata?.providers?.includes("github"))return reply(403,{ok:false});
  const {data:admin}=await db.rpc("arcade_operator_is_active_admin",{p_auth_user_id:user.id});
  if(admin!==true)return reply(403,{ok:false});
- let body:{duel_id?:unknown,challenger_score?:unknown,opponent_score?:unknown,confirm_verified?:unknown,preview?:unknown}={};
+ let body:{duel_id?:unknown,challenger_score?:unknown,opponent_score?:unknown,confirm_verified?:unknown,preview?:unknown,dry_run?:unknown}={};
  try{body=await req.json()}catch{return reply(400,{ok:false})}
  if(typeof body.duel_id!=="string"||!uuid.test(body.duel_id))return reply(400,{ok:false});
  const {data:duel,error:duelError}=await db.from("arcade_duels").select("id,status,challenger_name,game_id,game_name,created_at,score_deadline,opponent_player_id").eq("id",body.duel_id).maybeSingle();
@@ -54,6 +54,21 @@ Deno.serve(async req=>{
   },approvedRows,Number(a),Number(b));
  }catch{return reply(409,{ok:false,reason:"iscored-evidence-ambiguous"})}
  if(!verification.ok)return reply(409,{ok:false,reason:verification.reason});
+ // Dry-run follows the same auth, timing, and approved-score checks, then
+ // exits BEFORE any finalization RPC, event mutation, or OneSignal call.
+ if(body.dry_run===true){
+  const eventKey="duel-public:"+body.duel_id+":completed";
+  const roast=await completedRoast({
+   event_key:eventKey,event_type:"completed",duel_id:body.duel_id,
+   challenger_name:duel.challenger_name,opponent_name:acceptedEvent.opponent_name,
+   game_name:duel.game_name,challenger_score:Number(a),opponent_score:Number(b),
+   winner_name:Number(a)>Number(b)?duel.challenger_name:Number(b)>Number(a)?acceptedEvent.opponent_name:null,
+   push_claimed_at:null,push_delivered_at:null
+  });
+  return reply(200,{ok:true,dry_run:true,decision:"READY_FOR_OPERATOR_REVIEW",
+   event_key:eventKey,score_ids:verification.scoreIds,
+   announcement:{title:roast.title,body:roast.body,outcome:roast.outcome}});
+ }
  const {data:result,error:finalError}=await db.rpc("arcade_duel_finalize_verified",{p_duel_id:body.duel_id,p_challenger_score:a,p_opponent_score:b,p_operator_id:user.id});
  if(finalError||result?.ok!==true)return reply(409,{ok:false,reason:result?.reason||"finalization-unavailable"});
  const eventKey="duel-public:"+body.duel_id+":completed";
