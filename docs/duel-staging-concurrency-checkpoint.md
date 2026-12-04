@@ -20,3 +20,11 @@ The function acquires a `FOR UPDATE` row lock before evaluating status. The resu
 - Implement atomic outbox claiming, lease/retry and provider acknowledgement. Exactly-once database queuing is not exactly-once push delivery.
 - Resolve operator corrections and late approvals against the immutable-finalization policy.
 - Review production schema dependencies, identity mapping and RLS before migration.
+
+## Both-verified simultaneous-worker checkpoint
+
+Two independent SQL calls concurrently invoked `finalize_from_evidence` for one synthetic accepted Duel with FO=11,400 and RDG=200. Both requests completed. Persisted outcome: `completed`, `both-verified`, FO winner, both expected score IDs, one result and one outbox event.
+
+Synthetic Duel, result, and outbox rows were cleaned up. Two evidence records (`staging-concurrent-fo`, `staging-concurrent-rdg`) remain in staging because the immutable-evidence trigger correctly refuses deletion. They are test-only IDs.
+
+This verifies persisted state, not each worker's return value, and does not prove exactly-once external delivery.
