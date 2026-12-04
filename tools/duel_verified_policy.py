@@ -46,8 +46,14 @@ def first_approved_score(scores: list[dict[str, Any]], *, player: str,
 
 def decide_result(*, challenger: str, opponent: str, game_id: str,
                   issued_at: str, deadline: str, now: str,
-                  approved_scores: list[dict[str, Any]],\n                  approvals_reconciled: bool = False) -> dict[str, Any]:
-    """Return pending/completed/expired decision; never mutate live state.\n\n    After deadline, missing scores remain pending until an external, trusted\n    approval-reconciliation process explicitly confirms the grace period is\n    complete. The boolean is NOT proof by itself; callers must enforce it.\n    """
+                  approved_scores: list[dict[str, Any]],
+                  approvals_reconciled: bool = False) -> dict[str, Any]:
+    """Return pending/completed/expired decision; never mutate live state.
+
+    After deadline, missing scores remain pending until an external, trusted
+    approval-reconciliation process explicitly confirms the grace period is
+    complete. The boolean is NOT proof by itself; callers must enforce it.
+    """
     current, close = instant(now), instant(deadline)
     a = first_approved_score(approved_scores, player=challenger,
                              game_id=game_id, issued_at=issued_at,
@@ -67,6 +73,10 @@ def decide_result(*, challenger: str, opponent: str, game_id: str,
                 "opponent_score_id": b["score_id"]}
     if current < close:
         return {"status": "pending", "reason": "awaiting-scores",
+                "challenger_score_id": a["score_id"] if a else None,
+                "opponent_score_id": b["score_id"] if b else None}
+    if approvals_reconciled is not True:
+        return {"status": "pending", "reason": "awaiting-approval-reconciliation",
                 "challenger_score_id": a["score_id"] if a else None,
                 "opponent_score_id": b["score_id"] if b else None}
     if a or b:
