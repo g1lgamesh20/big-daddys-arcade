@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "warning": "Pending evidence only: not verified trophies. Timestamps assumed Eastern; iScored approval status unconfirmed.",
-  "updated_at": "2026-12-04T06:54:19.715882+00:00",
+  "updated_at": "2026-12-04T17:28:04.633179+00:00",
   "unparseable_feed_dates": 0,
   "candidates": [
     {
@@ -436,6 +436,21 @@
       "submitted_at_assumed_et": "2026-12-03T19:29:03-05:00",
       "first_seen_at": "2026-12-04T06:54:19.715882+00:00",
       "last_seen_at": "2026-12-04T06:54:19.715882+00:00",
+      "verification": "pending_iscored_approval_and_timezone_review",
+      "awarded": false
+    },
+    {
+      "key": "daily:2026-12-03:50242:POD",
+      "kind": "daily",
+      "date": "2026-12-03",
+      "game_id": "50242",
+      "game": "New Rally-X",
+      "player": "POD",
+      "best_score": 10650,
+      "score_id": "393188",
+      "submitted_at_assumed_et": "2026-12-03T23:35:04-05:00",
+      "first_seen_at": "2026-12-04T17:28:04.633179+00:00",
+      "last_seen_at": "2026-12-04T17:28:04.633179+00:00",
       "verification": "pending_iscored_approval_and_timezone_review",
       "awarded": false
     },
