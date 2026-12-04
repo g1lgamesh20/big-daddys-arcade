@@ -4,10 +4,50 @@
   "game": "NIBBLER",
   "thursday_date": "2026-12-03",
   "cutoff": "Thursday 11:59 PM America/New_York",
-  "status": "live",
-  "winner": null,
-  "standings": [],
-  "eligible_scores": 0,
+  "status": "final",
+  "winner": {
+    "player": "SPC",
+    "score": 17580,
+    "submitted_at": "2026-12-03T23:18:48-05:00"
+  },
+  "standings": [
+    {
+      "player": "SPC",
+      "score": 17580,
+      "submitted_at": "2026-12-03T23:18:48-05:00"
+    },
+    {
+      "player": "DON",
+      "score": 16240,
+      "submitted_at": "2026-12-03T23:22:34-05:00"
+    },
+    {
+      "player": "RDG",
+      "score": 11210,
+      "submitted_at": "2026-12-03T20:37:33-05:00"
+    },
+    {
+      "player": "DAY",
+      "score": 3720,
+      "submitted_at": "2026-12-03T20:41:41-05:00"
+    },
+    {
+      "player": "FO",
+      "score": 2480,
+      "submitted_at": "2026-12-03T20:48:38-05:00"
+    },
+    {
+      "player": "KAK",
+      "score": 1250,
+      "submitted_at": "2026-12-03T20:31:05-05:00"
+    },
+    {
+      "player": "POD",
+      "score": 990,
+      "submitted_at": "2026-12-03T20:40:41-05:00"
+    }
+  ],
+  "eligible_scores": 7,
   "unparseable_game_dates": 0,
-  "updated_at": "2026-12-03T21:45:23.501150+00:00"
+  "updated_at": "2026-12-04T08:12:54.623829+00:00"
 }
