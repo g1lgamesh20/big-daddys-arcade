@@ -80,7 +80,19 @@ Deno.serve(async req=>{
  catch{return reply(409,{ok:true,finalized:true,push:"roast-preview-requires-review"})}
  const app=Deno.env.get("ONESIGNAL_APP_ID"),pushKey=Deno.env.get("ONESIGNAL_REST_API_KEY");
  if(!app||!pushKey)return reply(200,{ok:true,finalized:true,push:"not-configured"});
- const res=await fetch("https://api.onesignal.com/notifications",{method:"POST",headers:{"Authorization":"Key "+pushKey,"Content-Type":"application/json"},body:JSON.stringify({app_id:app,target_channel:"push",included_segments:["Subscribed Users"],headings:{en:roast.title},contents:{en:roast.body.slice(0,220)},url:"https://g1lgamesh20.github.io/big-daddys-arcade/",idempotency_key:await stableUuid(eventKey)})});
+ // Atomic compare-and-set claim on the existing unique event key.
+ // Only one concurrent worker may reach OneSignal. Never automatically
+ // release a claim after a provider timeout: delivery status may be unknown.
+ const claimedAt=new Date().toISOString();
+ const {data:claim,error:claimError}=await db.from("arcade_duel_public_events")
+  .update({push_claimed_at:claimedAt}).eq("event_key",eventKey)
+  .is("push_claimed_at",null).is("push_delivered_at",null)
+  .select("event_key").maybeSingle();
+ if(claimError)return reply(503,{ok:true,finalized:true,push:"claim-unavailable"});
+ if(!claim)return reply(200,{ok:true,finalized:true,push:"already-claimed"});
+ let res:Response;
+ try{res=await fetch("https://api.onesignal.com/notifications",{method:"POST",headers:{"Authorization":"Key "+pushKey,"Content-Type":"application/json"},body:JSON.stringify({app_id:app,target_channel:"push",included_segments:["Subscribed Users"],headings:{en:roast.title},contents:{en:roast.body.slice(0,220)},url:"https://g1lgamesh20.github.io/big-daddys-arcade/",idempotency_key:await stableUuid(eventKey)})});}
+ catch{return reply(503,{ok:true,finalized:true,push:"delivery-unknown-claim-held"})}
  let response:{id?:string}={};try{response=await res.json()}catch{}
  if(!res.ok||!response.id)return reply(200,{ok:true,finalized:true,push:"provider-unavailable"});
  await db.from("arcade_duel_public_events").update({push_delivered_at:new Date().toISOString(),push_provider_id:response.id}).eq("event_key",eventKey).is("push_delivered_at",null);
