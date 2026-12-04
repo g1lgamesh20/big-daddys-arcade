@@ -28,7 +28,9 @@ class DuelBoundaries(unittest.TestCase):
     def test_deadline_exclusive(self):
         a = entry(1, "FO", 100, "2026-12-11T04:59:59.999999+00:00")
         b = entry(2, "RDG", 200, DEADLINE)
-        self.assertEqual(decide([a, b], now=AFTER)["reason"],\n                         "awaiting-approval-reconciliation")\n        result = decide([a, b], now=AFTER, reconciled=True)
+        self.assertEqual(decide([a, b], now=AFTER)["reason"],
+                         "awaiting-approval-reconciliation")
+        result = decide([a, b], now=AFTER, reconciled=True)
         self.assertEqual(result["reason"], "ghost")
         self.assertIsNone(result["opponent_score"])
 
