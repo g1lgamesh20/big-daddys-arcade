@@ -30,6 +30,50 @@ class JournalTests(unittest.TestCase):
         state,_=merge(empty(),[score(1)],NOW)
         changed=score(1);changed['score']=101
         with self.assertRaises(ValueError):merge(state,[changed],NOW)
+    def test_operator_corrected_score_preserves_audit(self):
+        old=score('393046');old.update(name='KAK',game='50240',gameName='NIBBLER',score=12500)
+        state,_=merge(empty(),[old],NOW)
+        corrected=dict(old,score=1250)
+        state,n=merge(state,[corrected],NOW)
+        self.assertEqual(n,0)
+        self.assertEqual(state['scores']['393046']['score'],1250)
+        self.assertEqual(state['corrections']['393046']['original']['score'],12500)
+        self.assertEqual(state['corrections']['393046']['corrected']['score'],1250)
+        state2,n=merge(state,[corrected],NOW)
+        self.assertEqual(n,0)
+        self.assertEqual(state,state2)
+    def test_operator_corrected_game_preserves_audit(self):
+        old=score('393188',game='50241');old.update(name='POD',gameName='RALLY X',score=10650)
+        state,_=merge(empty(),[old],NOW)
+        corrected=dict(old,game='50242',gameName='New Rally-X')
+        state,n=merge(state,[corrected],NOW)
+        self.assertEqual(state['scores']['393188']['game'],'50242')
+        self.assertEqual(state['corrections']['393188']['original']['game'],'50241')
+        self.assertEqual(n,0)
+    def test_operator_correction_rejects_extra_field_change(self):
+        old=score('393046');old.update(name='KAK',game='50240',score=12500)
+        state,_=merge(empty(),[old],NOW)
+        with self.assertRaises(ValueError):
+            merge(state,[dict(old,score=1250,name='OTHER')],NOW)
+    def test_operator_correction_rejects_wrong_new_value(self):
+        old=score('393046');old.update(name='KAK',game='50240',score=12500)
+        state,_=merge(empty(),[old],NOW)
+        with self.assertRaises(ValueError):
+            merge(state,[dict(old,score=1200)],NOW)
+    def test_operator_correction_rejects_rollback(self):
+        old=score('393046');old.update(name='KAK',game='50240',score=12500)
+        state,_=merge(empty(),[old],NOW)
+        state,_=merge(state,[dict(old,score=1250)],NOW)
+        with self.assertRaises(ValueError):
+            merge(state,[old],NOW)
+    def test_correction_does_not_issue_awards(self):
+        old=score('393046');old.update(name='KAK',game='50240',score=12500)
+        state,_=merge(empty(),[old],NOW)
+        state,_=merge(state,[dict(old,score=1250)],NOW)
+        ledger={'schema_version':1,'awards':[],'verified_plays':[]}
+        preview(state,ledger,NOW)
+        self.assertEqual(ledger['awards'],[])
+
     def test_no_pre_fix_entries(self):
         state,n=merge(empty(),[score(1,date='2026-11-18T01:00:00-05:00')],NOW)
         self.assertEqual(n,0)
