@@ -22,6 +22,12 @@ Deno.serve(async req=>{
  if(duelError||!duel)return reply(404,{ok:false});
  // Preview exposes no fabricated winner and sends no push.
  if(body.preview===true)return reply(200,{ok:true,preview:true,status:duel.status,score_deadline:duel.score_deadline,eligible:duel.status==="accepted"&&Date.now()>=Date.parse(duel.score_deadline)});
+ // Friday result window: existing Duel deadlines are Friday 00:00 Eastern.
+ // Friday has no DST transition, so 9 elapsed hours is 09:00 Eastern.
+ // This is a release-time safeguard, NOT iScored evidence verification.
+ const releaseAt=Date.parse(duel.score_deadline)+9*60*60*1000;
+ if(!Number.isFinite(releaseAt))return reply(409,{ok:false,reason:"invalid-score-deadline"});
+ if(Date.now()<releaseAt)return reply(409,{ok:false,reason:"friday-nine-eastern-not-reached"});
  const a=body.challenger_score,b=body.opponent_score;
  if(body.confirm_verified!==true||!Number.isSafeInteger(a)||!Number.isSafeInteger(b)||Number(a)<0||Number(b)<0)return reply(400,{ok:false,reason:"verified-scores-required"});
  const {data:result,error:finalError}=await db.rpc("arcade_duel_finalize_verified",{p_duel_id:body.duel_id,p_challenger_score:a,p_opponent_score:b,p_operator_id:user.id});
