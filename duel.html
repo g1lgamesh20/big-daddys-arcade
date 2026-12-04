@@ -66,6 +66,11 @@ try{
 
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)void experience.activate();});
  window.addEventListener("pageshow",()=>void experience.activate());
- setInterval(()=>{if(!document.hidden)void experience.refresh();},20000);
+ // Native mobile select menus lose their scroll position if options are replaced
+ // while open. Do not poll while a player is choosing a rival or game.
+ setInterval(()=>{
+  if(document.hidden||mount.querySelector("select:focus"))return;
+  void experience.refresh();
+ },20000);
 }catch(_){mount.textContent="Duel pilot unavailable. Return to the Hall of Legends and try again.";}
 </script></body></html>
