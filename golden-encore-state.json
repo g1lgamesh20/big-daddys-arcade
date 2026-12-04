@@ -827,16 +827,16 @@
       ]
     },
     "50001": {
-      "score": 183214,
+      "score": 203520,
       "holders": [
-        "DON"
+        "RDG"
       ],
       "game": "Star Wars",
       "winning_scores": [
         {
-          "player": "DON",
-          "score": 183214,
-          "score_id": "74118",
+          "player": "RDG",
+          "score": 203520,
+          "score_id": "393193",
           "game": "Star Wars"
         }
       ]
@@ -2957,16 +2957,16 @@
       ]
     },
     "50217": {
-      "score": 13300,
+      "score": 15000,
       "holders": [
-        "DON"
+        "SPC"
       ],
       "game": "Angler Dangler",
       "winning_scores": [
         {
-          "player": "DON",
-          "score": 13300,
-          "score_id": "146608",
+          "player": "SPC",
+          "score": 15000,
+          "score_id": "393104",
           "game": "Angler Dangler"
         }
       ]
@@ -3002,7 +3002,7 @@
       ]
     },
     "50240": {
-      "score": 12740,
+      "score": 17580,
       "holders": [
         "SPC"
       ],
@@ -3010,8 +3010,8 @@
       "winning_scores": [
         {
           "player": "SPC",
-          "score": 12740,
-          "score_id": "74461",
+          "score": 17580,
+          "score_id": "393183",
           "game": "NIBBLER"
         }
       ]
@@ -4220,8 +4220,49 @@
           "game": "mortal kombat 2"
         }
       ]
+    },
+    "73285": {
+      "score": 4400,
+      "holders": [
+        "POD"
+      ],
+      "game": "Street Fighter II Hyper Fighting",
+      "winning_scores": [
+        {
+          "player": "POD",
+          "score": 4400,
+          "score_id": "393138",
+          "game": "Street Fighter II Hyper Fighting"
+        }
+      ]
+    },
+    "73286": {
+      "score": 1800,
+      "holders": [
+        "POD"
+      ],
+      "game": "Super Street Fighter 2 Turbo",
+      "winning_scores": [
+        {
+          "player": "POD",
+          "score": 1800,
+          "score_id": "393134",
+          "game": "Super Street Fighter 2 Turbo"
+        }
+      ]
     }
   },
-  "improvements": [],
+  "improvements": [
+    {
+      "id": "gold_improvement:393183",
+      "player": "SPC",
+      "game": "NIBBLER",
+      "game_id": "50240",
+      "score_id": "393183",
+      "previous_gold_score": 12740,
+      "improved_gold_score": 17580,
+      "recorded_at": "2026-12-04T05:16:13.260224+00:00"
+    }
+  ],
   "missing_games": []
 }

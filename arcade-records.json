@@ -1,6 +1,61 @@
 {
-  "updated_at": "2026-12-04T04:01:11.987250+00:00",
+  "updated_at": "2026-12-04T05:16:13.247762+00:00",
   "records": [
+    {
+      "id": "393193",
+      "player": "RDG",
+      "game": "Star Wars",
+      "game_id": "50001",
+      "score": 203520,
+      "date": "2026-12-03 22:41:52",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "393183",
+      "player": "SPC",
+      "game": "NIBBLER",
+      "game_id": "50240",
+      "score": 17580,
+      "date": "2026-12-03 22:18:48",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "393138",
+      "player": "POD",
+      "game": "Street Fighter II Hyper Fighting",
+      "game_id": "73285",
+      "score": 4400,
+      "date": "2026-12-03 20:51:53",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "393134",
+      "player": "POD",
+      "game": "Super Street Fighter 2 Turbo",
+      "game_id": "73286",
+      "score": 1800,
+      "date": "2026-12-03 20:50:28",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "393104",
+      "player": "SPC",
+      "game": "Angler Dangler",
+      "game_id": "50217",
+      "score": 15000,
+      "date": "2026-12-03 20:31:39",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
     {
       "id": "392626",
       "player": "DON",

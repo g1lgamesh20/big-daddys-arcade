@@ -1,35 +1,35 @@
 {
-  "updated_at": "2026-12-04T04:01:11.987250+00:00",
+  "updated_at": "2026-12-04T05:16:13.247762+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
     {
       "player": "DON",
-      "points": 21852,
-      "games": 224,
-      "gold": 176,
-      "silver": 35,
+      "points": 21922,
+      "games": 225,
+      "gold": 174,
+      "silver": 38,
       "bronze": 11
     },
     {
       "player": "VJG",
-      "points": 7389,
-      "games": 81,
+      "points": 7472,
+      "games": 82,
       "gold": 18,
       "silver": 49,
       "bronze": 5
     },
     {
       "player": "SPC",
-      "points": 5818,
-      "games": 61,
-      "gold": 36,
+      "points": 5918,
+      "games": 62,
+      "gold": 37,
       "silver": 19,
       "bronze": 5
     },
     {
       "player": "DAY",
-      "points": 3186,
+      "points": 3185,
       "games": 35,
       "gold": 14,
       "silver": 4,
@@ -37,26 +37,26 @@
     },
     {
       "player": "KAK",
-      "points": 2802,
+      "points": 2797,
       "games": 31,
       "gold": 8,
-      "silver": 12,
-      "bronze": 4
+      "silver": 11,
+      "bronze": 5
     },
     {
       "player": "RDG",
-      "points": 2253,
-      "games": 25,
-      "gold": 8,
+      "points": 2519,
+      "games": 28,
+      "gold": 9,
       "silver": 4,
-      "bronze": 7
+      "bronze": 6
     },
     {
       "player": "POD",
-      "points": 1966,
-      "games": 22,
-      "gold": 6,
-      "silver": 4,
+      "points": 2255,
+      "games": 25,
+      "gold": 8,
+      "silver": 5,
       "bronze": 5
     },
     {
@@ -69,11 +69,11 @@
     },
     {
       "player": "FO",
-      "points": 1323,
-      "games": 15,
+      "points": 1407,
+      "games": 16,
       "gold": 3,
       "silver": 2,
-      "bronze": 5
+      "bronze": 6
     },
     {
       "player": "SMS",
@@ -243,12 +243,12 @@
       "rank": 1
     },
     {
-      "player": "DON",
+      "player": "SPC",
       "game": "Angler Dangler",
       "game_id": "50217",
-      "score": 13300,
-      "date": "2025-02-13 15:43:35",
-      "score_id": "146608",
+      "score": 15000,
+      "date": "2026-12-03 20:31:39",
+      "score_id": "393104",
       "rank": 1
     },
     {
@@ -1722,9 +1722,9 @@
       "player": "SPC",
       "game": "NIBBLER",
       "game_id": "50240",
-      "score": 12740,
-      "date": "2024-01-21 22:01:50",
-      "score_id": "74461",
+      "score": 17580,
+      "date": "2026-12-03 22:18:48",
+      "score_id": "393183",
       "rank": 1
     },
     {
@@ -2205,12 +2205,12 @@
       "rank": 1
     },
     {
-      "player": "DON",
+      "player": "RDG",
       "game": "Star Wars",
       "game_id": "50001",
-      "score": 183214,
-      "date": "2024-01-19 15:25:25",
-      "score_id": "74118",
+      "score": 203520,
+      "date": "2026-12-03 22:41:52",
+      "score_id": "393193",
       "rank": 1
     },
     {
@@ -2220,6 +2220,15 @@
       "score": 199200,
       "date": "2026-11-01 17:12:31",
       "score_id": "375710",
+      "rank": 1
+    },
+    {
+      "player": "POD",
+      "game": "Street Fighter II Hyper Fighting",
+      "game_id": "73285",
+      "score": 4400,
+      "date": "2026-12-03 20:51:53",
+      "score_id": "393138",
       "rank": 1
     },
     {
@@ -2319,6 +2328,15 @@
       "score": 6760,
       "date": "2026-11-07 17:43:17",
       "score_id": "380832",
+      "rank": 1
+    },
+    {
+      "player": "POD",
+      "game": "Super Street Fighter 2 Turbo",
+      "game_id": "73286",
+      "score": 1800,
+      "date": "2026-12-03 20:50:28",
+      "score_id": "393134",
       "rank": 1
     },
     {
@@ -2815,12 +2833,12 @@
     },
     {
       "kind": "champion",
-      "player": "DON",
+      "player": "SPC",
       "game": "Angler Dangler",
       "game_id": "50217",
-      "score": 13300,
-      "date": "2025-02-13 15:43:35",
-      "score_id": "146608",
+      "score": 15000,
+      "date": "2026-12-03 20:31:39",
+      "score_id": "393104",
       "rank": 1
     },
     {
@@ -4458,9 +4476,9 @@
       "player": "SPC",
       "game": "NIBBLER",
       "game_id": "50240",
-      "score": 12740,
-      "date": "2024-01-21 22:01:50",
-      "score_id": "74461",
+      "score": 17580,
+      "date": "2026-12-03 22:18:48",
+      "score_id": "393183",
       "rank": 1
     },
     {
@@ -4995,12 +5013,12 @@
     },
     {
       "kind": "champion",
-      "player": "DON",
+      "player": "RDG",
       "game": "Star Wars",
       "game_id": "50001",
-      "score": 183214,
-      "date": "2024-01-19 15:25:25",
-      "score_id": "74118",
+      "score": 203520,
+      "date": "2026-12-03 22:41:52",
+      "score_id": "393193",
       "rank": 1
     },
     {
@@ -5011,6 +5029,16 @@
       "score": 199200,
       "date": "2026-11-01 17:12:31",
       "score_id": "375710",
+      "rank": 1
+    },
+    {
+      "kind": "champion",
+      "player": "POD",
+      "game": "Street Fighter II Hyper Fighting",
+      "game_id": "73285",
+      "score": 4400,
+      "date": "2026-12-03 20:51:53",
+      "score_id": "393138",
       "rank": 1
     },
     {
@@ -5121,6 +5149,16 @@
       "score": 6760,
       "date": "2026-11-07 17:43:17",
       "score_id": "380832",
+      "rank": 1
+    },
+    {
+      "kind": "champion",
+      "player": "POD",
+      "game": "Super Street Fighter 2 Turbo",
+      "game_id": "73286",
+      "score": 1800,
+      "date": "2026-12-03 20:50:28",
+      "score_id": "393134",
       "rank": 1
     },
     {
@@ -5525,113 +5563,113 @@
     },
     {
       "kind": "recent",
-      "player": "FO",
-      "game": "NIBBLER",
-      "game_id": "50240",
-      "score": 2480,
-      "date": "2026-12-03 19:48:38",
-      "score_id": "393058"
-    },
-    {
-      "kind": "recent",
-      "player": "DAY",
-      "game": "NIBBLER",
-      "game_id": "50240",
-      "score": 3720,
-      "date": "2026-12-03 19:41:41",
-      "score_id": "393054"
-    },
-    {
-      "kind": "recent",
-      "player": "POD",
-      "game": "NIBBLER",
-      "game_id": "50240",
-      "score": 990,
-      "date": "2026-12-03 19:40:41",
-      "score_id": "393053"
+      "player": "RDG",
+      "game": "New Rally-X",
+      "game_id": "50242",
+      "score": 39060,
+      "date": "2026-12-03 22:42:31",
+      "score_id": "393195"
     },
     {
       "kind": "recent",
       "player": "RDG",
+      "game": "Star Wars",
+      "game_id": "50001",
+      "score": 203520,
+      "date": "2026-12-03 22:41:52",
+      "score_id": "393193"
+    },
+    {
+      "kind": "recent",
+      "player": "POD",
+      "game": "RALLY X",
+      "game_id": "50241",
+      "score": 10650,
+      "date": "2026-12-03 22:35:04",
+      "score_id": "393188"
+    },
+    {
+      "kind": "recent",
+      "player": "DON",
       "game": "NIBBLER",
       "game_id": "50240",
-      "score": 11210,
-      "date": "2026-12-03 19:37:33",
-      "score_id": "393049"
+      "score": 16240,
+      "date": "2026-12-03 22:22:34",
+      "score_id": "393185"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "NIBBLER",
+      "game_id": "50240",
+      "score": 17580,
+      "date": "2026-12-03 22:18:48",
+      "score_id": "393183"
+    },
+    {
+      "kind": "recent",
+      "player": "POD",
+      "game": "Street Fighter II Hyper Fighting",
+      "game_id": "73285",
+      "score": 4400,
+      "date": "2026-12-03 20:51:53",
+      "score_id": "393138"
+    },
+    {
+      "kind": "recent",
+      "player": "VJG",
+      "game": "Noahs Ark",
+      "game_id": "50307",
+      "score": 6450,
+      "date": "2026-12-03 20:51:23",
+      "score_id": "393135"
+    },
+    {
+      "kind": "recent",
+      "player": "POD",
+      "game": "Super Street Fighter 2 Turbo",
+      "game_id": "73286",
+      "score": 1800,
+      "date": "2026-12-03 20:50:28",
+      "score_id": "393134"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "Angler Dangler",
+      "game_id": "50217",
+      "score": 15000,
+      "date": "2026-12-03 20:31:39",
+      "score_id": "393104"
+    },
+    {
+      "kind": "recent",
+      "player": "FO",
+      "game": "Angler Dangler",
+      "game_id": "50217",
+      "score": 11400,
+      "date": "2026-12-03 20:21:57",
+      "score_id": "393098"
+    },
+    {
+      "kind": "recent",
+      "player": "RDG",
+      "game": "Angler Dangler",
+      "game_id": "50217",
+      "score": 200,
+      "date": "2026-12-03 20:21:20",
+      "score_id": "393097"
     },
     {
       "kind": "recent",
       "player": "KAK",
-      "game": "NIBBLER",
-      "game_id": "50240",
-      "score": 12500,
-      "date": "2026-12-03 19:31:05",
-      "score_id": "393046"
-    },
-    {
-      "kind": "recent",
-      "player": "DON",
-      "game": "New Rally-X",
-      "game_id": "50242",
-      "score": 56080,
-      "date": "2026-12-03 18:29:03",
-      "score_id": "393020"
-    },
-    {
-      "kind": "recent",
-      "player": "DON",
-      "game": "Gauntlet",
-      "game_id": "72620",
-      "score": 1430,
-      "date": "2026-12-02 20:28:55",
-      "score_id": "392784"
-    },
-    {
-      "kind": "recent",
-      "player": "DON",
-      "game": "mortal kombat 2",
-      "game_id": "73290",
-      "score": 2,
-      "date": "2026-12-02 14:03:16",
-      "score_id": "392626"
-    },
-    {
-      "kind": "recent",
-      "player": "DON",
-      "game": "Millipede",
-      "game_id": "50052",
-      "score": 22443,
-      "date": "2026-12-01 22:20:51",
-      "score_id": "392581"
-    },
-    {
-      "kind": "recent",
-      "player": "DON",
-      "game": "Yie-Ar Kung Fu",
-      "game_id": "50330",
-      "score": 21900,
-      "date": "2026-12-01 21:00:50",
-      "score_id": "392558"
-    },
-    {
-      "kind": "recent",
-      "player": "VJG",
-      "game": "Bubbles",
-      "game_id": "114095",
-      "score": 7280,
-      "date": "2026-11-29 15:44:47",
-      "score_id": "392026"
-    },
-    {
-      "kind": "recent",
-      "player": "VJG",
-      "game": "Michael Jackson's Moonwalker",
-      "game_id": "114096",
-      "score": 28930,
-      "date": "2026-11-29 15:43:49",
-      "score_id": "392025"
+      "game": "Marble Madness",
+      "game_id": "50009",
+      "score": 16620,
+      "date": "2026-12-03 20:09:29",
+      "score_id": "393078"
     }
   ],
-  "total_games": 279,
+  "total_games": 281,
   "total_players": 15
 }

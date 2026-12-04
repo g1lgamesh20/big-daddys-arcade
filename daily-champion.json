@@ -1,12 +1,7 @@
 {
-  "updated_at": "2026-12-04T04:01:11.987250+00:00",
+  "updated_at": "2026-12-04T05:16:13.247762+00:00",
   "timezone": "America/New_York",
   "days": [
-    {
-      "date": "2026-12-02",
-      "game_id": "72620",
-      "game": "Gauntlet"
-    },
     {
       "date": "2026-12-03",
       "game_id": "50242",
@@ -16,6 +11,11 @@
       "date": "2026-12-04",
       "game_id": "70364",
       "game": "Fix it Felix Jr."
+    },
+    {
+      "date": "2026-12-05",
+      "game_id": "50932",
+      "game": "Frogs and Flies"
     }
   ]
 }

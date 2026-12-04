@@ -616,6 +616,21 @@
       "verification_method": "approved_near_miss_within_1pct_after_observed_gold_baseline"
     },
     {
+      "id": "secret_treasure_hunter:POD",
+      "type": "secret_treasure_hunter",
+      "name": "TREASURE HUNTER",
+      "player": "POD",
+      "date": "2026-12-03",
+      "game": "Super Street Fighter 2 Turbo",
+      "game_id": "73286",
+      "score_id": "393134",
+      "score": 1800,
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
+      "observed_gold_at": "2026-12-04T05:16:13.258103+00:00",
+      "verified_at": "2026-12-04T05:16:14.044024+00:00",
+      "verification_method": "approved_first_gold_after_prospective_empty_game_observation"
+    },
+    {
       "id": "social_give_props:RDG:1",
       "type": "social_give_props",
       "name": "Props Giver",
@@ -644,6 +659,22 @@
       "milestone": 3,
       "verified_at": "2026-12-03T22:46:12.606155-05:00",
       "verification_method": "permanent_verified_event_history"
+    },
+    {
+      "id": "golden_encore:SPC:1",
+      "event_key": "gold_improvement:393183",
+      "type": "golden_encore_milestone",
+      "name": "Golden Encore",
+      "date": "2026-12-04",
+      "player": "SPC",
+      "game": "NIBBLER",
+      "game_id": "50240",
+      "score_id": "393183",
+      "score": 17580,
+      "milestone": 1,
+      "gold_improvements": 1,
+      "verified_at": "2026-12-04T05:16:13.260224+00:00",
+      "verification_method": "approved_iscored_new_id_improved_existing_gold"
     }
   ],
   "verified_plays": [
