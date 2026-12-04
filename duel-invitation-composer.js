@@ -83,7 +83,20 @@ export function createDuelInvitationComposer({mount,backend,documentRef=document
    opponents=rivals.filter(p=>cleanLabel(p?.name)&&(p.eligible===true?isUuid(p.id):true));
    games=availableGames.filter(g=>Number.isSafeInteger(g?.id)&&g.id>0&&g.eligible===true&&cleanLabel(g.name));
    const previousOpponent=opponent.value,previousGame=game.value;
-   fillRivals(opponents);fill(game,games);
+   // Replacing <option> elements during background polling resets an open
+   // native select's scroll position on mobile. Only rebuild changed lists.
+   const sameOptions=(select,expected)=>select.options.length===expected.length+1&&
+    expected.every((item,i)=>select.options[i+1].value===String(item.id)&&
+      select.options[i+1].textContent===item.name);
+   const sameRivals=opponent.options.length===opponents.length+1&&opponents.every((item,i)=>{
+    const option=opponent.options[i+1];
+    return option.value===(item.eligible===true?item.id:"")&&
+      option.disabled===(item.eligible!==true)&&
+      option.textContent===(item.eligible===true?"⚔️ "+item.name+" — READY TO CHALLENGE":
+       "🔒 "+item.name+(item.self===true?" — YOU":" — PLAYER PASS REQUIRED"));
+   });
+   if(!sameRivals)fillRivals(opponents);
+   if(!sameOptions(game,games))fill(game,games);
    if(opponents.some(p=>p.id===previousOpponent&&p.eligible===true))opponent.value=previousOpponent;
    if(games.some(g=>String(g.id)===previousGame&&g.eligible===true))game.value=previousGame;
    message("Choose your rival, game, and swear the oath.");
