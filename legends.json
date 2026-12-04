@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T15:46:12.272913+00:00",
+  "updated_at": "2026-12-04T16:01:12.280070+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
@@ -53,10 +53,10 @@
     },
     {
       "player": "POD",
-      "points": 2255,
+      "points": 2248,
       "games": 25,
       "gold": 8,
-      "silver": 5,
+      "silver": 4,
       "bronze": 5
     },
     {
@@ -5582,8 +5582,8 @@
     {
       "kind": "recent",
       "player": "POD",
-      "game": "RALLY X",
-      "game_id": "50241",
+      "game": "New Rally-X",
+      "game_id": "50242",
       "score": 10650,
       "date": "2026-12-03 22:35:04",
       "score_id": "393188"
