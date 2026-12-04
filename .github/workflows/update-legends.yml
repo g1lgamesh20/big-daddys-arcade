@@ -86,7 +86,16 @@ jobs:
         run: python tools/gold_history_secret_preview.py
       - name: Capture permanent approved-score evidence (PREVIEW ONLY)
         id: secret_journal
+        # A corrected iScored entry must never mutate immutable evidence or
+        # issue awards, but must not block an otherwise valid scoreboard sync.
+        continue-on-error: true
         run: python tools/secret_evidence_journal.py
+      - name: Report score evidence conflict without issuing awards
+        if: ${{ steps.secret_journal.outcome == 'failure' }}
+        run: |
+          echo '::warning::Approved-score evidence conflict: scoreboard may refresh, but evidence-dependent trophies are paused until reviewed.'
+          echo '### Evidence journal needs operator review' >> "$GITHUB_STEP_SUMMARY"
+          echo 'The scoreboard refresh is independent. No evidence-dependent trophy activation will run.' >> "$GITHUB_STEP_SUMMARY"
       - name: Preview BACK FROM THE DEAD verified comebacks (NO awards or pushes)
         if: ${{ steps.secret_journal.outcome == 'success' }}
         run: python tools/back_from_the_dead_preview.py
