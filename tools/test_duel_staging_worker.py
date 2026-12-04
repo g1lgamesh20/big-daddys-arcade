@@ -35,8 +35,9 @@ class FakeStagingAdapter:
         self.row["provider_idempotency_key"] = "duel-notification:" + key
         return True
 
-    def claim(self, token):
+    def claim(self, event_key, token):
         self.calls.append("claim")
+        self.last_claimed_event_key = event_key
         if not self.claim_ok:
             return None
         return {"event_key": "different" if self.claim_other else self.row["event_key"],
@@ -70,6 +71,11 @@ class StagingWorkerTests(unittest.TestCase):
         a = FakeStagingAdapter()
         self.assertEqual(self.run_worker(a)["state"], "SIMULATED_ACK")
         self.assertEqual(a.calls, ["fetch", "freeze", "claim", "read_claimed", "ack"])
+
+    def test_claim_targets_frozen_event(self):
+        a = FakeStagingAdapter()
+        self.run_worker(a)
+        self.assertEqual(a.last_claimed_event_key, ROW["event_key"])
 
     def test_explicit_rejection(self):
         a = FakeStagingAdapter()
