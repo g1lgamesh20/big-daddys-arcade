@@ -1,3 +1,4 @@
+import {verifyOperatorScores, type ApprovedRow} from "./verification.ts";
 import {createClient} from "npm:@supabase/supabase-js@2";
 const origin="https://g1lgamesh20.github.io";
 const headers={"Access-Control-Allow-Origin":origin,"Access-Control-Allow-Headers":"authorization,apikey,content-type","Access-Control-Allow-Methods":"POST,OPTIONS","Content-Type":"application/json","Cache-Control":"no-store"};
@@ -18,7 +19,7 @@ Deno.serve(async req=>{
  let body:{duel_id?:unknown,challenger_score?:unknown,opponent_score?:unknown,confirm_verified?:unknown,preview?:unknown}={};
  try{body=await req.json()}catch{return reply(400,{ok:false})}
  if(typeof body.duel_id!=="string"||!uuid.test(body.duel_id))return reply(400,{ok:false});
- const {data:duel,error:duelError}=await db.from("arcade_duels").select("id,status,challenger_name,game_name,score_deadline,opponent_player_id").eq("id",body.duel_id).maybeSingle();
+ const {data:duel,error:duelError}=await db.from("arcade_duels").select("id,status,challenger_name,game_id,game_name,created_at,score_deadline,opponent_player_id").eq("id",body.duel_id).maybeSingle();
  if(duelError||!duel)return reply(404,{ok:false});
  // Preview exposes no fabricated winner and sends no push.
  if(body.preview===true)return reply(200,{ok:true,preview:true,status:duel.status,score_deadline:duel.score_deadline,eligible:duel.status==="accepted"&&Date.now()>=Date.parse(duel.score_deadline)});
@@ -30,6 +31,29 @@ Deno.serve(async req=>{
  if(Date.now()<releaseAt)return reply(409,{ok:false,reason:"friday-nine-eastern-not-reached"});
  const a=body.challenger_score,b=body.opponent_score;
  if(body.confirm_verified!==true||!Number.isSafeInteger(a)||!Number.isSafeInteger(b)||Number(a)<0||Number(b)<0)return reply(400,{ok:false,reason:"verified-scores-required"});
+ // Fail closed: operator assertion alone is insufficient. Verify both original
+ // on-time submissions against the currently approved iScored feed.
+ const {data:opponent,error:opponentError}=await db.schema("arcade_private")
+   .from("player_pass_players").select("iscored_handle")
+   .eq("id",duel.opponent_player_id).maybeSingle();
+ if(opponentError||!opponent?.iscored_handle)return reply(409,{ok:false,reason:"opponent-handle-unavailable"});
+ let approvedRows:ApprovedRow[];
+ try{
+  const evidenceResponse=await fetch("https://www.iScored.info/api/G1LGAMESH/getAllScores",
+    {headers:{"Accept":"application/json"},signal:AbortSignal.timeout(12000)});
+  if(!evidenceResponse.ok)return reply(503,{ok:false,reason:"iscored-feed-unavailable"});
+  const evidence=await evidenceResponse.json();
+  if(!evidence||!Array.isArray(evidence.scores))return reply(503,{ok:false,reason:"iscored-feed-invalid"});
+  approvedRows=evidence.scores;
+ }catch{return reply(503,{ok:false,reason:"iscored-feed-unavailable"})}
+ let verification;
+ try{
+  verification=verifyOperatorScores({
+   challenger_name:duel.challenger_name,opponent_handle:opponent.iscored_handle,
+   game_id:duel.game_id,created_at:duel.created_at,score_deadline:duel.score_deadline
+  },approvedRows,Number(a),Number(b));
+ }catch{return reply(409,{ok:false,reason:"iscored-evidence-ambiguous"})}
+ if(!verification.ok)return reply(409,{ok:false,reason:verification.reason});
  const {data:result,error:finalError}=await db.rpc("arcade_duel_finalize_verified",{p_duel_id:body.duel_id,p_challenger_score:a,p_opponent_score:b,p_operator_id:user.id});
  if(finalError||result?.ok!==true)return reply(409,{ok:false,reason:result?.reason||"finalization-unavailable"});
  const eventKey="duel-public:"+body.duel_id+":completed";
