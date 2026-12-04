@@ -67,8 +67,18 @@ def main():
     import os
     from iscored_fetch_retry import read_scores
     url = os.environ.get('ISCORED_READ_URL', 'https://www.iScored.info/api/G1LGAMESH/getAllScores')
-    raw = read_scores(Request(url, headers={'User-Agent':'BigDaddysArcadeSecretJournal/1.0',
-                                           'Accept':'application/json'}), opener=urlopen)
+    # Prefer the exact approved feed snapshot already used for the scoreboard.
+    # Never silently fall back to a second network read if the expected snapshot
+    # is missing: that could compare evidence from different feed revisions.
+    snapshot = os.environ.get('ARCADE_APPROVED_SCORE_SNAPSHOT')
+    if snapshot:
+        path = Path(snapshot)
+        if not path.is_file():
+            raise RuntimeError('Approved score snapshot missing; refusing mismatched feed')
+        raw = json.loads(path.read_text(encoding='utf-8'))
+    else:
+        raw = read_scores(Request(url, headers={'User-Agent':'BigDaddysArcadeSecretJournal/1.0',
+                                               'Accept':'application/json'}), opener=urlopen)
     if not isinstance(raw, dict) or not isinstance(raw.get('scores'), list):
         raise ValueError('Unexpected approved score feed')
     if not JOURNAL.exists():
