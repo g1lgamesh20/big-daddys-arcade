@@ -27,3 +27,9 @@ The previous Node verification workflow and Python Duel policy workflow were gre
 ## Safe next action
 
 Run mocked end-to-end Edge Function tests and fix concurrency/delivery behavior. Then prepare a minimal production deployment review, obtain explicit approval, and deploy without altering existing Duel records.
+
+## Concurrent push protection (branch only)
+
+The handler now conditionally sets `push_claimed_at` on the existing unique completed-event row, only if both `push_claimed_at` and `push_delivered_at` are null. The database's atomic UPDATE ensures one request claims the event. All others return `already-claimed` without sending. Provider request keeps the canonical deterministic OneSignal idempotency key. A timeout leaves the claim held for operator reconciliation; **never clear it blindly**, since OneSignal may have accepted the notification.
+
+This is a conservative **at-most-one-attempt** design. A provider failure can leave an announcement unpushed until manually reviewed; it is not guaranteed delivery. Add end-to-end concurrent request simulation and review how to recover stuck claims before release. The new `claim.test.mjs` checks structural ordering only, not a real concurrent database transaction.
