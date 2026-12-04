@@ -36,11 +36,11 @@ class StagingOnlyDuelWorker:
         if not self.adapter.freeze(event_key, message["title"], message["body"]):
             return {"state": "FREEZE_LOST_RACE", "event_key": event_key}
         token = str(uuid4())  # never use a reused/static worker token
-        claim = self.adapter.claim(token)
+        claim = self.adapter.claim(event_key, token)
         if claim is None:
             return {"state": "CLAIM_LOST_RACE", "event_key": event_key}
         if claim.get("event_key") != event_key:
-            # Another ready event was claimed; do not send its copy with this
+            # Targeted claim returned another event; do not send its copy with this
             # Duel's message. Hold it for operator investigation.
             self.adapter.hold(claim["event_key"], token, "claimed different event")
             return {"state": "WRONG_EVENT_HELD", "event_key": claim["event_key"]}
