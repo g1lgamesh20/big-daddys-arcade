@@ -1,0 +1,46 @@
+name: April Fools Arcade Prank
+on:
+  schedule:
+    # Both UTC hours are checked by the script against 9 AM America/New_York.
+    - cron: '0 13,14 1,2 4 *'
+  workflow_dispatch:
+    inputs:
+      preview_date:
+        description: 'Eastern YYYY-MM-DD (preview only)'
+        required: false
+        type: string
+      send_push:
+        description: 'Send real push for TODAY at 9 AM Eastern (otherwise preview)'
+        required: true
+        default: false
+        type: boolean
+permissions:
+  contents: read
+concurrency:
+  group: april-fools-event-push
+  cancel-in-progress: false
+jobs:
+  april-fools:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test April Fools selection and dates
+        run: python3 tools/test_april_fools_push.py
+      - name: Scheduled prank push
+        if: github.event_name == 'schedule' || inputs.send_push == true
+        env:
+          ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
+        run: python3 tools/send_april_fools_push.py --send
+      - name: Safe preview
+        if: github.event_name == 'workflow_dispatch' && inputs.send_push != true
+        env:
+          PREVIEW_DATE: ${{ inputs.preview_date }}
+        run: |
+          if [ -n "$PREVIEW_DATE" ]; then
+            python3 tools/send_april_fools_push.py --date "$PREVIEW_DATE"
+          else
+            python3 tools/send_april_fools_push.py
+          fi
