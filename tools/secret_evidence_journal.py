@@ -14,6 +14,14 @@ ROOT = Path(__file__).resolve().parents[1]
 JOURNAL = ROOT / 'secret-score-evidence.json'
 PREVIEW = ROOT / 'secret-achievement-preview.json'
 LEDGER = ROOT / 'verified-challenge-awards.json'
+# Operator-reviewed corrections: exact old/new field matches only.
+# Historical values are retained in corrections; active evidence uses the
+# corrected approved iScored value. No award or push is created here.
+CORRECTIONS = {
+    '393046': {'field': 'score', 'old': 12500, 'new': 1250},
+    '393188': {'field': 'game', 'old': '50241', 'new': '50242'},
+}
+
 
 
 def empty():
@@ -33,10 +41,27 @@ def merge(previous, rows, now):
                 'first_observed_at': now.isoformat()}
         old = result['scores'].get(sid)
         if old is not None:
-            # Metadata can change, but player, game and original timestamp cannot.
-            for key in ('score_id', 'name', 'game', 'score', 'date'):
-                if old.get(key) != item[key]:
-                    raise ValueError(f'Immutable evidence conflict for score ID {sid} ({key})')
+            changed = [key for key in ('score_id', 'name', 'game', 'score', 'date')
+                       if old.get(key) != item[key]]
+            if changed:
+                correction = CORRECTIONS.get(sid)
+                if (len(changed) != 1 or not correction or
+                    changed[0] != correction['field'] or
+                    old[changed[0]] != correction['old'] or
+                    item[changed[0]] != correction['new']):
+                    raise ValueError(f'Immutable evidence conflict for score ID {sid} ({changed[0]})')
+                history = result.setdefault('corrections', {})
+                if not isinstance(history, dict):
+                    raise ValueError('Invalid correction audit; refusing reset')
+                if sid in history:
+                    raise ValueError(f'Existing correction audit conflicts for score ID {sid}')
+                history[sid] = {'original': copy.deepcopy(old),
+                                'corrected': copy.deepcopy(item),
+                                'reason': 'operator-confirmed iScored correction'}
+                # Preserve original first-observed timestamp and full old entry
+                # in the audit. Only the active evidence value is corrected.
+                item['first_observed_at'] = old['first_observed_at']
+                result['scores'][sid] = item
         else:
             result['scores'][sid] = item
             added += 1
