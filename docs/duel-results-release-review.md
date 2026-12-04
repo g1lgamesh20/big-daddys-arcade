@@ -27,3 +27,7 @@ This focused PR is review-only. Do not merge/deploy until the operator explicitl
 3. Deploy Edge Function and invoke authenticated `dry_run:true` for a suitable test Duel after Friday 9AM ET.
 4. Check the exact evidence IDs, names, scores, timestamp window and roast.
 5. Separately authorize real result finalization and push after manual approval reconciliation.
+
+## Production deployment record — 2026-12-04
+
+Operator explicitly approved going live with verified-score Duel results ahead of Ghost/no-show support. Applied `duel_operator_evidence_identity` migration in production and verified SQL permissions: `service_role=true`, `anon=false`, `authenticated=false`. Deployed `duel-operator-results` Edge Function version **2**, ACTIVE, with `index.ts`, `verification.ts`, and `roast.ts`. Preserved existing `verify_jwt=false` configuration because the handler validates the operator's bearer token and active-admin status itself. Read-only production postcheck: two Duels remain accepted; zero completed events, zero claimed pushes, zero delivered pushes. No result finalization or notifications were triggered by deployment. Direct HTTP smoke test from this environment was unavailable (DNS resolution failed); authenticated dry-run and live iScored egress remain to be verified from the deployed runtime. The production function is deployed directly, but this PR remains a draft and has NOT been merged into GitHub main.
