@@ -989,6 +989,34 @@
       "trophy_issued": false,
       "original_submitted_at_et": "2026-12-02T21:28:55-05:00",
       "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
+    },
+    {
+      "kind": "daily",
+      "date": "2026-12-03",
+      "player": "DON",
+      "game_id": "50242",
+      "game": "New Rally-X",
+      "score": 56080,
+      "score_id": "393020",
+      "event_key": "daily:2026-12-03:50242:DON",
+      "verified_at": "2026-12-03T21:01:16.627052-05:00",
+      "trophy_issued": false,
+      "original_submitted_at_et": "2026-12-03T19:29:03-05:00",
+      "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
+    },
+    {
+      "kind": "thursday",
+      "date": "2026-12-03",
+      "player": "KAK",
+      "game_id": "50240",
+      "game": "NIBBLER",
+      "score": 12500,
+      "score_id": "393046",
+      "event_key": "thursday:2026-12-03:50240:KAK",
+      "verified_at": "2026-12-03T21:01:16.627052-05:00",
+      "trophy_issued": false,
+      "original_submitted_at_et": "2026-12-03T20:31:05-05:00",
+      "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
     }
   ]
 }

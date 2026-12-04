@@ -668,11 +668,22 @@
       "game_id": "50242",
       "game": "New Rally-X",
       "schedule_source": "daily-champion-history.json",
-      "participants": [],
+      "participants": [
+        "DON"
+      ],
       "champions": [],
-      "verified_results": [],
+      "verified_results": [
+        {
+          "player": "DON",
+          "role": "participant",
+          "score": 56080,
+          "score_id": "393020",
+          "verified": true,
+          "evidence_source": "verified-challenge-awards.json:verified_plays"
+        }
+      ],
       "unverified_candidates": [],
-      "verified_participant_count": 0,
+      "verified_participant_count": 1,
       "verified_champion_count": 0
     },
     {
@@ -682,11 +693,22 @@
       "game_id": "50240",
       "game": "NIBBLER",
       "schedule_source": "thursday-challenge-state.json",
-      "participants": [],
+      "participants": [
+        "KAK"
+      ],
       "champions": [],
-      "verified_results": [],
+      "verified_results": [
+        {
+          "player": "KAK",
+          "role": "participant",
+          "score": 12500,
+          "score_id": "393046",
+          "verified": true,
+          "evidence_source": "verified-challenge-awards.json:verified_plays"
+        }
+      ],
       "unverified_candidates": [],
-      "verified_participant_count": 0,
+      "verified_participant_count": 1,
       "verified_champion_count": 0
     }
   ],
@@ -727,7 +749,7 @@
     },
     "DON": {
       "participation": {
-        "daily": 11,
+        "daily": 12,
         "thursday": 2,
         "monthly": 0
       },
@@ -762,7 +784,7 @@
     "KAK": {
       "participation": {
         "daily": 1,
-        "thursday": 1,
+        "thursday": 2,
         "monthly": 0
       },
       "championships": {
