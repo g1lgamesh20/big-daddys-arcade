@@ -17,4 +17,4 @@ jobs:
         with:
           node-version: '22'
       - name: Run offline TypeScript verification tests
-        run: node --experimental-strip-types --test supabase/functions/duel-operator-results/verification.test.mjs
+        run: node --experimental-strip-types --test supabase/functions/duel-operator-results/*.test.mjs
