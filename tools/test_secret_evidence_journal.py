@@ -74,6 +74,30 @@ class JournalTests(unittest.TestCase):
         preview(state,ledger,NOW)
         self.assertEqual(ledger['awards'],[])
 
+    def test_committed_journal_operator_corrections(self):
+        # Exercise the exact historical entries, not just synthetic fixtures.
+        import json
+        from secret_evidence_journal import JOURNAL
+        historical=json.loads(JOURNAL.read_text(encoding='utf-8'))
+        original=json.loads(json.dumps(historical))
+        rows=[]
+        for sid,changed in (('393046',{'score':1250}),
+                            ('393188',{'game':'50242','gameName':'New Rally-X'})):
+            entry=historical['scores'][sid]
+            rows.append({'id':sid,'name':entry['name'],'game':entry['game'],
+                         'gameName':entry['gameName'],'score':entry['score'],
+                         'date':entry['date']} | changed)
+        updated,n=merge(historical,rows,datetime(2026,12,4,18,tzinfo=timezone.utc))
+        self.assertEqual(n,0)
+        self.assertEqual(updated['scores']['393046']['score'],1250)
+        self.assertEqual(updated['scores']['393188']['game'],'50242')
+        self.assertEqual(updated['corrections']['393046']['original']['score'],12500)
+        self.assertEqual(updated['corrections']['393188']['original']['game'],'50241')
+        self.assertEqual(historical,original)
+        again,n=merge(updated,rows,datetime(2026,12,4,18,tzinfo=timezone.utc))
+        self.assertEqual(n,0)
+        self.assertEqual(updated,again)
+
     def test_no_pre_fix_entries(self):
         state,n=merge(empty(),[score(1,date='2026-11-18T01:00:00-05:00')],NOW)
         self.assertEqual(n,0)
