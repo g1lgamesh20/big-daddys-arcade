@@ -1,0 +1,31 @@
+name: Test Verified Duel Policy (Offline)
+on:
+  pull_request:
+    paths:
+      - 'tools/duel_*.py'
+      - 'tools/test_duel*.py'
+      - 'tools/iscored_timestamp.py'
+      - 'tools/test_duel_verified_policy.py'
+      - 'tools/test_duel_verified_boundaries.py'
+      - 'tools/duel_evidence_ingestion_preview.py'
+      - 'tools/test_duel_evidence_ingestion.py'
+      - '.github/workflows/test-duel-verified-policy.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  duel-policy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile pure policy
+        run: python -m py_compile tools/duel_verified_policy.py
+      - name: Run Duel verified-score regression tests
+        run: python -m unittest discover -s tools -p 'test_duel*.py' -v
+      - name: Validate checked-in approved-score journal (read only)
+        run: python tools/duel_evidence_ingestion_preview.py secret-score-evidence.json
+
