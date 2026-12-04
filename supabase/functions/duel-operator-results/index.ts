@@ -1,0 +1,39 @@
+import {createClient} from "npm:@supabase/supabase-js@2";
+const origin="https://g1lgamesh20.github.io";
+const headers={"Access-Control-Allow-Origin":origin,"Access-Control-Allow-Headers":"authorization,apikey,content-type","Access-Control-Allow-Methods":"POST,OPTIONS","Content-Type":"application/json","Cache-Control":"no-store"};
+const reply=(status:number,data:object)=>new Response(JSON.stringify(data),{status,headers});
+const uuid=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+async function stableUuid(s:string){const b=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)));b[6]=(b[6]&15)|80;b[8]=(b[8]&63)|128;const h=[...b.slice(0,16)].map(x=>x.toString(16).padStart(2,"0")).join("");return [h.slice(0,8),h.slice(8,12),h.slice(12,16),h.slice(16,20),h.slice(20,32)].join("-");}
+Deno.serve(async req=>{
+ if(req.method==="OPTIONS")return new Response(null,{status:204,headers});
+ if(req.method!=="POST"||req.headers.get("origin")!==origin)return reply(403,{ok:false});
+ const url=Deno.env.get("SUPABASE_URL"),key=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"),operatorId=Deno.env.get("PLAYER_PASS_OPERATOR_USER_ID");
+ const token=(req.headers.get("authorization")||"").replace(/^Bearer\s+/i,"");
+ if(!url||!key||!operatorId||!token)return reply(401,{ok:false});
+ const db=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});
+ const {data:{user},error}=await db.auth.getUser(token);
+ if(error||!user||user.id!==operatorId||user.is_anonymous===true||!user.app_metadata?.providers?.includes("github"))return reply(403,{ok:false});
+ const {data:admin}=await db.rpc("arcade_operator_is_active_admin",{p_auth_user_id:user.id});
+ if(admin!==true)return reply(403,{ok:false});
+ let body:{duel_id?:unknown,challenger_score?:unknown,opponent_score?:unknown,confirm_verified?:unknown,preview?:unknown}={};
+ try{body=await req.json()}catch{return reply(400,{ok:false})}
+ if(typeof body.duel_id!=="string"||!uuid.test(body.duel_id))return reply(400,{ok:false});
+ const {data:duel,error:duelError}=await db.from("arcade_duels").select("id,status,challenger_name,game_name,score_deadline,opponent_player_id").eq("id",body.duel_id).maybeSingle();
+ if(duelError||!duel)return reply(404,{ok:false});
+ // Preview exposes no fabricated winner and sends no push.
+ if(body.preview===true)return reply(200,{ok:true,preview:true,status:duel.status,score_deadline:duel.score_deadline,eligible:duel.status==="accepted"&&Date.now()>=Date.parse(duel.score_deadline)});
+ const a=body.challenger_score,b=body.opponent_score;
+ if(body.confirm_verified!==true||!Number.isSafeInteger(a)||!Number.isSafeInteger(b)||Number(a)<0||Number(b)<0)return reply(400,{ok:false,reason:"verified-scores-required"});
+ const {data:result,error:finalError}=await db.rpc("arcade_duel_finalize_verified",{p_duel_id:body.duel_id,p_challenger_score:a,p_opponent_score:b,p_operator_id:user.id});
+ if(finalError||result?.ok!==true)return reply(409,{ok:false,reason:result?.reason||"finalization-unavailable"});
+ const eventKey="duel-public:"+body.duel_id+":completed";
+ const {data:event}=await db.from("arcade_duel_public_events").select("event_key,result_detail,push_delivered_at").eq("event_key",eventKey).maybeSingle();
+ if(!event||event.push_delivered_at)return reply(200,{ok:true,finalized:true,push:event?.push_delivered_at?"already-announced":"unavailable"});
+ const app=Deno.env.get("ONESIGNAL_APP_ID"),pushKey=Deno.env.get("ONESIGNAL_REST_API_KEY");
+ if(!app||!pushKey)return reply(200,{ok:true,finalized:true,push:"not-configured"});
+ const res=await fetch("https://api.onesignal.com/notifications",{method:"POST",headers:{"Authorization":"Key "+pushKey,"Content-Type":"application/json"},body:JSON.stringify({app_id:app,target_channel:"push",included_segments:["Subscribed Users"],headings:{en:"🏆 DUEL RESULTS ARE IN!"},contents:{en:String(event.result_detail).slice(0,220)},url:"https://g1lgamesh20.github.io/big-daddys-arcade/",idempotency_key:await stableUuid(eventKey)})});
+ let response:{id?:string}={};try{response=await res.json()}catch{}
+ if(!res.ok||!response.id)return reply(200,{ok:true,finalized:true,push:"provider-unavailable"});
+ await db.from("arcade_duel_public_events").update({push_delivered_at:new Date().toISOString(),push_provider_id:response.id}).eq("event_key",eventKey).is("push_delivered_at",null);
+ return reply(200,{ok:true,finalized:true,push:"provider-accepted"});
+});
