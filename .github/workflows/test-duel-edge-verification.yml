@@ -1,0 +1,20 @@
+name: Test Duel Supabase Verification (No Send)
+on:
+  pull_request:
+    paths:
+      - 'supabase/functions/duel-operator-results/**'
+      - '.github/workflows/test-duel-edge-verification.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run offline TypeScript verification tests
+        run: node --experimental-strip-types --test supabase/functions/duel-operator-results/verification.test.mjs
