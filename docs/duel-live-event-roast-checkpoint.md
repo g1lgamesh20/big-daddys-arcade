@@ -15,10 +15,12 @@ Read-only production SQL audit, followed by **branch-only** offline code. No pro
 
 **Important:** `evidence_confirmed=True` is a caller assertion, not an actual independent verification. This preview must not be wired to delivery until an evidence-checking server component is implemented.
 
-## Critical existing evidence limitation
+## Confirmed iScored timestamp contract (Dan, 2026-11-19)
 
-`tools/iscored_submission_evidence_audit.py` (main) explicitly records that the public iScored `date` may represent **approval** time rather than immutable original submission time. Field-name inference is insufficient to prove a score was submitted before the Thursday midnight Eastern cutoff. Missing scores must not automatically produce Ghost/Chicken outcomes, and post-cutoff approvals must not automatically disqualify an on-time submission.
+Dan confirmed that the API `date` represents original score submission time after he fixed an approval-overwrite bug. Naive API timestamps use **America/Chicago** (Central), converted to **America/New_York** for Duel cutoffs. This is already implemented and regression-tested in main at `tools/iscored_timestamp.py` and `tools/test_iscored_timestamp.py`, including winter/summer midnight boundaries. **Do not reopen the resolved provider semantics question.**
+
+The remaining engineering task is to **reuse this parser and the approved-score API feed in the existing Duel finalization path**. Pre-fix historical rows can be unreliable; pending scores are not visible in the public approved feed, so allow the agreed approval grace/reconciliation before negative Ghost/Chicken decisions.
 
 ## Minimal next step
 
-Investigate whether an authoritative iScored submission-time audit trail is already available from the existing admin integration. Until that is established, keep Friday result announcements operator-reviewed; add Roast Roulette to the existing completed event path only after verified evidence and delivery timing are settled.
+Reuse the already-confirmed iScored Central-to-Eastern timestamp helper and approved-score feed to verify on-time Duel scores; preserve approval grace and operator review for unresolved pending submissions. Then integrate Roast Roulette into the existing completed-event path.
