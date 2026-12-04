@@ -1,18 +1,29 @@
-# Existing Duel result Edge Function — integration checkpoint
+# Duel result Edge Function integration status — 2026-12-04
 
-**Status:** GitHub feature branch only. Not deployed.
+**Branch-only code. Not deployed. No live push or database writes.**
 
-The exact ACTIVE production `duel-operator-results` v1 source was copied from Supabase into `supabase/functions/duel-operator-results/index.ts` as a baseline. The branch then added a release-time guard: refuse finalization until nine hours after the stored Friday-midnight-Eastern score deadline. This preserves the current operator authentication, RPC, OneSignal idempotency key, and existing event table.
+## Implemented on branch
 
-**Important blockers before deployment:**
+- `supabase/functions/duel-operator-results/index.ts`: existing production handler retained, with Friday 9 AM gate, approved iScored feed read, first eligible score matching, and canonical completed-event Roast Roulette text.
+- `verification.ts`: pure Central/Chicago timestamp interpretation, first in-window attempt, and operator score equality verification. Naive DST fall-back ambiguity fails closed.
+- `roast.ts`: deterministic SHA256 selection matching Python Roast Roulette variants for challenger win, backfire and tie. Uses persisted event winner/scores, refuses already claimed/delivered events.
+- `verification.test.mjs`, `roast.test.mjs`: no-send Node runtime tests, run by `.github/workflows/test-duel-edge-verification.yml`.
+- Existing OneSignal idempotency key and event table are preserved.
 
-1. This TypeScript handler still accepts operator-supplied scores. The offline Python iScored evidence gate is **not** wired into this handler. Therefore this is not yet an automatic verified-score finalizer. Do not deploy as the completed Phase 2 implementation.
-2. Roast Roulette is implemented and tested in offline Python, but the live Edge Function still sends the original `result_detail`. Do not claim that Roast Roulette is live.
-3. The handler is invoked by an authenticated operator, not by a scheduled Friday 9 AM job. The release-time guard prevents early announcements; it does not schedule them.
-4. Ghost and no-show outcomes are not supported by the current two-integer-score SQL finalizer; never substitute zero for missing submissions.
-5. The Friday 9 AM calculation assumes the database contract that `score_deadline` is exactly Friday midnight Eastern. Validate this contract server-side and cover DST/year boundaries before deployment.
-6. No-send rehearsal should exercise the proposed TypeScript handler with mocked Supabase/iScored/OneSignal dependencies before operator approval and any production changes.
+## Release blockers — do not deploy yet
 
-**Verified:** Existing offline Duel CI succeeded at commit `ce9316bd`. This does not validate the new TypeScript server guard.
+1. **End-to-end mocked Edge Function test**: module unit tests do not prove operator authentication, RPC ordering, push error handling or no-send behavior across the full handler.
+2. **Live feed availability**: the endpoint and `scores` array format are grounded in existing `tools/update_legends.py`, but Deno Edge Function egress, latency and feed freshness have not been exercised. A missing approved row must hold, not mark a player Ghost.
+3. **Result scheduling**: no Friday 9 AM scheduler is wired; the handler is operator-invoked. Time gate prevents early send but does not initiate it.
+4. **No-show outcomes**: the existing two-score SQL finalizer supports winner/tie only. Ghost/double-no-show must wait for an approved reconciliation design; never invent a zero score.
+5. **Concurrency**: existing provider idempotency is preserved, but there is no atomic push claim in the current result handler. Need duplicate-invocation no-send test and a safe claim strategy.
+6. **OneSignal copy persistence**: Roast Roulette is generated from immutable completed-event scores but not yet frozen in a persisted announcement field. Review crash/retry behavior before deploying.
+7. **Existing production Duels** must not be finalized as test data.
 
-**Deployment safety:** Production Supabase project `jrqzwlowxofnyqpmjgkg` has not been changed. Existing live Duel records and OneSignal delivery are untouched.
+## Verified
+
+The previous Node verification workflow and Python Duel policy workflow were green at commit `856a1f30`. Later runs including Roast Roulette tests were pending at the time of this checkpoint.
+
+## Safe next action
+
+Run mocked end-to-end Edge Function tests and fix concurrency/delivery behavior. Then prepare a minimal production deployment review, obtain explicit approval, and deploy without altering existing Duel records.
