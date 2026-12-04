@@ -598,6 +598,22 @@
       "observed_gold_at": "2026-12-02T20:12:06.485584+00:00",
       "verified_at": "2026-12-02T20:12:07.184159+00:00",
       "verification_method": "approved_first_gold_after_prospective_empty_game_observation"
+    },
+    {
+      "id": "secret_photo_finish:DON",
+      "type": "secret_photo_finish",
+      "name": "PHOTO FINISH",
+      "player": "DON",
+      "date": "2026-12-03",
+      "game": "New Rally-X",
+      "game_id": "50242",
+      "score_id": "393020",
+      "score": 56080,
+      "gold_score": 56640,
+      "gold_observed_at": "2026-11-24T22:40:53.014688+00:00",
+      "submitted_at": "2026-12-03T19:29:03-05:00",
+      "verified_at": "2026-12-04T01:28:31.241752+00:00",
+      "verification_method": "approved_near_miss_within_1pct_after_observed_gold_baseline"
     }
   ],
   "verified_plays": [

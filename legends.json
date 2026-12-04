@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T00:16:28.899669+00:00",
+  "updated_at": "2026-12-04T01:28:30.416973+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
@@ -5526,6 +5526,15 @@
     {
       "kind": "recent",
       "player": "DON",
+      "game": "New Rally-X",
+      "game_id": "50242",
+      "score": 56080,
+      "date": "2026-12-03 18:29:03",
+      "score_id": "393020"
+    },
+    {
+      "kind": "recent",
+      "player": "DON",
       "game": "Gauntlet",
       "game_id": "72620",
       "score": 1430,
@@ -5621,15 +5630,6 @@
       "score": 4565,
       "date": "2026-11-28 14:39:29",
       "score_id": "391595"
-    },
-    {
-      "kind": "recent",
-      "player": "VJG",
-      "game": "Blue Shark",
-      "game_id": "50220",
-      "score": 9000,
-      "date": "2026-11-28 14:31:11",
-      "score_id": "391587"
     }
   ],
   "total_games": 279,
