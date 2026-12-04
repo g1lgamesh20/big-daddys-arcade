@@ -670,6 +670,7 @@
       "schedule_source": "daily-champion-history.json",
       "participants": [
         "DON",
+        "POD",
         "RDG"
       ],
       "champions": [],
@@ -683,6 +684,14 @@
           "evidence_source": "verified-challenge-awards.json:verified_plays"
         },
         {
+          "player": "POD",
+          "role": "participant",
+          "score": 10650,
+          "score_id": "393188",
+          "verified": true,
+          "evidence_source": "verified-challenge-awards.json:verified_plays"
+        },
+        {
           "player": "RDG",
           "role": "participant",
           "score": 39060,
@@ -692,7 +701,7 @@
         }
       ],
       "unverified_candidates": [],
-      "verified_participant_count": 2,
+      "verified_participant_count": 3,
       "verified_champion_count": 0
     },
     {
@@ -890,7 +899,7 @@
     },
     "POD": {
       "participation": {
-        "daily": 0,
+        "daily": 1,
         "thursday": 2,
         "monthly": 0
       },
@@ -900,7 +909,7 @@
         "monthly": 0
       },
       "longest_verified_streaks": {
-        "daily": 0,
+        "daily": 1,
         "thursday": 1,
         "monthly": 0
       }

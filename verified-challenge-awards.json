@@ -1096,6 +1096,20 @@
     {
       "kind": "daily",
       "date": "2026-12-03",
+      "player": "POD",
+      "game_id": "50242",
+      "game": "New Rally-X",
+      "score": 10650,
+      "score_id": "393188",
+      "event_key": "daily:2026-12-03:50242:POD",
+      "verified_at": "2026-12-04T12:28:35.631579-05:00",
+      "trophy_issued": false,
+      "original_submitted_at_et": "2026-12-03T23:35:04-05:00",
+      "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
+    },
+    {
+      "kind": "daily",
+      "date": "2026-12-03",
       "player": "RDG",
       "game_id": "50242",
       "game": "New Rally-X",

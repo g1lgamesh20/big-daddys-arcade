@@ -4,10 +4,21 @@
   "policy": "approved_score_within_event_start_to_end_plus_24h",
   "approval_timezone_assumption": "America/Chicago for naive iScored API timestamps; verify with source",
   "caveat": "Approval timestamp is NOT original submission time. Grace policy can include scores not originally played during event.",
-  "matches": 37,
-  "new_participation_credits": 0,
+  "matches": 38,
+  "new_participation_credits": 1,
   "unparseable_dates": 0,
-  "proposed_credits": [],
+  "proposed_credits": [
+    {
+      "kind": "daily",
+      "date": "2026-12-03",
+      "player": "POD",
+      "game_id": "50242",
+      "game": "New Rally-X",
+      "score": 10650,
+      "score_id": "393188",
+      "approved_at_policy_et": "2026-12-03T23:35:04-05:00"
+    }
+  ],
   "new_championships": [],
   "no_push_notifications": true
 }
