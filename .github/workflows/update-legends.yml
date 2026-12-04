@@ -14,6 +14,9 @@ jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    env:
+      # Ephemeral runner-only copy; never committed or uploaded as an artifact.
+      ARCADE_APPROVED_SCORE_SNAPSHOT: ${{ runner.temp }}/arcade-approved-scores.json
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -86,7 +89,16 @@ jobs:
         run: python tools/gold_history_secret_preview.py
       - name: Capture permanent approved-score evidence (PREVIEW ONLY)
         id: secret_journal
+        # A corrected iScored entry must never mutate immutable evidence or
+        # issue awards, but must not block an otherwise valid scoreboard sync.
+        continue-on-error: true
         run: python tools/secret_evidence_journal.py
+      - name: Report score evidence conflict without issuing awards
+        if: ${{ steps.secret_journal.outcome == 'failure' }}
+        run: |
+          echo '::warning::Approved-score evidence conflict: scoreboard may refresh, but evidence-dependent trophies are paused until reviewed.'
+          echo '### Evidence journal needs operator review' >> "$GITHUB_STEP_SUMMARY"
+          echo 'The scoreboard refresh is independent. No evidence-dependent trophy activation will run.' >> "$GITHUB_STEP_SUMMARY"
       - name: Preview BACK FROM THE DEAD verified comebacks (NO awards or pushes)
         if: ${{ steps.secret_journal.outcome == 'success' }}
         run: python tools/back_from_the_dead_preview.py
@@ -169,7 +181,9 @@ jobs:
           HOLIDAY_WAVE2_AWARDS_ENABLED: '1'
         run: python tools/holiday_legends_wave2.py
       - name: Send new medal notifications
-        if: ${{ github.ref == 'refs/heads/main' }}
+        # Hold external notifications while any approved-score evidence conflicts.
+        # The scoreboard can still update, but disputed data must not alert players.
+        if: ${{ github.ref == 'refs/heads/main' && steps.secret_journal.outcome == 'success' }}
         env:
           ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
         run: python tools/send_medal_notifications.py
@@ -182,7 +196,8 @@ jobs:
         continue-on-error: true
         run: python tools/social_trophy_sync.py
       - name: Record successful refresh and scheduler freshness gap
-        if: ${{ github.ref == 'refs/heads/main' }}
+        # Track scoreboard freshness independently of evidence previews and pushes.
+        if: ${{ always() && github.ref == 'refs/heads/main' && steps.score_download.outcome == 'success' }}
         env:
           GITHUB_EVENT_NAME: ${{ github.event_name }}
         run: python tools/refresh_health.py
