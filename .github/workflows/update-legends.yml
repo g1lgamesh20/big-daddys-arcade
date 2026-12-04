@@ -178,7 +178,9 @@ jobs:
           HOLIDAY_WAVE2_AWARDS_ENABLED: '1'
         run: python tools/holiday_legends_wave2.py
       - name: Send new medal notifications
-        if: ${{ github.ref == 'refs/heads/main' }}
+        # Hold external notifications while any approved-score evidence conflicts.
+        # The scoreboard can still update, but disputed data must not alert players.
+        if: ${{ github.ref == 'refs/heads/main' && steps.secret_journal.outcome == 'success' }}
         env:
           ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
         run: python tools/send_medal_notifications.py
