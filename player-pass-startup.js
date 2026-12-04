@@ -34,6 +34,12 @@ export async function startArcadePlayerPass({ createClient } = {}) {
     auth: { detectSessionInUrl:true, persistSession:true, autoRefreshToken:true,
       storageKey:"big-daddys-production-player-pass-session" },
   });
+  // Only the existing Player Pass session is used. Never accept a caller-provided player handle.
+  window.arcadeFetchInboxReactions=async scoreIds=>{
+    const {data,error}=await supabase.functions.invoke("player-inbox-reactions",{body:{score_ids:scoreIds}});
+    if(error||data?.ok!==true)throw Error("Personal reaction details unavailable");
+    return data;
+  };
   const mounted = await mountArcadePlayerPass({
     supabase, handles, endpoint: URL + "/functions/v1",
     turnstileSiteKey: siteKey,

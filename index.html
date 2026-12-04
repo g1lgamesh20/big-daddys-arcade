@@ -1338,7 +1338,7 @@ See you on the leaderboard! 🏆`;
     observer.observe(document.body,{childList:true,subtree:true});
   }
 })();
-</script><script src="monthly-challenge-display.js?v=verified-logo-map-20261119" defer></script><script src="achievement-showcase.js?v=inbox-trophy-conditions-20261202" defer></script><script src="easter-egg.js?v=player-pass-identity-20261201" defer></script><script src="monthly-challenge-display.js" defer></script><script type="module" src="player-pass-preview.js?v=rules-reset-room-20261204"></script><dialog id="legends-inbox-trophy-dialog" aria-label="Achievement details"><div class="legends-inbox-trophy-content"><form method="dialog" id="legends-inbox-trophy-close-form"><button type="submit" id="legends-inbox-trophy-close" aria-label="Close trophy details">✕</button></form><div id="legends-inbox-trophy-symbol" aria-hidden="true">🏆</div><h3 id="legends-inbox-trophy-title"></h3><p id="legends-inbox-trophy-description"></p><dl id="legends-inbox-trophy-facts"></dl></div></dialog><script id="legends-hub-stage1b-script">
+</script><script src="monthly-challenge-display.js?v=verified-logo-map-20261119" defer></script><script src="achievement-showcase.js?v=inbox-trophy-conditions-20261202" defer></script><script src="easter-egg.js?v=player-pass-identity-20261201" defer></script><script src="monthly-challenge-display.js" defer></script><script type="module" src="player-pass-preview.js?v=props-inbox-20261204"></script><dialog id="legends-inbox-trophy-dialog" aria-label="Achievement details"><div class="legends-inbox-trophy-content"><form method="dialog" id="legends-inbox-trophy-close-form"><button type="submit" id="legends-inbox-trophy-close" aria-label="Close trophy details">✕</button></form><div id="legends-inbox-trophy-symbol" aria-hidden="true">🏆</div><h3 id="legends-inbox-trophy-title"></h3><p id="legends-inbox-trophy-description"></p><dl id="legends-inbox-trophy-facts"></dl></div></dialog><script id="legends-hub-stage1b-script">
 (function(){
 function init(){
 const hub=document.getElementById('legends-hub-entry'),feed=document.getElementById('legends-feed-tab'),inbox=document.getElementById('legends-inbox-tab'),feedPanel=document.getElementById('legends-hub-feed-panel'),inboxPanel=document.getElementById('legends-hub-inbox-panel'),news=document.getElementById('arcade-news-open'),openNews=document.getElementById('legends-open-news');
@@ -1404,8 +1404,26 @@ function makeTrophyInteractive(card,award){
   card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();open();}});
 }
 function refreshInboxSelection(){const selected=filterButtons.find(b=>b.getAttribute('aria-pressed')==='true');applyInboxFilter(selected?selected.dataset.inboxFilter:'all');}
-// Score-specific public social activity only. Existing Edge Function enforces
-// moderation and returns totals; it does not provide individual reaction events.
+// Comments and public totals retain the existing API. Named active reactions
+// come only from the authenticated recipient-scoped Player Pass endpoint.
+function inboxReactionLabel(value){
+  const choices=typeof ARCADE_CHOICES!=='undefined'?ARCADE_CHOICES:[
+    ['heart','❤️','LOVE IT'],['invader','👾','LIKE IT'],['joystick','🕹️','GREAT PLAY'],['gamepad','🎮','GAME ON!'],
+    ['quarter','🪙','GIVE PROPS'],['trophy','🏆','LEGENDARY'],['poop','💩','DISLIKE'],['angry','😡','SALTY!']];
+  const choice=choices.find(row=>row[0]===value);
+  return choice?choice[1]+' '+choice[2]:null;
+}
+function inboxNamedReactionCard(row,scoreMap){
+  const game=scoreMap.get(String(row?.score_id||''));
+  const label=inboxReactionLabel(row?.reaction);
+  if(!game||!label)return null;
+  const sender=typeof row.sender_initials==='string'&&/^[A-Z0-9 ]{1,3}$/.test(row.sender_initials)?row.sender_initials:'UNKNOWN SENDER';
+  const card=inboxCard('social','🪙 GIVE PROPS • '+label,game+' • FROM '+sender);
+  const ts=typeof row.occurred_at==='string'&&Number.isFinite(Date.parse(row.occurred_at))?row.occurred_at:'';
+  card.dataset.socialDate=ts;card.dataset.activityDate=ts;
+  if(ts){const time=document.createElement('small');time.textContent=new Date(ts).toLocaleString();card.append(time);}
+  return card;
+}
 async function loadInboxSocial(player,awards,medals,request){
   if(!socialList)return;
   const scoreMap=new Map();
@@ -1422,8 +1440,13 @@ async function loadInboxSocial(player,awards,medals,request){
   const base='https://jrqzwlowxofnyqpmjgkg.supabase.co/functions/v1/social-arcade?score_id=';
   const key=typeof ARCADE_SOCIAL!=='undefined'?ARCADE_SOCIAL.anon:null;
   if(!key)return;
-  const cards=[];
+  const cards=[],fallbackReactions=[];
   let failed=0;
+  const privateReactions=Promise.resolve().then(async()=>{
+    if(typeof window.arcadeFetchInboxReactions!=='function')return null;
+    const data=await window.arcadeFetchInboxReactions(scoreEntries.map(([id])=>id));
+    return data?.ok===true&&Array.isArray(data.reactions)?data.reactions:null;
+  }).catch(()=>null);
   // Bounded concurrency avoids hammering the existing social API.
   for(let offset=0;offset<scoreEntries.length;offset+=5){
     if(request!==awardsRequest||verifiedInboxPlayer!==player)return;
@@ -1445,20 +1468,24 @@ async function loadInboxSocial(player,awards,medals,request){
           found.push(card);
         }
         const reactions=data.reactions&&typeof data.reactions==='object'?data.reactions:{};
-        const total=Object.values(reactions).reduce((sum,n)=>sum+(Number.isFinite(Number(n))?Math.max(0,Number(n)):0),0);
-        if(total>0){
-          const card=inboxCard('social','🪙 GIVE PROPS • '+total+' reaction'+(total===1?'':'s'),
-            game+' • Current public reaction total');
+        // Only used if the private detail endpoint is unavailable. Never guess a sender or timestamp.
+        for(const [reaction,count] of Object.entries(reactions)){
+          const label=inboxReactionLabel(reaction),n=Number(count);
+          if(!label||!Number.isSafeInteger(n)||n<=0)continue;
+          const card=inboxCard('social','🪙 GIVE PROPS • '+label+' ×'+n,game+' • Sender details temporarily unavailable');
           card.dataset.socialDate='';card.dataset.activityDate='';
-          found.push(card);
+          fallbackReactions.push(card);
         }
         return found;
       }catch(_){failed++;return [];}
     }));
     for(const result of results)cards.push(...result);
   }
+  const named=await privateReactions;
   if(request!==awardsRequest||verifiedInboxPlayer!==player)return;
-  cards.sort((a,b)=>String(b.dataset.socialDate).localeCompare(String(a.dataset.socialDate)));
+  if(named===null){cards.push(...fallbackReactions);}
+  else for(const row of named){const card=inboxNamedReactionCard(row,scoreMap);if(card)cards.push(card);}
+  cards.sort((a,b)=>(Date.parse(b.dataset.socialDate)||0)-(Date.parse(a.dataset.socialDate)||0));
   socialList.replaceChildren(...cards.slice(0,60));
   if(!cards.length&&failed){
     const note=document.createElement('p');
@@ -1583,10 +1610,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   heading.textContent=raw.replace(/[👑🥇🥈🥉]/gu,'').trim();
   heading.prepend(span);
  }
- // iScored dates without an explicit offset are Eastern wall-clock times.
- // Compare actual instants across score, approval, news, social and Duel feeds.
+ // Medal feed preserves raw iScored timestamps (America/Chicago, developer-confirmed).
+ // Calendar award dates are Eastern; ISO timestamps use their explicit offset.
  const easternOffset=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',timeZoneName:'longOffset'});
- function activityTime(value){
+ const chicagoOffset=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',timeZoneName:'longOffset'});
+ function activityTime(value,kind){
   const raw=String(value||'').trim();
   const naive=/^(\d{4}-\d{2}-\d{2})(?:[ T](\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?))?$/.exec(raw);
   if(naive){
@@ -1594,7 +1622,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    if(!Number.isFinite(wall))return -Infinity;
    let instant=wall;
    for(let i=0;i<2;i++){
-    const zone=easternOffset.formatToParts(new Date(instant)).find(p=>p.type==='timeZoneName')?.value||'';
+    const zone=(kind==='medals'?chicagoOffset:easternOffset).formatToParts(new Date(instant)).find(p=>p.type==='timeZoneName')?.value||'';
     const offset=/GMT([+-])(\d{2}):(\d{2})/.exec(zone);
     if(!offset)break;
     instant=wall-(offset[1]==='-'?-1:1)*(Number(offset[2])*60+Number(offset[3]))*60000;
@@ -1603,7 +1631,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   }
   const time=Date.parse(raw);return Number.isFinite(time)?time:-Infinity;
  }
- function newestFirst(a,b){return activityTime(b.date)-activityTime(a.date)||0;}
+ function newestFirst(a,b){return activityTime(b.date,b.kind||b.node?.dataset.activityKind)-activityTime(a.date,a.kind||a.node?.dataset.activityKind)||0;}
  function mirror(source){
   const node=source.cloneNode(true);
   node.hidden=false;node.removeAttribute('data-inbox-category');
@@ -1665,7 +1693,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    const button=document.createElement('button');button.type='button';button.className='legends-hub-news-button';button.textContent='OPEN ARCADE NEWS';button.addEventListener('click',()=>document.getElementById('arcade-news-open')?.click());launcher.append(button);publicList.append(launcher);
   }
   if(everyone&&matches('social')){
-   const social=card('social','💬 COMMUNITY TRASH TALK','Community-wide Trash Talk remains in the Legends Feed. Your own reactions and comments are also included here when your Player Pass is verified.');
+   const social=card('social','💬 COMMUNITY TRASH TALK','Community-wide Trash Talk remains in the Legends Feed. Reactions and comments on your scores appear here when your Player Pass is verified.');
    const button=document.createElement('button');button.type='button';button.className='legends-hub-news-button';button.textContent='OPEN COMMUNITY FEED';button.addEventListener('click',()=>document.getElementById('legends-feed-tab')?.click());social.append(button);publicList.append(social);
   }
   if(!everyone){
