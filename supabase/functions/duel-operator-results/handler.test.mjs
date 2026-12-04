@@ -22,6 +22,7 @@ function buildHandler(rows=scores){
    app_metadata:{providers:["github"]}}},error:null})},
   rpc:async(name)=>{
    calls.push(name);
+   if(name==="arcade_duel_operator_evidence_identity")return {data:[{challenger_name:"FO",opponent_handle:"RDG",game_id:50217,created_at:duel.created_at,score_deadline:duel.score_deadline,status:"accepted"}],error:null};
    if(name!=="arcade_operator_is_active_admin")
     throw Error("MUTATING RPC MUST NEVER BE CALLED IN DRY RUN");
    return {data:true};
