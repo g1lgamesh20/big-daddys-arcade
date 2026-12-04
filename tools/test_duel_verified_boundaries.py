@@ -13,10 +13,10 @@ def entry(sid, name, points, submitted, game="50217"):
             "score": points, "date": submitted}
 
 
-def decide(entries, now=BEFORE):
+def decide(entries, now=BEFORE, reconciled=False):
     return decide_result(challenger="FO", opponent="RDG", game_id="50217",
                          issued_at=ISSUED, deadline=DEADLINE, now=now,
-                         approved_scores=entries)
+                         approved_scores=entries, approvals_reconciled=reconciled)
 
 
 class DuelBoundaries(unittest.TestCase):
@@ -28,7 +28,7 @@ class DuelBoundaries(unittest.TestCase):
     def test_deadline_exclusive(self):
         a = entry(1, "FO", 100, "2026-12-11T04:59:59.999999+00:00")
         b = entry(2, "RDG", 200, DEADLINE)
-        result = decide([a, b], now=AFTER)
+        self.assertEqual(decide([a, b], now=AFTER)["reason"],\n                         "awaiting-approval-reconciliation")\n        result = decide([a, b], now=AFTER, reconciled=True)
         self.assertEqual(result["reason"], "ghost")
         self.assertIsNone(result["opponent_score"])
 
