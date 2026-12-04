@@ -29,6 +29,7 @@ function makeEnvironment({providerFails=false}={}){
    app_metadata:{providers:["github"]}}},error:null})},
   async rpc(name){
    if(name==="arcade_operator_is_active_admin")return {data:true};
+   if(name==="arcade_duel_operator_evidence_identity")return {data:[{challenger_name:"FO",opponent_handle:"RDG",game_id:50217,created_at:duel.created_at,score_deadline:duel.score_deadline,status:"accepted"}],error:null};
    if(name==="arcade_duel_finalize_verified"){
     state.finalizations++;
     return {data:{ok:true},error:null};
