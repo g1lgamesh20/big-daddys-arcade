@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """GitHub-only scoreboard refresh heartbeat and missed-slot diagnostics.
 
-Runs only after a successful score download AND medal notification step.
+Runs after a successful scoreboard download, independently of evidence previews and medal notification delivery.
 The heartbeat is committed alongside the scoreboard. No polling service
 or third-party scheduler is introduced. A missing GitHub schedule cannot
 self-report until another job runs; stale timestamps expose that gap.
