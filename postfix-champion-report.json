@@ -9,8 +9,8 @@
   "events_waiting_for_9am": 2,
   "events_missing_baseline": 1,
   "events_held_bad_dates": 0,
-  "existing_champion_events": 0,
+  "existing_champion_events": 1,
   "thursday_result_conflicts": 0,
   "new_daily_champions": 0,
-  "new_thursday_champions": 1
+  "new_thursday_champions": 0
 }
