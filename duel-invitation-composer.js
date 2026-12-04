@@ -72,7 +72,6 @@ export function createDuelInvitationComposer({mount,backend,documentRef=document
  }
  async function refresh(){
   const ticket=++generation;
-  opponents=[];games=[];fill(opponent,[]);fill(game,[]);submit.disabled=true;
   if(destroyed||!backend.isVerified()){message("Verified Player Pass required.");return;}
   message("Loading eligible rivals and games…");
   try{
@@ -83,7 +82,10 @@ export function createDuelInvitationComposer({mount,backend,documentRef=document
    if(!Array.isArray(rivals)||!Array.isArray(availableGames))throw new Error("Invalid catalog");
    opponents=rivals.filter(p=>cleanLabel(p?.name)&&(p.eligible===true?isUuid(p.id):true));
    games=availableGames.filter(g=>Number.isSafeInteger(g?.id)&&g.id>0&&g.eligible===true&&cleanLabel(g.name));
+   const previousOpponent=opponent.value,previousGame=game.value;
    fillRivals(opponents);fill(game,games);
+   if(opponents.some(p=>p.id===previousOpponent&&p.eligible===true))opponent.value=previousOpponent;
+   if(games.some(g=>String(g.id)===previousGame&&g.eligible===true))game.value=previousGame;
    message("Choose your rival, game, and swear the oath.");
    update();
   }catch{
