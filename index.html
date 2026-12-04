@@ -543,7 +543,7 @@ body:not(.arcade-deck-modal-open) .thursday-challenge{display:none!important}
 <!-- Second secret: developer shortcuts are hidden inside the Test Lab,
      and reveal only after holding the robot for five seconds. -->
 <div id="arcade-developer-control" hidden style="display:none!important"></div><template id="arcade-developer-template"><details id="arcade-developer-control-inner" class="arcade-settings-item" hidden><summary>🤖 DEVELOPER CONTROL ROOM — ROBOT ONLY ▾</summary><div class="arcade-control-room"><p>Hidden operator shortcuts. This menu is not authentication. GitHub login is required to send announcements.</p>
-<p><button type="button" id="arcade-reset-score-rules" onclick="if(window.arcadeResetScoreRulesAcceptance){window.arcadeResetScoreRulesAcceptance();window.arcadeShowScoreRules('')}else{alert('Score rules are not available yet.')}">📋 RESET HIGH SCORE RULES ACCEPTANCE (TEST)</button></p>
+<!-- The verified DON reset control is mounted by Player Pass. -->
 <details id="monthly-pool-manager" style="margin:12px 0;padding:12px;border:1px solid #6deeff;border-radius:10px;background:#140d25;color:#fff">
 <summary style="cursor:pointer;color:#8cff7b;font-weight:700">🎮 MONTHLY GAME POOL — MANAGE ELIGIBILITY ▾</summary>
 <p style="font-size:12px">Check a game to exclude it from random event selection. Your existing exclusions are loaded from GitHub.</p>
@@ -589,7 +589,7 @@ body:not(.arcade-deck-modal-open) .thursday-challenge{display:none!important}
 <div id="achievement-showcase-filters" class="achievement-showcase-filters" aria-label="Achievement categories"></div>
 <div id="achievement-showcase-gallery" class="achievement-showcase-gallery"></div>
 <p class="achievement-showcase-footnote">ACTIVE trophies are awarded only when verified by the arcade's achievement ledger. COMING SOON trophies describe planned rules and are not awarded yet. A challenge Gold trophy is distinct from a game's iScored Gold medal.</p>
-</div></div><div id="player-dialog" class="leaders-backdrop" role="dialog" aria-modal="true" aria-labelledby="player-dialog-title" hidden><div class="leaders-dialog-inner"><div class="leaders-dialog-head"><h2 id="player-dialog-title">🌟 PLAYER CARDS</h2><button type="button" id="player-close" aria-label="Close player cards">✕</button></div><div id="player-card-detail"></div><h3 class="player-browse-heading">ALL ARCADE PLAYERS</h3><div id="player-card-list"></div></div></div><div class="leaders-backdrop" id="leaders-dialog" role="dialog" aria-modal="true" aria-labelledby="leaders-dialog-title" hidden><div class="leaders-dialog-inner"><div class="leaders-dialog-head"><h2 id="leaders-dialog-title">🏆 OVERALL LEADERS</h2><button type="button" id="leaders-close" aria-label="Close rankings">✕</button></div><p class="leaders-intro">ALL ARCADE PLAYERS • ESTIMATED iSCORED POINTS</p><div id="leaders-all" class="leaders-all"></div><div class="leaders-explain"><strong>HOW THE RANKINGS WORK</strong><p>Players earn points based on their finishing position on each game: 1st = 100, 2nd = 90, 3rd = 85, then one fewer point for each subsequent place. Each player’s best 1,000 game results count toward their overall total.</p><p class="leaders-disclaimer">These standings are calculated from the available iScored score feed and may differ from iScored’s official rankings.</p></div></div></div><div id="arcade-rules-overlay" class="arcade-rules-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="arcade-rules-title"><div class="arcade-rules-panel"><h2 id="arcade-rules-title">🏆 HIGH SCORE RULES 🏆</h2><p class="arcade-rules-first">⚠️ SUBMIT SCORES IN ALL CAPS!!!</p><p class="arcade-rules-first">🪙 ONE CREDIT ONLY! NO CONTINUES!</p><p>🎮 Use the default/easiest difficulty setting.</p><p>🚫 No cheats or exploits.</p><p>🕛 Submit your score before midnight Eastern Time.</p><p>📸 Take a clear picture of your score.</p><p>✅ All submissions require admin approval.</p><label class="arcade-rules-skip"><input type="checkbox" id="arcade-rules-accept"> I accept these conditions.</label><div class="arcade-rules-buttons"><button type="button" id="arcade-rules-continue" disabled>I ACCEPT — ENTER THE HALL</button><button type="button" id="arcade-rules-cancel">CANCEL</button></div></div></div>
+</div></div><div id="player-dialog" class="leaders-backdrop" role="dialog" aria-modal="true" aria-labelledby="player-dialog-title" hidden><div class="leaders-dialog-inner"><div class="leaders-dialog-head"><h2 id="player-dialog-title">🌟 PLAYER CARDS</h2><button type="button" id="player-close" aria-label="Close player cards">✕</button></div><div id="player-card-detail"></div><h3 class="player-browse-heading">ALL ARCADE PLAYERS</h3><div id="player-card-list"></div></div></div><div class="leaders-backdrop" id="leaders-dialog" role="dialog" aria-modal="true" aria-labelledby="leaders-dialog-title" hidden><div class="leaders-dialog-inner"><div class="leaders-dialog-head"><h2 id="leaders-dialog-title">🏆 OVERALL LEADERS</h2><button type="button" id="leaders-close" aria-label="Close rankings">✕</button></div><p class="leaders-intro">ALL ARCADE PLAYERS • ESTIMATED iSCORED POINTS</p><div id="leaders-all" class="leaders-all"></div><div class="leaders-explain"><strong>HOW THE RANKINGS WORK</strong><p>Players earn points based on their finishing position on each game: 1st = 100, 2nd = 90, 3rd = 85, then one fewer point for each subsequent place. Each player’s best 1,000 game results count toward their overall total.</p><p class="leaders-disclaimer">These standings are calculated from the available iScored score feed and may differ from iScored’s official rankings.</p></div></div></div><div id="arcade-rules-overlay" class="arcade-rules-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="arcade-rules-title"><div class="arcade-rules-panel"><h2 id="arcade-rules-title">🏆 HIGH SCORE RULES 🏆</h2><p class="arcade-rules-first">⚠️ SUBMIT SCORES IN ALL CAPS!!!</p><p class="arcade-rules-first">🪙 ONE CREDIT ONLY! NO CONTINUES!</p><p>🎮 Use the default/easiest difficulty setting.</p><p>🚫 No cheats or exploits.</p><p>🕛 Submit your score before midnight Eastern Time.</p><p>📸 Take a clear picture of your score.</p><p>✅ All submissions require admin approval.</p><label class="arcade-rules-skip"><input type="checkbox" id="arcade-rules-accept"> I Agree (don't show again)</label><p id="arcade-rules-status" role="status" style="font-size:12px;margin:8px 0 14px;color:#e4d8ef">Checking remembers your agreement and continues. Or agree for this visit only.</p><div class="arcade-rules-buttons"><button type="button" id="arcade-rules-continue">I AGREE — ENTER THE HALL</button><button type="button" id="arcade-rules-cancel">CANCEL</button></div></div></div>
 <script>
 (() => {
  const overlay=document.getElementById('arcade-rules-overlay');
@@ -597,29 +597,61 @@ body:not(.arcade-deck-modal-open) .thursday-challenge{display:none!important}
  const continueBtn=document.getElementById('arcade-rules-continue');
  const cancelBtn=document.getElementById('arcade-rules-cancel');
  const reminder=document.getElementById('arcade-rules-reminder');
- let destination='',previousFocus=null;
- // Explicit acceptance is required on each entry; legacy skip preferences are ignored.
- window.arcadeRulesSkipped=()=>false;
- window.arcadeShowScoreRules=(url)=>{
-  destination=url||'';previousFocus=document.activeElement;
-  accept.checked=false;continueBtn.disabled=true;overlay.hidden=false;accept.focus();
+ const status=document.getElementById('arcade-rules-status');
+ const KEY='big-daddys-arcade-score-rules-agreed-revision-v2';
+ const URL='https://jrqzwlowxofnyqpmjgkg.supabase.co/rest/v1/arcade_score_rules_state?select=revision&singleton=eq.true';
+ const PUBLIC_KEY='sb_publishable_AYOK3FB6Kw0Oun_Sugq1wQ_brAZ3VRi';
+ const valid=value=>typeof value==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
+ let destination='',previousFocus=null,shownRevision=null,revisionRequest=null;
+ // Always check the shared revision on entry; no stale cache can hide a global reset.
+ async function readRevision(){
+  if(revisionRequest)return revisionRequest;
+  revisionRequest=(async()=>{
+   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),3500);
+   try{
+    const response=await fetch(URL,{headers:{apikey:PUBLIC_KEY,Accept:'application/json'},cache:'no-store',signal:controller.signal});
+    if(!response.ok)return null;
+    const rows=await response.json();
+    return Array.isArray(rows)&&rows.length===1&&valid(rows[0]?.revision)?rows[0].revision:null;
+   }catch(_){return null;}finally{clearTimeout(timer);}
+  })();
+  try{return await revisionRequest;}finally{revisionRequest=null;}
+ }
+ window.arcadeCheckScoreRules=async()=>{
+  const revision=await readRevision();
+  let agreed=false;
+  try{agreed=!!revision&&localStorage.getItem(KEY)===revision;}catch(_){}
+  return {revision,agreed};
  };
+ window.arcadeShowScoreRules=async(url,revision)=>{
+  if(!overlay.hidden)return;
+  if(revision===undefined)revision=await readRevision();
+  if(!overlay.hidden)return;
+  destination=url||'';shownRevision=valid(revision)?revision:null;previousFocus=document.activeElement;
+  accept.checked=false;continueBtn.disabled=false;accept.disabled=!shownRevision;
+  continueBtn.textContent=destination?'I AGREE — ENTER THE HALL':'CLOSE RULES';
+  status.textContent=shownRevision?'Checking remembers your agreement and '+(destination?'enters the Hall. Or agree for this visit only.':'closes the rules.'):'Unable to check the shared rules revision. You can continue, but agreement cannot be remembered until the connection returns.';
+  overlay.hidden=false;(shownRevision?accept:continueBtn).focus();
+ };
+ // Local invalidation, used only after the server confirms an operator reset.
  window.arcadeResetScoreRulesAcceptance=()=>{
-  try{localStorage.removeItem('big-daddys-arcade-skip-score-rules-v1')}catch(_){}
-  accept.checked=false;continueBtn.disabled=true;
-  return true;
+  try{localStorage.removeItem(KEY);localStorage.removeItem('big-daddys-arcade-skip-score-rules-v1');}catch(_){}
+  shownRevision=null;accept.checked=false;
  };
- accept.addEventListener('change',()=>{continueBtn.disabled=!accept.checked});
- function close(){overlay.hidden=true;if(previousFocus&&previousFocus.focus)previousFocus.focus()}
- reminder.addEventListener('click',()=>window.arcadeShowScoreRules(''));
+ function close(){overlay.hidden=true;destination='';shownRevision=null;if(previousFocus&&previousFocus.focus)previousFocus.focus();}
+ function agree(remember){
+  if(overlay.hidden)return;
+  if(remember&&shownRevision){try{localStorage.setItem(KEY,shownRevision);}catch(_){}}
+  const url=destination;close();
+  if(url){window.arcadeRulesBypassOnce=true;document.getElementById('enter').click();}
+ }
+ // The checkbox is itself the one-time agreement, not a mandatory first step.
+ accept.addEventListener('change',()=>{if(accept.checked)agree(true);});
+ reminder.addEventListener('click',()=>void window.arcadeShowScoreRules(''));
  cancelBtn.addEventListener('click',close);
  overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
  document.addEventListener('keydown',e=>{if(!overlay.hidden&&e.key==='Escape')close()});
- continueBtn.addEventListener('click',()=>{
-  if(!accept.checked)return;
-  const url=destination;close();
-  if(url){window.arcadeRulesBypassOnce=true;document.getElementById('enter').click()}
- });
+ continueBtn.addEventListener('click',()=>agree(false));
 })();
 </script>
 <script>
@@ -627,7 +659,7 @@ body:not(.arcade-deck-modal-open) .thursday-challenge{display:none!important}
 (() => {
   const entry = document.getElementById('enter');
   if (!entry) return;
-  let navigating = false;
+  let navigating = false, checkingRules = false;
 
   function coinDrop() {
     if (window.arcadeSoundsEnabled === false) return;
@@ -658,13 +690,20 @@ body:not(.arcade-deck-modal-open) .thursday-challenge{display:none!important}
     setTimeout(() => ctx.close().catch(() => {}), 650);
   }
 
-  entry.addEventListener('click', event => {
+  // Reset the coin lock on back/forward-cache restores so every new entry checks the current revision.
+  window.addEventListener('pageshow',()=>{navigating=false;checkingRules=false;entry.classList.remove('coin-inserted');});
+  entry.addEventListener('click', async event => {
     // Preserve keyboard modifiers, opening in a new tab, and normal link behavior.
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || navigating) return;
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    if (window.arcadeShowScoreRules && !window.arcadeRulesBypassOnce && !window.arcadeRulesSkipped()) {
-      window.arcadeShowScoreRules(entry.href);
-      return;
+    if (navigating || checkingRules) return;
+    if (!window.arcadeRulesBypassOnce && window.arcadeCheckScoreRules && window.arcadeShowScoreRules) {
+      checkingRules = true;
+      let result;
+      try { result = await window.arcadeCheckScoreRules(); }
+      catch (_) { result = {revision:null,agreed:false}; }
+      finally { checkingRules = false; }
+      if (!result.agreed) { void window.arcadeShowScoreRules(entry.href,result.revision); return; }
     }
     window.arcadeRulesBypassOnce = false;
     navigating = true;
@@ -1296,7 +1335,7 @@ See you on the leaderboard! 🏆`;
     observer.observe(document.body,{childList:true,subtree:true});
   }
 })();
-</script><script src="monthly-challenge-display.js?v=verified-logo-map-20261119" defer></script><script src="achievement-showcase.js?v=inbox-trophy-conditions-20261202" defer></script><script src="easter-egg.js?v=player-pass-identity-20261201" defer></script><script src="monthly-challenge-display.js" defer></script><script type="module" src="player-pass-preview.js?v=duel-cutoff-20261204"></script><dialog id="legends-inbox-trophy-dialog" aria-label="Achievement details"><div class="legends-inbox-trophy-content"><form method="dialog" id="legends-inbox-trophy-close-form"><button type="submit" id="legends-inbox-trophy-close" aria-label="Close trophy details">✕</button></form><div id="legends-inbox-trophy-symbol" aria-hidden="true">🏆</div><h3 id="legends-inbox-trophy-title"></h3><p id="legends-inbox-trophy-description"></p><dl id="legends-inbox-trophy-facts"></dl></div></dialog><script id="legends-hub-stage1b-script">
+</script><script src="monthly-challenge-display.js?v=verified-logo-map-20261119" defer></script><script src="achievement-showcase.js?v=inbox-trophy-conditions-20261202" defer></script><script src="easter-egg.js?v=player-pass-identity-20261201" defer></script><script src="monthly-challenge-display.js" defer></script><script type="module" src="player-pass-preview.js?v=shared-rules-20261204"></script><dialog id="legends-inbox-trophy-dialog" aria-label="Achievement details"><div class="legends-inbox-trophy-content"><form method="dialog" id="legends-inbox-trophy-close-form"><button type="submit" id="legends-inbox-trophy-close" aria-label="Close trophy details">✕</button></form><div id="legends-inbox-trophy-symbol" aria-hidden="true">🏆</div><h3 id="legends-inbox-trophy-title"></h3><p id="legends-inbox-trophy-description"></p><dl id="legends-inbox-trophy-facts"></dl></div></dialog><script id="legends-hub-stage1b-script">
 (function(){
 function init(){
 const hub=document.getElementById('legends-hub-entry'),feed=document.getElementById('legends-feed-tab'),inbox=document.getElementById('legends-inbox-tab'),feedPanel=document.getElementById('legends-hub-feed-panel'),inboxPanel=document.getElementById('legends-hub-inbox-panel'),news=document.getElementById('arcade-news-open'),openNews=document.getElementById('legends-open-news');
