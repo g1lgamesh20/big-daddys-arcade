@@ -196,7 +196,8 @@ jobs:
         continue-on-error: true
         run: python tools/social_trophy_sync.py
       - name: Record successful refresh and scheduler freshness gap
-        if: ${{ github.ref == 'refs/heads/main' }}
+        # Track scoreboard freshness independently of evidence previews and pushes.
+        if: ${{ github.ref == 'refs/heads/main' && steps.score_download.outcome == 'success' }}
         env:
           GITHUB_EVENT_NAME: ${{ github.event_name }}
         run: python tools/refresh_health.py
