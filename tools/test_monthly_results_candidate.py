@@ -17,7 +17,7 @@ class CandidateTests(unittest.TestCase):
             {'game':'999','name':'OTHER','score':999999,'date':'2026-12-31T23:59:00-05:00'},
             {'game':'70346','name':'LATE','score':999,'date':'2027-01-01T00:00:00-05:00'},
         ]
-        result = candidate('2026-12','70346',rows,at('2027-01-01T12:00:00'))
+        result = candidate('2026-12','70346',rows,at('2027-01-02T09:00:00'))
         self.assertEqual([(p['player'],p['rank']) for p in result['podium']],
                          [('DON',1),('RDG',1),('DAY',3)])
         self.assertEqual(result['status'],'candidate_not_verified')
@@ -28,30 +28,30 @@ class CandidateTests(unittest.TestCase):
             {'game':'70346','name':'ON_TIME','score':400,'date':'12/31/2026 10:59:00 PM'},
             {'game':'70346','name':'TOO_LATE','score':900,'date':'12/31/2026 11:01:00 PM'},
         ]
-        result = candidate('2026-12','70346',rows,at('2027-01-01T12:00:00'))
+        result = candidate('2026-12','70346',rows,at('2027-01-02T09:00:00'))
         self.assertEqual([p['player'] for p in result['podium']], ['ON_TIME'])
     def test_other_game_invalid_timestamp_does_not_block(self):
         rows = [
             {'game':'999','name':'OTHER','score':999,'date':'bad'},
             {'game':'70346','name':'DON','score':50,'date':'2026-12-30T10:00:00-05:00'},
         ]
-        result = candidate('2026-12','70346',rows,at('2027-01-01T12:00:00'))
+        result = candidate('2026-12','70346',rows,at('2027-01-02T09:00:00'))
         self.assertEqual(result['unparseable_selected_game_dates'],0)
         self.assertEqual(result['podium'][0]['player'],'DON')
-    def test_noon_gate(self):
+    def test_9am_gate(self):
         with self.assertRaises(ValueError):
-            candidate('2026-12','70346',[],at('2027-01-01T11:59:59'))
+            candidate('2026-12','70346',[],at('2027-01-02T08:59:59'))
     def test_missing_dates_are_reported(self):
         result=candidate('2026-12','70346',
             [{'game':'70346','date':'bad','name':'DON','score':500}],
-            at('2027-01-01T12:01:00'))
+            at('2027-01-02T09:01:00'))
         self.assertEqual(result['unparseable_selected_game_dates'],1)
         self.assertEqual(result['podium'],[])
 
 
 class SnapshotTests(unittest.TestCase):
  def test_snapshot_hash_is_order_independent_and_game_scoped(self):
-  now=datetime.fromisoformat('2027-01-01T12:05:00-05:00')
+  now=datetime.fromisoformat('2027-01-02T09:05:00-05:00')
   rows=[{'game':'99','name':'DON','score':900,'date':'2026-12-20 10:00:00','id':'a'},
         {'game':'99','name':'RDG','score':800,'date':'2026-12-21 10:00:00','id':'b'}]
   a=candidate('2026-12','99',rows,now)
@@ -62,10 +62,10 @@ class SnapshotTests(unittest.TestCase):
   self.assertEqual({r['id'] for r in a['snapshot_visible_rows']},{'a','b'})
   self.assertFalse(a['snapshot_cutoff_guaranteed'])
   self.assertEqual(a['snapshot_delay_seconds'],300)
-  self.assertFalse(a['snapshot_exact_noon'])
+  self.assertFalse(a['snapshot_exact_cutoff'])
   self.assertEqual(a['status'],'candidate_not_verified')
  def test_snapshot_hash_changes_with_visible_score(self):
-  now=datetime.fromisoformat('2027-01-01T12:05:00-05:00')
+  now=datetime.fromisoformat('2027-01-02T09:05:00-05:00')
   row={'game':'99','name':'DON','score':900,'date':'2026-12-20 10:00:00','id':'a'}
   a=candidate('2026-12','99',[row],now)
   b=candidate('2026-12','99',[{**row,'score':901}],now)
