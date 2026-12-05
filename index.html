@@ -1608,8 +1608,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  if(!panel||!publicList||!privateList)return;
  const scopes=[...panel.querySelectorAll('[data-activity-scope]')];
  const filters=[...panel.querySelectorAll('[data-inbox-filter]')];
- let scope='everyone',category='all',events=[],duelEvents=[],duelAwardEvents=[],verifiedDuelPlayer='';
- let duelLoadPromise=null,lastDuelLoadAt=0,duelAwardLoadPromise=null;
+ let scope='everyone',category='all',events=[],duelEvents=[],duelAwardEvents=[],privateSecretEvents=[],verifiedDuelPlayer='';
+ let duelLoadPromise=null,lastDuelLoadAt=0,duelAwardLoadPromise=null,privateSecretLoadPromise=null;
  function verifiedDuelHandle(detail){
   const handle=String(detail?.player||'').trim().toUpperCase();
   return detail?.source==='verified_session_restore'&&/^[A-Z0-9 ]{1,3}$/.test(handle)?handle:'';
@@ -1697,7 +1697,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   }
   // A Duel involves both participants, including its public challenge, acceptance/decline and result.
   // Everyone includes the personal Duel events even if the community feed's normal cap is reached.
-  const allEvents=[...events,...duelEvents,...duelAwardEvents].sort(newestFirst);
+  const allEvents=[...events,...duelEvents,...duelAwardEvents,...privateSecretEvents].sort(newestFirst);
   const selected=allEvents.filter(x=>matches(x.kind)&&(everyone||myDuel(x)));
   for(const [index,event] of selected.entries()){
    if(everyone&&index>=80&&!myDuel(event))continue;
@@ -1711,7 +1711,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   for(const source of own){
    const kind=source.dataset.inboxCategory,key=source.dataset.activityKey;
    if(!matches(kind)||(everyone&&key&&!personal.has(key)))continue;
-   const node=mirror(source);
+   const secretEvent=everyone&&events.find(e=>e.secret&&e.key===key);
+   const node=secretEvent?card('achievements',secretEvent.title,secretEvent.detail):mirror(source);
+   if(secretEvent&&source.classList.contains('legends-inbox-trophy-trigger'))linkTrophy(node,source);
    if(kind==='medals'){
     const heading=node.querySelector('.legends-inbox-item-title');
     if(heading&&!heading.querySelector('.legends-medal-icon'))decorateMedalHeading(heading);
@@ -1777,8 +1779,26 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   })();
   try{await duelAwardLoadPromise;}finally{duelAwardLoadPromise=null;}
  }
+ // The server returns only generic unlock announcements, never private trophy identity.
+ async function loadPrivateSecretEvents(){
+  if(privateSecretLoadPromise)return privateSecretLoadPromise;
+  privateSecretLoadPromise=(async()=>{
+   try{
+    const res=await fetch('https://jrqzwlowxofnyqpmjgkg.supabase.co/rest/v1/rpc/arcade_public_secret_unlocks',{method:'POST',headers:{apikey:duelPublicKey,'Content-Type':'application/json'},body:'{}',cache:'no-store'});
+    if(!res.ok)return;
+    const rows=await res.json();if(!Array.isArray(rows))return;
+    const output=[];
+    for(const row of rows){
+     if(!row||typeof row.player!=='string'||!/^[A-Z0-9 ]{1,3}$/.test(row.player)||!/^\d{4}-\d{2}-\d{2}$/.test(row.unlocked_on||''))continue;
+     output.push({kind:'achievements',key:null,date:row.unlocked_on,secret:true,title:'❓ SECRET ACHIEVEMENT UNLOCKED!',detail:row.player+' unlocked a Secret Achievement!'});
+    }
+    privateSecretEvents=output;render();
+   }catch(_){/* Preserve the last generic announcements on transient errors. */}
+  })();
+  try{await privateSecretLoadPromise;}finally{privateSecretLoadPromise=null;}
+ }
  async function load(){
-  void loadDuels();void loadDuelAwards();
+  void loadDuels();void loadDuelAwards();void loadPrivateSecretEvents();
   try{
    const [mr,rr,ar]=await Promise.all([
     fetch('./medals.json?activity='+Date.now(),{cache:'no-store'}),
@@ -1809,7 +1829,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    for(const item of awards){
     if(!item||typeof item.player!=='string'||typeof item.name!=='string'||item.type==='gotm_champion')continue;
     const id=String(item.id||item.event_key||'');if(id&&awardSeen.has(id))continue;if(id)awardSeen.add(id);
-    output.push({kind:'achievements',key:id?'award:'+id:null,date:String(item.verified_at||item.date||''),title:'🏆 '+item.name,detail:String(item.player).toUpperCase()+' • '+[(String(item.type||'').startsWith('secret_')||['easter_egg','never_give_up'].includes(item.type))?null:item.game,item.date].filter(Boolean).join(' • ')});
+    const secret=String(item.type||'').startsWith('secret_')||['easter_egg','never_give_up'].includes(item.type);
+    output.push({kind:'achievements',key:id?'award:'+id:null,date:String(item.verified_at||item.date||''),secret,title:secret?'❓ SECRET ACHIEVEMENT UNLOCKED!':'🏆 '+item.name,detail:secret?String(item.player).toUpperCase()+' unlocked a Secret Achievement!':String(item.player).toUpperCase()+' • '+[item.game,item.date].filter(Boolean).join(' • ')});
    }
    output.sort(newestFirst);
    events=output;render();
@@ -1817,8 +1838,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  }
  scopes.forEach(b=>b.addEventListener('click',()=>{scope=b.dataset.activityScope;try{localStorage.setItem('legends-activity-scope-v1',scope);}catch(_){}render();}));
  // Run after existing inbox filter listener; override only public feed visibility.
- filters.forEach(b=>b.addEventListener('click',()=>{category=b.dataset.inboxFilter;render();if(category==='challenges')void loadDuels();if(category==='achievements'||category==='all')void loadDuelAwards();}));
- document.getElementById('legends-inbox-tab')?.addEventListener('click',()=>{void loadDuels();void loadDuelAwards();});
+ filters.forEach(b=>b.addEventListener('click',()=>{category=b.dataset.inboxFilter;render();if(category==='challenges')void loadDuels();if(category==='achievements'||category==='all'){void loadDuelAwards();void loadPrivateSecretEvents();}}));
+ document.getElementById('legends-inbox-tab')?.addEventListener('click',()=>{void loadDuels();void loadDuelAwards();void loadPrivateSecretEvents();});
  try{if(localStorage.getItem('legends-activity-scope-v1')==='mine')scope='mine';}catch(_){}
  verifiedDuelPlayer=verifiedDuelHandle(window.__arcadeVerifiedPlayerPass);
  render();load();setInterval(load,10*60*1000);
