@@ -184,14 +184,23 @@ def activate(journal,ledger,now,*,enabled=False):
     olympic_by_player=defaultdict(list)
     for (player,year),payload in olympics.items():
         olympic_by_player[player].append((year,payload))
+    # The operator's archive has already issued past annual participation credits.
+    # Count those years alongside newly verified Holy Thursday participation.
+    historical_years=defaultdict(set)
+    for award in out['awards']:
+        if award.get('type')=='arcade_olympics_participation' and isinstance(award.get('event_year'),int):
+            historical_years[award['player']].add(award['event_year'])
     for player,events in olympic_by_player.items():
         events.sort()
         for year,payload in events:
             issue("arcade_olympics_participation","ARCADE OLYMPIAN",player,*payload,
                   f"arcade_olympics_participation:{player}:{year}",event_year=year)
         for threshold,name in OLYMPIC_MILESTONES:
-            if len(events)<threshold:continue
-            year,payload=events[threshold-1]
+            years=sorted(historical_years[player]|{y for y,_ in events})
+            if len(years)<threshold:continue
+            year=years[threshold-1]
+            payload=next((payload for y,payload in events if y==year),None)
+            if payload is None:continue # historical thresholds are issued by the archive importer
             issue("arcade_olympics_milestone",name,player,*payload,
                   f"arcade_olympics_milestone:{player}:{threshold}",milestone=threshold,event_year=year)
     out["awards"].sort(key=lambda a:(str(a.get("date","")),str(a.get("id",""))))

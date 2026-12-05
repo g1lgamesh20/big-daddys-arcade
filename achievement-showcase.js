@@ -46,6 +46,29 @@
   // Explicit, operator-approved display rarities. Award types and histories are unchanged.
   const APPROVED_RARITY=Object.freeze({
     ...Object.fromEntries(window.arcadeDuelAchievementCatalog.map(x=>[x[0],x[4]])),
+    "olympic_champion": "legendary",
+    "olympic_silver": "epic",
+    "olympic_bronze": "rare",
+    "olympic_trifecta": "legendary",
+    "olympic_defender": "legendary",
+    "olympic_dynasty": "legendary",
+    "olympic_untouchable": "legendary",
+    "olympic_silent_assassin": "legendary",
+    "olympic_clean_sweep": "legendary",
+    "olympic_perfectionist": "epic",
+    "olympic_sudden_death": "rare",
+    "olympic_comeback": "epic",
+    "olympic_marksman": "legendary",
+    "olympic_zero_to_hero": "legendary",
+    "olympic_redemption": "epic",
+    "olympic_founding": "legendary",
+    "olympic_ironman": "legendary",
+    "olympic_eternal": "legendary",
+    "olympic_stinky": "common",
+    "olympic_adequacy": "common",
+    "olympic_wooden": "rare",
+    "olympic_toilets": "epic",
+    "olympic_bottom_dweller": "rare",
     "daily_champion": "epic",
     "monthly_benchmark": "epic",
     "monthly_podium_2": "epic",
@@ -243,13 +266,37 @@
       'Complete all designated Holiday Legends event types in the same calendar year. Friday the 13th requires one appearance that year. Repeatable by qualifying year.',
       'holiday_grand_slam',0,'live','Awarded after the calendar year ends; New Year’s Eve credits the following New Year celebration.');
   add('arcade_olympics_participation','olympics','🎖️','ARCADE OLYMPIAN',
-      'Submit any approved arcade score on Holy Thursday, the Thursday before Easter. Earn an annual participation record for every year you qualify.',
+      'Participate in the official Arcade Olympics or earn a qualifying approved score on Holy Thursday. One participation record per year.',
       'arcade_olympics_participation',0,'live','Annual participation only. Five-game competition rankings are tallied separately.');
   for(const [years,name,emoji] of [[3,'OLYMPIC VETERAN','🏛️'],
                                   [5,'OLYMPIC LEGEND','🔥'],[10,'OLYMPIC IMMORTAL','👑']])
     add('arcade_olympics_milestone:'+years,'olympics',emoji,name,
-        'Submit an approved score on Holy Thursday in '+years+' different year'+(years===1?'':'s')+'.',
+        'Earn verified Olympic participation credit in '+years+' different year'+(years===1?'':'s')+'.',
         'arcade_olympics_milestone',years,'live','Stackable milestones; one participation credit per year.');
+
+  add("olympic_champion",'olympics',"🥇","Olympic Champion","Win overall Olympic gold.","olympic_champion",0,'live','Official finalized Olympic results.');
+  add("olympic_silver",'olympics',"🥈","Silver Surfer","Win overall Olympic silver.","olympic_silver",0,'live','Official finalized Olympic results.');
+  add("olympic_bronze",'olympics',"🥉","Bronze Bomber","Win overall Olympic bronze.","olympic_bronze",0,'live','Official finalized Olympic results.');
+  add("olympic_trifecta",'olympics',"🌈","Olympic Trifecta","Earn all three overall medal colors.","olympic_trifecta",0,'live','Official finalized Olympic results.');
+  add("olympic_defender",'olympics',"🛡️","Supreme Defender","Win gold two consecutive years.","olympic_defender",0,'live','Official finalized Olympic results.');
+  add("olympic_dynasty",'olympics',"👑","Golden Dynasty","Win gold three consecutive years.","olympic_dynasty",0,'live','Official finalized Olympic results.');
+  add("olympic_untouchable",'olympics',"💎","The Untouchable","Reach the podium ten consecutive years.","olympic_untouchable",0,'live','Official finalized Olympic results.');
+  add("olympic_silent_assassin",'olympics',"🥷","The Silent Assassin","Win overall gold without winning an individual event.","olympic_silent_assassin",0,'live','Official finalized Olympic results.');
+  add("olympic_clean_sweep",'olympics',"🧹","Clean Sweep","Win all five individual events.","olympic_clean_sweep",0,'live','Official finalized Olympic results.');
+  add("olympic_perfectionist",'olympics',"🎯","The Perfectionist","Place in the top three in all five events.","olympic_perfectionist",0,'live','Official finalized Olympic results.');
+  add("olympic_sudden_death",'olympics',"⚡","Sudden Death","Win a documented sudden-death tiebreaker.","olympic_sudden_death",0,'live','Official finalized Olympic results.');
+  add("olympic_comeback",'olympics',"🔥","Comeback Kid","Be in last place after two events and finish on the podium.","olympic_comeback",0,'live','Official finalized Olympic results.');
+  add("olympic_marksman",'olympics',"🏹","Olympic Marksman","Win an individual event in five different Olympics.","olympic_marksman",0,'live','Official finalized Olympic results.');
+  add("olympic_zero_to_hero",'olympics',"🚀","From Zero to Hero","Finish last one year and win gold the next year.","olympic_zero_to_hero",0,'live','Official finalized Olympic results.');
+  add("olympic_redemption",'olympics',"🐦‍🔥","Redemption","Finish last one year and earn a medal the next year.","olympic_redemption",0,'live','Official finalized Olympic results.');
+  add("olympic_founding",'olympics',"🏛️","Founding Olympian","Participate in the inaugural 2015 Olympics.","olympic_founding",0,'live','Official finalized Olympic results.');
+  add("olympic_ironman",'olympics',"💪","Olympic Ironman","Participate in ten consecutive Olympics.","olympic_ironman",0,'live','Official finalized Olympic results.');
+  add("olympic_eternal",'olympics',"♾️","Eternal Olympian","Participate in every Olympics since 2015 (at least ten editions).","olympic_eternal",0,'live','Official finalized Olympic results.');
+  add("olympic_stinky",'olympics',"💩","Stinky Olympian","Finish last overall.","olympic_stinky",0,'live','Official finalized Olympic results.');
+  add("olympic_adequacy",'olympics',"🥔","Captain Adequacy","Finish exactly in the middle of an odd-sized field.","olympic_adequacy",0,'live','Official finalized Olympic results.');
+  add("olympic_wooden",'olympics',"🪵","The Wooden Medal","Finish fourth overall.","olympic_wooden",0,'live','Official finalized Olympic results.');
+  add("olympic_toilets",'olympics',"🚽","Destroyer of Toilets","Finish last in all five individual events.","olympic_toilets",0,'live','Official finalized Olympic results.');
+  add("olympic_bottom_dweller",'olympics',"🧲","The Bottom Dweller","Finish last overall in two consecutive Olympics.","olympic_bottom_dweller",0,'live','Official finalized Olympic results.');
 
   // Wave 2 secret trophies: catalog-only until trustworthy immutable score
   // submission/record-history evidence is available. Never infer from current rank.
@@ -277,7 +324,7 @@
   // Validate the full catalog after every achievement has been registered.
   const unknownRarities=entries.filter(entry=>!Object.prototype.hasOwnProperty.call(APPROVED_RARITY,entry.id));
   const unusedRarities=Object.keys(APPROVED_RARITY).filter(id=>!entries.some(entry=>entry.id===id));
-  if(unknownRarities.length||unusedRarities.length||entries.length!==105)
+  if(unknownRarities.length||unusedRarities.length||entries.length!==128)
     throw new Error('Achievement rarity catalog mismatch: missing='+unknownRarities.map(entry=>entry.id).join(',')+' unused='+unusedRarities.join(',')+' count='+entries.length);
 
   // Public, read-only achievement descriptions for the verified Inbox trophy detail view.
@@ -352,6 +399,7 @@
   }
   function unlocked(player,entry){
     const playerAwards=uniqueAwards(player);
+    if(entry.kind.startsWith('olympic_'))return playerAwards.some(a=>a.type===entry.kind);
     if(entry.kind.startsWith('duel_'))return playerAwards.some(a=>a.type===entry.kind);
     if(entry.kind==='daily_champion'||entry.kind==='thursday_champion'||entry.kind==='gotm_champion')
       return playerAwards.some(a=>a.type===entry.kind);
@@ -494,7 +542,7 @@
         if(won){
           const matches=uniqueAwards(selected).filter(a=>{
             // Duel awards use kind:PLAYER IDs; match the verified award type.
-            if(entry.kind.startsWith('duel_'))return a.type===entry.kind;
+            if(entry.kind.startsWith('duel_')||entry.kind.startsWith('olympic_'))return a.type===entry.kind;
             if(entry.kind==='daily_champion'||entry.kind==='thursday_champion'||entry.kind==='gotm_champion')
               return a.type===entry.kind;
             if(entry.kind==='holiday_milestone'||entry.kind==='arcade_olympics_milestone')

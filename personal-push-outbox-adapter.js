@@ -65,7 +65,7 @@ export async function enqueueVerifiedPersonalPushEvents({events,cutoff,db,enable
  * own committed ledger. Activation cutoff prevents replay of old trophies.
  */
 export function planVerifiedLedgerAchievement(award,cutoff) {
-  if (!award || !validTime(cutoff) || !validTime(award.verified_at) ||
+  if (!award || award.historical_backfill===true || !validTime(cutoff) || !validTime(award.verified_at) ||
       Date.parse(award.verified_at)<Date.parse(cutoff) ||
       typeof award.id!=="string" || !/^[A-Za-z0-9:_-]{1,145}$/.test(award.id) ||
       !validHandle(award.player) || typeof award.name!=="string" ||
