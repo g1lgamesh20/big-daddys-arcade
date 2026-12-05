@@ -192,6 +192,31 @@
     const rank=document.createElement('p');rank.textContent='PLAYER '+String(p.rank).padStart(2,'0')+' / '+players.length;
     rank.style.cssText='font:800 12px system-ui,sans-serif;color:#7beeff;margin:0';
     heading.append(name,rank);
+    // Temporary Duel reputation is intentionally separate from the trophy ledger.
+    const badgeDetails=document.createElement('div');
+    badgeDetails.hidden=true;badgeDetails.style.cssText='margin:8px 0;color:#ffe1f6;font:600 12px/1.5 system-ui;overflow-wrap:anywhere';
+    heading.append(badgeDetails);
+    const badgeMeta={chicken:['🐔','THE CHICKEN','YOU TALKED THE TALK… THEN BAWKED THE BAWK!'],ghost:['👻','THE GHOST','LAST SEEN TALKING TRASH.'],warrior:['🛡️','VALIANT WARRIOR','You answered the call. You fought with honor. You lost spectacularly!'],gladiator:['⚔️','THE GLADIATOR','CHALLENGE ACCEPTED. RIVAL DEFEATED.']};
+    const badgeKey='sb_publishable_AYOK3FB6Kw0Oun_Sugq1wQ_brAZ3VRi';
+    fetch('https://jrqzwlowxofnyqpmjgkg.supabase.co/rest/v1/rpc/arcade_duel_active_badges',{method:'POST',headers:{apikey:badgeKey,'Content-Type':'application/json'},body:'{}',cache:'no-store'})
+      .then(r=>{if(!r.ok)throw Error('Badge lookup unavailable');return r.json();})
+      .then(rows=>{
+        if(!name.isConnected||!Array.isArray(rows))return;
+        for(const b of rows.filter(x=>x.player===p.player&&Date.parse(x.expires_at)>Date.now())){
+          const meta=badgeMeta[b.badge];if(!meta)continue;
+          const button=document.createElement('button');button.type='button';button.textContent=meta[0];
+          button.setAttribute('aria-label',meta[1]+' — '+b.game_name);button.setAttribute('aria-expanded','false');
+          button.style.cssText='font-size:24px;vertical-align:middle;margin-left:5px;padding:3px;border:1px solid #ff55c8;border-radius:8px;background:#261238;color:white;cursor:pointer;min-width:42px;min-height:42px';
+          button.addEventListener('click',()=>{
+            const open=button.getAttribute('aria-expanded')==='true';
+            name.querySelectorAll('button').forEach(x=>x.setAttribute('aria-expanded','false'));
+            button.setAttribute('aria-expanded',String(!open));badgeDetails.hidden=open;
+            badgeDetails.textContent=meta[1]+' • '+meta[2]+' • '+b.game_name+' vs '+b.opponent+' • '+(b.result_detail||'')+' • Expires '+new Date(b.expires_at).toLocaleString('en-US',{timeZone:'America/New_York',dateStyle:'medium',timeStyle:'short'})+' ET, or upon qualifying Duel participation.';
+          });
+          name.append(button);
+          const remaining=Date.parse(b.expires_at)-Date.now();if(remaining<2147483647)setTimeout(()=>{button.remove();badgeDetails.hidden=true;},Math.max(0,remaining));
+        }
+      }).catch(()=>{});
     const tabs=document.createElement('div');tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Player profile views');
     tabs.style.cssText='display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:12px 0';
     const panels=document.createElement('div');

@@ -107,6 +107,36 @@ export async function mountArcadePlayerPass({
         operatorHost, operatorEnabled: true, operatorSupabase: supabase,
       }).remove(); // Operator controls remain inside the guarded room.
       mountDuelCutoffReview({host:operatorHost,supabase});
+      const badges=document.createElement('section');
+      badges.style.cssText='margin:16px 0;padding:14px;border:1px solid #ff58c9;border-radius:12px';
+      const title=document.createElement('h3');title.textContent='⚔️ DUEL BADGE CORRECTIONS';
+      const refresh=document.createElement('button');refresh.type='button';refresh.textContent='LOAD ACTIVE BADGES';
+      const status=document.createElement('p');status.setAttribute('role','status');
+      const list=document.createElement('div');badges.append(title,refresh,status,list);operatorHost.append(badges);
+      async function load(){
+        refresh.disabled=true;list.replaceChildren();status.textContent='Loading…';
+        try{
+          const {data,error}=await supabase.rpc('arcade_duel_active_badges');if(error)throw error;
+          if(!badges.isConnected)return;
+          status.textContent=data.length?data.length+' active badges':'No active badges.';
+          for(const b of data){
+            const row=document.createElement('p');row.textContent=b.player+' • '+b.badge+' • '+b.game_name+' vs '+b.opponent+' ';
+            const revoke=document.createElement('button');revoke.type='button';revoke.textContent='REVOKE';
+            revoke.addEventListener('click',async()=>{
+              const reason=window.prompt('Reason for revoking '+b.player+'’s '+b.badge+' badge?');
+              if(!reason?.trim()||reason.trim().length>500||!badges.isConnected)return;
+              revoke.disabled=true;
+              try{
+                const {data,error}=await supabase.rpc('arcade_duel_revoke_badge',{p_duel_id:b.duel_id,p_player:b.player,p_badge:b.badge,p_reason:reason.trim()});
+                if(error||data!==true)throw Error('Revocation not confirmed');
+                await load();
+              }catch(_){status.textContent='Revocation not confirmed. Check verified DON access.';revoke.disabled=false;}
+            });row.append(revoke);list.append(row);
+          }
+        }catch(_){status.textContent='Badge lookup unavailable.';}
+        finally{refresh.disabled=false;}
+      }
+      refresh.addEventListener('click',load);
     } catch (_) {
       if (current === operatorGeneration) operatorHost.replaceChildren();
     }
