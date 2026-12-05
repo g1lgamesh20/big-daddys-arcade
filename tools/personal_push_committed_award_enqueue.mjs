@@ -6,7 +6,7 @@
  */
 import {readFileSync} from "node:fs";
 const source=readFileSync(new URL("../personal-push-outbox-adapter.js",import.meta.url),"utf8");
-const {enqueueCommittedVerifiedLedgerAchievements}=await import(
+const {enqueueCommittedVerifiedLedgerAchievements,planVerifiedDuelAchievements,enqueueVerifiedPersonalPushEvents}=await import(
   "data:text/javascript,"+encodeURIComponent(source)
 );
 const enabled=process.env.PERSONAL_PUSH_ACHIEVEMENT_ENQUEUE_ENABLED==="true";
@@ -32,7 +32,7 @@ if(!isStaging&&!isProduction)
   throw new Error("Supabase project not explicitly allowed");
 const ledger=JSON.parse(readFileSync(new URL("../verified-challenge-awards.json",import.meta.url),"utf8"));
 const db={async rpc(name,args){
-  if(name!=="arcade_personal_push_enqueue_v2")throw new Error("Unexpected RPC");
+  if(name!=="arcade_personal_push_enqueue_v2" && !(isProduction&&name==="arcade_duel_achievement_push_source"))throw new Error("Unexpected RPC");
   const response=await fetch(parsed.origin+"/rest/v1/rpc/"+name,{
     method:"POST",headers:{
       apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"
@@ -44,8 +44,15 @@ const db={async rpc(name,args){
 const result=await enqueueCommittedVerifiedLedgerAchievements({
   ledger,cutoff,db,enabled:true
 });
+let duel={attempted:0,inserted:0,duplicates:0,rejected:0};
+if(isProduction){
+  const {data,error}=await db.rpc("arcade_duel_achievement_push_source",{p_cutoff:cutoff});
+  if(error)throw Error("Verified Duel achievement source unavailable");
+  duel=await enqueueVerifiedPersonalPushEvents({events:planVerifiedDuelAchievements(data,cutoff),cutoff,db,enabled:true});
+  if(duel.rejected)throw Error("Verified Duel award enqueue rejected; retry after review");
+}
 console.log(JSON.stringify({
   mode:isProduction?"production-enqueue-only":"staging-enqueue-only",attempted:result.attempted,
   inserted:result.inserted,duplicates:result.duplicates,rejected:result.rejected,
-  providerSends:0
+  duel,providerSends:0
 }));
