@@ -23,10 +23,11 @@
   }
   async function select(kind,year,catalog,pool) {
     const excluded=new Set(pool.excluded_game_ids.map(String));
-    const ids=Object.keys(catalog.games).filter(id=>!excluded.has(id)&&(kind==='april-fools'?clownIds.has(id):!clownIds.has(id))).sort();
+    const ids=(kind==='april-fools'?[...clownIds]:Object.keys(catalog.games).filter(id=>!excluded.has(id)&&!clownIds.has(id))).sort();
     if(!ids.length)throw Error('No eligible featured game');
     const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('arcade-'+kind+':'+year));
     const idx=Number(new DataView(digest).getBigUint64(0)%BigInt(ids.length));
+    if(excluded.has(ids[idx])||!catalog.games[ids[idx]])throw Error('Selected game unavailable');
     return [ids[idx],catalog.games[ids[idx]]];
   }
   async function render(now=new Date()) {
