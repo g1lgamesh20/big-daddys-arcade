@@ -4250,6 +4250,36 @@
           "game": "Super Street Fighter 2 Turbo"
         }
       ]
+    },
+    "114354": {
+      "score": 3785,
+      "holders": [
+        "DON"
+      ],
+      "game": "Kick",
+      "winning_scores": [
+        {
+          "player": "DON",
+          "score": 3785,
+          "score_id": "393470",
+          "game": "Kick"
+        }
+      ]
+    },
+    "114356": {
+      "score": 1850,
+      "holders": [
+        "DON"
+      ],
+      "game": "Clowns",
+      "winning_scores": [
+        {
+          "player": "DON",
+          "score": 1850,
+          "score_id": "393473",
+          "game": "Clowns"
+        }
+      ]
     }
   },
   "improvements": [

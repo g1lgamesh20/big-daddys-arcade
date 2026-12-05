@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-05T02:31:11.577388+00:00",
+  "updated_at": "2026-12-05T03:46:12.797868+00:00",
   "records": [
+    {
+      "id": "393473",
+      "player": "DON",
+      "game": "Clowns",
+      "game_id": "114356",
+      "score": 1850,
+      "date": "2026-12-04 21:27:15",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "393470",
+      "player": "DON",
+      "game": "Kick",
+      "game_id": "114354",
+      "score": 3785,
+      "date": "2026-12-04 21:24:15",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
     {
       "id": "393193",
       "player": "RDG",
