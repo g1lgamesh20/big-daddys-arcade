@@ -809,6 +809,20 @@
       "unverified_candidates": [],
       "verified_participant_count": 0,
       "verified_champion_count": 0
+    },
+    {
+      "event_key": "daily:2026-12-05",
+      "kind": "daily",
+      "date": "2026-12-05",
+      "game_id": "50932",
+      "game": "Frogs and Flies",
+      "schedule_source": "daily-champion.json",
+      "participants": [],
+      "champions": [],
+      "verified_results": [],
+      "unverified_candidates": [],
+      "verified_participant_count": 0,
+      "verified_champion_count": 0
     }
   ],
   "players": {
