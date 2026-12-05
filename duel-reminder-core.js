@@ -25,3 +25,14 @@ export function clearSnooze(id,storage=globalThis.localStorage){
  try{if(DUEL_ID.test(id))storage.removeItem(key(id));}catch{}
 }
 export function duelUrl(id){return './duel.html'+(DUEL_ID.test(id)?'?challenge='+encodeURIComponent(id):'');}
+
+export function completionDeadlineText(value){
+ const stamp=typeof value==='number'?value:Date.parse(value);
+ if(!Number.isFinite(stamp))return '';
+ const timeZone='America/New_York';
+ const parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(stamp).map(p=>[p.type,p.value]));
+ const midnight=parts.hour==='00'&&parts.minute==='00'&&parts.second==='00'&&stamp%1000===0;
+ const day=new Intl.DateTimeFormat('en-US',{timeZone,weekday:'long',month:'long',day:'numeric',year:'numeric'}).format(midnight?stamp-1:stamp);
+ const time=midnight?'midnight at the end of '+day+' (Eastern time)':day+' at '+new Intl.DateTimeFormat('en-US',{timeZone,hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(stamp);
+ return 'After accepting, you have until '+time+' to complete your challenge and submit your score.';
+}
