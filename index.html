@@ -541,6 +541,8 @@ body:not(.arcade-deck-modal-open) .thursday-challenge{display:none!important}
 <button type="button" data-arcade-message-preview="medal-push" class="arcade-celebrate-test">🔔 MEDAL PUSH MESSAGE</button>
 <button type="button" id="arcade-startup-preview" class="arcade-celebrate-test">🔊 PLAY STARTUP SOUND</button>
 <button type="button" id="arcade-thursday-fanfare-preview" class="arcade-celebrate-test">🎺 THURSDAY CHAMPION FANFARE</button>
+<button type="button" data-duel-sound-preview="accept" class="arcade-celebrate-test">⚔️ CLANG OF STEEL</button>
+<button type="button" data-duel-sound-preview="decline" class="arcade-celebrate-test">🐔 CHICKEN — BAWK! BAWK! BAWK!</button>
 </div>
 <div id="arcade-message-preview-output" hidden role="status" aria-live="polite" style="margin-top:10px;padding:12px;border:1px solid #6deaff;border-radius:9px;background:#10091e;color:#fff;font:500 13px/1.6 system-ui,sans-serif;white-space:pre-wrap"></div>
 </div>
@@ -1054,7 +1056,7 @@ See you on the leaderboard! 🏆`;
     const target=event.target.closest('button,summary,a[href],input[type="checkbox"],label[for]');
     if(!target || target.disabled || target.closest('[hidden]'))return;
     // Preserve dedicated quarter-drop, startup fanfare and achievement jingles.
-    if(target.closest('#enter,#arcade-audio-enabled,#arcade-startup-preview,#arcade-celebrate-test,#arcade-celebrate-close,#arcade-thursday-fanfare-preview'))return;
+    if(target.closest('#enter,#arcade-audio-enabled,#arcade-startup-preview,#arcade-celebrate-test,#arcade-celebrate-close,#arcade-thursday-fanfare-preview,[data-duel-sound-preview]'))return;
     if(target.closest('#arcade-attract')){
       play('close');return;
     }
@@ -1343,7 +1345,7 @@ See you on the leaderboard! 🏆`;
     observer.observe(document.body,{childList:true,subtree:true});
   }
 })();
-</script><script src="monthly-challenge-display.js?v=verified-logo-map-20261119" defer></script><script src="achievement-showcase.js?v=inbox-trophy-conditions-20261202" defer></script><script src="easter-egg.js?v=player-pass-identity-20261201" defer></script><script src="monthly-challenge-display.js" defer></script><script type="module" src="player-pass-preview.js?v=duel-badges-20261205"></script><dialog id="legends-inbox-trophy-dialog" aria-label="Achievement details"><div class="legends-inbox-trophy-content"><form method="dialog" id="legends-inbox-trophy-close-form"><button type="submit" id="legends-inbox-trophy-close" aria-label="Close trophy details">✕</button></form><div id="legends-inbox-trophy-symbol" aria-hidden="true">🏆</div><h3 id="legends-inbox-trophy-title"></h3><p id="legends-inbox-trophy-description"></p><dl id="legends-inbox-trophy-facts"></dl></div></dialog><script id="legends-hub-stage1b-script">
+</script><script src="monthly-challenge-display.js?v=verified-logo-map-20261119" defer></script><script src="achievement-showcase.js?v=easter-egg-icon-20261205" defer></script><script src="easter-egg.js?v=player-pass-identity-20261201" defer></script><script src="monthly-challenge-display.js" defer></script><script type="module" src="player-pass-preview.js?v=duel-badges-20261205"></script><dialog id="legends-inbox-trophy-dialog" aria-label="Achievement details"><div class="legends-inbox-trophy-content"><form method="dialog" id="legends-inbox-trophy-close-form"><button type="submit" id="legends-inbox-trophy-close" aria-label="Close trophy details">✕</button></form><div id="legends-inbox-trophy-symbol" aria-hidden="true">🏆</div><h3 id="legends-inbox-trophy-title"></h3><p id="legends-inbox-trophy-description"></p><dl id="legends-inbox-trophy-facts"></dl></div></dialog><script id="legends-hub-stage1b-script">
 (function(){
 function init(){
 const hub=document.getElementById('legends-hub-entry'),feed=document.getElementById('legends-feed-tab'),inbox=document.getElementById('legends-inbox-tab'),feedPanel=document.getElementById('legends-hub-feed-panel'),inboxPanel=document.getElementById('legends-hub-inbox-panel'),news=document.getElementById('arcade-news-open'),openNews=document.getElementById('legends-open-news');
@@ -1788,4 +1790,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  window.addEventListener('arcade-player-pass-verification-started',()=>{verifiedDuelPlayer='';render();});
  window.addEventListener('arcade-player-pass-activated',event=>{verifiedDuelPlayer=verifiedDuelHandle(event.detail);render();});
 })();
-</script><script defer src="arcade-control-deck.js?v=20261203b"></script></body></html>
+</script><script defer src="arcade-control-deck.js?v=20261203b"></script><script type="module">
+import {playDuelSound} from "./duel-sounds.js?v=20261205";
+document.querySelectorAll('[data-duel-sound-preview]').forEach(button=>button.addEventListener('click',()=>playDuelSound(button.dataset.duelSoundPreview)));
+</script>
+</body></html>

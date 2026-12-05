@@ -4,7 +4,7 @@
  */
 import { createDuelSupabaseBackend } from "./duel-supabase-adapter.js?v=public-arena-20261203";
 import { createDuelInvitationComposer } from "./duel-invitation-composer.js";
-import { createVerifiedDuelInbox } from "./duel-inbox-controller.js";
+import { createVerifiedDuelInbox } from "./duel-inbox-controller.js?v=shared-sounds-20261205";
 
 export function createDuelTestExperience({
   mount, supabase, documentRef = document, windowRef = window,

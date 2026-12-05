@@ -195,7 +195,7 @@
         'Prospective server-recorded activity; player initials are self-entered. Historical posts do not automatically unlock trophies.');
     }
   }
-  add('easter_egg','special','❓','Easter Egg',"It's a Secret to Everybody.",'easter_egg',0,
+  add('easter_egg','special','🥚','Easter Egg',"It's a Secret to Everybody.",'easter_egg',0,
       'live','Secret discovery achievement. Unlocking mechanism is not displayed.');
   add('holiday_thanksgiving','holiday','🦃','TURKEY DAY GAMER',
       "Pass the stuffing. I'm going for the high score! Submit an approved arcade score on Thanksgiving Day (Eastern time).",
@@ -436,7 +436,7 @@
     toggle.type='button';
     toggle.setAttribute('aria-expanded','false');
     toggle.setAttribute('aria-label',concealed?'Show mystery achievement':'Show details for '+entry.name);
-    const glyph=el('span','achievement-tile-glyph',concealed?'❓':entry.emoji);
+    const glyph=el('span','achievement-tile-glyph',concealed&&entry.id!=='easter_egg'?'❓':entry.emoji);
     glyph.setAttribute('aria-hidden','true');
     const title=el('span','achievement-tile-name',concealed?'Secret Achievement':entry.name);
     const status=el('span','achievement-tile-status',won?'★ UNLOCKED':planned?'COMING SOON':'🔒 LOCKED');

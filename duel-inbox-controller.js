@@ -3,7 +3,7 @@
  * unauthenticated REST calls or trust an initials string as authorization.
  * No live integration until server RPC/RLS contract is implemented and tested.
  */
-import {createDuelPrompt} from "./duel-prompt.js";
+import {createDuelPrompt} from "./duel-prompt.js?v=shared-sounds-20261205";
 
 const safeDate=v=>typeof v==="string"&&Number.isFinite(Date.parse(v));
 export function normalizePendingDuel(row,now=Date.now()){
