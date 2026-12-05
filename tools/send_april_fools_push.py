@@ -16,7 +16,7 @@ EASTERN = ZoneInfo("America/New_York")
 APP_ID = "6aca5b1a-5845-489a-a739-4d979d7f7cb4"
 ARCADE_URL = "https://g1lgamesh20.github.io/big-daddys-arcade/"
 # Explicitly approved available circus/clown game IDs; checked against the existing catalog.
-CLOWN_GAME_IDS = ("70346", "51765", "50230", "50231", "50232")
+CLOWN_GAME_IDS = ("70346", "51765", "50230", "50231", "50232", "114354", "114356")
 
 def select_game(year, catalog_path="monthly-game-catalog.json", pool_path="monthly-game-pool.json"):
     catalog = json.loads(Path(catalog_path).read_text())["games"]
