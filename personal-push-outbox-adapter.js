@@ -153,6 +153,47 @@ export async function enqueueNewVerifiedLedgerAchievements({
   return result;
 }
 
+// Coverage expansion is prospective: do not replay trophies already in the ledger.
+export const COVERAGE_EXPANDED_AT="2026-12-05T17:20:15Z";
+const expandedVerifiedMethods=new Set([
+ "iscored_postfix_submission_time_operator_9am_approval_cutoff",
+ "iscored_postfix_original_submission_9am_operator_approval",
+ "permanent_verified_daily_champion_award_history",
+ "approved_iscored_new_id_improved_existing_gold",
+ "approved_iscored_original_submission_timestamp",
+ "postfix_approved_iscored_original_submission_time_and_whitelisted_game_id",
+ "approved_near_miss_within_1pct_after_observed_gold_baseline",
+ "postcutover_approved_reclaim_after_observed_gold_loss",
+ "two_distinct_postcutover_approved_gold_takeovers_same_eastern_day",
+ "approved_score_final_five_minutes_et_above_prestart_locked_daily_champion",
+ "postcutover_approved_scores_and_observed_gold_takeover"
+]);
+const monthlyAward=a=>/^gotm_(?:champion|podium_[123]|beat_average|beat_player_average)$/.test(a.type||"") &&
+ a.verification_method==="iscored_postfix_original_submission_9am_operator_approval" &&
+ a.event_month===a.date?.slice(0,7);
+const monthlyMilestone=a=>/^monthly_(?:participation_milestone|streak)$/.test(a.type||"") &&
+ a.verification_method==="permanent_verified_event_history";
+const afterExpansion=a=>validTime(a.verified_at)&&Date.parse(a.verified_at)>=Date.parse(COVERAGE_EXPANDED_AT);
+const duelNames=Object.freeze({
+ duel_issue:"I CHALLENGE YOU!",duel_answer:"ANSWERED THE CALL!",duel_first_blood:"FIRST BLOOD!",
+ duel_roll:"ON A ROLL!",duel_undefeated:"UNDEFEATED!",duel_revenge:"SWEET REVENGE!",
+ duel_wrong_guy:"YOU PICKED THE WRONG GUY!",duel_seasoned:"SEASONED GLADIATOR!",
+ duel_chicken_no_more:"CHICKEN NO MORE!",duel_ghost_return:"WHO YA GONNA CALL?!",
+ duel_five_wins:"FIVE DOWN!",duel_25_wins:"THE CONQUEROR!",duel_50_wins:"ARE YOU NOT ENTERTAINED?!",
+ duel_25_plays:"BATTLE HARDENED!",duel_50_plays:"LEGEND OF THE ARENA!"
+});
+export function planVerifiedDuelAchievements(rows,cutoff){
+ if(!Array.isArray(rows)||!validTime(cutoff))throw Error("Verified server Duel award list required");
+ const events=[];
+ for(const a of rows){
+  if(!a||!Object.hasOwn(duelNames,a.type)||!validHandle(a.player)||a.id!==a.type+":"+a.player||
+     !afterExpansion(a))continue;
+  const event=planVerifiedLedgerAchievement({...a,name:duelNames[a.type],verification_method:"server_verified_duel_permanent_award"},cutoff);
+  if(event)events.push(event);
+ }
+ return events;
+}
+
 /* Small-arcade recovery-safe achievement scan.
  * Read the server-owned permanent award ledger on every scheduled run.
  * The private outbox deduplicates immutable event keys, so a committed award
@@ -183,10 +224,17 @@ export function planCommittedVerifiedLedgerAchievements({ledger,cutoff}={}) {
       "gold_observed_24h_apart_no_recorded_loss",
       "approved_first_gold_after_prospective_empty_game_observation"
     ]);
-    if(!verifiedMethods.has(method)) continue;
+    if(!verifiedMethods.has(method) && !(expandedVerifiedMethods.has(method)&&afterExpansion(award))) continue;
+    // The legacy monthly champion record and Monthly Gold represent the same win.
+    if(award.type==="gotm_champion") continue;
     // Launch-day eligibility uses the earned date, not a later approval time.
     // Otherwise pre-launch trophies approved after midnight could notify everyone.
-    if(typeof award.date!=="string" || !/^\d{4}-\d{2}-\d{2}$/.test(award.date) || award.date<"2026-12-02") continue;
+    if(typeof award.date!=="string" || !/^\d{4}-\d{2}-\d{2}$/.test(award.date)) continue;
+    // Monthly awards use the first of the competition month as their ledger date,
+    // not their January finalization date. Allow December forward only after rollout.
+    const monthly=(monthlyAward(award)||monthlyMilestone(award))&&award.date>="2026-12-01"&&afterExpansion(award);
+    if(!monthly && award.date<"2026-12-02") continue;
+    if(expandedVerifiedMethods.has(method)&&!monthly&&award.date<"2026-12-05")continue;
     const event=planVerifiedLedgerAchievement(award,cutoff);
     if(event) events.push(event);
   }
