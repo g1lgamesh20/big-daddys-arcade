@@ -21,13 +21,13 @@ CLOWN_GAME_IDS = ("70346", "51765", "50230", "50231", "50232", "114354", "114356
 def select_game(year, catalog_path="monthly-game-catalog.json", pool_path="monthly-game-pool.json"):
     catalog = json.loads(Path(catalog_path).read_text())["games"]
     excluded = set(map(str, json.loads(Path(pool_path).read_text())["excluded_game_ids"]))
-    available = sorted((game_id, catalog[game_id]) for game_id in CLOWN_GAME_IDS
-                       if game_id in catalog and game_id not in excluded)
-    if not available:
-        raise ValueError("No eligible clown games; refusing to announce an unavailable game")
-    # Stable annual selection; independent of time zone, process and Python hash randomization.
-    index = int.from_bytes(hashlib.sha256(f"arcade-april-fools:{year}".encode()).digest()[:8], "big") % len(available)
-    return available[index]
+    # Fixed seven-game rotation prevents later catalog edits from rewriting a prior year's selection.
+    ids = sorted(CLOWN_GAME_IDS)
+    index = int.from_bytes(hashlib.sha256(f"arcade-april-fools:{year}".encode()).digest()[:8], "big") % len(ids)
+    game_id = ids[index]
+    if game_id not in catalog or game_id in excluded:
+        raise ValueError("Selected clown game unavailable; refusing to announce or silently substitute")
+    return game_id, catalog[game_id]
 
 def event_for(day):
     if day.year < 2027:
