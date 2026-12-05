@@ -15,6 +15,11 @@ export function handlesFromLegends(legends) {
 }
 export async function startArcadePlayerPass({ createClient } = {}) {
   if (typeof createClient !== "function") throw Error("Supabase client factory required");
+  const supabase = createClient(URL, KEY, {
+    auth: { detectSessionInUrl:true, persistSession:true, autoRefreshToken:true,
+      storageKey:"big-daddys-production-player-pass-session" },
+  });
+  mountDuelHomeReminder({supabase});
   // This is a PUBLIC site key, not the server-side secret. Must be configured
   // for the production GitHub Pages hostname and verified before activation.
   const siteKey = "0x4AAAAAAF7pNMnGbksEUOCw";
@@ -31,11 +36,6 @@ export async function startArcadePlayerPass({ createClient } = {}) {
   const response = await fetch(BASE + "legends.json", {cache:"no-store"});
   if (!response.ok) throw Error("Unable to load verified player directory");
   const handles = handlesFromLegends(await response.json());
-  const supabase = createClient(URL, KEY, {
-    auth: { detectSessionInUrl:true, persistSession:true, autoRefreshToken:true,
-      storageKey:"big-daddys-production-player-pass-session" },
-  });
-  mountDuelHomeReminder({supabase});
   // Only the existing Player Pass session is used. Never accept a caller-provided player handle.
   window.arcadeFetchInboxReactions=async scoreIds=>{
     const {data,error}=await supabase.functions.invoke("player-inbox-reactions",{body:{score_ids:scoreIds}});
