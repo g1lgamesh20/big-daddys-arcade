@@ -47,7 +47,7 @@ jobs:
           assert '20 17 1-3,25-31 * *' in crons(selection)
           assert '7,27,47 * 1 * *' in crons(launch)
           assert '42 */2 * * *' in crons(launch)
-          assert '0,5,10,15,20,25,30,35,40,45,50,55 16-18 1 * *' in crons(snapshot)
+          assert '0,5,10,15,20,25,30,35,40,45,50,55 13-23 2 * *' in crons(snapshot)
           assert snapshot['permissions']['contents']=='write'
           capture_workflow=(root/'monthly-candidate-snapshot.yml').read_text()
           assert 'git cat-file -e "origin/main:$snapshot_path"' in capture_workflow
@@ -66,7 +66,7 @@ jobs:
           assert "if 'benchmark_lock' not in private:" in src
           assert "Published game cannot be silently replaced" in src
           candidate = pathlib.Path('tools/monthly_results_candidate.py').read_text()
-          assert "if now < end.replace(hour=12):" in candidate
+          assert "if now < end.replace(day=2,hour=9):" in candidate
           assert "if path.exists():" in candidate
           assert "snapshot_visible_rows" in candidate
           sender = pathlib.Path('tools/send_monthly_notification.py').read_text()
