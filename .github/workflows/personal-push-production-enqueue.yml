@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: '22'
       - name: Verify trusted enqueue adapter and production gate (offline)
-        run: node --test tests/personal-push-outbox-adapter.test.mjs tests/personal-push-committed-award-enqueue.test.mjs tests/personal-push-committed-award-integration.test.mjs tests/personal-push-runner-transport.test.mjs
+        run: node --test tests/personal-push-outbox-adapter.test.mjs tests/personal-push-committed-award-enqueue.test.mjs tests/personal-push-committed-award-integration.test.mjs tests/personal-push-runner-transport.test.mjs tests/player-push-device-proof.test.mjs
       - name: Queue only new verified trophy events (NO OneSignal sends)
         env:
           PERSONAL_PUSH_ACHIEVEMENT_ENQUEUE_ENABLED: ${{ vars.PERSONAL_PUSH_ACHIEVEMENT_ENQUEUE_ENABLED }}
