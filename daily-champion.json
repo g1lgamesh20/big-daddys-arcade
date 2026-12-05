@@ -1,12 +1,7 @@
 {
-  "updated_at": "2026-12-05T04:35:53.364701+00:00",
+  "updated_at": "2026-12-05T05:46:10.942917+00:00",
   "timezone": "America/New_York",
   "days": [
-    {
-      "date": "2026-12-03",
-      "game_id": "50242",
-      "game": "New Rally-X"
-    },
     {
       "date": "2026-12-04",
       "game_id": "70364",
@@ -16,6 +11,11 @@
       "date": "2026-12-05",
       "game_id": "50932",
       "game": "Frogs and Flies"
+    },
+    {
+      "date": "2026-12-06",
+      "game_id": "50238",
+      "game": "Make Trax"
     }
   ]
 }
