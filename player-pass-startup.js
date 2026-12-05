@@ -1,7 +1,7 @@
 /* Production-only public configuration; NOT an Edge Function secret. */
 import {mountDuelHomeReminder} from "./duel-home-reminder.js?v=completion-deadline-20261205";
 import { mountArcadePlayerPass } from "./player-pass-integration.js?v=honorless-dog-20261205";
-import { startAutomaticPlayerPushBinding } from "./player-push-auto-bind.js";
+import { startAutomaticPlayerPushBinding } from "./player-push-auto-bind.js?v=verified-device-proof-20261205";
 const URL = "https://jrqzwlowxofnyqpmjgkg.supabase.co";
 const KEY = "sb_publishable_AYOK3FB6Kw0Oun_Sugq1wQ_brAZ3VRi";
 const BASE = "https://g1lgamesh20.github.io/big-daddys-arcade/";
@@ -69,13 +69,13 @@ export async function startArcadePlayerPass({ createClient } = {}) {
     redirectTo: new URLSearchParams(location.search).get("player_pass_preview") === "1"
       ? BASE + "?player_pass_preview=1" : BASE,
   });
-  // Pilot is limited to DON by the production Edge Function, not this browser flag.
+  // The server verifies an active Player Pass and possession of the opted-in device token.
   window.OneSignalDeferred = window.OneSignalDeferred || [];
   window.OneSignalDeferred.push(async (oneSignal) => {
     const binder = startAutomaticPlayerPushBinding({
       supabase, oneSignal, endpoint: URL + "/functions/v1", enabled: true,
     });
-    window.addEventListener("pagehide", () => binder.destroy(), { once: true });
+    window.addEventListener("pagehide", event => {if(!event.persisted)binder.destroy();});
   });
   return mounted;
 }
