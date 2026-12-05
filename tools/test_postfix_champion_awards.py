@@ -119,4 +119,48 @@ class ChampionshipTests(unittest.TestCase):
  def test_requires_aware_now(self):
   with self.assertRaisesRegex(ValueError,'timezone-aware'):
    self.scan([],now=datetime(2026,11,22))
+ def mastery_history(self,count):
+  from datetime import timedelta
+  state=empty()
+  for n in range(count):
+   day=(date('2026-11-16T00:00:00-05:00')+timedelta(days=n)).date().isoformat()
+   state['awards'].append({'id':f'daily_champion:{day}:DON','event_key':f'daily:{day}:D:DON','type':'daily_champion','date':day,'player':'DON'})
+  return state
+ def test_fifth_win_awards_mastery_same_scan_without_participation(self):
+  state=self.mastery_history(4)
+  r,report,changed=self.scan([row('5','DON',1200,'D','2026-11-20 12:00:00')],ledger=state)
+  self.assertTrue(changed)
+  self.assertEqual(report['new_daily_champion_mastery'],1)
+  self.assertEqual(report['new_daily_champions'],1)
+  self.assertEqual(r['verified_plays'],[])
+  self.assertIn('daily_champion_mastery:DON:5',{a['id'] for a in r['awards']})
+  self.assertEqual(len(state['awards']),4)
+  r2,report2,changed2=self.scan([],ledger=r)
+  self.assertFalse(changed2)
+  self.assertEqual(report2['new_daily_champion_mastery'],0)
+  self.assertEqual(r2,r)
+ def test_existing_verified_history_catches_up_all_thresholds_only_once(self):
+  state=self.mastery_history(100)
+  state['awards'].append({**state['awards'][0],'id':'duplicate-day'})
+  for day in ['2026-12-01','2027-01-01','2027-02-01']:
+   state['verified_plays'].append({'kind':'monthly','date':day,'player':'DON','event_key':f'monthly:{day}:M:DON'})
+  r,report,changed=self.scan([],days={'days':[]},ledger=state,now=date('2027-03-01T09:00:00-05:00'))
+  self.assertTrue(changed)
+  self.assertEqual(report['new_daily_champion_mastery'],5)
+  new=[a for a in r['awards'] if a['type']=='daily_champion_mastery']
+  self.assertEqual({a['milestone'] for a in new},{5,10,25,50,100})
+  self.assertEqual(len(r['awards']),len(state['awards'])+5)
+  r2,report2,changed2=self.scan([],days={'days':[]},ledger=r,now=date('2027-03-01T09:00:00-05:00'))
+  self.assertFalse(changed2)
+  self.assertEqual(r2,r)
+ def test_preview_and_duplicate_day_do_not_award_mastery(self):
+  state=self.mastery_history(4)
+  state['awards'].append({**state['awards'][0],'id':'duplicate-day'})
+  r,report,changed=self.scan([],ledger=state)
+  self.assertFalse(changed)
+  self.assertEqual(report['new_daily_champion_mastery'],0)
+  state=self.mastery_history(5)
+  r,report,changed=self.scan([],ledger=state,enabled=False)
+  self.assertFalse(changed)
+  self.assertEqual(r,state)
 if __name__=='__main__':unittest.main()
