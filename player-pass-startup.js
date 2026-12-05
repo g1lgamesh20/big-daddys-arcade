@@ -1,5 +1,5 @@
 /* Production-only public configuration; NOT an Edge Function secret. */
-import { mountArcadePlayerPass } from "./player-pass-integration.js?v=duel-badges-20261205";
+import { mountArcadePlayerPass } from "./player-pass-integration.js?v=honorless-dog-20261205";
 import { startAutomaticPlayerPushBinding } from "./player-push-auto-bind.js";
 const URL = "https://jrqzwlowxofnyqpmjgkg.supabase.co";
 const KEY = "sb_publishable_AYOK3FB6Kw0Oun_Sugq1wQ_brAZ3VRi";

@@ -224,6 +224,23 @@
           const remaining=Date.parse(b.expires_at)-Date.now();if(remaining<2147483647)setTimeout(()=>{button.remove();badgeDetails.hidden=true;},Math.max(0,remaining));
         }
       }).catch(()=>{});
+    fetch('https://jrqzwlowxofnyqpmjgkg.supabase.co/rest/v1/rpc/arcade_honorless_dog_players',{method:'POST',headers:{apikey:badgeKey,'Content-Type':'application/json'},body:'{}',cache:'no-store'})
+      .then(r=>{if(!r.ok)throw Error('Dog badge unavailable');return r.json();})
+      .then(rows=>{
+        if(!name.isConnected||!Array.isArray(rows))return;
+        const dog=rows.find(x=>x.player===p.player&&x.active===true);
+        if(!dog)return;
+        const button=document.createElement('button');button.type='button';button.textContent='🐕';
+        button.setAttribute('aria-label','THE HONORLESS DOG');button.setAttribute('aria-expanded','false');
+        button.style.cssText='font-size:24px;vertical-align:middle;padding:3px;border:1px solid #ff6464;border-radius:8px;background:#391525;color:white;cursor:pointer;min-width:42px;min-height:42px';
+        button.addEventListener('click',()=>{
+          const open=button.getAttribute('aria-expanded')==='true';
+          badgeGroup.querySelectorAll('button').forEach(x=>x.setAttribute('aria-expanded','false'));
+          button.setAttribute('aria-expanded',String(!open));badgeDetails.hidden=open;
+          badgeDetails.textContent='THE HONORLESS DOG • Violation of the Arcade Honor Code • Issued '+new Date(dog.issued_at).toLocaleDateString('en-US',{timeZone:'America/New_York'})+' • Only Big Daddy can grant a pardon.';
+        });
+        badgeGroup.append(button);
+      }).catch(()=>{});
     const tabs=document.createElement('div');tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Player profile views');
     tabs.style.cssText='display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:12px 0';
     const panels=document.createElement('div');

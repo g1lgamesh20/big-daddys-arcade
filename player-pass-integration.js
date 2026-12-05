@@ -137,6 +137,43 @@ export async function mountArcadePlayerPass({
         finally{refresh.disabled=false;}
       }
       refresh.addEventListener('click',load);
+      const dog=document.createElement('section');dog.style.cssText='margin:16px 0;padding:14px;border:1px solid #ff6464;border-radius:12px';
+      const dogTitle=document.createElement('h3');dogTitle.textContent='🐕 THE HONORLESS DOG';
+      const dogNote=document.createElement('p');dogNote.textContent='Only for confirmed Duel honor-code violations. This badge does not expire. No notification is sent.';
+      const dogSelect=document.createElement('select');dogSelect.setAttribute('aria-label','Select player for Honorless Dog');
+      const dogLoad=document.createElement('button');dogLoad.type='button';dogLoad.textContent='LOAD PLAYERS';
+      const dogIssue=document.createElement('button');dogIssue.type='button';dogIssue.textContent='ISSUE BADGE';dogIssue.disabled=true;
+      const dogPardon=document.createElement('button');dogPardon.type='button';dogPardon.textContent='PARDON PLAYER';dogPardon.disabled=true;
+      const dogStatus=document.createElement('p');dogStatus.setAttribute('role','status');
+      let dogRows=[],dogBusy=false;
+      function dogButtons(){const row=dogRows.find(x=>x.player===dogSelect.value);dogIssue.disabled=dogBusy||!row||row.active;dogPardon.disabled=dogBusy||!row||!row.active;}
+      async function refreshDog(){
+        dogBusy=true;dogButtons();dogLoad.disabled=true;dogStatus.textContent='Loading verified players…';
+        try{const {data,error}=await supabase.rpc('arcade_honorless_dog_players');if(error||!Array.isArray(data))throw Error('Unavailable');
+          if(!dog.isConnected)return;
+          const previous=dogSelect.value;dogRows=data;dogSelect.replaceChildren();
+          for(const row of data){const option=document.createElement('option');option.value=row.player;option.textContent=row.player+(row.active?' — 🐕 ACTIVE':'');dogSelect.append(option);}
+          if(data.some(row=>row.player===previous))dogSelect.value=previous;
+          dogStatus.textContent='Select a player. '+data.filter(row=>row.active).length+' active Dog badge(s).';
+        }catch(_){dogRows=[];dogStatus.textContent='Unable to load verified players.';}
+        finally{dogBusy=false;dogLoad.disabled=false;dogButtons();}
+      }
+      async function actDog(action){
+        const row=dogRows.find(x=>x.player===dogSelect.value);
+        if(dogBusy||!row||!dog.isConnected||row.active!==(action==='pardon'))return;
+        const reason=window.prompt((action==='issue'?'Confirmed honor-code violation for ':'Reason for pardoning ')+row.player+'?');
+        if(!reason?.trim()||reason.trim().length>500)return;
+        if(!window.confirm((action==='issue'?'Issue THE HONORLESS DOG to ':'Pardon ')+row.player+'?'))return;
+        dogBusy=true;dogButtons();dogLoad.disabled=true;
+        try{const {data,error}=await supabase.rpc('arcade_honorless_dog_action',{p_player:row.player,p_action:action,p_reason:reason.trim()});
+          if(error||data!==true)throw Error('Not confirmed');await refreshDog();
+          dogStatus.textContent=action==='issue'?'Badge issued to '+row.player+'.':row.player+' has been pardoned.';
+        }catch(_){dogStatus.textContent='Action not confirmed. Reload players and verify DON access.';}
+        finally{dogBusy=false;dogLoad.disabled=false;dogButtons();}
+      }
+      dogSelect.addEventListener('change',dogButtons);dogLoad.addEventListener('click',refreshDog);
+      dogIssue.addEventListener('click',()=>actDog('issue'));dogPardon.addEventListener('click',()=>actDog('pardon'));
+      dog.append(dogTitle,dogNote,dogLoad,dogSelect,dogIssue,dogPardon,dogStatus);operatorHost.append(dog);
     } catch (_) {
       if (current === operatorGeneration) operatorHost.replaceChildren();
     }
