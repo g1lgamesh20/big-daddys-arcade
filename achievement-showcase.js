@@ -493,6 +493,8 @@
         }
         if(won){
           const matches=uniqueAwards(selected).filter(a=>{
+            // Duel awards use kind:PLAYER IDs; match the verified award type.
+            if(entry.kind.startsWith('duel_'))return a.type===entry.kind;
             if(entry.kind==='daily_champion'||entry.kind==='thursday_champion'||entry.kind==='gotm_champion')
               return a.type===entry.kind;
             if(entry.kind==='holiday_milestone'||entry.kind==='arcade_olympics_milestone')
