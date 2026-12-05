@@ -21,6 +21,7 @@ from zoneinfo import ZoneInfo
 from generous_approval_credits import scheduled
 from iscored_timestamp import parse_iscored_time
 from submission_time_participation import CUTOVER, load
+from unified_milestone_awards import awards_due
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'verified-challenge-awards.json'
@@ -79,7 +80,7 @@ def finalize(rows, daily_archive, daily_live, thursday_state, baselines, ledger,
             'evaluated_events':0,'events_waiting_for_9am':0,
             'events_missing_baseline':0,'events_held_bad_dates':0,
             'existing_champion_events':0,'thursday_result_conflicts':0,
-            'new_daily_champions':0,'new_thursday_champions':0}
+            'new_daily_champions':0,'new_thursday_champions':0,'new_daily_champion_mastery':0}
     # Award protection is based on event identity, not an API score update time.
     for (kind,day),ev in sorted(events.items()):
         if kind not in KINDS:continue
@@ -158,6 +159,13 @@ def finalize(rows, daily_archive, daily_live, thursday_state, baselines, ledger,
                    'approval_cutoff_et':ready.isoformat()}
             if enabled:updated['awards'].append(award)
             report['new_thursday_champions']+=1
+    # Evaluate mastery against the permanent ledger in this same run, even
+    # if no new participation or championship rows arrive (safe catch-up).
+    # Do not issue unrelated monthly or participation milestones here.
+    if enabled:
+        mastery=[a for a in awards_due(updated,now) if a['type']=='daily_champion_mastery']
+        updated['awards'].extend(mastery)
+        report['new_daily_champion_mastery']=len(mastery)
     if enabled and updated!=ledger:
         updated['awards'].sort(key=lambda x:(str(x.get('date') or ''),str(x.get('id') or '')))
     return updated if enabled else ledger,report,enabled and updated!=ledger
@@ -177,6 +185,7 @@ def main():
     if changed:OUT.write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
     print('New Daily Champion trophies:',report['new_daily_champions'])
     print('New Thursday Champion trophies:',report['new_thursday_champions'])
+    print('New Daily Champion mastery trophies:',report['new_daily_champion_mastery'])
     if report['thursday_result_conflicts']:
         print('WARNING: late approved Thursday score disagrees with saved winner; review needed.')
     print('No monthly awards, iScored medals, or OneSignal notifications.')
