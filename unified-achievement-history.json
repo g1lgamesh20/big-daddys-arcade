@@ -816,7 +816,7 @@
       "date": "2026-12-05",
       "game_id": "50932",
       "game": "Frogs and Flies",
-      "schedule_source": "daily-champion.json",
+      "schedule_source": "daily-champion-history.json",
       "participants": [],
       "champions": [],
       "verified_results": [],
