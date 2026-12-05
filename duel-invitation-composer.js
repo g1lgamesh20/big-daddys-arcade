@@ -32,6 +32,7 @@ export function createDuelInvitationComposer({mount,backend,documentRef=document
  <form><p data-duel-roster-note>Only players with an active Player Pass can be challenged.</p><label>YOUR RIVAL <select name="opponent" required><option value="">SELECT A RIVAL</option></select></label>
  <label>THE BATTLEGROUND <select name="game" required><option value="">SELECT A GAME</option></select></label>
  <label><input name="oath" type="checkbox" required> <span data-duel-oath></span></label>
+ <button type="button" data-duel-reload>↻ REFRESH RIVALS &amp; GAMES</button>
  <button type="submit" disabled>⚔️ ISSUE CHALLENGE</button>
  <p role="status" aria-live="polite" data-duel-status></p></form>`;
  root.querySelector("[data-duel-oath]").textContent=DUEL_OATH;
@@ -39,7 +40,7 @@ export function createDuelInvitationComposer({mount,backend,documentRef=document
  const form=root.querySelector("form"),opponent=form.elements.namedItem("opponent"),
   game=form.elements.namedItem("game"),oath=form.elements.namedItem("oath"),
   submit=form.querySelector('button[type="submit"]'),status=root.querySelector("[data-duel-status]");
- let opponents=[],games=[],generation=0,destroyed=false,busy=false;
+ let opponents=[],games=[],generation=0,destroyed=false,busy=false,loaded=false,loading=false;
  let requestKey=null,requestFingerprint=null;
  function message(text){status.textContent=text;}
  function fill(select,items){
@@ -68,11 +69,15 @@ export function createDuelInvitationComposer({mount,backend,documentRef=document
  }
  function update(){
   const result=validateInvitationSelection(selected());
-  submit.disabled=destroyed||busy||!backend.isVerified()||!result.ok;
+  submit.disabled=destroyed||busy||loading||!backend.isVerified()||!result.ok;
  }
- async function refresh(){
+ async function refresh({force=false}={}){
+  if(loading||busy||(!force&&loaded))return;
   const ticket=++generation;
   if(destroyed||!backend.isVerified()){message("Verified Player Pass required.");return;}
+  loading=true;
+  opponent.disabled=game.disabled=true;
+  submit.disabled=true;
   message("Loading eligible rivals and games…");
   try{
    const [rivals,availableGames]=await Promise.all([
@@ -86,15 +91,16 @@ export function createDuelInvitationComposer({mount,backend,documentRef=document
    fillRivals(opponents);fill(game,games);
    if(opponents.some(p=>p.id===previousOpponent&&p.eligible===true))opponent.value=previousOpponent;
    if(games.some(g=>String(g.id)===previousGame&&g.eligible===true))game.value=previousGame;
+   loaded=true;
    message("Choose your rival, game, and swear the oath.");
    update();
   }catch{
    if(ticket===generation&&!destroyed)message("Unable to load verified Duel choices.");
-  }
+  }finally{if(ticket===generation){loading=false;opponent.disabled=game.disabled=false;update();}}
  }
  async function onSubmit(event){
   event.preventDefault();
-  if(destroyed||busy||!backend.isVerified())return;
+  if(destroyed||busy||loading||!backend.isVerified())return;
   const values=selected(),validation=validateInvitationSelection(values);
   if(!validation.ok){message(validation.reason);update();return;}
   const fingerprint=values.opponentId+":"+values.gameId;
@@ -119,8 +125,9 @@ export function createDuelInvitationComposer({mount,backend,documentRef=document
    if(!destroyed)message("Challenge not confirmed. Please check before trying again.");
   }finally{busy=false;if(!destroyed)update();}
  }
+ root.querySelector("[data-duel-reload]").addEventListener("click",()=>void refresh({force:true}));
  form.addEventListener("change",update);
  form.addEventListener("submit",onSubmit);
- return {element:root,refresh,deactivate(){++generation;requestKey=null;requestFingerprint=null;opponents=[];games=[];fill(opponent,[]);fill(game,[]);submit.disabled=true;message("Verified Player Pass required.");},
+ return {element:root,refresh,deactivate(){++generation;loaded=false;loading=false;opponent.disabled=game.disabled=false;requestKey=null;requestFingerprint=null;opponents=[];games=[];fill(opponent,[]);fill(game,[]);submit.disabled=true;message("Verified Player Pass required.");},
  destroy(){destroyed=true;++generation;root.remove();}};
 }
