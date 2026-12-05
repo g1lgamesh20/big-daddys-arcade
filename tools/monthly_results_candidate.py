@@ -8,9 +8,14 @@ issue trophies, or send notifications.
 import json
 import hashlib
 from datetime import datetime, timezone
+audit_datetime = datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
-from monthly_benchmark import bounds, get_scores
+from thursday_challenge import fetch as get_scores
+
+def bounds(month):
+    y,m=map(int,month.split('-'))
+    return audit_datetime(y,m,1,tzinfo=NY), audit_datetime(y+(m==12),m%12+1,1,tzinfo=NY)
 from iscored_timestamp import parse_iscored_time
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,9 +24,9 @@ NY = ZoneInfo('America/New_York')
 def candidate(month, game_id, rows, now=None):
     now = (now or datetime.now(timezone.utc)).astimezone(NY)
     start, end = bounds(month)
-    cutoff = end.replace(hour=12)
+    cutoff = end.replace(day=2,hour=9)
     if now < cutoff:
-        raise ValueError('Monthly candidate cannot be computed before noon Eastern on the first')
+        raise ValueError('Monthly candidate cannot be computed before 9 AM Eastern on the second')
     best = {}
     invalid_dates = 0
     visible = []
@@ -61,12 +66,13 @@ def candidate(month, game_id, rows, now=None):
         'snapshot_captured_at_et':now.isoformat(),
         'snapshot_cutoff_guaranteed':False,
         'snapshot_delay_seconds':int((now-cutoff).total_seconds()),
-        'snapshot_exact_noon':now==cutoff,
-        'snapshot_warning':'GitHub scheduling can run after noon; visible approvals at capture are not proof of approval by noon',
+        'snapshot_exact_cutoff':now==cutoff,
+        'snapshot_warning':'GitHub scheduling can run after 9 AM Eastern on the second; visible approvals at capture are not proof of approval by the 9 AM cutoff',
         'month': month, 'game_id': str(game_id), 'status': 'candidate_not_verified',
         'source': 'iscored_visible_approved_scores',
         'approval_queue_complete': 'unknown',
         'original_submission_timestamps_verified': False,
+        'timestamp_policy':'postfix_developer_confirmed_original_submission_time',
         'unparseable_selected_game_dates': invalid_dates,
         'podium': podium,
         'generated_at': now.isoformat(),
@@ -76,8 +82,8 @@ def main():
     now = datetime.now(timezone.utc).astimezone(NY)
     previous = (now.replace(day=1).date()).toordinal() - 1
     month = datetime.fromordinal(previous).strftime('%Y-%m')
-    if now.day != 1:
-        print('Not the first Eastern calendar day; no monthly snapshot capture')
+    if now.day != 2:
+        print('Not the second Eastern calendar day; no monthly snapshot capture')
         return
     if month < '2026-12':
         print('Monthly Challenge began December 2026; no earlier month to snapshot')
@@ -85,8 +91,8 @@ def main():
     archive = json.loads((ROOT / 'published-monthly-challenge-history.json').read_text())
     item = archive['months'][month]
     _, end = bounds(month)
-    if now < end.replace(hour=12):
-        print('Before noon Eastern; scheduled retry will capture later')
+    if now < end.replace(day=2,hour=9):
+        print('Before 9 AM Eastern; scheduled retry will capture later')
         return
     # Check the archive before making a network request: retries are no-ops.
     directory = ROOT / 'monthly-candidate-snapshots'
@@ -100,7 +106,10 @@ def main():
     rows = get_scores()
     if not rows:
         raise ValueError('Empty iScored feed: refusing to seal a potentially incomplete snapshot')
-    output = candidate(month, item['game_id'], rows, now)
+    captured = datetime.now(timezone.utc).astimezone(NY)
+    if captured.date()!=now.date():
+        raise ValueError('Snapshot fetch crossed Eastern calendar day; refusing capture')
+    output = candidate(month, item['game_id'], rows, captured)
     if not output['snapshot_selected_game_row_count']:
         raise ValueError('No selected-game rows in feed: refusing irreversible empty snapshot')
     directory = ROOT / 'monthly-candidate-snapshots'
