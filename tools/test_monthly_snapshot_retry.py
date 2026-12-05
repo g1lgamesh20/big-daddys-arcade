@@ -23,31 +23,31 @@ class SnapshotRetryTests(unittest.TestCase):
     def test_first_launch_day_skips_nonexistent_november(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
-            self.run_capture(root,datetime(2026,12,1,12,5,tzinfo=ZoneInfo('America/New_York')),
+            self.run_capture(root,datetime(2026,12,2,9,5,tzinfo=ZoneInfo('America/New_York')),
                              lambda: self.fail('No iScored request for nonexistent November challenge'))
             self.assertFalse((root/'monthly-candidate-snapshots').exists())
 
-    def test_late_run_on_second_does_not_capture_wrong_month(self):
+    def test_late_run_on_third_does_not_capture_wrong_month(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             self.setup_archive(root)
-            self.run_capture(root,datetime(2027,1,2,12,5,tzinfo=ZoneInfo('America/New_York')),
-                             lambda: self.fail('No feed request after first Eastern day'))
+            self.run_capture(root,datetime(2027,1,3,9,5,tzinfo=ZoneInfo('America/New_York')),
+                             lambda: self.fail('No feed request after second Eastern day'))
             self.assertFalse((root/'monthly-candidate-snapshots').exists())
 
-    def test_pre_noon_skips_feed_and_archive(self):
+    def test_pre_9am_skips_feed_and_archive(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             self.setup_archive(root)
-            self.run_capture(root,datetime(2027,1,1,11,59,tzinfo=ZoneInfo('America/New_York')),
-                             lambda: self.fail('No feed request before noon'))
+            self.run_capture(root,datetime(2027,1,2,8,59,tzinfo=ZoneInfo('America/New_York')),
+                             lambda: self.fail('No feed request before 9 AM'))
             self.assertFalse((root/'monthly-candidate-snapshots').exists())
 
     def test_first_snapshot_immutable_on_retry(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             self.setup_archive(root)
-            now=datetime(2027,1,1,12,5,tzinfo=ZoneInfo('America/New_York'))
+            now=datetime(2027,1,2,9,5,tzinfo=ZoneInfo('America/New_York'))
             rows=[{'id':'a','game':'70346','name':'DON','score':900,'date':'2026-12-20 10:00:00'}]
             self.run_capture(root,now,lambda:rows)
             path=root/'monthly-candidate-snapshots'/'2026-12.json'
@@ -61,7 +61,7 @@ class SnapshotRetryTests(unittest.TestCase):
             root=Path(tmp)
             self.setup_archive(root)
             with self.assertRaisesRegex(ValueError,'Empty iScored feed'):
-                self.run_capture(root,datetime(2027,1,1,12,5,tzinfo=ZoneInfo('America/New_York')),lambda:[])
+                self.run_capture(root,datetime(2027,1,2,9,5,tzinfo=ZoneInfo('America/New_York')),lambda:[])
             self.assertFalse((root/'monthly-candidate-snapshots').exists())
 
     def test_missing_selected_game_does_not_archive(self):
@@ -69,7 +69,7 @@ class SnapshotRetryTests(unittest.TestCase):
             root=Path(tmp)
             self.setup_archive(root)
             with self.assertRaisesRegex(ValueError,'No selected-game rows'):
-                self.run_capture(root,datetime(2027,1,1,12,5,tzinfo=ZoneInfo('America/New_York')),
+                self.run_capture(root,datetime(2027,1,2,9,5,tzinfo=ZoneInfo('America/New_York')),
                                  lambda:[{'game':'other','id':'x'}])
             self.assertFalse((root/'monthly-candidate-snapshots').exists())
 
@@ -80,14 +80,14 @@ class SnapshotRetryTests(unittest.TestCase):
             def fail():
                 raise TimeoutError('iScored temporarily unavailable')
             with self.assertRaises(TimeoutError):
-                self.run_capture(root,datetime(2027,1,1,12,5,tzinfo=ZoneInfo('America/New_York')),fail)
+                self.run_capture(root,datetime(2027,1,2,9,5,tzinfo=ZoneInfo('America/New_York')),fail)
             self.assertFalse((root/'monthly-candidate-snapshots').exists())
 
     def test_concurrent_creation_does_not_overwrite_first_snapshot(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             self.setup_archive(root)
-            now=datetime(2027,1,1,12,5,tzinfo=ZoneInfo('America/New_York'))
+            now=datetime(2027,1,2,9,5,tzinfo=ZoneInfo('America/New_York'))
             target=root/'monthly-candidate-snapshots'/'2026-12.json'
             original_open=Path.open
             def competing_open(path, mode='r', *args, **kwargs):
@@ -108,7 +108,7 @@ class SnapshotRetryTests(unittest.TestCase):
             folder.mkdir()
             (folder/'2026-12.json').write_text(json.dumps({'month':'2026-12','game_id':'WRONG'}))
             with self.assertRaisesRegex(ValueError,'conflicting game identity'):
-                self.run_capture(root,datetime(2027,1,1,12,5,tzinfo=ZoneInfo('America/New_York')),
+                self.run_capture(root,datetime(2027,1,2,9,5,tzinfo=ZoneInfo('America/New_York')),
                                  lambda: self.fail('No feed request on conflict'))
 
 if __name__=='__main__':
