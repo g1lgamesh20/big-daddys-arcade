@@ -191,7 +191,13 @@
     name.style.cssText='font:900 clamp(23px,6vw,38px) Impact,system-ui,sans-serif;letter-spacing:.09em;color:#fff;text-shadow:0 0 12px #ff54c8;margin:4px 0';
     const rank=document.createElement('p');rank.textContent='PLAYER '+String(p.rank).padStart(2,'0')+' / '+players.length;
     rank.style.cssText='font:800 12px system-ui,sans-serif;color:#7beeff;margin:0';
-    heading.append(name,rank);
+    // Equal side columns keep the name centered beneath the portrait, regardless of badges.
+    const nameRow=document.createElement('div');
+    nameRow.style.cssText='display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;width:100%;gap:4px';
+    name.style.gridColumn='2';name.style.textAlign='center';
+    const badgeGroup=document.createElement('div');
+    badgeGroup.style.cssText='grid-column:3;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:3px;min-width:0';
+    nameRow.append(name,badgeGroup);heading.append(nameRow,rank);
     // Temporary Duel reputation is intentionally separate from the trophy ledger.
     const badgeDetails=document.createElement('div');
     badgeDetails.hidden=true;badgeDetails.style.cssText='margin:8px 0;color:#ffe1f6;font:600 12px/1.5 system-ui;overflow-wrap:anywhere';
@@ -206,14 +212,14 @@
           const meta=badgeMeta[b.badge];if(!meta)continue;
           const button=document.createElement('button');button.type='button';button.textContent=meta[0];
           button.setAttribute('aria-label',meta[1]+' — '+b.game_name);button.setAttribute('aria-expanded','false');
-          button.style.cssText='font-size:24px;vertical-align:middle;margin-left:5px;padding:3px;border:1px solid #ff55c8;border-radius:8px;background:#261238;color:white;cursor:pointer;min-width:42px;min-height:42px';
+          button.style.cssText='font-size:24px;vertical-align:middle;padding:3px;border:1px solid #ff55c8;border-radius:8px;background:#261238;color:white;cursor:pointer;min-width:42px;min-height:42px';
           button.addEventListener('click',()=>{
             const open=button.getAttribute('aria-expanded')==='true';
-            name.querySelectorAll('button').forEach(x=>x.setAttribute('aria-expanded','false'));
+            badgeGroup.querySelectorAll('button').forEach(x=>x.setAttribute('aria-expanded','false'));
             button.setAttribute('aria-expanded',String(!open));badgeDetails.hidden=open;
             badgeDetails.textContent=meta[1]+' • '+meta[2]+' • '+b.game_name+' vs '+b.opponent+' • '+(b.result_detail||'')+' • Expires '+new Date(b.expires_at).toLocaleString('en-US',{timeZone:'America/New_York',dateStyle:'medium',timeStyle:'short'})+' ET, or upon qualifying Duel participation.';
           });
-          name.append(button);
+          badgeGroup.append(button);
           const remaining=Date.parse(b.expires_at)-Date.now();if(remaining<2147483647)setTimeout(()=>{button.remove();badgeDetails.hidden=true;},Math.max(0,remaining));
         }
       }).catch(()=>{});
@@ -293,7 +299,22 @@
         // stat-and-trophy dashboard. Preserve all three existing tab panels.
         const marquee=document.createElement('div');
         marquee.className='arcade-preview-select-marquee';
-        marquee.textContent='◀ PLAYER SELECTED ▶';
+        marquee.style.cssText='display:flex;align-items:center;justify-content:center;gap:8px';
+        const label=document.createElement('span');label.textContent='PLAYER SELECTED';
+        const arrow=(step,symbol,description)=>{
+          const button=document.createElement('button');button.type='button';button.textContent=symbol;
+          button.dataset.playerStep=String(step);button.setAttribute('aria-label',description);
+          button.style.cssText='min-width:44px;min-height:44px;padding:4px 8px;border:1px solid #ff55c8;border-radius:7px;background:#190b2d;color:inherit;font:inherit;cursor:pointer';
+          button.disabled=players.length<2;
+          button.addEventListener('click',()=>{
+            const current=players.findIndex(x=>x.player===p.player);
+            if(current<0||players.length<2)return;
+            showPlayer(players[(current+step+players.length)%players.length].player);
+            detail.querySelector('[data-player-step="'+step+'"]')?.focus();
+          });
+          return button;
+        };
+        marquee.append(arrow(-1,'◀','Previous player'),label,arrow(1,'▶','Next player'));
         heading.append(marquee);
         const overviewDashboard=document.createElement('div');
         overviewDashboard.className='arcade-preview-dashboard';
