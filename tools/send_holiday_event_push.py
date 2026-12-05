@@ -6,6 +6,9 @@ import json
 import os
 import sys
 import uuid
+import hashlib
+from pathlib import Path
+from send_april_fools_push import CLOWN_GAME_IDS
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 from zoneinfo import ZoneInfo
@@ -27,6 +30,15 @@ def easter(year):
     day=(h+l-7*m+114)%31+1
     return dt.date(year,month,day)
 
+def select_easter_game(year, catalog_path="monthly-game-catalog.json", pool_path="monthly-game-pool.json"):
+    catalog = json.loads(Path(catalog_path).read_text())["games"]
+    excluded = set(map(str, json.loads(Path(pool_path).read_text())["excluded_game_ids"])) | set(CLOWN_GAME_IDS)
+    available = sorted((gid, name) for gid, name in catalog.items() if gid not in excluded)
+    if not available:
+        raise ValueError("No eligible Easter featured game")
+    index = int.from_bytes(hashlib.sha256(f"arcade-easter:{year}".encode()).digest()[:8], "big") % len(available)
+    return available[index]
+
 def events_for(day):
     y,m,d=day.year,day.month,day.day
     events={
@@ -43,7 +55,9 @@ def events_for(day):
     }
     matches = []
     if (m,d) in events: matches.append(events[m,d])
-    if day==easter(y): matches.append(("easter","🐰 HAPPY EASTER!","Hop to the leaderboard! Play today for the EGG-STRA LIFE! achievement."))
+    if day==easter(y):
+        _, featured = select_easter_game(y)
+        matches.append(("easter","🐰 HAPPY EASTER!",f"Hop to the leaderboard! Today’s featured game: {featured}. Submit an approved score today for the EGG-STRA LIFE! achievement."))
     if day==nth_weekday(y,6,6,3): matches.append(("fathers","👨 HAPPY FATHER'S DAY!","Dad's got game! Put up a score today and chase DAD'S GOT GAME!"))
     if day==nth_weekday(y,10,0,2): matches.append(("columbus","🧭 HAPPY COLUMBUS DAY!","Explore a new high score today and chase THE HIGH SCORE EXPLORER!"))
     if day==nth_weekday(y,11,3,4): matches.append(("thanksgiving","🦃 HAPPY THANKSGIVING!","Stuff your face, then stuff the leaderboard! Play today for TURKEY DAY GAMER."))
