@@ -1,12 +1,12 @@
 name: Capture Monthly Approved-Feed Candidate Snapshot
 on:
   schedule:
-    - cron: '0,5,10,15,20,25,30,35,40,45,50,55 16-18 1 * *'
+    - cron: '0,5,10,15,20,25,30,35,40,45,50,55 13-23 2 * *'
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
-  group: arcade-monthly-candidate-snapshot
+  group: arcade-monthly-private-selection
   cancel-in-progress: false
 jobs:
   snapshot:
@@ -20,11 +20,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Capture first available snapshot after noon Eastern
+      - name: Capture first available snapshot after 9 AM Eastern on the second
         run: |
           python tools/monthly_results_candidate.py
       - name: Commit only new month-specific candidate snapshot
         run: |
+          if [ ! -d monthly-candidate-snapshots ]; then exit 0; fi
           git add -- monthly-candidate-snapshots/
           if git diff --cached --quiet; then exit 0; fi
           staged=$(git diff --cached --name-only)
@@ -52,7 +53,7 @@ jobs:
           # intended snapshot and cannot publish unrelated changes.
           rebased_paths=$(git diff-tree --no-commit-id --name-only -r HEAD)
           rebased_status=$(git diff-tree --no-commit-id --name-status -r HEAD)
-          if [ "$rebased_paths" != "$snapshot_path" ] || [ "$rebased_status" != "$(printf 'A\\t%s' "$snapshot_path")" ]; then
+          if [ "$rebased_paths" != "$snapshot_path" ] || [ "$rebased_status" != "$(printf 'A\t%s' "$snapshot_path")" ]; then
             echo 'Rebased commit differs from the intended new snapshot; refusing push'
             exit 1
           fi
