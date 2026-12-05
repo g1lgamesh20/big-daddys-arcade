@@ -1,3 +1,4 @@
+import {remainingText,snoozeUntil} from "./duel-reminder-core.js?v=20261205";
 import {playDuelSound} from "./duel-sounds.js?v=20261205";
 /* CHALLENGE YOUR RIVAL!!! — presentation-only module, draft branch.
  * No network calls, state transitions, or authentication decisions occur here.
@@ -14,7 +15,7 @@ export function createDuelPrompt({mount=document.body,onDecision=()=>{},onLater=
  <p id="duel-prompt-description" class="duel-prompt-callout"></p>
  <div class="duel-prompt-game"><span>THE BATTLEGROUND</span><strong data-duel-game></strong></div>
  <p class="duel-prompt-oath">ONE GAME. ONE CREDIT. ONE CHANCE.</p>
- <p data-duel-deadline class="duel-prompt-deadline"></p>
+ <p data-duel-countdown class="duel-prompt-deadline"></p><p data-duel-deadline class="duel-prompt-deadline"></p>
  <div class="duel-prompt-actions">
  <button type="button" data-duel-action="accept">⚔️ ACCEPT DUEL</button>
  <button type="button" data-duel-action="decline">🐔 DECLINE DUEL</button>
@@ -23,6 +24,8 @@ export function createDuelPrompt({mount=document.body,onDecision=()=>{},onLater=
  </section>`;
  mount.append(root);
  let current=null,previousFocus=null,busy=false,finishTimer=null,epoch=0;
+ const timer=setInterval(updateCountdown,1000);
+ function updateCountdown(){if(!current||!Number.isFinite(current.deadline))return;const now=Date.now();q("[data-duel-countdown]").textContent=remainingText(current.deadline,now);q('[data-duel-action="later"]').textContent="⏰ SNOOZE "+Math.max(1,Math.ceil((snoozeUntil(current.deadline,now)-now)/60000))+" MIN";}
  const q=s=>root.querySelector(s);
  function play(kind){playDuelSound(kind,soundEnabled);}
  function close(){epoch++;if(finishTimer!==null){clearTimeout(finishTimer);finishTimer=null;}root.hidden=true;current=null;busy=false;q("[data-duel-feedback]").textContent="";previousFocus?.focus?.();}
@@ -35,7 +38,7 @@ export function createDuelPrompt({mount=document.body,onDecision=()=>{},onLater=
   q("[data-duel-game]").textContent=challenge.game;
   q("[data-duel-deadline]").textContent="RESPOND BY: "+challenge.acceptBy+" • SUBMIT BY: "+challenge.submitBy;
   q("[data-duel-feedback]").textContent="";
-  root.hidden=false;q('[data-duel-action="accept"]').focus();
+  updateCountdown();root.hidden=false;q('[data-duel-action="accept"]').focus();
  }
  async function decide(action){
   if(!current||busy)return;
@@ -63,5 +66,5 @@ export function createDuelPrompt({mount=document.body,onDecision=()=>{},onLater=
  }
  root.addEventListener("click",e=>{const action=e.target.closest("[data-duel-action]")?.dataset.duelAction;if(action)void decide(action);});
  root.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();return;}if(e.key!=="Tab")return;const buttons=[...root.querySelectorAll("button:not(:disabled)")];const i=buttons.indexOf(document.activeElement);if(e.shiftKey&&i===0){e.preventDefault();buttons.at(-1).focus();}else if(!e.shiftKey&&i===buttons.length-1){e.preventDefault();buttons[0].focus();}});
- return {show,close,destroy(){close();root.remove();}};
+ return {show,close,destroy(){clearInterval(timer);close();root.remove();}};
 }
