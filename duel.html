@@ -28,7 +28,7 @@ button,select{max-width:100%}
 </main>
 <script type="module">
 import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
-import {createDuelTestExperience} from "./duel-test-experience.js?v=completion-deadline-20261205";
+import {createDuelTestExperience} from "./duel-test-experience.js?v=stable-choices-20261205";
 const mount=document.getElementById("duel-mount");
 try{
  const supabase=createClient("https://jrqzwlowxofnyqpmjgkg.supabase.co","sb_publishable_AYOK3FB6Kw0Oun_Sugq1wQ_brAZ3VRi",{
@@ -66,7 +66,8 @@ try{
 
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)void experience.refresh();});
  window.addEventListener("pageshow",()=>void experience.refresh());
- supabase.auth.onAuthStateChange((event)=>{if(event==="SIGNED_OUT"){experience.deactivate();operator.hidden=true;}else if(event==="SIGNED_IN")queueMicrotask(()=>void experience.activate());});
+ let activeUserId=user?.id||null;
+ supabase.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"){activeUserId=null;experience.deactivate();operator.hidden=true;}else if(event==="SIGNED_IN"){const nextId=session?.user?.id||null;if(nextId&&nextId===activeUserId&&experience.isVerified())return;activeUserId=nextId;queueMicrotask(()=>void experience.activate());}});
  setInterval(()=>{if(!document.hidden)void experience.refresh();},20000);
 }catch(_){mount.textContent="Duel pilot unavailable. Return to the Hall of Legends and try again.";}
 </script></body></html>
