@@ -56,6 +56,8 @@ export async function startArcadePlayerPass({ createClient } = {}) {
   supabase.auth.onAuthStateChange(()=>{
     ++privateAwardGeneration;
     document.querySelectorAll("[data-private-award-entry]").forEach(el=>el.remove());
+    document.querySelectorAll("[data-public-award-header]").forEach(el=>{el.textContent=el.dataset.publicAwardHeader;delete el.dataset.publicAwardHeader;});
+    document.querySelectorAll("[data-public-award-empty]").forEach(el=>el.hidden=false);
   });
   const mounted = await mountArcadePlayerPass({
     supabase, handles, endpoint: URL + "/functions/v1",
