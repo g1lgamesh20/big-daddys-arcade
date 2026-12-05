@@ -77,10 +77,10 @@ export function createDuelSupabaseBackend({supabase}={}){
      typeof requestKey!=="string"||
      !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(requestKey))
    return {ok:false};
-  const {data,error}=await supabase.rpc("arcade_duel_create",{
+  const {data,error}=await supabase.functions.invoke("duel-create-with-bests",{body:{
    p_opponent_id:opponentId,p_game_id:gameId,
    p_oath_accepted:true,p_request_key:requestKey
-  });
+  }});
   if(error)return {ok:false};
   const result=Array.isArray(data)?data[0]:data;
   let push="not-requested";

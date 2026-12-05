@@ -20,6 +20,7 @@
     {id:'social',name:'💬 Social Achievements'},
     {id:'holiday',name:'🗓️ Holiday Legends'},
     {id:'olympics',name:'🏛️ Arcade Olympics'},
+    {id:'duel',name:'⚔️ Duel Achievements'},
     {id:'special',name:'❓ Special Achievements'},
   ];
   const entries=[];
@@ -44,6 +45,7 @@
   }
   // Explicit, operator-approved display rarities. Award types and histories are unchanged.
   const APPROVED_RARITY=Object.freeze({
+    ...Object.fromEntries(window.arcadeDuelAchievementCatalog.map(x=>[x[0],x[4]])),
     "daily_champion": "epic",
     "monthly_benchmark": "epic",
     "monthly_podium_2": "epic",
@@ -271,10 +273,11 @@
       'Hidden Wave 2 trophy. Awaiting verified historical evidence before automatic issuance.');
   }
 
+  for(const [id,emoji,name,description] of window.arcadeDuelAchievementCatalog)add(id,'duel',emoji,name,description,id);
   // Validate the full catalog after every achievement has been registered.
   const unknownRarities=entries.filter(entry=>!Object.prototype.hasOwnProperty.call(APPROVED_RARITY,entry.id));
   const unusedRarities=Object.keys(APPROVED_RARITY).filter(id=>!entries.some(entry=>entry.id===id));
-  if(unknownRarities.length||unusedRarities.length||entries.length!==90)
+  if(unknownRarities.length||unusedRarities.length||entries.length!==105)
     throw new Error('Achievement rarity catalog mismatch: missing='+unknownRarities.map(entry=>entry.id).join(',')+' unused='+unusedRarities.join(',')+' count='+entries.length);
 
   // Public, read-only achievement descriptions for the verified Inbox trophy detail view.
@@ -349,6 +352,7 @@
   }
   function unlocked(player,entry){
     const playerAwards=uniqueAwards(player);
+    if(entry.kind.startsWith('duel_'))return playerAwards.some(a=>a.type===entry.kind);
     if(entry.kind==='daily_champion'||entry.kind==='thursday_champion'||entry.kind==='gotm_champion')
       return playerAwards.some(a=>a.type===entry.kind);
     if(entry.kind==='holiday_milestone'||entry.kind==='arcade_olympics_milestone')
@@ -609,6 +613,9 @@
           seenIds.add(entry.id);awards.push(entry);
         }
       }
+      const duelAwards=await window.arcadeFetchDuelAwards();
+      const duelSeen=new Set(awards.map(a=>a.id));
+      for(const entry of duelAwards)if(!duelSeen.has(entry.id)){duelSeen.add(entry.id);awards.push(entry);}
       history=rawHistory?.schema_version===1?rawHistory:{};
       goldState=rawGold?.schema_version===1?rawGold:{};
       const roster=new Set();
