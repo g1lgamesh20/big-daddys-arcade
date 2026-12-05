@@ -1,20 +1,17 @@
 #!/usr/bin/env python3
-"""Prepare finalization of a previously REVEALED Game of the Month at noon Eastern on the 1st.
+"""Finalize the prior revealed month after 9 AM Eastern on the second.
 
-The operator's approval cutoff is noon Eastern on the 1st. The public API
-cannot independently prove original submission time or pending-queue state. iScored's public feed includes only
-approved scores; it cannot independently prove that no pending scores remain.
-Preview only until independent submission-time and approval-cutoff evidence
-exists. Do not treat a public feed timestamp as verified submission evidence.
-
-No sealed game selection is opened. Both files are committed in the same Git
-transaction before any push. Previously finalized results never change.
+Original score dates after the November 19 provider fix are submission times.
+The operator clears qualifying approvals by the cutoff; the public feed cannot
+verify the pending queue or exact approval time. Use the immutable first
+post-cutoff candidate snapshot and record its actual capture time and hash.
+Previously finalized results never change. No sealed game is opened.
 """
 import json
+import hashlib
 from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
-from generous_approval_credits import capture_monthly_reveals
 from iscored_timestamp import parse_iscored_time
 from submission_time_participation import load
 from unified_milestone_awards import issue as issue_other_milestones
@@ -35,21 +32,16 @@ def boundaries(month):
     end=datetime(y+(m==12),m%12+1,1,tzinfo=NY)
     return start,end
 
-def finalize(rows, archive, ledger, final, now, enabled=False):
+def finalize(rows, archive, ledger, final, now, enabled=False, snapshot=None):
     if now.tzinfo is None:raise ValueError('Aware timestamp required')
     now=now.astimezone(NY)
     report={'schema_version':1,'mode':'enabled' if enabled else 'preview',
             'status':'not_ready','scope':'previous_revealed_month_only',
-            'policy':'approved_scores_as_of_1st_noon_Eastern',
+            'policy':'postfix_submission_time_2nd_9am_operator_approval',
             'no_pending_feed':'operator_responsibility_not_api_verified',
             'no_sealed_game_access':True,'no_push_sent':True,
             'participation_added':0,'awards_added':0}
-    if now.day!=1 or now.hour<12:return ledger,final,report,False
-    # Hard fail closed: the public feed cannot prove original submission times
-    # or which scores were approved at the noon cutoff. A caller cannot
-    # bypass this by passing enabled=True; independent evidence is required.
-    if enabled:
-        raise ValueError('Monthly awards blocked: independent original submission and noon approval evidence unavailable')
+    if now.day!=2 or now.hour<9:return ledger,final,report,False
     if ledger.get('schema_version')!=1 or not isinstance(ledger.get('awards'),list) or not isinstance(ledger.get('verified_plays'),list):
         raise ValueError('Invalid verified ledger')
     if final.get('schema_version')!=1 or not isinstance(final.get('months'),dict):
@@ -75,6 +67,20 @@ def finalize(rows, archive, ledger, final, now, enabled=False):
         report['status']='missing_valid_locked_public_benchmark'
         return ledger,final,report,False
     start,end=boundaries(month)
+    cutoff=end.replace(day=2,hour=9)
+    if enabled:
+        if not isinstance(snapshot,dict) or snapshot.get('month')!=month or str(snapshot.get('game_id'))!=gid or snapshot.get('status')!='candidate_not_verified' or snapshot.get('source')!='iscored_visible_approved_scores' or snapshot.get('timestamp_policy')!='postfix_developer_confirmed_original_submission_time':
+            raise ValueError('Missing or mismatched immutable monthly snapshot')
+        captured=datetime.fromisoformat(snapshot['snapshot_captured_at_et'])
+        if captured.tzinfo is None or not cutoff<=captured<=now or captured.astimezone(NY).day!=2:
+            raise ValueError('Snapshot outside approved capture window')
+        frozen=snapshot.get('snapshot_visible_rows')
+        if not isinstance(frozen,list) or not frozen or any(not isinstance(r,dict) or str(r.get('game'))!=gid for r in frozen):
+            raise ValueError('Invalid selected-game snapshot rows')
+        canonical=json.dumps(sorted(frozen,key=lambda r:json.dumps(r,sort_keys=True,default=str)),sort_keys=True,separators=(',',':'),default=str)
+        if hashlib.sha256(canonical.encode('utf-8')).hexdigest()!=snapshot.get('snapshot_sha256') or snapshot.get('snapshot_selected_game_row_count')!=len(frozen):
+            raise ValueError('Snapshot integrity mismatch')
+        rows=frozen
     best={}
     bad=0
     for r in rows:
@@ -120,11 +126,15 @@ def finalize(rows, archive, ledger, final, now, enabled=False):
     total_best_scores=sum(c['score'] for c in standings)
     final_record={'status':'final_verified',
                   'eligibility_source':'original_submission_timestamps_verified',
-                  'all_pending_resolved':True,
-                  'approval_attestation':'operator_policy_approved_by_1st_noon_ET_not_independently_verified',
+                  'all_pending_resolved':None,
+                  'approval_policy':'operator_responsibility_2nd_9am_ET',
+                  'approval_attestation':'operator_policy_approved_by_2nd_9am_ET_not_independently_verified',
                   'game_id':gid,'game':game,'starting_record':record,
                   'locked_benchmark':target,'finalized_at':now.isoformat(),
                   'submission_cutoff_et':end.isoformat(),
+                  'approval_cutoff_et':cutoff.isoformat(),
+                  'snapshot_captured_at_et':snapshot.get('snapshot_captured_at_et') if snapshot else None,
+                  'snapshot_sha256':snapshot.get('snapshot_sha256') if snapshot else None,
                   'podium':podium,'no_verified_entrants':not bool(standings),
                   'entrant_count':entrant_count,
                   'player_average_eligible':entrant_count>=3,
@@ -187,14 +197,18 @@ def finalize(rows, archive, ledger, final, now, enabled=False):
     return (result,output,report,True) if enabled else (ledger,final,report,False)
 
 def main():
-    from thursday_challenge import fetch
-    now=datetime.now(timezone.utc)
+    now=datetime.now(timezone.utc).astimezone(NY)
+    month=previous_month(now)
+    snapshot=load('monthly-candidate-snapshots/'+month+'.json',None)
+    if now.day==2 and now.hour>=9 and month>='2026-12' and snapshot is None:
+        print('Awaiting immutable monthly snapshot; scheduled retry will finalize.')
+        return
     result,final,report,changed=finalize(
-        fetch(),
+        [],
         load('published-monthly-challenge-history.json',{'schema_version':1,'months':{}}),
         load('verified-challenge-awards.json',{'schema_version':1,'awards':[],'verified_plays':[]}),
         load('monthly-final-results.json',{'schema_version':1,'months':{}}),
-        now,enabled=False)
+        now,enabled=True,snapshot=snapshot)
     REPORT.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
     if changed:
         LEDGER.write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
