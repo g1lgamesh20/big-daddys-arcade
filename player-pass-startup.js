@@ -1,4 +1,5 @@
 /* Production-only public configuration; NOT an Edge Function secret. */
+import {mountDuelHomeReminder} from "./duel-home-reminder.js?v=20261205";
 import { mountArcadePlayerPass } from "./player-pass-integration.js?v=honorless-dog-20261205";
 import { startAutomaticPlayerPushBinding } from "./player-push-auto-bind.js";
 const URL = "https://jrqzwlowxofnyqpmjgkg.supabase.co";
@@ -34,6 +35,7 @@ export async function startArcadePlayerPass({ createClient } = {}) {
     auth: { detectSessionInUrl:true, persistSession:true, autoRefreshToken:true,
       storageKey:"big-daddys-production-player-pass-session" },
   });
+  mountDuelHomeReminder({supabase});
   // Only the existing Player Pass session is used. Never accept a caller-provided player handle.
   window.arcadeFetchInboxReactions=async scoreIds=>{
     const {data,error}=await supabase.functions.invoke("player-inbox-reactions",{body:{score_ids:scoreIds}});
