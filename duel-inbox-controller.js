@@ -3,8 +3,8 @@
  * unauthenticated REST calls or trust an initials string as authorization.
  * No live integration until server RPC/RLS contract is implemented and tested.
  */
-import {createDuelPrompt} from "./duel-prompt.js?v=reminder-20261205";
-import {DUEL_ID,deadlineOf,getSnooze,setSnooze,snoozeUntil,clearSnooze} from "./duel-reminder-core.js?v=20261205";
+import {createDuelPrompt} from "./duel-prompt.js?v=completion-deadline-20261205";
+import {DUEL_ID,deadlineOf,getSnooze,setSnooze,snoozeUntil,clearSnooze} from "./duel-reminder-core.js?v=completion-deadline-20261205";
 
 const safeDate=v=>typeof v==="string"&&Number.isFinite(Date.parse(v));
 export function normalizePendingDuel(row,now=Date.now()){
@@ -15,7 +15,7 @@ export function normalizePendingDuel(row,now=Date.now()){
  const challenger=String(row.challenger_name||"").trim();
  const game=String(row.game_name||"").trim();
  if(!challenger||!game||challenger.length>80||game.length>160)return null;
- return {id:row.id,challenger,game,deadline:deadlineOf(row),
+ return {id:row.id,challenger,game,deadline:deadlineOf(row),scoreDeadline:row.score_deadline,
   acceptBy:new Date(row.accept_deadline).toLocaleString("en-US",{timeZone:"America/New_York",weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"}),
   submitBy:new Date(row.score_deadline).toLocaleString("en-US",{timeZone:"America/New_York",weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"})};
 }
