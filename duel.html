@@ -12,7 +12,7 @@ main{max-width:760px;margin:auto}a{color:#5cffb4}.pilot-head{text-align:center;p
 button,select{max-width:100%}
 </style></head><body><main>
 <div class="pilot-head"><p><a href="./">← BACK TO THE HALL OF LEGENDS</a></p><h1>⚔️ CHALLENGE YOUR RIVAL!!!</h1><strong>ONE GAME. ONE CREDIT. ONE CHANCE.</strong></div>
-<div class="pilot-note"><strong>LIVE PRE-TEST PILOT</strong><p>Only active Player Pass holders can challenge each other. Activate your Player Pass on the main arcade page first, then return here. Invitations are stored securely and appear when your rival opens this page. Private invitation pushes are now requested through the secure server, but delivery depends on an active Player Pass-linked OneSignal subscription. Keep this page open to test the inbox too.</p><p>Response deadline: Thursday 9 PM Eastern. Submit before midnight Eastern on the target Thursday. One attempt, with photo proof and admin approval in iScored. The Duel ends as soon as both qualifying scores are approved.</p></div>
+<div class="pilot-note"><strong>LIVE PRE-TEST PILOT</strong><p>Only active Player Pass holders can challenge each other. Activate your Player Pass on the main arcade page first, then return here. Invitations are stored securely and appear when your rival opens this page. Private invitation pushes are now requested through the secure server, but delivery depends on an active Player Pass-linked OneSignal subscription. Keep this page open to test the inbox too.</p><p>Response deadline: check your invitation countdown (normally 24 hours, with Thursday exceptions). Submit before midnight Eastern on the target Thursday. One attempt, with photo proof and admin approval in iScored. The Duel ends as soon as both qualifying scores are approved.</p></div>
 <div id="duel-mount" role="region" aria-label="Live Duel pilot">Connecting to Player Pass…</div>
 <div id="duel-results-operator" class="pilot-note" hidden>
 <h2>🏆 OPERATOR — VERIFIED DUEL RESULTS</h2>
@@ -28,7 +28,7 @@ button,select{max-width:100%}
 </main>
 <script type="module">
 import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
-import {createDuelTestExperience} from "./duel-test-experience.js?v=duel-awards-20261205";
+import {createDuelTestExperience} from "./duel-test-experience.js?v=reminder-20261205";
 const mount=document.getElementById("duel-mount");
 try{
  const supabase=createClient("https://jrqzwlowxofnyqpmjgkg.supabase.co","sb_publishable_AYOK3FB6Kw0Oun_Sugq1wQ_brAZ3VRi",{
@@ -64,8 +64,9 @@ try{
  document.getElementById("duel-result-preview").addEventListener("click",()=>operatorRequest(true));
  document.getElementById("duel-result-publish").addEventListener("click",()=>operatorRequest(false));
 
- document.addEventListener("visibilitychange",()=>{if(!document.hidden)void experience.activate();});
- window.addEventListener("pageshow",()=>void experience.activate());
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)void experience.refresh();});
+ window.addEventListener("pageshow",()=>void experience.refresh());
+ supabase.auth.onAuthStateChange((event)=>{if(event==="SIGNED_OUT"){experience.deactivate();operator.hidden=true;}else if(event==="SIGNED_IN")queueMicrotask(()=>void experience.activate());});
  setInterval(()=>{if(!document.hidden)void experience.refresh();},20000);
 }catch(_){mount.textContent="Duel pilot unavailable. Return to the Hall of Legends and try again.";}
 </script></body></html>
