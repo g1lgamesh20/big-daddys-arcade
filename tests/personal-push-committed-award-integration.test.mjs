@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 
 const source=readFileSync(new URL("../personal-push-outbox-adapter.js",import.meta.url),"utf8");
-const {enqueueCommittedVerifiedLedgerAchievements}=await import(
+const {enqueueCommittedVerifiedLedgerAchievements,planVerifiedDuelAchievements,planCommittedVerifiedLedgerAchievements}=await import(
   "data:text/javascript,"+encodeURIComponent(source)
 );
 const cutoff="2026-12-02T00:00:00Z";
@@ -106,4 +106,23 @@ test("first-Gold Treasure Hunter is a trusted achievement after launch",async()=
   const award=trophy("secret_treasure_hunter:TESTPLAYER",undefined,"approved_first_gold_after_prospective_empty_game_observation");
   const result=await enqueueCommittedVerifiedLedgerAchievements({ledger:{schema_version:1,awards:[award]},cutoff,db:q.db,enabled:true});
   assert.equal(result.inserted,1);
+});
+
+test("expanded verified methods are prospective, not historical",()=>{
+ const methods=["iscored_postfix_submission_time_operator_9am_approval_cutoff","permanent_verified_daily_champion_award_history","approved_iscored_new_id_improved_existing_gold","approved_iscored_original_submission_timestamp","postfix_approved_iscored_original_submission_time_and_whitelisted_game_id","approved_near_miss_within_1pct_after_observed_gold_baseline","postcutover_approved_reclaim_after_observed_gold_loss","two_distinct_postcutover_approved_gold_takeovers_same_eastern_day","approved_score_final_five_minutes_et_above_prestart_locked_daily_champion","postcutover_approved_scores_and_observed_gold_takeover"];
+ const fresh=methods.map((m,i)=>({...trophy("new"+i,"2026-12-06T15:00:00Z",m),date:"2026-12-06"}));
+ const old=methods.map((m,i)=>({...trophy("old"+i,"2026-12-05T16:00:00Z",m),date:"2026-12-05"}));
+ assert.equal(planCommittedVerifiedLedgerAchievements({ledger:{schema_version:1,awards:[...fresh,...old]},cutoff}).length,methods.length);
+});
+test("December monthly awards notify after January finalization",()=>{
+ const a={...trophy("gotm_podium_1:2026-12-01:TESTPLAYER","2027-01-02T14:12:00Z","iscored_postfix_original_submission_9am_operator_approval"),type:"gotm_podium_1",date:"2026-12-01",event_month:"2026-12"};
+ const m={...trophy("monthly_streak:TESTPLAYER:3","2027-01-02T14:12:00Z","permanent_verified_event_history"),type:"monthly_streak",date:"2026-12-01"};
+ const legacy={...a,id:"gotm_champion:2026-12-01:TESTPLAYER",type:"gotm_champion"};
+ assert.equal(planCommittedVerifiedLedgerAchievements({ledger:{schema_version:1,awards:[a,m,legacy]},cutoff}).length,2);
+});
+test("all fifteen Duel trophy types target only their verified recipient, never historical awards",()=>{
+ const kinds=["duel_issue","duel_answer","duel_first_blood","duel_roll","duel_undefeated","duel_revenge","duel_wrong_guy","duel_seasoned","duel_chicken_no_more","duel_ghost_return","duel_five_wins","duel_25_wins","duel_50_wins","duel_25_plays","duel_50_plays"];
+ const rows=kinds.map(type=>({id:type+":FO",type,player:"FO",date:"2026-12-06",verified_at:"2026-12-06T15:00:00Z"}));
+ const events=planVerifiedDuelAchievements([...rows,{...rows[0],player:"RDG"},{...rows[1],verified_at:"2026-12-04T15:00:00Z"}],cutoff);
+ assert.equal(events.length,15);assert.ok(events.every(e=>e.recipient_handle==="FO"&&e.event_key.startsWith("achievement:duel_")));
 });
