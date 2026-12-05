@@ -171,6 +171,23 @@
       }
       section.append(room);
     }
+    // Private earned-only awards never join the public trophy ledger or standings.
+    if(typeof window.arcadeFetchPrivateAwards==='function'){
+      window.arcadeFetchPrivateAwards(p.player).then(awards=>{
+        if(!section.isConnected||!Array.isArray(awards))return;
+        for(const award of awards){
+          if(typeof award?.name!=='string'||typeof award?.description!=='string'||typeof award?.icon!=='string')continue;
+          const entry=document.createElement('div');entry.dataset.privateAwardEntry='true';
+          entry.style.cssText='padding:10px;margin:8px 0;border:1px solid #ffb6ee;border-radius:8px;background:rgba(36,12,48,.8)';
+          const title=document.createElement('strong');title.style.cssText='display:block;color:#ffbaed;font-size:13px';
+          title.textContent=award.icon+' '+award.name;
+          const description=document.createElement('p');description.style.cssText='font-size:12px;color:#e4ecff;margin:5px 0';
+          description.textContent=award.description;
+          const date=document.createElement('small');date.textContent=typeof award.date==='string'?award.date:'';
+          entry.append(title,description,date);section.append(entry);
+        }
+      }).catch(()=>{});
+    }
     card.append(section);
     return card;
   }
