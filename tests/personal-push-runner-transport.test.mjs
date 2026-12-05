@@ -17,12 +17,20 @@ const verified=new Set([
   "gold_observed_24h_apart_no_recorded_loss",
   "approved_first_gold_after_prospective_empty_game_observation"
 ]);
-const expected=ledger.awards.filter(a=>verified.has(a.verification_method) && typeof a.date==="string" && a.date>="2026-12-02").length;
+// Expected real-ledger traffic uses the same prospective policy as the separately
+// tested pure planner; transport tests independently validate each RPC payload.
+const source=readFileSync(new URL("../personal-push-outbox-adapter.js",import.meta.url),"utf8");
+const {planCommittedVerifiedLedgerAchievements}=await import("data:text/javascript,"+encodeURIComponent(source));
+const expected=planCommittedVerifiedLedgerAchievements({ledger,cutoff:"2020-01-01T00:00:00Z"}).length;
 function execute(mockResult,{production=false,approved=false,syntheticAward=false}={}){
   // Node preload replaces fetch before the REAL runner starts. It cannot make
   // network requests: every call is intercepted and validated.
   const project=production?"jrqzwlowxofnyqpmjgkg":"ndpqwuqphxezbrvqboyw";
   const preload=`globalThis.fetch=async (url,options)=>{
+    if(url==="https://${project}.supabase.co/rest/v1/rpc/arcade_duel_achievement_push_source"){
+      if(!${production}||JSON.parse(options.body).p_cutoff!=="2020-01-01T00:00:00Z")throw Error("Unexpected Duel source");
+      return {ok:true,json:async()=>[]};
+    }
     if(url!=="https://${project}.supabase.co/rest/v1/rpc/arcade_personal_push_enqueue_v2"||
        options.method!=="POST"||
        options.headers.apikey!=="SYNTHETIC_NOT_A_SECRET")
