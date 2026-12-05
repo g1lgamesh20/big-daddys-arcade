@@ -40,6 +40,23 @@ export async function startArcadePlayerPass({ createClient } = {}) {
     if(error||data?.ok!==true)throw Error("Personal reaction details unavailable");
     return data;
   };
+  // Personal awards are returned only for the caller's active verified Player Pass.
+  let privateAwardGeneration=0;
+  window.arcadeFetchPrivateAwards=async player=>{
+    const generation=privateAwardGeneration;
+    const {data:role,error:roleError}=await supabase.rpc("arcade_my_player_pass_role");
+    const identity=Array.isArray(role)?role[0]:role;
+    if(roleError||identity?.iscored_handle!==player)return [];
+    const {data,error}=await supabase.functions.invoke("player-private-awards",{body:{}});
+    if(error||data?.ok!==true||data.player!==player||!Array.isArray(data.awards)||generation!==privateAwardGeneration)return [];
+    const {data:current,error:currentError}=await supabase.rpc("arcade_my_player_pass_role");
+    const currentIdentity=Array.isArray(current)?current[0]:current;
+    return !currentError&&currentIdentity?.iscored_handle===player&&generation===privateAwardGeneration?data.awards:[];
+  };
+  supabase.auth.onAuthStateChange(()=>{
+    ++privateAwardGeneration;
+    document.querySelectorAll("[data-private-award-entry]").forEach(el=>el.remove());
+  });
   const mounted = await mountArcadePlayerPass({
     supabase, handles, endpoint: URL + "/functions/v1",
     turnstileSiteKey: siteKey,
