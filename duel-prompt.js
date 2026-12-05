@@ -1,4 +1,4 @@
-import {remainingText,snoozeUntil} from "./duel-reminder-core.js?v=20261205";
+import {remainingText,snoozeUntil,completionDeadlineText} from "./duel-reminder-core.js?v=completion-deadline-20261205";
 import {playDuelSound} from "./duel-sounds.js?v=20261205";
 /* CHALLENGE YOUR RIVAL!!! — presentation-only module, draft branch.
  * No network calls, state transitions, or authentication decisions occur here.
@@ -20,6 +20,7 @@ export function createDuelPrompt({mount=document.body,onDecision=()=>{},onLater=
  <button type="button" data-duel-action="accept">⚔️ ACCEPT DUEL</button>
  <button type="button" data-duel-action="decline">🐔 DECLINE DUEL</button>
  </div><button type="button" data-duel-action="later" class="duel-prompt-later">⏰ REMIND ME LATER</button>
+ <p data-duel-completion class="duel-prompt-deadline"></p>
  <p data-duel-feedback class="duel-prompt-feedback" role="status" aria-live="polite"></p>
  </section>`;
  mount.append(root);
@@ -36,7 +37,8 @@ export function createDuelPrompt({mount=document.body,onDecision=()=>{},onLater=
   for(const button of root.querySelectorAll("button"))button.disabled=false;
   q(".duel-prompt-callout").textContent=challenge.challenger+" HAS CHALLENGED YOU TO A DUEL!!";
   q("[data-duel-game]").textContent=challenge.game;
-  q("[data-duel-deadline]").textContent="RESPOND BY: "+challenge.acceptBy+" • SUBMIT BY: "+challenge.submitBy;
+  q("[data-duel-deadline]").textContent="RESPOND BY: "+challenge.acceptBy;
+  q("[data-duel-completion]").textContent=completionDeadlineText(challenge.scoreDeadline)||"After accepting, submit your score by "+challenge.submitBy+".";
   q("[data-duel-feedback]").textContent="";
   updateCountdown();root.hidden=false;q('[data-duel-action="accept"]').focus();
  }
