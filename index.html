@@ -880,7 +880,7 @@ See you on the leaderboard! 🏆`;
  });
 })();
 </script>
-<script src="game-marquee.js?v=verified-logo-map-20261119"></script><script src="duel-permanent-awards.js?v=20261205"></script><script src="script.js?v=notification-links-20261206"></script><script>
+<script src="game-marquee.js?v=verified-logo-map-20261119"></script><script src="duel-permanent-awards.js?v=frogger-20261206"></script><script src="script.js?v=notification-links-20261206"></script><script>
 /* Celebrate only newly published medals after an initial baseline. No score writes. */
 (() => {
  const overlay=document.getElementById('arcade-celebrate');
@@ -1405,7 +1405,7 @@ See you on the leaderboard! 🏆`;
     observer.observe(document.body,{childList:true,subtree:true});
   }
 })();
-</script><script src="monthly-challenge-display.js?v=verified-logo-map-20261119" defer></script><script src="achievement-showcase.js?v=notification-links-20261206" defer></script><script src="easter-egg.js?v=player-pass-identity-20261201" defer></script><script src="monthly-challenge-display.js" defer></script><script type="module" src="player-pass-preview.js?v=refresh-recovery-20261206"></script><dialog id="legends-inbox-trophy-dialog" aria-label="Achievement details"><div class="legends-inbox-trophy-content"><form method="dialog" id="legends-inbox-trophy-close-form"><button type="submit" id="legends-inbox-trophy-close" aria-label="Close trophy details">✕</button></form><div id="legends-inbox-trophy-symbol" aria-hidden="true">🏆</div><h3 id="legends-inbox-trophy-title"></h3><p id="legends-inbox-trophy-description"></p><dl id="legends-inbox-trophy-facts"></dl></div></dialog><script id="legends-hub-stage1b-script">
+</script><script src="monthly-challenge-display.js?v=verified-logo-map-20261119" defer></script><script src="achievement-showcase.js?v=frogger-20261206" defer></script><script src="easter-egg.js?v=player-pass-identity-20261201" defer></script><script src="monthly-challenge-display.js" defer></script><script type="module" src="player-pass-preview.js?v=refresh-recovery-20261206"></script><dialog id="legends-inbox-trophy-dialog" aria-label="Achievement details"><div class="legends-inbox-trophy-content"><form method="dialog" id="legends-inbox-trophy-close-form"><button type="submit" id="legends-inbox-trophy-close" aria-label="Close trophy details">✕</button></form><div id="legends-inbox-trophy-symbol" aria-hidden="true">🏆</div><h3 id="legends-inbox-trophy-title"></h3><p id="legends-inbox-trophy-description"></p><dl id="legends-inbox-trophy-facts"></dl></div></dialog><script id="legends-hub-stage1b-script">
 (function(){
 function init(){
 const hub=document.getElementById('legends-hub-entry'),feed=document.getElementById('legends-feed-tab'),inbox=document.getElementById('legends-inbox-tab'),feedPanel=document.getElementById('legends-hub-feed-panel'),inboxPanel=document.getElementById('legends-hub-inbox-panel'),news=document.getElementById('arcade-news-open'),openNews=document.getElementById('legends-open-news');
@@ -1814,7 +1814,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     for(const row of rows){
      if(!row||!catalog.has(row.type)||typeof row.player!=='string'||row.id!==row.type+':'+row.player||!/^\d{4}-\d{2}-\d{2}$/.test(row.date||''))continue;
      const key='award:'+row.id;
-     if(!unique.has(key))unique.set(key,{kind:'achievements',key,date:row.date,title:'🏆 '+catalog.get(row.type),detail:row.player.toUpperCase()+' • '+[row.game,row.date].filter(Boolean).join(' • ')});
+     if(!unique.has(key))unique.set(key,{kind:'achievements',key,date:row.date,title:row.type.startsWith('secret_')?'❓ SECRET ACHIEVEMENT UNLOCKED!':'🏆 '+catalog.get(row.type),detail:row.type.startsWith('secret_')?row.player.toUpperCase()+' unlocked a Secret Achievement!':row.player.toUpperCase()+' • '+[row.game,row.date].filter(Boolean).join(' • ')});
     }
     duelAwardEvents=[...unique.values()].sort(newestFirst);render();
    }catch(_){/* Retain last successful public trophy list. */}

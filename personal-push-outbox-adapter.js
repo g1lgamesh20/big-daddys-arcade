@@ -175,6 +175,7 @@ const monthlyMilestone=a=>/^monthly_(?:participation_milestone|streak)$/.test(a.
  a.verification_method==="permanent_verified_event_history";
 const afterExpansion=a=>validTime(a.verified_at)&&Date.parse(a.verified_at)>=Date.parse(COVERAGE_EXPANDED_AT);
 const duelNames=Object.freeze({
+ secret_frogger_management:"Frogger Management",
  duel_issue:"I CHALLENGE YOU!",duel_answer:"ANSWERED THE CALL!",duel_first_blood:"FIRST BLOOD!",
  duel_roll:"ON A ROLL!",duel_undefeated:"UNDEFEATED!",duel_revenge:"SWEET REVENGE!",
  duel_wrong_guy:"YOU PICKED THE WRONG GUY!",duel_seasoned:"SEASONED GLADIATOR!",

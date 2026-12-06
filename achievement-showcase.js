@@ -334,6 +334,7 @@
   ])));
   // These are discovery hints only; no client-side action can award a trophy.
   const SECRET_GOALS={
+    secret_frogger_management:'Challenge FO to a Duel on Frogger.',
     secret_high_five:'Submit approved scores on five different games in one Eastern day.',
     secret_night_owl:'Submit an approved score between midnight and 3:00 AM Eastern.',
     secret_back_from_the_dead:'Regain a #1 record you previously held and lost.',
