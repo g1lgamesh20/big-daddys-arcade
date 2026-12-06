@@ -42,7 +42,7 @@ export function duelSchedule(issuedAt) {
  if(!match)return {ok:false,reason:"unsupported-timezone-offset"};
  const offset=(match[1]==="+"?1:-1)*(Number(match[2])*60+Number(match[3]||0));
  const deadline=new Date(Date.parse(friday+"T00:00:00Z")-offset*60000);
- const acceptanceDeadline=new Date(deadline.getTime()-3*60*60*1000);
+ const acceptanceDeadline=new Date(d.getTime()+24*60*60*1000);
  return {ok:true,targetThursday,deadlineExclusive:deadline.toISOString(),
   acceptanceDeadlineExclusive:acceptanceDeadline.toISOString(),
   resultAnnouncementLocal:null,resultAnnouncementRule:"on-both-approved",

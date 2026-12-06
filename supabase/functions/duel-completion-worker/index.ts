@@ -45,7 +45,9 @@ Deno.serve(async req=>{
     if(dueError)throw Error("recheck");
     if(!due||!ids.length)status="suppressed";
     else{
-     const copy=countdownCopy(claim.stage,claim.challenger,claim.game,claim.deadline,Date.now());
+     const {data:dates,error:datesError}=await db.from("arcade_duels").select("score_deadline").eq("id",claim.duel_id).single();
+     if(datesError||!dates?.score_deadline)throw Error("score-deadline");
+     const copy=countdownCopy(claim.stage,claim.challenger,claim.game,claim.deadline,Date.now(),dates.score_deadline);
      const res=await fetch("https://api.onesignal.com/notifications",{method:"POST",headers:{Authorization:"Key "+pushKey,"Content-Type":"application/json"},body:JSON.stringify({app_id:app,target_channel:"push",include_subscription_ids:ids,headings:{en:copy.title},contents:{en:copy.body},url:"https://g1lgamesh20.github.io/big-daddys-arcade/duel.html?challenge="+encodeURIComponent(claim.duel_id),idempotency_key:await stableUuid("duel-countdown:"+claim.duel_id+":"+claim.stage)}),signal:AbortSignal.timeout(12000)});
      const provider=await res.json();
      if(res.ok&&typeof provider?.id==="string"&&provider.id){status="sent";providerId=provider.id;}
