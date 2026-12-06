@@ -1,0 +1,47 @@
+// Trusted scheduled evaluator using the same catalog and ownership rules as the gallery.
+const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),assert=require('node:assert/strict');
+const root=path.join(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
+function evaluate(ledger,duels,now=new Date()){
+  assert.equal(ledger.schema_version,1);assert(Array.isArray(ledger.awards));assert(Array.isArray(duels));
+  const script=read('script.js'),gallery=read('achievement-showcase.js');
+  const ctx={window:{},document:{getElementById:()=>({})}};
+  vm.createContext(ctx);vm.runInContext(script.split('// Player stat cards:')[0],ctx);
+  vm.runInContext(read('duel-permanent-awards.js'),ctx);
+  vm.runInContext(gallery.slice(0,gallery.indexOf('  // Public, read-only achievement descriptions'))+'globalThis.entries=entries;globalThis.rarities=APPROVED_RARITY;})();',ctx);
+  const eligible=ctx.entries.filter(e=>e.status==='live'&&e.category!=='legacy'&&e.category!=='divine');
+  const legendary=eligible.filter(e=>ctx.rarities[e.id]==='legendary');
+  assert(eligible.length>0&&legendary.length>0);
+  const known=new Set(ctx.window.arcadeDuelAchievementCatalog.map(x=>x[0]));known.add('divine_god_of_war');
+  const seen=new Set(ledger.awards.map(a=>a.id));assert.equal(seen.size,ledger.awards.length);
+  const merged=[...ledger.awards],added=[];
+  const day=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
+  for(const row of duels){
+    if(!known.has(row.type)||typeof row.player!=='string'||row.id!==row.type+':'+row.player||!/^\d{4}-\d{2}-\d{2}$/.test(row.date))throw Error('Invalid Duel award row');
+    if(!seen.has(row.id)){merged.push(row);seen.add(row.id);}
+    if(row.type==='divine_god_of_war'&&!ledger.awards.some(a=>a.id===row.id))added.push({...row,name:'The God of War',verification_method:'server_verified_divine_milestone',verified_at:now.toISOString(),date:day});
+  }
+  const one={window:ctx.window,awards:merged,entries:ctx.entries};vm.createContext(one);
+  vm.runInContext(gallery.slice(gallery.indexOf('  const uniqueAwards='),gallery.indexOf('  function progress('))+'globalThis.unlocked=unlocked;',one);
+  for(const player of new Set(merged.map(a=>a.player).filter(Boolean))){
+    for(const [kind,name,required] of [['divine_final_form','The Final Form',legendary],['divine_platinum','The Divine Platinum',eligible]]){
+      const id=kind+':'+player;
+      if(!seen.has(id)&&required.every(e=>one.unlocked(player,e))){
+        added.push({id,type:kind,name,player,date:day,verified_at:now.toISOString(),verification_method:'server_verified_divine_milestone',milestone:required.length});seen.add(id);
+      }
+    }
+  }
+  return added;
+}
+async function main(){
+  const file=path.join(root,'verified-challenge-awards.json'),ledger=JSON.parse(fs.readFileSync(file,'utf8'));
+  const source=read('duel-permanent-awards.js');
+  const endpoint=source.match(/https:\/\/[^']+\/rest\/v1\/rpc\/arcade_duel_permanent_awards/)[0];
+  const apikey=source.match(/apikey:'([^']+)'/)[1];
+  const res=await fetch(endpoint,{method:'POST',headers:{apikey,'Content-Type':'application/json'},body:'{}',signal:AbortSignal.timeout(20000)});
+  if(!res.ok)throw Error('Duel evidence unavailable');
+  const added=evaluate(ledger,await res.json());
+  if(added.length){ledger.awards.push(...added);fs.writeFileSync(file+'.divine.tmp',JSON.stringify(ledger,null,2)+'\n');fs.renameSync(file+'.divine.tmp',file);}
+  console.log('New verified Divine completion awards:',added.length);
+}
+module.exports={evaluate};
+if(require.main===module)main().catch(e=>{console.error(e);process.exitCode=1});

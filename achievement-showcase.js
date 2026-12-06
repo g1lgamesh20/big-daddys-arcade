@@ -337,19 +337,19 @@
 
   for(const [id,emoji,name,description] of window.arcadeDuelAchievementCatalog)add(id,'duel',emoji,name,description,id);
   // Validate the full catalog after every achievement has been registered.
-  add("divine_platinum",'divine',"💠","The Divine Platinum","Unlock every obtainable non-Divine achievement. Legacy trophies excluded.","divine_platinum",0,'planned',"Reserved until authoritative verification is available.");
+  add("divine_platinum",'divine',"💠","The Divine Platinum","Unlock every obtainable non-Divine achievement. Legacy trophies excluded.","divine_platinum",0,'live',"Permanent verified Divine Artifact.");
   add("divine_daily_500",'divine',"☀️","The Eternal Challenger","Participate in 500 different verified Daily Challenges.","divine_daily_500",500,'live',"Permanent verified Divine Artifact.");
   add("divine_daily_1000",'divine',"🌌","The Immortal Challenger","Participate in 1,000 different verified Daily Challenges.","divine_daily_1000",1000,'live',"Permanent verified Divine Artifact.");
   add("divine_godslayer",'divine',"⚡","The Godslayer","Defeat 500 Daily Champions.","divine_godslayer",500,'live',"Permanent verified Divine Artifact.");
   add("divine_unbroken",'divine',"🔥","Unbroken","Participate in 365 consecutive verified Daily Challenges.","divine_unbroken",365,'live',"Permanent verified Divine Artifact.");
   add("divine_golden_god",'divine',"👑","The Golden God","Simultaneously hold first place on 100 different arcade games.","divine_golden_god",100,'live',"Permanent verified Divine Artifact.");
-  add("divine_god_of_war",'divine',"⚔️","The God of War","Win 100 Duels.","divine_god_of_war",100,'planned',"Reserved until authoritative verification is available.");
+  add("divine_god_of_war",'divine',"⚔️","The God of War","Win 100 Duels.","divine_god_of_war",100,'live',"Permanent verified Divine Artifact.");
   add("divine_grandmaster",'divine',"🎮","The Grandmaster","Submit verified scores on every eligible game in the arcade.","divine_grandmaster",0,'live',"Permanent verified Divine Artifact.");
   add("divine_ascended",'divine',"🏛️","The Ascended Olympian","Win overall Olympic Gold in five different years.","divine_ascended",5,'live',"Permanent verified Divine Artifact.");
   add("divine_eternal_legion",'divine',"🌍","The Eternal Legion","Participate in 250 different Thursday Challenges.","divine_eternal_legion",250,'live',"Permanent verified Divine Artifact.");
   add("divine_father_time",'divine',"🕰️","Father Time","Submit verified scores on 1,000 distinct calendar days.","divine_father_time",1000,'live',"Permanent verified Divine Artifact.");
   add("divine_celestial_calendar",'divine',"🎆","The Celestial Calendar","Earn the Holiday Grand Slam in five different years.","divine_celestial_calendar",5,'live',"Permanent verified Divine Artifact.");
-  add("divine_final_form",'divine',"💎","The Final Form","Unlock every Legendary achievement.","divine_final_form",0,'planned',"Reserved until authoritative verification is available.");
+  add("divine_final_form",'divine',"💎","The Final Form","Unlock every Legendary achievement.","divine_final_form",0,'live',"Permanent verified Divine Artifact.");
   const unknownRarities=entries.filter(entry=>!Object.prototype.hasOwnProperty.call(APPROVED_RARITY,entry.id));
   const unusedRarities=Object.keys(APPROVED_RARITY).filter(id=>!entries.some(entry=>entry.id===id));
   if(unknownRarities.length||unusedRarities.length||entries.length!==142)

@@ -6,6 +6,7 @@ window.arcadeDuelAchievementCatalog=Object.freeze([["duel_issue","📣","I CHALL
  const res=await fetch('https://jrqzwlowxofnyqpmjgkg.supabase.co/rest/v1/rpc/arcade_duel_permanent_awards',{method:'POST',headers:{apikey:'sb_publishable_AYOK3FB6Kw0Oun_Sugq1wQ_brAZ3VRi','Content-Type':'application/json'},body:'{}',cache:'no-store'});if(!res.ok)throw Error('Duel awards unavailable');
  const rows=await res.json();if(!Array.isArray(rows))throw Error('Invalid awards');
  const names=new Map(window.arcadeDuelAchievementCatalog.map(x=>[x[0],x[2]]));
+ names.set('divine_god_of_war','The God of War');
  previous=rows.filter(x=>x&&names.has(x.type)&&typeof x.id==='string'&&typeof x.player==='string').map(x=>({...x,name:names.get(x.type)}));loadedAt=Date.now();
  }catch(_){}return previous;})().finally(()=>{pending=null});return pending;
 };})();
