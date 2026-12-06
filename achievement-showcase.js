@@ -77,6 +77,7 @@
     "olympic_zero_to_hero": "legendary",
     "olympic_redemption": "epic",
     "olympic_founding": "legacy",
+    "legacy_road_trip_2026": "legacy",
     "olympic_ironman": "legendary",
     "olympic_eternal": "legendary",
     "olympic_stinky": "common",
@@ -350,9 +351,10 @@
   add("divine_father_time",'divine',"🕰️","Father Time","Submit verified scores on 1,000 distinct calendar days.","divine_father_time",1000,'live',"Permanent verified Divine Artifact.");
   add("divine_celestial_calendar",'divine',"🎆","The Celestial Calendar","Earn the Holiday Grand Slam in five different years.","divine_celestial_calendar",5,'live',"Permanent verified Divine Artifact.");
   add("divine_final_form",'divine',"💎","The Final Form","Unlock every Legendary achievement.","divine_final_form",0,'live',"Permanent verified Divine Artifact.");
+  add("legacy_road_trip_2026",'legacy',"🚐","Arcade Road Trip 2026","Legends take the show on the road. Attend the 2026 Arcade Road Trip.","legacy_road_trip_2026",0,'live','Historical exclusive. Legacy trophies do not count toward normal achievement completion.');
   const unknownRarities=entries.filter(entry=>!Object.prototype.hasOwnProperty.call(APPROVED_RARITY,entry.id));
   const unusedRarities=Object.keys(APPROVED_RARITY).filter(id=>!entries.some(entry=>entry.id===id));
-  if(unknownRarities.length||unusedRarities.length||entries.length!==142)
+  if(unknownRarities.length||unusedRarities.length||entries.length!==143)
     throw new Error('Achievement rarity catalog mismatch: missing='+unknownRarities.map(entry=>entry.id).join(',')+' unused='+unusedRarities.join(',')+' count='+entries.length);
 
   // Public, read-only achievement descriptions for the verified Inbox trophy detail view.
@@ -428,7 +430,7 @@
   }
   function unlocked(player,entry){
     const playerAwards=uniqueAwards(player);
-    if(entry.kind.startsWith('divine_')||entry.kind.startsWith('olympic_'))return playerAwards.some(a=>a.type===entry.kind);
+    if(entry.kind.startsWith('legacy_')||entry.kind.startsWith('divine_')||entry.kind.startsWith('olympic_'))return playerAwards.some(a=>a.type===entry.kind);
     if(entry.kind.startsWith('duel_'))return playerAwards.some(a=>a.type===entry.kind);
     if(entry.kind==='daily_champion'||entry.kind==='thursday_champion'||entry.kind==='gotm_champion')
       return playerAwards.some(a=>a.type===entry.kind);
@@ -574,7 +576,7 @@
         if(won){
           const matches=uniqueAwards(selected).filter(a=>{
             // Duel awards use kind:PLAYER IDs; match the verified award type.
-            if(entry.kind.startsWith('divine_')||entry.kind.startsWith('duel_')||entry.kind.startsWith('olympic_'))return a.type===entry.kind;
+            if(entry.kind.startsWith('legacy_')||entry.kind.startsWith('divine_')||entry.kind.startsWith('duel_')||entry.kind.startsWith('olympic_'))return a.type===entry.kind;
             if(entry.kind==='daily_champion'||entry.kind==='thursday_champion'||entry.kind==='gotm_champion')
               return a.type===entry.kind;
             if(entry.kind==='holiday_milestone'||entry.kind==='arcade_olympics_milestone')
