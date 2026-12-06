@@ -23,7 +23,7 @@ export function summarizeReadiness({health,daily,weekly,monthly,ledger,server},n
  for(const d of server.duels||[]){
   const review=d.status==='awaiting_scores'||(d.status==='pending'?Date.parse(d.response_deadline)<=now:Date.parse(d.score_deadline)<=now);
   const stale=d.status==='accepted'&&age(d.live_scores_checked_at,now)>5;
-  add(review||stale?'warning':'info','Duel: '+d.challenger_name+' vs '+(d.opponent_name||'?'),d.game_name+' • '+d.status+' • '+(review?'Operator review needed':stale?'Verified score check stale or missing':'Deadline '+time(d.status==='pending'?d.response_deadline:d.score_deadline))+' • scores '+(d.challenger_live_score??'—')+' / '+(d.opponent_live_score??'—'));
+  add(review||stale?'warning':'info','Duel: '+d.challenger_name+' vs '+(d.opponent_name||'?'),d.game_name+' • '+d.status+' • '+(review?'Operator review needed':stale?'Verified score check stale or missing':'Deadline '+time(d.status==='pending'?d.response_deadline:d.score_deadline))+' • verified submissions '+(d.challenger_locked_in?'LOCKED IN':'WAITING')+' / '+(d.opponent_locked_in?'LOCKED IN':'WAITING'));
  }
  if(!server.duels?.length)add('ok','Open Duels','None awaiting response or scores.');
  const p=server.personal_push||{},inv=server.invite_delivery||{};

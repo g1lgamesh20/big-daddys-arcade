@@ -46,7 +46,7 @@ Deno.serve(async req=>{
     const state=cutoffState(a,b,duel.score_deadline,Date.now());
     if(state!=="played"){
      if(!dry){
-      const {error:progressError}=await db.from("arcade_duel_public_events").update({challenger_live_score:a?.score??null,opponent_live_score:b?.score??null,live_scores_checked_at:new Date().toISOString()}).eq("duel_id",duel.id).eq("event_type","accepted");
+      const {error:progressError}=await db.from("arcade_duel_public_events").update({challenger_locked_in:a!==null,opponent_locked_in:b!==null,live_scores_checked_at:new Date().toISOString()}).eq("duel_id",duel.id).eq("event_type","accepted");
       if(progressError){failed=true;results.push({duel_id:duel.id,status:"live-score-projection-failed"});}
       if(!progressError&&state==="awaiting-scores"&&duel.status==="accepted"&&Boolean(a)!==Boolean(b)&&pushKey){
        try{

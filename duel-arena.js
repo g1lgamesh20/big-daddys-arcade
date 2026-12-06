@@ -66,20 +66,24 @@ export function makeDuelArena(doc=document){
   root.dataset.mode=mode;root.dataset.resolution=model.resolution||"";title.textContent=captions[mode]||'THE DUEL ARENA';
   let labelA='',labelB='',valueA,valueB;
   if(mode==='completed'){labelA=validScore(model.challengerScore)?'VERIFIED SCORE':'NO VERIFIED SCORE';labelB=validScore(model.opponentScore)?'VERIFIED SCORE':'NO VERIFIED SCORE';valueA=model.challengerScore;valueB=model.opponentScore;}
-  else if(mode==='accepted'){labelA=validScore(model.challengerLiveScore)?'VERIFIED DUEL SCORE':'AWAITING VERIFIED SCORE';labelB=validScore(model.opponentLiveScore)?'VERIFIED DUEL SCORE':'AWAITING VERIFIED SCORE';valueA=model.challengerLiveScore;valueB=model.opponentLiveScore;}
+  // Active Duel score values are intentionally never rendered.
   else if(mode==='pending'){labelA='LOCKED STARTING BEST';labelB='LOCKED STARTING BEST';valueA=model.challengerBest;valueB=model.opponentBest;}
   paint(a,aName,valueA,labelA,model.challengerBadge,!!winner&&winner===aName,!!winner&&winner===bName);
   paint(b,bName,valueB,labelB,model.opponentBadge,!!winner&&winner===bName,!!winner&&winner===aName);
   const comparable=model.hasSnapshot&&validScore(model.challengerBest)&&validScore(model.opponentBest);
   const underdog=comparable?(Number(model.challengerBest)<Number(model.opponentBest)?a:Number(model.opponentBest)<Number(model.challengerBest)?b:null):null;
-  const liveA=validScore(model.challengerLiveScore),liveB=validScore(model.opponentLiveScore);
-  const leader=mode==='accepted'?(liveA&&(!liveB||Number(model.challengerLiveScore)>Number(model.opponentLiveScore))?a:liveB&&(!liveA||Number(model.opponentLiveScore)>Number(model.challengerLiveScore))?b:null):null;
+  const liveA=model.challengerLockedIn===true,liveB=model.opponentLockedIn===true;
   for(const [side,best] of [[a,model.challengerBest],[b,model.opponentBest]]){
    side.starting.hidden=!['accepted','completed'].includes(mode);
    side.starting.textContent=model.hasSnapshot?'LOCKED STARTING BEST: '+score(best):'STARTING BEST NOT RECORDED';
-   side.standing.hidden=!(side===underdog||side===leader);
-   side.standing.textContent=[side===underdog?'🐶 UNDERDOG':'',side===leader?'▲ '+(liveA&&liveB?'CURRENT LEADER':'FIRST VERIFIED SCORE'):''].filter(Boolean).join(' • ');
-   side.box.classList.toggle('duel-current-leader',side===leader);
+   side.standing.hidden=side!==underdog;
+   side.standing.textContent=side===underdog?'🐶 UNDERDOG':'';
+   const active=mode==='accepted',locked=side===a?liveA:liveB;
+   side.box.classList.toggle('duel-locked-in',active&&locked);
+   side.box.classList.toggle('duel-awaiting-score',active&&!locked);
+   side.value.hidden=true;
+   if(active){side.valueLabel.hidden=false;side.valueLabel.textContent=locked?'🔒 LOCKED IN':'⏳ AWAITING SCORE';}
+   else if(mode==='completed'||mode==='pending'){side.value.hidden=!side.valueLabel.textContent;}
   }
   gameName.textContent=model.game||'SELECT A GAME';const key=String(model.gameId||'')+'|'+String(model.game||'');
   if(key!==previousGame){previousGame=key;logoFor(logo,model.gameId,model.game);}
@@ -99,7 +103,7 @@ export function groupDuelEvents(rows){
 }
 export function matchModel(row,badges=[]){
  const badgeFor=name=>badges.find(b=>b.duel_id===row.duel_id&&handle(b.player)===handle(name))?.badge;
- return {mode:{issued:'pending',accepted:'accepted',declined:'declined',completed:'completed'}[row.event_type],challenger:row.challenger_name,opponent:row.opponent_name,game:row.game_name,winner:row.event_type==='completed'?row.winner_name:null,hasSnapshot:!!row.starting_bests_observed_at,challengerBest:row.challenger_starting_best,opponentBest:row.opponent_starting_best,challengerLiveScore:row.challenger_live_score,opponentLiveScore:row.opponent_live_score,liveCheckedAt:row.live_scores_checked_at,challengerScore:row.challenger_score,opponentScore:row.opponent_score,resolution:row.resolution_type,challengerBadge:badgeFor(row.challenger_name),opponentBadge:badgeFor(row.opponent_name),detail:row.event_type==='accepted'?'Verified scores only • result pending.':row.event_type==='issued'?'Challenge issued • awaiting response or final status.':row.result_detail||''};
+ return {mode:{issued:'pending',accepted:'accepted',declined:'declined',completed:'completed'}[row.event_type],challenger:row.challenger_name,opponent:row.opponent_name,game:row.game_name,winner:row.event_type==='completed'?row.winner_name:null,hasSnapshot:!!row.starting_bests_observed_at,challengerBest:row.challenger_starting_best,opponentBest:row.opponent_starting_best,challengerLockedIn:row.challenger_locked_in,opponentLockedIn:row.opponent_locked_in,liveCheckedAt:row.live_scores_checked_at,challengerScore:row.challenger_score,opponentScore:row.opponent_score,resolution:row.resolution_type,challengerBadge:badgeFor(row.challenger_name),opponentBadge:badgeFor(row.opponent_name),detail:row.event_type==='accepted'?'Scores concealed until the Duel is finalized.':row.event_type==='issued'?'Challenge issued • awaiting response or final status.':row.result_detail||''};
 }
 export function headToHead(rows,a,b){
  a=handle(a);b=handle(b);let aw=0,bw=0,draw=0;
@@ -117,11 +121,11 @@ export function mountDuelMatchHistory({mount,supabase,documentRef=document,canRe
   if(!canRefresh())return;
   const ticket=++refreshTicket;
   try{
-   const [events,badges]=await Promise.all([supabase.from('arcade_duel_public_events').select('duel_id,event_type,challenger_name,opponent_name,game_name,winner_name,result_detail,occurred_at,challenger_score,opponent_score,resolution_type,challenger_starting_best,opponent_starting_best,starting_bests_observed_at,challenger_live_score,opponent_live_score,live_scores_checked_at').order('occurred_at',{ascending:false}).limit(100),supabase.rpc('arcade_duel_active_badges')]);
+   const [events,badges]=await Promise.all([supabase.from('arcade_duel_public_events').select('duel_id,event_type,challenger_name,opponent_name,game_name,winner_name,result_detail,occurred_at,challenger_score,opponent_score,resolution_type,challenger_starting_best,opponent_starting_best,starting_bests_observed_at,challenger_locked_in,opponent_locked_in,live_scores_checked_at').order('occurred_at',{ascending:false}).limit(100),supabase.rpc('arcade_duel_active_badges')]);
    if(ticket!==refreshTicket||!canRefresh())return;if(events.error||!Array.isArray(events.data)){if(!previous)list.replaceChildren(element(documentRef,'p','duel-history-note','Verified matchups temporarily unavailable.'));return;}
    let all=events.data;
    if(target&&!all.some(e=>e.duel_id===target)){
-    const exact=await supabase.from('arcade_duel_public_events').select('duel_id,event_type,challenger_name,opponent_name,game_name,winner_name,result_detail,occurred_at,challenger_score,opponent_score,resolution_type,challenger_starting_best,opponent_starting_best,starting_bests_observed_at,challenger_live_score,opponent_live_score,live_scores_checked_at').eq('duel_id',target).limit(20);
+    const exact=await supabase.from('arcade_duel_public_events').select('duel_id,event_type,challenger_name,opponent_name,game_name,winner_name,result_detail,occurred_at,challenger_score,opponent_score,resolution_type,challenger_starting_best,opponent_starting_best,starting_bests_observed_at,challenger_locked_in,opponent_locked_in,live_scores_checked_at').eq('duel_id',target).limit(20);
     if(ticket!==refreshTicket||!canRefresh())return;
     if(!exact.error&&Array.isArray(exact.data))all=all.concat(exact.data);
    }
