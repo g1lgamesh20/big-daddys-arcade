@@ -3706,6 +3706,20 @@
       "trophy_issued": false,
       "original_submitted_at_et": "2026-12-03T23:18:48-05:00",
       "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
+    },
+    {
+      "kind": "daily",
+      "date": "2026-12-06",
+      "player": "DON",
+      "game_id": "50238",
+      "game": "Make Trax",
+      "score": 3970,
+      "score_id": "394255",
+      "event_key": "daily:2026-12-06:50238:DON",
+      "verified_at": "2026-12-06T16:16:57.104106-05:00",
+      "trophy_issued": false,
+      "original_submitted_at_et": "2026-12-06T15:53:02-05:00",
+      "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
     }
   ]
 }
