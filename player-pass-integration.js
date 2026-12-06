@@ -8,6 +8,7 @@ import { mountPlayerPass } from "./player-pass-ui.js?v=inbox-20261202b";
 import { createPlayerPassTurnstile } from "./player-pass-turnstile.js";
 import { mountOperatorGitHubLogin } from "./player-pass-github-operator.js";
 import { installAdminControlRoomShortcut } from "./player-pass-admin-shortcut.js?v=rules-reset-room-20261204";
+import { mountOperatorReadiness } from "./operator-readiness.js?v=20261206";
 import { mountDuelCutoffReview } from "./duel-cutoff-review.js?v=duel-cutoff-20261204";
 
 // The reset button is mounted only for the existing verified DON operator.
@@ -106,6 +107,7 @@ export async function mountArcadePlayerPass({
         host: operatorHost, supabase, handles, endpoint, getTurnstileToken: tokenProvider,
         operatorHost, operatorEnabled: true, operatorSupabase: supabase,
       }).remove(); // Operator controls remain inside the guarded room.
+      mountOperatorReadiness({host:operatorHost,supabase});
       mountDuelCutoffReview({host:operatorHost,supabase});
       const badges=document.createElement('section');
       badges.style.cssText='margin:16px 0;padding:14px;border:1px solid #ff58c9;border-radius:12px';
