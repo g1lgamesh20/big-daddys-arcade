@@ -830,7 +830,7 @@
       "date": "2026-12-06",
       "game_id": "50238",
       "game": "Make Trax",
-      "schedule_source": "daily-champion.json",
+      "schedule_source": "daily-champion-history.json",
       "participants": [],
       "champions": [],
       "verified_results": [],
