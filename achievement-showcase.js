@@ -474,6 +474,7 @@
     dismiss.focus();
     celebrationTimer=setTimeout(stop,5500);
   }
+  let deepAward=null;
   function createTile(entry){
     const won=Boolean(selected)&&unlocked(selected,entry);
     const planned=entry.status==='planned';
@@ -484,6 +485,7 @@
     const tile=el('article','achievement-tile achievement-rarity-'+rarity+(won?' achievement-tile-earned':'')+(planned?' achievement-tile-planned':''));
     // Compact by default: no descriptions, progress bars or notes are
     // mounted until the player actually taps an achievement.
+    tile.dataset.achievementId=entry.id;
     const toggle=el('button','achievement-tile-toggle');
     toggle.type='button';
     toggle.setAttribute('aria-expanded','false');
@@ -568,7 +570,8 @@
               return a.id===entry.kind+':'+selected+':'+entry.threshold;
             return a.id===entry.id;
           });
-          if(matches[0]?.date)detail.append(el('p','achievement-tile-earned-date','EARNED '+matches[0].date));
+          const earned=matches.find(a=>a.id===deepAward?.id)||matches[0];
+          if(earned?.date)detail.append(el('p','achievement-tile-earned-date','EARNED '+earned.date));
         }
         if(won){
           const replay=el('button','achievement-celebrate-button','✨ CELEBRATE THIS TROPHY');
@@ -682,7 +685,7 @@
       selected=players.includes(previous)?previous:'';
       if(!selected)roomMode=false;
       select.value=selected;
-    }finally{loading=false;draw();}
+    }finally{loading=false;draw();applyAwardLink();}
   }
   function show(){
     previousFocus=document.activeElement;
@@ -690,13 +693,44 @@
     document.body.classList.add('achievement-showcase-open');
     drawFilters();draw();close.focus();loadData();
   }
+  let pendingAwardLink=null;
+  function applyAwardLink(){
+    if(!pendingAwardLink||dialog.hidden)return;
+    const id=pendingAwardLink;
+    const a=awards.find(x=>x.id===id);
+    if(!a){summary.textContent='Achievement not available yet. Your Trophy Room will refresh when verified records are available.';return;}
+    const player=String(a.player||'').trim().toUpperCase();
+    if(!players.includes(player))return;
+    const prefix=id.split(':')[0],tail=id.split(':').at(-1);
+    const aliases={gotm_beat_average:'monthly_benchmark',gotm_beat_player_average:'monthly_average',gotm_podium_1:'monthly_podium_1',gotm_podium_2:'monthly_podium_2',gotm_podium_3:'monthly_podium_3',gotm_champion:'monthly_podium_1'};
+    const entry=entries.find(e=>e.id===(aliases[a.type]||prefix+':'+tail))||entries.find(e=>e.id===(aliases[a.type]||prefix));
+    if(!entry||!unlocked(player,entry)){summary.textContent='This achievement is not currently available in the Trophy Room.';pendingAwardLink=null;return;}
+    pendingAwardLink=null;deepAward=a;selected=player;roomMode=true;category=entry.category;select.value=player;drawFilters();draw();
+    const tile=[...gallery.querySelectorAll('.achievement-tile')].find(t=>t.dataset.achievementId===entry.id);
+    const button=tile?.querySelector('.achievement-tile-toggle');
+    if(button?.getAttribute('aria-expanded')==='false')button.click();
+    button?.focus({preventScroll:true});tile?.scrollIntoView({block:'center'});
+  }
+  function routeAchievement(){
+    const hash=location.hash;
+    if(hash==='#achievements'){if(dialog.hidden)show();return;}
+    if(!hash.startsWith('#achievements?'))return;
+    const id=new URLSearchParams(hash.slice('#achievements?'.length)).get('award');
+    if(!id||!/^[A-Za-z0-9:_-]{1,145}$/.test(id))return;
+    pendingAwardLink=id;deepAward=null;
+    if(dialog.hidden)show();else loadData();
+    if(!loading)applyAwardLink();
+  }
   function hide(){
+    pendingAwardLink=null;deepAward=null;
+    if(location.hash==='#achievements'||location.hash.startsWith('#achievements?'))historyReplaceAchievement();
     if(celebrationTimer!==null){clearTimeout(celebrationTimer);celebrationTimer=null;}
     dialog.querySelector('.achievement-victory')?.remove();
     dialog.hidden=true;
     document.body.classList.remove('achievement-showcase-open');
     previousFocus?.focus?.();
   }
+  function historyReplaceAchievement(){window.history.replaceState(null,'',location.pathname+location.search);}
   // First redemption welcome: read the existing permanent verified award ledger,
   // never mint trophies or send one push per historical achievement.
   const welcomePending=new Set();
@@ -745,6 +779,9 @@
     try{localStorage.setItem(welcomeKey,'shown');}catch(_){}
     view.focus();
   });
+  window.addEventListener('hashchange',routeAchievement);
+  window.addEventListener('pageshow',routeAchievement);
+  routeAchievement();
   open.addEventListener('click',show);
   close.addEventListener('click',hide);
   dialog.addEventListener('click',e=>{if(e.target===dialog)hide();});
