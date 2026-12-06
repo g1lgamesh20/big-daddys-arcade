@@ -2,7 +2,7 @@
   "schema_version": 1,
   "month": "2026-12",
   "timezone": "America/New_York",
-  "reveal_at": "2026-12-05T09:00:00-05:00",
+  "reveal_at": "2026-12-06T09:00:00-05:00",
   "game_id": "70346",
   "game": "CIRCUS CHARLIE",
   "starting_record": 34240,
@@ -13,5 +13,5 @@
   "podium_status": "not_awarded",
   "leaderboard": [],
   "unparseable_selected_game_dates": 0,
-  "updated_at": "2026-12-05T22:29:55.775727-05:00"
+  "updated_at": "2026-12-06T17:04:02.849208-05:00"
 }
