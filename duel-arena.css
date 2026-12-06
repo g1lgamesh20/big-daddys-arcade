@@ -56,3 +56,9 @@
 /* Give the portrait matchup a taller, approximately 4:3 feel on phones,
    without introducing excessive empty space on tablets and desktops. */
 .duel-invite-composer .duel-arena-stage{aspect-ratio:4/3;max-height:320px;box-sizing:border-box}
+
+/* Purple arena action and champion aura; retain the gold victory lettering. */
+.duel-invite-composer button[type=submit]{background:linear-gradient(135deg,#51237f,#7933a8,#4e247c);border-color:#d4a3ff;color:#fff;box-shadow:0 0 15px #a65cff66}
+.duel-invite-composer button[type=submit]:hover:not(:disabled){box-shadow:0 0 23px #be76ffcc}
+.duel-winner .duel-fighter-frame{border-color:#e3b5ff;box-shadow:0 0 8px #e5b8ff,0 0 23px #c56aff,0 0 42px #8d38e9cc;animation:duel-purple-victory .7s ease-out}
+@keyframes duel-purple-victory{from{box-shadow:0 0 5px #bd72ff}to{box-shadow:0 0 8px #e5b8ff,0 0 23px #c56aff,0 0 42px #8d38e9cc}}
