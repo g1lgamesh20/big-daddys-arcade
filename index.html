@@ -137,6 +137,7 @@
 .thursday-challenge-body{border-top:1px solid #ff42bd66;text-align:center;padding:17px 15px 19px}
 .thursday-challenge-game{color:#fff;font:900 clamp(22px,6vw,32px) Impact,'Arial Black',sans-serif;text-shadow:0 0 9px #ff43bd;overflow-wrap:anywhere;margin:4px 0 10px}
 .thursday-challenge-champ{color:#7aff57;font:800 16px system-ui,sans-serif;overflow-wrap:anywhere}
+.thursday-challenge-winner{display:block;text-align:center;color:#7aff57;font:900 clamp(34px,9vw,52px) Impact,'Arial Black',sans-serif;letter-spacing:.04em;line-height:1.15;margin:8px 0;text-shadow:0 0 12px #76ff4d88;overflow-wrap:anywhere}
 .thursday-challenge-score{color:#ffd35d;font:900 22px system-ui,sans-serif;margin:8px 0}
 .thursday-challenge-note{color:#9dd9e7;font:500 12px/1.5 system-ui,sans-serif;margin:12px auto;max-width:450px}
 .thursday-challenge-date{color:#6ceaff;font:700 12px system-ui,sans-serif}
@@ -1036,7 +1037,8 @@ See you on the leaderboard! 🏆`;
    game.textContent=d.game.toUpperCase();
    date.textContent='★ THURSDAY '+d.thursday_date+' • 11:59 PM ET CUTOFF ★';
    if(d.status==='final'){
-     champ.textContent=d.winner?'🏆 THURSDAY NIGHT CHAMPION: '+d.winner.player:'NO QUALIFYING SCORES THIS THURSDAY';
+     champ.textContent=d.winner?'🏆 THURSDAY NIGHT CHAMPION':'NO QUALIFYING SCORES THIS THURSDAY';
+     if(d.winner){const name=document.createElement('span');name.className='thursday-challenge-winner';name.textContent=String(d.winner.player).toUpperCase();champ.append(name);}
      score.textContent=d.winner?'WINNING SCORE: '+Number(d.winner.score).toLocaleString('en-US'):'';
      note.textContent='Highest approved score submitted on Thursday wins. Ties are broken by earliest submission time.';
    }else if(d.status==='needs_date_review'){
