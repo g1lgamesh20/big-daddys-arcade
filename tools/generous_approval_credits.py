@@ -15,6 +15,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 from verify_challenge_award import issue_daily_milestones
 from unified_milestone_awards import issue as issue_other_milestones
+from thursday_calendar import frozen_thursday
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'verified-challenge-awards.json'
@@ -74,7 +75,7 @@ def scheduled(daily_archive,daily_live,thursday_state,monthly_public,baselines=N
         gid=str(entry.get('game_id') or '')
         try:d=datetime.strptime(day,'%Y-%m-%d')
         except ValueError:continue
-        if d.weekday()!=3 or not gid:continue
+        if d.weekday()!=3 or not gid or frozen_thursday(day):continue
         events[('thursday',day)]={'game_id':gid,'game':str(entry.get('game') or '')}
     # Only PUBLICLY REVEALED monthly games may be scanned. Sealed selection is
     # never inspected, logged, or matched before the 9 AM reveal.

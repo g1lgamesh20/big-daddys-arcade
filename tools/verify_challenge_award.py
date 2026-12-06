@@ -8,6 +8,7 @@ No push notifications or medal events are emitted.
 import json,os,re
 from datetime import datetime,timezone
 from pathlib import Path
+from thursday_calendar import frozen_thursday
 from unified_milestone_awards import issue as issue_cross_challenge_milestones
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -63,6 +64,8 @@ def approve(pending, winner_archive, ledger, *, kind, event_date, player, score_
     if not re.fullmatch(r'20\d\d-\d\d-\d\d',event_date):
         raise ValueError('Enter event date YYYY-MM-DD')
     datetime.strptime(event_date,'%Y-%m-%d')
+    if kind.startswith('thursday_') and frozen_thursday(event_date):
+        raise ValueError('Arcade Olympics week: regular Thursday awards are frozen')
     player=player.strip().upper()
     if not re.fullmatch(r'[A-Z0-9][A-Z0-9 _.-]{0,47}',player):
         raise ValueError('Invalid player name')

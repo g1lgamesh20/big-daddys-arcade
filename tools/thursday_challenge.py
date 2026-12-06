@@ -22,6 +22,7 @@ def get_week(now):
     return today-timedelta(days=(today.weekday()-3)%7)
 
 from iscored_timestamp import parse_iscored_time
+from thursday_calendar import frozen_thursday
 
 # Legacy import name retained for callers; timestamps without offsets are
 # iScored server-local America/Chicago, per iScored developer confirmation.
@@ -37,10 +38,20 @@ def fetch():
 
 def build(now=None,rows=None):
     now=now or datetime.now(timezone.utc)
-    rows=rows if rows is not None else fetch()
     week=get_week(now); key=week.isoformat()
     state=json.loads(STATE.read_text()) if STATE.exists() else {'weeks':{}}
     weeks=state.setdefault('weeks',{})
+    if frozen_thursday(week):
+        weeks[key]={'status':'frozen','event':'arcade_olympics','game_id':None,'game':None}
+        result={'week':key,'thursday_date':key,'status':'frozen','event':'arcade_olympics',
+                'game_id':None,'game':None,'winner':None,'standings':[],'eligible_scores':0,
+                'updated_at':now.isoformat(),'event_time':'7 PM Eastern'}
+        state['weeks']={k:v for k,v in sorted(weeks.items())[-20:]}
+        OUT.write_text(json.dumps(result,indent=2)+'\n')
+        STATE.write_text(json.dumps(state,indent=2)+'\n')
+        print(f'Thursday {key}: Arcade Olympics; regular challenge frozen')
+        return result
+    rows=rows if rows is not None else fetch()
     games={}
     for r in rows:
         if not isinstance(r,dict):continue

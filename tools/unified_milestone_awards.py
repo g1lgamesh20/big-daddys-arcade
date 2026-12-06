@@ -5,6 +5,7 @@ No use of public iScored API timestamps, pending candidates or provisional
 leaderboards. Call only after a genuine operator-verified ledger mutation.
 """
 from datetime import date
+from thursday_calendar import frozen_thursday, adjacent_thursdays
 from zoneinfo import ZoneInfo
 from collections import defaultdict
 
@@ -32,7 +33,7 @@ def day_for(kind,value):
     try:
         day=date.fromisoformat(value)
         if day.isoformat()!=value or day.isoformat()<START[kind]:return None
-        if kind=='thursday' and day.weekday()!=3:return None
+        if kind=='thursday' and (day.weekday()!=3 or frozen_thursday(day)):return None
         if kind=='monthly' and day.day!=1:return None
         return day
     except (ValueError,TypeError):return None
@@ -64,7 +65,7 @@ def activity(ledger):
 
 def adjacent(previous,current,kind):
     if kind=='daily':return (current-previous).days==1
-    if kind=='thursday':return (current-previous).days==7
+    if kind=='thursday':return adjacent_thursdays(previous,current)
     return previous.year*12+previous.month+1==current.year*12+current.month
 
 def awards_due(ledger,now):

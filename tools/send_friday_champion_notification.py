@@ -6,6 +6,7 @@ import json
 import os
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from thursday_calendar import frozen_thursday
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
@@ -26,6 +27,8 @@ def run(now=None, sender=None):
         return 'outside_window'
 
     expected_thursday = (now.date() - timedelta(days=1)).isoformat()
+    if frozen_thursday(expected_thursday):
+        print('Arcade Olympics week: no Thursday champion push');return
     if not FEED.exists():
         print('Challenge feed missing; skipping safely')
         return 'missing_feed'

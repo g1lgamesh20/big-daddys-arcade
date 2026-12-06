@@ -3,6 +3,7 @@
 Run only in the scheduled workflow; avoid sending until the correct local hour.
 """
 import json,os
+from thursday_calendar import frozen_thursday
 from datetime import datetime,timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -21,6 +22,11 @@ def main():
         print('Outside Thursday announcement window; skipping');return
     data=json.loads(DATA.read_text())
     if data['week']!=now.date().isoformat():raise RuntimeError('Challenge week mismatch; not sending')
+    olympics=frozen_thursday(now.date())
+    if olympics and data.get('status')!='frozen':
+        raise RuntimeError('Olympics freeze not confirmed; not sending')
+    if not olympics and (data.get('status')=='frozen' or not data.get('game')):
+        raise RuntimeError('Regular Thursday game unavailable; not sending')
     sent=json.loads(STATE.read_text()) if STATE.exists() else {'announced_weeks':[]}
     if data['week'] in sent['announced_weeks']:
         print('Already announced');return
@@ -31,6 +37,9 @@ def main():
              'headings':{'en':'🕹️ THURSDAY ARCADE CHALLENGE!'},
              'contents':{'en':f'This week: {data["game"]}! Highest Thursday score wins the crown. 🏆'},
              'url':'https://g1lgamesh20.github.io/big-daddys-arcade/'}
+    if olympics:
+        payload['headings']={'en':'🏆 THE ARCADE OLYMPICS!'}
+        payload['contents']={'en':'No Thursday Challenge this week. Prepare yourself for the Arcade Olympics tonight at 7 PM!'}
     req=Request('https://api.onesignal.com/notifications',data=json.dumps(payload).encode(),
                 headers={'Authorization':'Key '+key,'Content-Type':'application/json'},method='POST')
     with urlopen(req,timeout=25) as r:response=json.load(r)

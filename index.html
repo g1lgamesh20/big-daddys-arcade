@@ -980,12 +980,49 @@ See you on the leaderboard! 🏆`;
  const game=get('thursday-challenge-game'),date=get('thursday-challenge-date'),champ=get('thursday-challenge-champ'),score=get('thursday-challenge-score'),note=get('thursday-challenge-note'),teaser=get('thursday-challenge-teaser'),marqueeSlot=get('thursday-marquee-slot');
  let visibleGameId='';
  if(!game)return;
+ function easternDay(){
+   const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+   const v=Object.fromEntries(parts.map(p=>[p.type,p.value]));return v.year+'-'+v.month+'-'+v.day;
+ }
+ function olympicsWeek(){
+   const today=easternDay(),d=new Date(today+'T00:00:00Z');d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+3)%7);
+   const y=d.getUTCFullYear();if(y<2027)return null;
+   const a=y%19,b=Math.floor(y/100),c=y%100,e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3);
+   const h=(19*a+b-Math.floor(b/4)-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451);
+   const z=h+l-7*m+114,holy=new Date(Date.UTC(y,Math.floor(z/31)-1,z%31+1-3));
+   return d.getTime()===holy.getTime()?d.toISOString().slice(0,10):null;
+ }
  async function refresh(){
   try{
-   const r=await fetch('./thursday-challenge.json?t='+Date.now(),{cache:'no-store'});
-   if(!r.ok)throw Error('Challenge feed not yet published');
-   const d=await r.json();
+   const frozen=olympicsWeek();
+   let d;
+   if(frozen)d={status:'frozen',event:'arcade_olympics',thursday_date:frozen,week:frozen,winner:null};
+   else{
+     const r=await fetch('./thursday-challenge.json?t='+Date.now(),{cache:'no-store'});
+     if(!r.ok)throw Error('Challenge feed not yet published');
+     d=await r.json();
+     if(d.status==='frozen')throw Error('Next regular challenge not published yet');
+   }
    window.arcadeThursdayChampion=d;
+   const link=document.querySelector('#thursday-challenge-panel .thursday-challenge-link');
+   if(d.status==='frozen' && d.event==='arcade_olympics'){
+     if(marqueeSlot && visibleGameId!=='olympics'){
+       visibleGameId='olympics';marqueeSlot.replaceChildren();
+       const img=document.createElement('img');img.src='assets/arcade-olympics.webp';img.alt='Arcade Olympics';
+       img.style.cssText='display:block;width:100%;max-width:560px;margin:12px auto;border-radius:10px';
+       marqueeSlot.append(img);
+     }
+     const today=easternDay();
+     game.textContent='NO THURSDAY CHALLENGE THIS WEEK';
+     date.textContent='★ ARCADE OLYMPICS • EST. 2015 ★';
+     champ.textContent=today===d.thursday_date?'Prepare yourself for the Arcade Olympics tonight at 7 PM!':'THE ARCADE OLYMPICS • '+d.thursday_date+' • 7 PM ET';
+     score.textContent='';
+     note.textContent='Regular Thursday Challenge participation and streaks are frozen this week.';
+     teaser.textContent='🏆 ARCADE OLYMPICS — TAP TO VIEW ▾';
+     if(link)link.style.display='none';
+     return;
+   }
+   if(link)link.style.display='';
    // The public Thursday feed already identifies the selected game.
    // No artwork dependency: if iScored has no logo, keep the text title.
    const id=String(d.game_id||'');
@@ -1012,6 +1049,7 @@ See you on the leaderboard! 🏆`;
    }
    teaser.textContent=d.status==='final'?'THURSDAY CHAMPION CROWNED — TAP TO VIEW ▾':'TAP TO SEE THIS WEEK’S SHOWDOWN ▾';
   }catch(e){
+   if(marqueeSlot){marqueeSlot.replaceChildren();visibleGameId='';}
    game.textContent='CHALLENGE FEED NOT YET READY';
    champ.textContent='';score.textContent='';
    date.textContent='RUN THE NEW GITHUB ACTION TO INITIALIZE';

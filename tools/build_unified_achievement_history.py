@@ -9,6 +9,7 @@ from collections import defaultdict
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 from pathlib import Path
+from thursday_calendar import frozen_thursday, adjacent_thursdays
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'unified-achievement-history.json'
@@ -26,7 +27,7 @@ def iso_day(s):
     except ValueError:return False
 
 def add_event(events,kind,day,game_id,game,source,**extra):
-    if not iso_day(day) or not str(game_id).strip():return
+    if not iso_day(day) or not game_id or (kind=='thursday' and frozen_thursday(day)):return
     key=kind+':'+day
     item={'event_key':key,'kind':kind,'date':day,
           'game_id':str(game_id),'game':str(game),'schedule_source':source,
@@ -103,12 +104,12 @@ def consecutive_streak(days,kind,ordered_dates):
             best=max(best,run)
         return best
     if kind=='thursday':
-        ordered=[date.fromisoformat(x) for x in ordered_dates]
+        ordered=[date.fromisoformat(x) for x in ordered_dates if not frozen_thursday(x)]
         best=run=0
         previous=None
         for d in ordered:
             if d.isoformat() in days:
-                run=run+1 if previous and (d-previous).days==7 else 1
+                run=run+1 if previous and adjacent_thursdays(previous,d) else 1
                 previous=d
                 best=max(best,run)
             else:run=0;previous=None

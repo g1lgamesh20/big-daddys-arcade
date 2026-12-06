@@ -17,6 +17,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from thursday_challenge import parse_time, fetch as fetch_scores
+from thursday_calendar import frozen_thursday
 from verify_challenge_award import ROOT, OUT, read
 
 NY=ZoneInfo('America/New_York')
@@ -90,7 +91,7 @@ def build(rows, pending, winners, ledger, now, enabled=False):
         if not isinstance(event,dict) or event.get('status')!='final':continue
         day=event.get('week')
         gid=str(event.get('game_id') or '')
-        if not isinstance(day,str) or len(day)!=10 or not gid:continue
+        if not isinstance(day,str) or len(day)!=10 or not gid or frozen_thursday(day):continue
         try:date=datetime.strptime(day,'%Y-%m-%d').replace(tzinfo=NY)
         except ValueError:continue
         # 24h grace after event closes. Existing award remains immutable.
