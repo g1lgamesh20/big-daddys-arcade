@@ -3,8 +3,8 @@
  * Backend RPCs and staging schema must be deployed/reviewed before real use.
  */
 import { createDuelSupabaseBackend } from "./duel-supabase-adapter.js?v=duel-awards-20261205";
-import { createDuelInvitationComposer } from "./duel-invitation-composer.js?v=stable-choices-20261205";
-import { createVerifiedDuelInbox } from "./duel-inbox-controller.js?v=completion-deadline-20261205";
+import { createDuelInvitationComposer } from "./duel-invitation-composer.js?v=arena-20261206";
+import { createVerifiedDuelInbox } from "./duel-inbox-controller.js?v=arena-20261206";
 
 export function createDuelTestExperience({
   mount, supabase, documentRef = document, windowRef = window,
@@ -16,7 +16,7 @@ export function createDuelTestExperience({
   const root = documentRef.createElement("section");
   root.className = "duel-test-experience";
   root.setAttribute("aria-label", "Duel Mode test experience");
-  root.innerHTML = '<h2>⚔️ CHALLENGE YOUR RIVAL!!!</h2><p>ONE GAME. ONE CREDIT. ONE CHANCE.</p><p role="status" aria-live="polite" data-duel-session></p><p data-duel-challenger hidden></p><button type="button" data-duel-signin hidden>🔐 ACTIVATE PLAYER PASS TO CHALLENGE</button><div data-duel-composer></div>';
+  root.innerHTML = '<p role="status" aria-live="polite" data-duel-session></p><p data-duel-challenger hidden></p><button type="button" data-duel-signin hidden>🔐 ACTIVATE PLAYER PASS TO CHALLENGE</button><div data-duel-composer></div>';
   mount.append(root);
   const status = root.querySelector("[data-duel-session]");
   const composer = createDuelInvitationComposer({
@@ -50,7 +50,7 @@ export function createDuelTestExperience({
       return false;
     }
     showIdentity(backend.getVerifiedHandle());
-    status.textContent = "Player Pass verified. Duel test mode ready.";
+    status.textContent = "Player Pass verified. Ready to challenge.";
     await Promise.all([composer.refresh(), inbox.refresh({ newOpening: true })]);
     return !destroyed && ticket === generation && backend.isVerified();
   }
@@ -66,7 +66,7 @@ export function createDuelTestExperience({
   function onVerified() { void activate(); }
   windowRef.addEventListener("arcade-player-pass-verification-started", onVerificationStart);
   windowRef.addEventListener("arcade-player-pass-activated", onVerified);
-  status.textContent = "Duel test mode locked. Verify Player Pass to begin.";
+  status.textContent = "Verify Player Pass to enter the arena.";
   return {
     element: root, activate, deactivate, isVerified: backend.isVerified,
     refresh() { if (!destroyed && backend.isVerified()) return Promise.all([composer.refresh(), inbox.refresh()]); },

@@ -561,6 +561,7 @@ body:not(.arcade-deck-modal-open) .thursday-challenge{display:none!important}
 <button type="button" id="arcade-startup-preview" class="arcade-celebrate-test">🔊 PLAY STARTUP SOUND</button>
 <button type="button" id="arcade-thursday-fanfare-preview" class="arcade-celebrate-test">🎺 THURSDAY CHAMPION FANFARE</button>
 <button type="button" data-duel-sound-preview="accept" class="arcade-celebrate-test">⚔️ CLANG OF STEEL</button>
+<button type="button" data-duel-sound-preview="victory" class="arcade-celebrate-test">🏆 DUEL VICTORY FANFARE</button>
 <button type="button" data-duel-sound-preview="decline" class="arcade-celebrate-test">🐔 CHICKEN — BAWK! BAWK! BAWK!</button>
 </div>
 <div id="arcade-message-preview-output" hidden role="status" aria-live="polite" style="margin-top:10px;padding:12px;border:1px solid #6deaff;border-radius:9px;background:#10091e;color:#fff;font:500 13px/1.6 system-ui,sans-serif;white-space:pre-wrap"></div>
@@ -1890,7 +1891,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  window.addEventListener('arcade-player-pass-activated',event=>{verifiedDuelPlayer=verifiedDuelHandle(event.detail);render();});
 })();
 </script><script defer src="arcade-control-deck.js?v=20261203b"></script><script type="module">
-import {playDuelSound} from "./duel-sounds.js?v=20261205";
+import {playDuelSound} from "./duel-sounds.js?v=arena-20261206";
 document.querySelectorAll('[data-duel-sound-preview]').forEach(button=>button.addEventListener('click',()=>playDuelSound(button.dataset.duelSoundPreview)));
 </script>
 <link rel="stylesheet" href="olympic-hall-of-fame.css?v=20261206">

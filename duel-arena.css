@@ -1,0 +1,40 @@
+/* Pearlescent cabinet design; native select controls remain unchanged. */
+.duel-arena{margin:14px 0;padding:clamp(10px,3vw,20px);border:1px solid #b9b2e0;border-radius:18px;background:linear-gradient(135deg,#24142f,#090b1a 50%,#20132e);box-shadow:0 0 17px #76edff30,inset 0 0 16px #ff79d018;text-align:center;color:#f4edff;min-width:0}
+.duel-arena-status{margin:0 0 12px;font-size:clamp(.85rem,3vw,1.15rem);letter-spacing:.14em;color:#ffb9eb;text-shadow:0 0 12px #f66bd9}
+.duel-arena-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(35px,.46fr) minmax(0,1fr);gap:8px;align-items:center}
+.duel-fighter{min-width:0;--fighter:#ff819e;--fighter-bg:#41152d}
+.duel-fighter-defender{--fighter:#80dfff;--fighter-bg:#15324e}
+.duel-fighter-frame{aspect-ratio:1/1;max-width:200px;margin:0 auto 8px;display:grid;place-items:center;position:relative;border:2px solid var(--fighter);border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 50% 65%,var(--fighter-bg),#100c20 80%);box-shadow:0 0 15px color-mix(in srgb,var(--fighter) 45%,transparent)}
+.duel-fighter-image{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;animation:duel-portrait-enter .32s ease-out}
+.duel-fighter-image[hidden],.duel-fighter-placeholder[hidden]{display:none!important}
+.duel-fighter-placeholder{font:900 clamp(2.5rem,10vw,4rem) system-ui;color:var(--fighter);opacity:.55}
+.duel-fighter-name{display:block;color:var(--fighter);font:900 clamp(1.1rem,4vw,1.8rem) system-ui;overflow-wrap:anywhere;text-shadow:0 0 9px var(--fighter)}
+.duel-fighter-role,.duel-fighter-value-label{display:block;font-size:clamp(.55rem,2vw,.75rem);letter-spacing:.08em;color:#cfc3e4}
+.duel-fighter-badge{display:block;font-size:.72rem;color:#ffe29b;margin-top:4px}
+.duel-fighter-value{display:block;font:900 clamp(.9rem,3.5vw,1.5rem) system-ui;font-variant-numeric:tabular-nums;color:var(--fighter);margin-top:8px;overflow-wrap:anywhere}
+.duel-fighter-badge[hidden],.duel-fighter-value[hidden],.duel-fighter-value-label[hidden],.duel-arena-detail[hidden]{display:none}
+.duel-arena-vs{font:italic 1000 clamp(1.5rem,8vw,3.2rem)/1 Impact,'Arial Black',sans-serif;color:#ffda76;text-shadow:2px 3px #8a3e26,0 0 18px #ffaa45;transform:skew(-8deg);align-self:center}
+.duel-arena-game{margin-top:16px;padding:10px 5px;border-top:1px solid #6b597e;display:grid;justify-items:center;gap:5px}
+.duel-arena-kicker{color:#bcb2d6;font-size:.65rem;letter-spacing:.18em;font-weight:800}
+.duel-arena-game-name{color:#ffe08b;font:900 clamp(1rem,4.5vw,1.75rem) system-ui;overflow-wrap:anywhere}
+.duel-arena-logo:empty{display:none}.duel-arena-marquee{display:block;max-width:min(100%,220px);max-height:70px;object-fit:contain;margin:4px auto}
+.duel-arena-detail,.duel-head-to-head,.duel-history-note{color:#d2c6e6;font-size:.8rem;line-height:1.5;margin:10px 0 0;overflow-wrap:anywhere}
+.duel-winner .duel-fighter-frame{border-color:#ffda69;box-shadow:0 0 22px #ffce65cc;animation:duel-gold .7s ease-out}
+.duel-winner .duel-fighter-name{color:#ffe28f}.duel-loser .duel-fighter-frame{opacity:.68}
+.duel-arena[data-mode=completed] .duel-arena-status{color:#ffe28f;text-shadow:0 0 15px #ffbb45}
+.duel-arena[data-mode=declined] .duel-arena-status{color:#ffc47b}
+.duel-match-history{margin:24px 0}.duel-section-title{text-align:center;letter-spacing:.12em;color:#e7d4ff;font-size:1.15rem}
+.duel-history-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.duel-history-list .duel-arena{margin:0}.duel-match-history .duel-history-note{text-align:center;margin:0 0 12px}
+.duel-history-list .duel-fighter-frame{max-width:120px}.duel-history-list .duel-arena-vs{font-size:2rem}
+.duel-prompt .duel-arena{padding:10px}.duel-prompt .duel-fighter-frame{max-width:115px}
+.duel-prompt .duel-arena-status{font-size:.78rem}.duel-prompt .duel-arena-game{margin-top:8px}
+.duel-prompt .duel-arena-marquee{max-height:48px}.duel-prompt .duel-prompt-game{display:none}
+.duel-invite-composer{padding:clamp(8px,3vw,16px);border-radius:12px}
+.duel-invite-composer select,.duel-invite-composer button{box-sizing:border-box;padding:12px 10px;border-radius:9px;border:1px solid #9d87c7;background:#171326;color:white;font:700 1rem system-ui;min-height:44px}
+.duel-invite-composer button[type=submit]{background:#1a593b;color:#fff}
+.duel-invite-composer button:disabled{opacity:.5}
+@keyframes duel-portrait-enter{from{opacity:.2;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes duel-gold{from{box-shadow:0 0 5px #ffd65a}to{box-shadow:0 0 22px #ffce65cc}}
+@media(prefers-reduced-motion:reduce){.duel-arena *{animation:none!important;transition:none!important}}
+.duel-victory-replay{margin-top:9px;background:#2b2235;color:#ffe399;border:1px solid #ad925b;border-radius:8px;padding:8px 12px;font-weight:800;cursor:pointer}

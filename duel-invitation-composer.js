@@ -3,6 +3,8 @@
  * eligible iScored games. Does not load in production and never sends pushes.
  * Server MUST independently validate actor, opponent, game, oath and schedule.
  */
+import {makeDuelArena} from "./duel-arena.js?v=20261206";
+import {playDuelSound} from "./duel-sounds.js?v=arena-20261206";
 import {DUEL_OATH} from "./duel-mode-policy.js";
 
 const isUuid=v=>typeof v==="string"&&/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(v);
@@ -27,8 +29,8 @@ export function createDuelInvitationComposer({mount,backend,documentRef=document
  const root=documentRef.createElement("section");
  root.className="duel-invite-composer";
  root.setAttribute("aria-label","Challenge Your Rival");
- root.innerHTML=`<h2>⚔️ CHALLENGE YOUR RIVAL!!!</h2>
- <p>ONE GAME. ONE CREDIT. ONE CHANCE.</p>
+ root.innerHTML=`<h2>⚔️ ISSUE A CHALLENGE</h2>
+ <div data-duel-arena></div>
  <form><p data-duel-roster-note>Only players with an active Player Pass can be challenged.</p><label>YOUR RIVAL <select name="opponent" required><option value="">SELECT A RIVAL</option></select></label>
  <label>THE BATTLEGROUND <select name="game" required><option value="">SELECT A GAME</option></select></label>
  <label><input name="oath" type="checkbox" required> <span data-duel-oath></span></label>
@@ -37,6 +39,7 @@ export function createDuelInvitationComposer({mount,backend,documentRef=document
  <p role="status" aria-live="polite" data-duel-status></p></form>`;
  root.querySelector("[data-duel-oath]").textContent=DUEL_OATH;
  mount.append(root);
+ const arena=makeDuelArena(documentRef);root.querySelector("[data-duel-arena]").append(arena.element);
  const form=root.querySelector("form"),opponent=form.elements.namedItem("opponent"),
   game=form.elements.namedItem("game"),oath=form.elements.namedItem("oath"),
   submit=form.querySelector('button[type="submit"]'),status=root.querySelector("[data-duel-status]");
@@ -70,6 +73,9 @@ export function createDuelInvitationComposer({mount,backend,documentRef=document
  function update(){
   const result=validateInvitationSelection(selected());
   submit.disabled=destroyed||busy||loading||!backend.isVerified()||!result.ok;
+  const rival=opponents.find(p=>p.id===opponent.value&&p.eligible===true);
+  const battleground=games.find(g=>String(g.id)===game.value);
+  arena.update({challenger:backend.getVerifiedHandle?.(),opponent:rival?.name,game:battleground?.name,gameId:battleground?.id});
  }
  async function refresh({force=false}={}){
   if(loading||busy||(!force&&loaded))return;
@@ -118,6 +124,7 @@ export function createDuelInvitationComposer({mount,backend,documentRef=document
    });
    if(destroyed)return;
    if(result?.ok!==true)throw new Error("Server refused invitation");
+   if(!result.replayed)playDuelSound("accept");
    requestKey=null;requestFingerprint=null;
    oath.checked=false;opponent.value="";game.value="";
    message("⚔️ CHALLENGE ISSUED! "+(result.push==="provider-accepted"?"Private push accepted by OneSignal.":result.push==="no-linked-subscription"?"Rival has no linked push subscription; ask them to check Duel Mode.":"Ask your rival to check Duel Mode for the invitation."));
@@ -128,6 +135,6 @@ export function createDuelInvitationComposer({mount,backend,documentRef=document
  root.querySelector("[data-duel-reload]").addEventListener("click",()=>void refresh({force:true}));
  form.addEventListener("change",update);
  form.addEventListener("submit",onSubmit);
- return {element:root,refresh,deactivate(){++generation;loaded=false;loading=false;opponent.disabled=game.disabled=false;requestKey=null;requestFingerprint=null;opponents=[];games=[];fill(opponent,[]);fill(game,[]);submit.disabled=true;message("Verified Player Pass required.");},
+ return {element:root,refresh,deactivate(){++generation;loaded=false;loading=false;opponent.disabled=game.disabled=false;requestKey=null;requestFingerprint=null;opponents=[];games=[];fill(opponent,[]);fill(game,[]);submit.disabled=true;arena.update({});message("Verified Player Pass required.");},
  destroy(){destroyed=true;++generation;root.remove();}};
 }

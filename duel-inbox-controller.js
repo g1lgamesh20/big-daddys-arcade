@@ -3,7 +3,7 @@
  * unauthenticated REST calls or trust an initials string as authorization.
  * No live integration until server RPC/RLS contract is implemented and tested.
  */
-import {createDuelPrompt} from "./duel-prompt.js?v=completion-deadline-20261205";
+import {createDuelPrompt} from "./duel-prompt.js?v=arena-20261206";
 import {DUEL_ID,deadlineOf,getSnooze,setSnooze,snoozeUntil,clearSnooze} from "./duel-reminder-core.js?v=completion-deadline-20261205";
 
 const safeDate=v=>typeof v==="string"&&Number.isFinite(Date.parse(v));
@@ -41,7 +41,7 @@ export function createVerifiedDuelInbox({
   const target=requested&&pending.find(x=>x.id===requested);const next=target||pending.find(x=>getSnooze(x.id)<=clock());
   if(target){clearSnooze(target.id);requested=null;}
   if(visibleId&&!pending.some(x=>x.id===visibleId)){popup.close();visibleId=null;}
-  if(next&&next.id!==visibleId){visibleId=next.id;popup.show(next);}
+  if(next&&next.id!==visibleId){visibleId=next.id;popup.show({...next,opponent:backend.getVerifiedHandle?.()});}
  }
  async function refresh({newOpening=false}={}){
   if(destroyed)return;
