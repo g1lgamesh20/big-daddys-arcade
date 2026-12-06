@@ -12,6 +12,7 @@
   if(!dialog||!open||!close||!select||!filters||!gallery||!summary)return;
 
   const CATEGORIES=[
+    {id:'divine',name:'💠 Divine Artifacts'},
     {id:'daily',name:'⚔️ Daily Challenge'},
     {id:'thursday',name:'🏆 Thursday Challenge'},
     {id:'monthly',name:'🌟 Game of the Month'},
@@ -46,6 +47,19 @@
   }
   // Explicit, operator-approved display rarities. Award types and histories are unchanged.
   const APPROVED_RARITY=Object.freeze({
+    "divine_platinum":"divine",
+    "divine_daily_500":"divine",
+    "divine_daily_1000":"divine",
+    "divine_godslayer":"divine",
+    "divine_unbroken":"divine",
+    "divine_golden_god":"divine",
+    "divine_god_of_war":"divine",
+    "divine_grandmaster":"divine",
+    "divine_ascended":"divine",
+    "divine_eternal_legion":"divine",
+    "divine_father_time":"divine",
+    "divine_celestial_calendar":"divine",
+    "divine_final_form":"divine",
     ...Object.fromEntries(window.arcadeDuelAchievementCatalog.map(x=>[x[0],x[4]])),
     "olympic_champion": "legendary",
     "olympic_silver": "epic",
@@ -323,9 +337,22 @@
 
   for(const [id,emoji,name,description] of window.arcadeDuelAchievementCatalog)add(id,'duel',emoji,name,description,id);
   // Validate the full catalog after every achievement has been registered.
+  add("divine_platinum",'divine',"💠","The Divine Platinum","Unlock every obtainable non-Divine achievement. Legacy trophies excluded.","divine_platinum",0,'planned',"Reserved until authoritative verification is available.");
+  add("divine_daily_500",'divine',"☀️","The Eternal Challenger","Participate in 500 different verified Daily Challenges.","divine_daily_500",500,'live',"Permanent verified Divine Artifact.");
+  add("divine_daily_1000",'divine',"🌌","The Immortal Challenger","Participate in 1,000 different verified Daily Challenges.","divine_daily_1000",1000,'live',"Permanent verified Divine Artifact.");
+  add("divine_godslayer",'divine',"⚡","The Godslayer","Defeat 500 Daily Champions.","divine_godslayer",500,'live',"Permanent verified Divine Artifact.");
+  add("divine_unbroken",'divine',"🔥","Unbroken","Participate in 365 consecutive verified Daily Challenges.","divine_unbroken",365,'live',"Permanent verified Divine Artifact.");
+  add("divine_golden_god",'divine',"👑","The Golden God","Simultaneously hold first place on 100 different arcade games.","divine_golden_god",100,'live',"Permanent verified Divine Artifact.");
+  add("divine_god_of_war",'divine',"⚔️","The God of War","Win 100 Duels.","divine_god_of_war",100,'planned',"Reserved until authoritative verification is available.");
+  add("divine_grandmaster",'divine',"🎮","The Grandmaster","Submit verified scores on every eligible game in the arcade.","divine_grandmaster",0,'planned',"Reserved until authoritative verification is available.");
+  add("divine_ascended",'divine',"🏛️","The Ascended Olympian","Win overall Olympic Gold in five different years.","divine_ascended",5,'live',"Permanent verified Divine Artifact.");
+  add("divine_eternal_legion",'divine',"🌍","The Eternal Legion","Participate in 250 different Thursday Challenges.","divine_eternal_legion",250,'live',"Permanent verified Divine Artifact.");
+  add("divine_father_time",'divine',"🕰️","Father Time","Submit verified scores on 1,000 distinct calendar days.","divine_father_time",1000,'planned',"Reserved until authoritative verification is available.");
+  add("divine_celestial_calendar",'divine',"🎆","The Celestial Calendar","Earn the Holiday Grand Slam in five different years.","divine_celestial_calendar",5,'live',"Permanent verified Divine Artifact.");
+  add("divine_final_form",'divine',"💎","The Final Form","Unlock every Legendary achievement.","divine_final_form",0,'planned',"Reserved until authoritative verification is available.");
   const unknownRarities=entries.filter(entry=>!Object.prototype.hasOwnProperty.call(APPROVED_RARITY,entry.id));
   const unusedRarities=Object.keys(APPROVED_RARITY).filter(id=>!entries.some(entry=>entry.id===id));
-  if(unknownRarities.length||unusedRarities.length||entries.length!==129)
+  if(unknownRarities.length||unusedRarities.length||entries.length!==142)
     throw new Error('Achievement rarity catalog mismatch: missing='+unknownRarities.map(entry=>entry.id).join(',')+' unused='+unusedRarities.join(',')+' count='+entries.length);
 
   // Public, read-only achievement descriptions for the verified Inbox trophy detail view.
@@ -401,7 +428,7 @@
   }
   function unlocked(player,entry){
     const playerAwards=uniqueAwards(player);
-    if(entry.kind.startsWith('olympic_'))return playerAwards.some(a=>a.type===entry.kind);
+    if(entry.kind.startsWith('divine_')||entry.kind.startsWith('olympic_'))return playerAwards.some(a=>a.type===entry.kind);
     if(entry.kind.startsWith('duel_'))return playerAwards.some(a=>a.type===entry.kind);
     if(entry.kind==='daily_champion'||entry.kind==='thursday_champion'||entry.kind==='gotm_champion')
       return playerAwards.some(a=>a.type===entry.kind);
@@ -446,12 +473,12 @@
     const old=dialog.querySelector('.achievement-victory');
     if(old)old.remove();
     if(celebrationTimer!==null){clearTimeout(celebrationTimer);celebrationTimer=null;}
-    const overlay=el('div','achievement-victory');
+    const overlay=el('div','achievement-victory'+(entry.category==='divine'?' achievement-victory-divine':''));
     overlay.setAttribute('role','status');
     overlay.setAttribute('aria-live','polite');
     const inner=el('div','achievement-victory-inner');
     inner.append(el('span','achievement-victory-glyph',entry.emoji));
-    inner.append(el('strong','achievement-victory-heading','🏆 TROPHY CELEBRATION!'));
+    inner.append(el('strong','achievement-victory-heading',entry.category==='divine'?'💠 DIVINE ARTIFACT UNLOCKED!':'🏆 TROPHY CELEBRATION!'));
     inner.append(el('span','achievement-victory-name',entry.name));
     inner.append(el('span','achievement-victory-player',selected+' • VERIFIED ACHIEVEMENT'));
     const dismiss=el('button','achievement-victory-dismiss','CONTINUE ▶');
@@ -473,6 +500,7 @@
       overlay.append(sparks);
     }
     dialog.append(overlay);
+    if(entry.category==='divine')window.arcadeUiSounds?.play('divine-artifact');
     dismiss.focus();
     celebrationTimer=setTimeout(stop,5500);
   }
@@ -546,7 +574,7 @@
         if(won){
           const matches=uniqueAwards(selected).filter(a=>{
             // Duel awards use kind:PLAYER IDs; match the verified award type.
-            if(entry.kind.startsWith('duel_')||entry.kind.startsWith('olympic_'))return a.type===entry.kind;
+            if(entry.kind.startsWith('divine_')||entry.kind.startsWith('duel_')||entry.kind.startsWith('olympic_'))return a.type===entry.kind;
             if(entry.kind==='daily_champion'||entry.kind==='thursday_champion'||entry.kind==='gotm_champion')
               return a.type===entry.kind;
             if(entry.kind==='holiday_milestone'||entry.kind==='arcade_olympics_milestone')
@@ -603,7 +631,8 @@
   }
   function draw(){
     gallery.replaceChildren();
-    const available=entries.filter(e=>e.status==='live'&&e.category!=='legacy');
+    const available=entries.filter(e=>e.status==='live'&&e.category!=='legacy'&&e.category!=='divine');
+    const divineCount=selected?entries.filter(e=>e.category==='divine'&&unlocked(selected,e)).length:0;
     const legacyCount=selected?entries.filter(e=>e.category==='legacy'&&unlocked(selected,e)).length:0;
     const total=selected?available.filter(e=>unlocked(selected,e)).length:0;
     const lifetime=selected?uniqueAwards(selected).length:0;
@@ -612,6 +641,7 @@
       '🏆 '+selected+'’S TROPHY ROOM • '+lifetime+' VERIFIED AWARDS • '+total+' / '+available.length+' ACTIVE TROPHY TYPES UNLOCKED':selected?
       selected+' • '+total+' / '+available.length+' ACTIVE ACHIEVEMENTS UNLOCKED • '+entries.filter(e=>e.status==='planned').length+' COMING SOON':
       'SELECT A PLAYER TO EXPLORE PERSONAL TROPHY PROGRESS • '+available.length+' ACTIVE ACHIEVEMENTS • '+entries.filter(e=>e.status==='planned').length+' COMING SOON';
+    if(selected)summary.textContent+=' • '+divineCount+' DIVINE';
     if(selected&&legacyCount)summary.textContent+=' • '+legacyCount+' LEGACY';
     for(const group of CATEGORIES){
       if(category!=='all'&&category!==group.id)continue;
@@ -623,7 +653,7 @@
       for(const entry of list)grid.append(createTile(entry));
       section.append(grid);gallery.append(section);
     }
-    if(roomMode&&selected&&total===0&&legacyCount===0){
+    if(roomMode&&selected&&total===0&&legacyCount===0&&divineCount===0){
       gallery.append(el('p','achievement-room-empty','No verified trophies yet. Play challenges and submit approved scores to start your collection!'));
     }
   }

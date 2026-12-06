@@ -59,6 +59,8 @@ jobs:
         run: python tools/verify_challenge_award.py
       - name: Refresh unified verified participation and championship history
         run: python tools/build_unified_achievement_history.py
+      - name: Evaluate verified Divine Artifacts
+        run: python tools/test_divine_artifacts.py && python tools/divine_artifacts.py
       - name: Save permanent verified ledger
         run: |
           git add verified-challenge-awards.json unified-achievement-history.json

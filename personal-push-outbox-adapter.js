@@ -156,6 +156,7 @@ export async function enqueueNewVerifiedLedgerAchievements({
 // Coverage expansion is prospective: do not replay trophies already in the ledger.
 export const COVERAGE_EXPANDED_AT="2026-12-05T17:20:15Z";
 const expandedVerifiedMethods=new Set([
+  'server_verified_divine_milestone',
  "iscored_postfix_submission_time_operator_9am_approval_cutoff",
  "iscored_postfix_original_submission_9am_operator_approval",
  "permanent_verified_daily_champion_award_history",

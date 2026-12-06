@@ -666,3 +666,10 @@ html, body { max-width: 100%; overflow-x: clip; }
 /* Copper rose: unique historical Legacy Achievement rarity. */
 .achievement-tile.achievement-rarity-legacy{--rarity:#f49b77;--rarity-rgb:244,155,119}
 .achievement-tile.achievement-rarity-legacy:not(.achievement-tile-earned) .achievement-tile-status{color:#f49b77}
+
+/* Divine Artifacts — iridescent pearl, distinct from Legendary and Legacy. */
+.achievement-tile.achievement-rarity-divine{border:2px solid transparent;background:linear-gradient(#18152a,#10101e) padding-box,linear-gradient(115deg,#fff4d9,#f6bfff,#9ce5ff,#c7ffda,#fff4d9) border-box;background-size:100% 100%,250% 250%;color:#f8eaff;box-shadow:0 0 12px #d9baff55;}
+.achievement-rarity-divine.achievement-tile-earned{animation:divine-pearl 5s ease-in-out infinite;box-shadow:0 0 20px #e9cfff88;}
+.achievement-victory-divine .achievement-victory-inner{border:3px solid #e9d8ff;box-shadow:0 0 42px #efe1ff;background:linear-gradient(145deg,#221637,#173344,#30223e);}
+@keyframes divine-pearl{0%,100%{background-position:0 0,0% 50%}50%{background-position:0 0,100% 50%}}
+@media(prefers-reduced-motion:reduce){.achievement-rarity-divine.achievement-tile-earned{animation:none}}

@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080509"><meta name="description" content="Big Daddy's Arcade: Hall of Legends — submit arcade high scores with photo proof to iScored."><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Hall of Legends"><link rel="apple-touch-icon" href="assets/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><title>BIG DADDY'S ARCADE — HALL OF LEGENDS</title><link rel="stylesheet" href="style.css?v=legacy-20261206">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080509"><meta name="description" content="Big Daddy's Arcade: Hall of Legends — submit arcade high scores with photo proof to iScored."><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Hall of Legends"><link rel="apple-touch-icon" href="assets/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><title>BIG DADDY'S ARCADE — HALL OF LEGENDS</title><link rel="stylesheet" href="style.css?v=divine-20261206">
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
   window.OneSignalDeferred = window.OneSignalDeferred || [];
@@ -561,6 +561,7 @@ body:not(.arcade-deck-modal-open) .thursday-challenge{display:none!important}
 <button type="button" data-arcade-message-preview="medal-push" class="arcade-celebrate-test">🔔 MEDAL PUSH MESSAGE</button>
 <button type="button" id="arcade-startup-preview" class="arcade-celebrate-test">🔊 PLAY STARTUP SOUND</button>
 <button type="button" id="arcade-thursday-fanfare-preview" class="arcade-celebrate-test">🎺 THURSDAY CHAMPION FANFARE</button>
+<button type="button" id="arcade-divine-fanfare-preview" class="arcade-celebrate-test">💠 DIVINE ARTIFACT FANFARE</button>
 <button type="button" data-duel-sound-preview="accept" class="arcade-celebrate-test">⚔️ CLANG OF STEEL</button>
 <button type="button" data-duel-sound-preview="victory" class="arcade-celebrate-test">🏆 DUEL VICTORY FANFARE</button>
 <button type="button" data-duel-sound-preview="decline" class="arcade-celebrate-test">🐔 CHICKEN — BAWK! BAWK! BAWK!</button>
@@ -1101,6 +1102,10 @@ See you on the leaderboard! 🏆`;
         case 'confirm':tone(523,.055);tone(784,.10,.07,'triangle');break;
         case 'share':tone(660,.045);tone(880,.06,.055);tone(1175,.09,.12,'triangle');break;
         case 'toggle':tone(330,.05);tone(495,.07,.065);break;
+        case 'divine-artifact':{
+          [[523.25,0,.24],[659.25,.15,.25],[783.99,.30,.28],[1046.5,.48,.65],[1318.51,.68,.8],[1567.98,.88,.9]].forEach(([f,t,d])=>tone(f,d,t,'sine',.035));
+          break;
+        }
         case 'thursday-champion':{
           // Original 8-bit crown fanfare: rising arpeggio, brass-like double hit, final flourish.
           const notes=[[392,0,.13],[523.25,.14,.13],[659.25,.28,.13],[783.99,.42,.20],[659.25,.67,.10],[783.99,.79,.10],[1046.5,.92,.36],[783.99,1.33,.13],[1046.5,1.48,.52]];
@@ -1116,7 +1121,7 @@ See you on the leaderboard! 🏆`;
     const target=event.target.closest('button,summary,a[href],input[type="checkbox"],label[for]');
     if(!target || target.disabled || target.closest('[hidden]'))return;
     // Preserve dedicated quarter-drop, startup fanfare and achievement jingles.
-    if(target.closest('#enter,#arcade-audio-enabled,#arcade-startup-preview,#arcade-celebrate-test,#arcade-celebrate-close,#arcade-thursday-fanfare-preview,[data-duel-sound-preview]'))return;
+    if(target.closest('#enter,#arcade-audio-enabled,#arcade-startup-preview,#arcade-celebrate-test,#arcade-celebrate-close,#arcade-thursday-fanfare-preview,#arcade-divine-fanfare-preview,[data-duel-sound-preview]'))return;
     if(target.closest('#arcade-attract')){
       play('close');return;
     }
@@ -1143,6 +1148,7 @@ See you on the leaderboard! 🏆`;
   // When the global sound toggle mutes audio, don't play any click effects.
   // On iOS/Android audio starts only after a user interaction.
   window.arcadeUiSounds={play};
+  document.getElementById('arcade-divine-fanfare-preview')?.addEventListener('click',()=>play('divine-artifact'));
   document.getElementById('arcade-thursday-fanfare-preview')?.addEventListener('click',()=>play('thursday-champion'));
   // Only celebrate a NEW final winner on this device, and only on a user gesture.
   // Avoid mobile autoplay restrictions and avoid repeating on every visit.
@@ -1405,7 +1411,7 @@ See you on the leaderboard! 🏆`;
     observer.observe(document.body,{childList:true,subtree:true});
   }
 })();
-</script><script src="monthly-challenge-display.js?v=verified-logo-map-20261119" defer></script><script src="achievement-showcase.js?v=legacy-20261206" defer></script><script src="easter-egg.js?v=player-pass-identity-20261201" defer></script><script src="monthly-challenge-display.js" defer></script><script type="module" src="player-pass-preview.js?v=refresh-recovery-20261206"></script><dialog id="legends-inbox-trophy-dialog" aria-label="Achievement details"><div class="legends-inbox-trophy-content"><form method="dialog" id="legends-inbox-trophy-close-form"><button type="submit" id="legends-inbox-trophy-close" aria-label="Close trophy details">✕</button></form><div id="legends-inbox-trophy-symbol" aria-hidden="true">🏆</div><h3 id="legends-inbox-trophy-title"></h3><p id="legends-inbox-trophy-description"></p><dl id="legends-inbox-trophy-facts"></dl></div></dialog><script id="legends-hub-stage1b-script">
+</script><script src="monthly-challenge-display.js?v=verified-logo-map-20261119" defer></script><script src="achievement-showcase.js?v=divine-20261206" defer></script><script src="easter-egg.js?v=player-pass-identity-20261201" defer></script><script src="monthly-challenge-display.js" defer></script><script type="module" src="player-pass-preview.js?v=refresh-recovery-20261206"></script><dialog id="legends-inbox-trophy-dialog" aria-label="Achievement details"><div class="legends-inbox-trophy-content"><form method="dialog" id="legends-inbox-trophy-close-form"><button type="submit" id="legends-inbox-trophy-close" aria-label="Close trophy details">✕</button></form><div id="legends-inbox-trophy-symbol" aria-hidden="true">🏆</div><h3 id="legends-inbox-trophy-title"></h3><p id="legends-inbox-trophy-description"></p><dl id="legends-inbox-trophy-facts"></dl></div></dialog><script id="legends-hub-stage1b-script">
 (function(){
 function init(){
 const hub=document.getElementById('legends-hub-entry'),feed=document.getElementById('legends-feed-tab'),inbox=document.getElementById('legends-inbox-tab'),feedPanel=document.getElementById('legends-hub-feed-panel'),inboxPanel=document.getElementById('legends-hub-inbox-panel'),news=document.getElementById('arcade-news-open'),openNews=document.getElementById('legends-open-news');

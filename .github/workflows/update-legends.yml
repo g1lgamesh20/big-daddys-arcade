@@ -210,6 +210,9 @@ jobs:
         if: ${{ github.ref == 'refs/heads/main' }}
         continue-on-error: true
         run: python tools/social_trophy_sync.py
+      - name: Evaluate verified Divine Artifacts
+        if: ${{ github.ref == 'refs/heads/main' && steps.score_download.outcome == 'success' && steps.secret_journal.outcome == 'success' }}
+        run: python tools/test_divine_artifacts.py && python tools/divine_artifacts.py --scoreboard
       - name: Record successful refresh and scheduler freshness gap
         # Track scoreboard freshness independently of evidence previews and pushes.
         if: ${{ always() && github.ref == 'refs/heads/main' && steps.score_download.outcome == 'success' }}
