@@ -1,0 +1,2 @@
+# Chicken Countdown
+Private reminders at 18h, 6h, 3h, 1h, 30m, 15m, 5m, 2m and expiry. Existing 24-hour Chicken policy only; Thursday exceptions unchanged. 11 PM–8 AM Eastern quiet hours, most urgent current stage only, expiry deferred until allowed, no retroactive old challenges. Each stage is claimed once, rechecked before push, no auto replay of uncertain sends. Worker v10 uses existing minute cron. No test pushes.
