@@ -21,7 +21,7 @@ export function normalizePendingDuel(row,now=Date.now()){
 }
 export function createVerifiedDuelInbox({
  backend, mount=document.body, soundEnabled=()=>true,
- clock=()=>Date.now(), documentRef=document, windowRef=window
+ clock=()=>Date.now(), documentRef=document, windowRef=window, canRefresh=()=>true
 }={}){
  if(typeof backend?.listMine!=="function"||typeof backend?.respond!=="function"||
     typeof backend?.isVerified!=="function")
@@ -36,7 +36,7 @@ export function createVerifiedDuelInbox({
   return result;
  }});
  function showNext(){
-  if(destroyed||!active||!backend.isVerified())return;
+  if(destroyed||!active||!backend.isVerified()||!canRefresh())return;
   pending=pending.filter(x=>x.deadline>clock());
   const target=requested&&pending.find(x=>x.id===requested);const next=target||pending.find(x=>getSnooze(x.id)<=clock());
   if(target){clearSnooze(target.id);requested=null;}
@@ -44,20 +44,20 @@ export function createVerifiedDuelInbox({
   if(next&&next.id!==visibleId){visibleId=next.id;popup.show({...next,opponent:backend.getVerifiedHandle?.()});}
  }
  async function refresh({newOpening=false}={}){
-  if(destroyed)return;
+  if(destroyed||!canRefresh())return;
   const ticket=++generation;
   if(newOpening){visibleId=null;popup.close();}
   if(!backend.isVerified()){active=false;popup.close();pending=[];return;}
   active=true;
   try{
    const rows=await backend.listMine();
-   if(ticket!==generation||destroyed||!backend.isVerified())return;
+   if(ticket!==generation||destroyed||!backend.isVerified()||!canRefresh())return;
    pending=Array.isArray(rows)?rows.map(x=>normalizePendingDuel(x,clock())).filter(Boolean):[];
    if(visibleId&&!pending.some(x=>x.id===visibleId)){popup.close();visibleId=null;}
    // Avoid reopening a dismissed prompt on background refresh.
    showNext();
   }catch{
-   if(ticket===generation){active=false;popup.close();pending=[];}
+   if(ticket===generation&&canRefresh()){active=false;popup.close();pending=[];}
   }
  }
  function deactivate(){++generation;active=false;pending=[];visibleId=null;popup.close();}

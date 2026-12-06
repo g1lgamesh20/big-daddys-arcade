@@ -3,12 +3,12 @@
  * Backend RPCs and staging schema must be deployed/reviewed before real use.
  */
 import { createDuelSupabaseBackend } from "./duel-supabase-adapter.js?v=duel-awards-20261205";
-import { createDuelInvitationComposer } from "./duel-invitation-composer.js?v=live-standings-20261206";
-import { createVerifiedDuelInbox } from "./duel-inbox-controller.js?v=arena-20261206";
+import { createDuelInvitationComposer } from "./duel-invitation-composer.js?v=picker-guard-20261206";
+import { createVerifiedDuelInbox } from "./duel-inbox-controller.js?v=picker-guard-20261206";
 
 export function createDuelTestExperience({
   mount, supabase, documentRef = document, windowRef = window,
-  soundEnabled = () => true,
+  soundEnabled = () => true, canRefresh = () => true,
 } = {}) {
   if (!mount?.append || !supabase?.auth?.getUser || !supabase?.rpc)
     throw new TypeError("Explicit mount and authenticated Supabase client required");
@@ -23,7 +23,7 @@ export function createDuelTestExperience({
     mount: root.querySelector("[data-duel-composer]"), backend, documentRef,
   });
   const inbox = createVerifiedDuelInbox({
-    backend, mount: root, soundEnabled, documentRef, windowRef,
+    backend, mount: root, soundEnabled, documentRef, windowRef, canRefresh,
   });
   const identity = root.querySelector("[data-duel-challenger]");
   const signIn = root.querySelector("[data-duel-signin]");
@@ -69,7 +69,7 @@ export function createDuelTestExperience({
   status.textContent = "Verify Player Pass to enter the arena.";
   return {
     element: root, activate, deactivate, isVerified: backend.isVerified,
-    refresh() { if (!destroyed && backend.isVerified()) return Promise.all([composer.refresh(), inbox.refresh()]); },
+    refresh() { if (!destroyed && backend.isVerified() && canRefresh()) return Promise.all([composer.refresh(), inbox.refresh()]); },
     destroy() {
       if (destroyed) return;
       destroyed = true;

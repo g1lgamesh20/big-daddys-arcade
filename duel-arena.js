@@ -78,12 +78,12 @@ export function makeDuelArena(doc=document){
    side.starting.hidden=!['accepted','completed'].includes(mode);
    side.starting.textContent=model.hasSnapshot?'LOCKED STARTING BEST: '+score(best):'STARTING BEST NOT RECORDED';
    side.standing.hidden=!(side===underdog||side===leader);
-   side.standing.textContent=[side===underdog?'⚡ UNDERDOG':'',side===leader?'▲ '+(liveA&&liveB?'CURRENT LEADER':'FIRST VERIFIED SCORE'):''].filter(Boolean).join(' • ');
+   side.standing.textContent=[side===underdog?'🐶 UNDERDOG':'',side===leader?'▲ '+(liveA&&liveB?'CURRENT LEADER':'FIRST VERIFIED SCORE'):''].filter(Boolean).join(' • ');
    side.box.classList.toggle('duel-current-leader',side===leader);
   }
   gameName.textContent=model.game||'SELECT A GAME';const key=String(model.gameId||'')+'|'+String(model.game||'');
   if(key!==previousGame){previousGame=key;logoFor(logo,model.gameId,model.game);}
-  detail.textContent=[model.detail,mode==='pending'&&!model.hasSnapshot?'Starting bests not recorded for this Duel.':'',mode==='accepted'&&model.liveCheckedAt?'Approved scores checked '+new Date(model.liveCheckedAt).toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit',timeZoneName:'short'}):''].filter(Boolean).join(' • ');detail.hidden=!detail.textContent;
+  detail.textContent=[model.detail,mode==='pending'&&!model.hasSnapshot?'Starting bests not recorded for this Duel.':'',mode==='accepted'&&model.liveCheckedAt?'Approved scores checked automatically':''].filter(Boolean).join(' • ');detail.hidden=!detail.textContent;
  }
  update();return {element:root,update,opponentSlot:b.frame,gameSlot:game};
 }
@@ -106,19 +106,20 @@ export function headToHead(rows,a,b){
  for(const row of groupDuelEvents(rows)){if(row.event_type!=='completed')continue;const pair=[handle(row.challenger_name),handle(row.opponent_name)];if(!pair.includes(a)||!pair.includes(b))continue;const w=handle(row.winner_name);if(w===a)aw++;else if(w===b)bw++;else if(row.resolution_type==='played')draw++;}
  return {aw,bw,draw};
 }
-export function mountDuelMatchHistory({mount,supabase,documentRef=document}){
+export function mountDuelMatchHistory({mount,supabase,documentRef=document,canRefresh=()=>true}){
  const section=element(documentRef,'section','duel-match-history');
  const heading=element(documentRef,'h2','duel-section-title','⚔️ MATCHUP BOARD');
  const note=element(documentRef,'p','duel-history-note','Verified arcade Duel events • latest 100 events');
  const list=element(documentRef,'div','duel-history-list');list.append(element(documentRef,'p','duel-history-note','Loading verified matchups…'));section.append(heading,note,list);mount.append(section);
  let refreshTicket=0,previous='';
  async function refresh(){
+  if(!canRefresh())return;
   const ticket=++refreshTicket;
   try{
    const [events,badges]=await Promise.all([supabase.from('arcade_duel_public_events').select('duel_id,event_type,challenger_name,opponent_name,game_name,winner_name,result_detail,occurred_at,challenger_score,opponent_score,resolution_type,challenger_starting_best,opponent_starting_best,starting_bests_observed_at,challenger_live_score,opponent_live_score,live_scores_checked_at').order('occurred_at',{ascending:false}).limit(100),supabase.rpc('arcade_duel_active_badges')]);
-   if(ticket!==refreshTicket)return;if(events.error||!Array.isArray(events.data)){if(!previous)list.replaceChildren(element(documentRef,'p','duel-history-note','Verified matchups temporarily unavailable.'));return;}
+   if(ticket!==refreshTicket||!canRefresh())return;if(events.error||!Array.isArray(events.data)){if(!previous)list.replaceChildren(element(documentRef,'p','duel-history-note','Verified matchups temporarily unavailable.'));return;}
    const rows=groupDuelEvents(events.data),active=Array.isArray(badges.data)?badges.data:[];
-   const fingerprint=JSON.stringify([rows,active]);if(fingerprint===previous)return;previous=fingerprint;
+   const fingerprint=JSON.stringify([rows.map(({live_scores_checked_at,...row})=>({...row,live_score_check_started:!!live_scores_checked_at})),active]);if(fingerprint===previous)return;previous=fingerprint;
    list.replaceChildren();
    if(!rows.length){list.append(element(documentRef,'p','duel-history-note','No verified Duel events yet.'));return;}
    for(const row of rows){
@@ -130,7 +131,7 @@ export function mountDuelMatchHistory({mount,supabase,documentRef=document}){
     if(model.mode==="completed"&&model.winner){const replay=element(documentRef,"button","duel-victory-replay","▶ VICTORY SOUND");replay.type="button";replay.addEventListener("click",()=>playDuelSound("victory"));arena.element.append(replay);}
     list.append(arena.element);
    }
-  }catch{if(ticket===refreshTicket&&!previous)list.replaceChildren(element(documentRef,'p','duel-history-note','Verified matchups temporarily unavailable.'));}
+  }catch{if(ticket===refreshTicket&&canRefresh()&&!previous)list.replaceChildren(element(documentRef,'p','duel-history-note','Verified matchups temporarily unavailable.'));}
  }
  void refresh();return {refresh,destroy(){++refreshTicket;section.remove();}};
 }

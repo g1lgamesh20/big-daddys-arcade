@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const html=fs.readFileSync(require('node:path').join(__dirname,'../duel.html'),'utf8');
+const code=html.slice(html.indexOf('let pickerOpen=false;'),html.indexOf('try{\n const supabase'));
+const listeners={};const context={document:{addEventListener:(kind,fn)=>listeners[kind]=fn}};
+vm.createContext(context);vm.runInContext(code+'\n globalThis.check=canRefresh;',context);
+const picker={closest:()=>true},other={closest:()=>false};
+assert.equal(context.check(),true);
+listeners.pointerdown({target:picker});assert.equal(context.check(),false);
+listeners.focusin({target:other});assert.equal(context.check(),false);
+listeners.change({target:picker});assert.equal(context.check(),true);
+listeners.focusin({target:picker});assert.equal(context.check(),false);
+listeners.keydown({key:'Escape'});assert.equal(context.check(),true);
+listeners.pointerdown({target:picker});listeners.pointerdown({target:other});assert.equal(context.check(),true);
+console.log('PASS: picker refresh lock, native focus loss, selection, Escape and outside tap');

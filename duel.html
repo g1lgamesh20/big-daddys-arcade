@@ -3,7 +3,7 @@
 <meta name="theme-color" content="#090615"><title>CHALLENGE YOUR RIVAL!!! — Big Daddy's Arcade</title>
 <link rel="stylesheet" href="./duel-offline-demo.css?v=pilot-20261203">
 <link rel="stylesheet" href="./duel-prompt.css?v=pilot-20261203">
-<link rel="stylesheet" href="./duel-arena.css?v=live-standings-20261206">
+<link rel="stylesheet" href="./duel-arena.css?v=picker-guard-20261206">
 <style>
 body{margin:0;min-height:100vh;padding:20px 12px 50px;box-sizing:border-box;background:#090615;color:#fff;font:16px system-ui,sans-serif}
 main{max-width:760px;margin:auto}a{color:#5cffb4}.pilot-head{text-align:center;padding:16px}
@@ -30,16 +30,25 @@ button,select{max-width:100%}
 <script src="./game-marquee.js?v=verified-logo-map-20261119"></script>
 <script type="module">
 import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
-import {createDuelTestExperience} from "./duel-test-experience.js?v=live-standings-20261206";
-import {mountDuelMatchHistory} from "./duel-arena.js?v=live-standings-20261206";
+import {createDuelTestExperience} from "./duel-test-experience.js?v=picker-guard-20261206";
+import {mountDuelMatchHistory} from "./duel-arena.js?v=picker-guard-20261206";
 const mount=document.getElementById("duel-mount");
+// Native mobile menus can remain open without reliable focus/blur events.
+// Hold background DOM updates until a selection, Escape, or an outside tap.
+let pickerOpen=false;
+const isPicker=target=>!!target?.closest?.("select.duel-arena-native-picker");
+document.addEventListener("pointerdown",event=>{pickerOpen=isPicker(event.target);},true);
+document.addEventListener("focusin",event=>{if(isPicker(event.target))pickerOpen=true;},true);
+document.addEventListener("change",event=>{if(isPicker(event.target))pickerOpen=false;},true);
+document.addEventListener("keydown",event=>{if(event.key==="Escape"||event.key==="Tab")pickerOpen=false;},true);
+const canRefresh=()=>!pickerOpen;
 try{
  const supabase=createClient("https://jrqzwlowxofnyqpmjgkg.supabase.co","sb_publishable_AYOK3FB6Kw0Oun_Sugq1wQ_brAZ3VRi",{
  auth:{detectSessionInUrl:false,persistSession:true,autoRefreshToken:true,storageKey:"big-daddys-production-player-pass-session"}
  });
  mount.textContent="";
- const experience=createDuelTestExperience({mount,supabase,soundEnabled:()=>true});
- const history=mountDuelMatchHistory({mount,supabase});
+ const experience=createDuelTestExperience({mount,supabase,soundEnabled:()=>true,canRefresh});
+ const history=mountDuelMatchHistory({mount,supabase,canRefresh});
  await experience.activate();
  const operator=document.getElementById("duel-results-operator");
  const resultStatus=document.getElementById("duel-result-status");
@@ -72,6 +81,6 @@ try{
  window.addEventListener("pageshow",()=>void experience.refresh());
  let activeUserId=user?.id||null;
  supabase.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"){activeUserId=null;experience.deactivate();operator.hidden=true;}else if(event==="SIGNED_IN"){const nextId=session?.user?.id||null;if(nextId&&nextId===activeUserId&&experience.isVerified())return;activeUserId=nextId;queueMicrotask(()=>void experience.activate());}});
- setInterval(()=>{if(!document.hidden){void experience.refresh();void history.refresh();}},20000);
+ setInterval(()=>{if(!document.hidden&&canRefresh()){void experience.refresh();void history.refresh();}},20000);
 }catch(_){mount.textContent="Duel pilot unavailable. Return to the Hall of Legends and try again.";}
 </script></body></html>
