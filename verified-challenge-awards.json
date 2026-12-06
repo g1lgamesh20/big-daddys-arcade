@@ -3095,6 +3095,20 @@
       "gold_improvements": 1,
       "verified_at": "2026-12-04T05:16:13.260224+00:00",
       "verification_method": "approved_iscored_new_id_improved_existing_gold"
+    },
+    {
+      "id": "secret_arcade_hopper:DON",
+      "event_key": "secret:393931",
+      "type": "secret_arcade_hopper",
+      "name": "ARCADE HOPPER",
+      "player": "DON",
+      "date": "2026-12-05",
+      "game": "Stampede (Atari2600)",
+      "game_id": "84686",
+      "score_id": "393931",
+      "original_submitted_at_et": "2026-12-05T20:42:22-05:00",
+      "verified_at": "2026-12-06T02:01:14.489523+00:00",
+      "verification_method": "postfix_approved_iscored_original_submission_time"
     }
   ],
   "verified_plays": [

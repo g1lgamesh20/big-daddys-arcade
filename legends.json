@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-06T00:46:09.630683+00:00",
+  "updated_at": "2026-12-06T02:01:13.507403+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
     {
       "player": "DON",
-      "points": 22122,
-      "games": 227,
-      "gold": 176,
+      "points": 22322,
+      "games": 229,
+      "gold": 178,
       "silver": 38,
       "bronze": 11
     },
@@ -1207,6 +1207,15 @@
     },
     {
       "player": "DON",
+      "game": "H.E.R.O. (Atari 2600)",
+      "game_id": "84685",
+      "score": 12140,
+      "date": "2026-12-05 19:39:29",
+      "score_id": "393930",
+      "rank": 1
+    },
+    {
+      "player": "DON",
       "game": "Hammerin' Harry",
       "game_id": "50228",
       "score": 35900,
@@ -2193,6 +2202,15 @@
       "score": 13490,
       "date": "2024-01-21 00:22:51",
       "score_id": "74343",
+      "rank": 1
+    },
+    {
+      "player": "DON",
+      "game": "Stampede (Atari2600)",
+      "game_id": "84686",
+      "score": 813,
+      "date": "2026-12-05 19:42:22",
+      "score_id": "393931",
       "rank": 1
     },
     {
@@ -3922,6 +3940,16 @@
     {
       "kind": "champion",
       "player": "DON",
+      "game": "H.E.R.O. (Atari 2600)",
+      "game_id": "84685",
+      "score": 12140,
+      "date": "2026-12-05 19:39:29",
+      "score_id": "393930",
+      "rank": 1
+    },
+    {
+      "kind": "champion",
+      "player": "DON",
       "game": "Hammerin' Harry",
       "game_id": "50228",
       "score": 35900,
@@ -5022,6 +5050,16 @@
     {
       "kind": "champion",
       "player": "DON",
+      "game": "Stampede (Atari2600)",
+      "game_id": "84686",
+      "score": 813,
+      "date": "2026-12-05 19:42:22",
+      "score_id": "393931",
+      "rank": 1
+    },
+    {
+      "kind": "champion",
+      "player": "DON",
       "game": "Star Castle",
       "game_id": "50326",
       "score": 6710,
@@ -5602,6 +5640,24 @@
     {
       "kind": "recent",
       "player": "DON",
+      "game": "Stampede (Atari2600)",
+      "game_id": "84686",
+      "score": 813,
+      "date": "2026-12-05 19:42:22",
+      "score_id": "393931"
+    },
+    {
+      "kind": "recent",
+      "player": "DON",
+      "game": "H.E.R.O. (Atari 2600)",
+      "game_id": "84685",
+      "score": 12140,
+      "date": "2026-12-05 19:39:29",
+      "score_id": "393930"
+    },
+    {
+      "kind": "recent",
+      "player": "DON",
       "game": "Clowns",
       "game_id": "114356",
       "score": 1850,
@@ -5688,26 +5744,8 @@
       "score": 1800,
       "date": "2026-12-03 20:50:28",
       "score_id": "393134"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "Angler Dangler",
-      "game_id": "50217",
-      "score": 15000,
-      "date": "2026-12-03 20:31:39",
-      "score_id": "393104"
-    },
-    {
-      "kind": "recent",
-      "player": "FO",
-      "game": "Angler Dangler",
-      "game_id": "50217",
-      "score": 11400,
-      "date": "2026-12-03 20:21:57",
-      "score_id": "393098"
     }
   ],
-  "total_games": 283,
+  "total_games": 285,
   "total_players": 15
 }

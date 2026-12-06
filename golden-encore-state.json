@@ -4280,6 +4280,36 @@
           "game": "Clowns"
         }
       ]
+    },
+    "84685": {
+      "score": 12140,
+      "holders": [
+        "DON"
+      ],
+      "game": "H.E.R.O. (Atari 2600)",
+      "winning_scores": [
+        {
+          "player": "DON",
+          "score": 12140,
+          "score_id": "393930",
+          "game": "H.E.R.O. (Atari 2600)"
+        }
+      ]
+    },
+    "84686": {
+      "score": 813,
+      "holders": [
+        "DON"
+      ],
+      "game": "Stampede (Atari2600)",
+      "winning_scores": [
+        {
+          "player": "DON",
+          "score": 813,
+          "score_id": "393931",
+          "game": "Stampede (Atari2600)"
+        }
+      ]
     }
   },
   "improvements": [

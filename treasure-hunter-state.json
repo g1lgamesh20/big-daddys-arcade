@@ -190,16 +190,6 @@
       "game": "Tetris (Game Boy)",
       "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
       "confirmed_empty_at": "2026-11-30T01:31:10.143200+00:00"
-    },
-    "84685": {
-      "game": "H.E.R.O. (Atari 2600)",
-      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
-      "confirmed_empty_at": "2026-11-30T01:31:10.143200+00:00"
-    },
-    "84686": {
-      "game": "Stampede (Atari2600)",
-      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
-      "confirmed_empty_at": "2026-11-30T01:31:10.143200+00:00"
     }
   },
   "first_gold": [
@@ -274,6 +264,42 @@
       ],
       "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
       "observed_gold_at": "2026-12-04T05:16:13.258103+00:00"
+    },
+    {
+      "game_id": "84685",
+      "game": "H.E.R.O. (Atari 2600)",
+      "score": 12140,
+      "holders": [
+        "DON"
+      ],
+      "winning_scores": [
+        {
+          "player": "DON",
+          "score": 12140,
+          "score_id": "393930",
+          "game": "H.E.R.O. (Atari 2600)"
+        }
+      ],
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
+      "observed_gold_at": "2026-12-06T02:01:13.520226+00:00"
+    },
+    {
+      "game_id": "84686",
+      "game": "Stampede (Atari2600)",
+      "score": 813,
+      "holders": [
+        "DON"
+      ],
+      "winning_scores": [
+        {
+          "player": "DON",
+          "score": 813,
+          "score_id": "393931",
+          "game": "Stampede (Atari2600)"
+        }
+      ],
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
+      "observed_gold_at": "2026-12-06T02:01:13.520226+00:00"
     }
   ],
   "seen_scored_games": [
@@ -538,6 +564,8 @@
     "75251",
     "84662",
     "84683",
+    "84685",
+    "84686",
     "84699",
     "84713",
     "84714",

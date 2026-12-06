@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-06T00:46:09.630683+00:00",
+  "updated_at": "2026-12-06T02:01:13.507403+00:00",
   "records": [
+    {
+      "id": "393931",
+      "player": "DON",
+      "game": "Stampede (Atari2600)",
+      "game_id": "84686",
+      "score": 813,
+      "date": "2026-12-05 19:42:22",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "393930",
+      "player": "DON",
+      "game": "H.E.R.O. (Atari 2600)",
+      "game_id": "84685",
+      "score": 12140,
+      "date": "2026-12-05 19:39:29",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
     {
       "id": "393473",
       "player": "DON",
