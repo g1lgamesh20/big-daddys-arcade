@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T20:01:11.221290+00:00",
+  "updated_at": "2026-12-06T21:16:14.423623+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
@@ -5639,6 +5639,24 @@
     },
     {
       "kind": "recent",
+      "player": "DON",
+      "game": "Zookeeper",
+      "game_id": "50046",
+      "score": 12370,
+      "date": "2026-12-06 14:58:08",
+      "score_id": "394258"
+    },
+    {
+      "kind": "recent",
+      "player": "DON",
+      "game": "Make Trax",
+      "game_id": "50238",
+      "score": 3970,
+      "date": "2026-12-06 14:53:02",
+      "score_id": "394255"
+    },
+    {
+      "kind": "recent",
       "player": "SPC",
       "game": "VENTURE",
       "game_id": "50254",
@@ -5726,24 +5744,6 @@
       "score": 16240,
       "date": "2026-12-03 22:22:34",
       "score_id": "393185"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "NIBBLER",
-      "game_id": "50240",
-      "score": 17580,
-      "date": "2026-12-03 22:18:48",
-      "score_id": "393183"
-    },
-    {
-      "kind": "recent",
-      "player": "POD",
-      "game": "Street Fighter II Hyper Fighting",
-      "game_id": "73285",
-      "score": 4400,
-      "date": "2026-12-03 20:51:53",
-      "score_id": "393138"
     }
   ],
   "total_games": 285,
