@@ -1,3 +1,9 @@
+// A legacy monthly champion row is retained for win statistics, but Monthly Gold
+// represents the same collectible trophy. Keep historical rows intact.
+window.arcadeCountableAwards=function(rows){
+  const gold=new Set(rows.filter(a=>a?.type==='gotm_podium_1').map(a=>String(a.player||'').trim().toUpperCase()+':'+String(a.event_month||a.date||'').slice(0,7)));
+  return rows.filter(a=>a?.type!=='gotm_champion'||!gold.has(String(a.player||'').trim().toUpperCase()+':'+String(a.event_month||a.date||'').slice(0,7)));
+};
 // Player stat cards: read-only iScored scoreboard and permanent verified challenge trophy collection.
 (function initArcadePlayerCards(){
   const dialog=document.querySelector('#player-dialog');
@@ -447,7 +453,7 @@
     for(const award of data.awards){
       if(!award||typeof award.id!=='string'||!award.id.trim()
           ||typeof award.player!=='string'||!award.player.trim()
-          ||typeof award.date!=='string'||typeof award.game!=='string')continue;
+          ||typeof award.date!=='string')continue;
       if(seen.has(award.id))continue; // A verified award ID counts only once.
       seen.add(award.id);
       const player=award.player.trim().toUpperCase();
@@ -455,6 +461,7 @@
       if(award.type==='gotm_champion')monthly[player]=(monthly[player]||0)+1;
       (detail[player]||(detail[player]=[])).push(award);
     }
+    for(const player of Object.keys(detail))detail[player]=window.arcadeCountableAwards(detail[player]);
     // Count only verified Daily participation days from the immutable evidence ledger.
     if(Array.isArray(data.verified_plays)){
       for(const play of data.verified_plays){
@@ -963,7 +970,7 @@ async function arcadeSubmitTrash(){
   // Competition ranks: 1, 1, 3, not dense ranks 1, 1, 2.
   function rankPlayers(awards){
     const seen=new Set(),counts=new Map();
-    for(const award of awards){
+    for(const award of window.arcadeCountableAwards(awards)){
       if(!award||typeof award.id!=='string'||!award.id.trim()
         ||typeof award.player!=='string'||!award.player.trim()
         )continue;

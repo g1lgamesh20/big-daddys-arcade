@@ -25,6 +25,7 @@ jobs:
       - name: Validate Hall of Achievements JavaScript
         run: |
           node --check achievement-showcase.js
+          node tools/test_achievement_display_audit.cjs
           node --check easter-egg.js
       - name: Test game marquee preloader without network requests
         run: node tools/test_game_marquee.js
@@ -237,3 +238,4 @@ jobs:
             echo 'Scoreboard push failed after three attempts.'
             exit 1
           fi
+

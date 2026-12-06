@@ -370,7 +370,7 @@
     if(text!==undefined)node.textContent=text;
     return node;
   };
-  const uniqueAwards=(player)=>awards.filter(a=>a && a.player && String(a.player).trim().toUpperCase()===player);
+  const uniqueAwards=(player)=>window.arcadeCountableAwards(awards.filter(a=>a && a.player && String(a.player).trim().toUpperCase()===player));
   const awardsOf=(player,type)=>uniqueAwards(player).filter(a=>a.type===type);
   function count(player,kind){
     const fromHistory=history?.players?.[player]?.participation?.[kind];

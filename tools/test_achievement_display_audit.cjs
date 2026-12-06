@@ -1,0 +1,35 @@
+// Offline regression: verified ledger mapping, game-less awards, monthly alias.
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const path=require('node:path');
+const root=path.join(__dirname,'..');
+const read=p=>fs.readFileSync(path.join(root,p),'utf8');
+const script=read('script.js'),gallery=read('achievement-showcase.js');
+const ctx={window:{},document:{getElementById:()=>({})}};
+vm.createContext(ctx);
+vm.runInContext(script.split('// Player stat cards:')[0],ctx);
+vm.runInContext(read('duel-permanent-awards.js'),ctx);
+vm.runInContext(gallery.slice(0,gallery.indexOf('  // Public, read-only achievement descriptions'))+'globalThis.entries=entries;})();',ctx);
+assert.equal(new Set(ctx.entries.map(e=>e.id)).size,ctx.entries.length);
+const ledger=JSON.parse(read('verified-challenge-awards.json')).awards;
+assert.equal(new Set(ledger.map(a=>a.id)).size,ledger.length);
+const mapping=gallery.slice(gallery.indexOf('  const uniqueAwards='),gallery.indexOf('  function progress('));
+const one={window:ctx.window,awards:[],entries:ctx.entries};
+vm.createContext(one);vm.runInContext(mapping+'globalThis.unlocked=unlocked;',one);
+for(const a of ledger){if(a.type==='gotm_champion')continue;one.awards=[a];assert(ctx.entries.some(e=>one.unlocked(a.player,e)),a.id);}
+const base={player:'TEST',date:'2026-12-01',event_month:'2026-12'};
+const champion={...base,id:'champ',type:'gotm_champion',game:'Test'};
+const gold={...base,id:'gold',type:'gotm_podium_1',game:'Test'};
+const social={player:'TEST',id:'social',type:'social_give_props',date:'2026-12-05'};
+const other={...champion,id:'old',event_month:'2026-11',date:'2026-11-01'};
+const fixtures=[champion,gold,social,other];
+assert.deepEqual(Array.from(ctx.window.arcadeCountableAwards(fixtures),a=>a.id),['gold','social','old']);
+const loop=script.slice(script.indexOf('    const counts={}, monthly={}, detail={}'),script.indexOf('    // Count only verified Daily participation days'));
+const profile={window:ctx.window,data:{awards:fixtures}};vm.createContext(profile);
+vm.runInContext(loop+'globalThis.result={detail,monthly};',profile);
+assert.equal(profile.result.monthly.TEST,2);
+assert.deepEqual(Array.from(profile.result.detail.TEST,a=>a.id),['gold','social','old']);
+const rankCode=script.slice(script.indexOf('  function rankPlayers('),script.indexOf('  function playerButton('));
+vm.runInContext(rankCode+'globalThis.rankPlayers=rankPlayers;',ctx);
+const ranks=ctx.rankPlayers([...fixtures,social,{...social,player:'A',id:'a'},{...social,player:'B',id:'b'}]);
+assert.deepEqual(Array.from(ranks,r=>[r.player,r.count,r.rank]),[['TEST',3,1],['A',1,2],['B',1,2]]);
+console.log('PASS: catalog IDs, all ledger mappings, optional game, monthly alias, duplicate ID, competition rank');
