@@ -3,6 +3,12 @@ on:
   schedule:
     - cron: '13,43 * * * *'
   workflow_dispatch:
+    inputs:
+      refresh_origin:
+        description: 'Refresh source (automatic backstop or manual operator)'
+        type: choice
+        options: [manual, backstop]
+        default: manual
 permissions:
   contents: write
 concurrency:
@@ -19,6 +25,8 @@ jobs:
       ARCADE_APPROVED_SCORE_SNAPSHOT: /tmp/arcade-approved-scores.json
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref == 'refs/heads/main' && 'main' || github.ref }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -207,6 +215,7 @@ jobs:
         if: ${{ always() && github.ref == 'refs/heads/main' && steps.score_download.outcome == 'success' }}
         env:
           GITHUB_EVENT_NAME: ${{ github.event_name }}
+          REFRESH_ORIGIN: ${{ inputs.refresh_origin }}
         run: python tools/refresh_health.py
       - name: Commit updated scoreboard and notification state
         if: ${{ always() && github.ref == 'refs/heads/main' && steps.score_download.outcome == 'success' }}

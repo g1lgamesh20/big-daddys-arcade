@@ -2,7 +2,7 @@
 """Read-only refresh-backstop gate for GitHub Actions.
 
 This does not refresh scores, change achievement files, or send notifications.
-When the last successful refresh is older than 42 minutes, a separate GitHub
+When the last successful refresh is older than 35 minutes, a separate GitHub
 workflow may dispatch the EXISTING update-legends.yml workflow. The primary
 workflow still owns medal notification deduplication and commit safety.
 """
@@ -12,7 +12,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from refresh_health import parse_utc
 
-DEFAULT_MAX_AGE_MINUTES = 42
+DEFAULT_MAX_AGE_MINUTES = 35
 
 def should_dispatch(heartbeat, now, max_age_minutes=DEFAULT_MAX_AGE_MINUTES):
     if now.tzinfo is None:

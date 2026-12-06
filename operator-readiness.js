@@ -5,8 +5,8 @@ const easternDate=now=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_Yo
 export function summarizeReadiness({health,daily,weekly,monthly,ledger,server},now=Date.now()){
  const rows=[];const add=(level,title,detail)=>rows.push({level,title,detail});
  const gap=age(health?.last_success_at,now),scheduled=age(health?.last_scheduled_success_at,now);
- add(!health?'unknown':gap>90?'warning':'ok','Score refresh',health?'Last success '+time(health.last_success_at)+' • scheduled '+time(health.last_scheduled_success_at)+(scheduled>90?' • scheduled refresh overdue':''):'Refresh health unavailable');
- if(health&&scheduled>90)add('warning','Scheduled score refresh','Last scheduled success '+time(health.last_scheduled_success_at)+'. Check GitHub Actions; use existing manual refresh if necessary.');
+ add(!health?'unknown':gap>90?'warning':'ok','Score refresh',health?'Last success '+time(health.last_success_at)+' • scheduled '+time(health.last_scheduled_success_at)+' • backstop '+time(health.last_backstop_success_at)+(scheduled>90?' • scheduled refresh overdue':''):'Refresh health unavailable');
+ if(health&&scheduled>90)add('warning','Scheduled score refresh','Last scheduled success '+time(health.last_scheduled_success_at)+'. Check GitHub Actions. Last automatic recovery: '+time(health.last_backstop_success_at)+'. Use existing manual refresh if necessary.');
  const today=easternDate(now),day=daily?.days?.find(x=>x.date===today);
  add(day?'ok':'warning','Daily challenge',day?day.game+' • '+today:'No current Eastern-date selection found.');
  add(weekly?'info':'unknown','Thursday challenge',weekly?String(weekly.game||'No game')+' • '+String(weekly.thursday_date||weekly.week||'')+' • '+String(weekly.status||'unknown'):'Weekly state unavailable.');

@@ -31,12 +31,14 @@ def parse_utc(value):
         return None
 
 def record(previous,now,trigger):
-    if trigger not in ('schedule','workflow_dispatch'):
+    if trigger not in ('schedule','workflow_dispatch','backstop'):
         raise ValueError('Unknown refresh trigger')
     now=now.astimezone(timezone.utc)
     stamp=now.isoformat()
     past=parse_utc(previous.get('last_success_at'))
     last_scheduled=parse_utc(previous.get('last_scheduled_success_at'))
+    last_backstop=parse_utc(previous.get('last_backstop_success_at'))
+    last_auto=parse_utc(previous.get('last_automatic_success_at')) or last_scheduled
     gap=round((now-past).total_seconds()/60,1) if past and now>=past else None
     # Measured lapse, not proof of individual dropped GitHub events.
     missed=max(0,int((now-past).total_seconds()//(INTERVAL_MIN*60))-1) if past and now>=past else None
@@ -44,6 +46,8 @@ def record(previous,now,trigger):
             'last_success_at':stamp,'last_trigger':trigger,
             'last_scheduled_success_at':stamp if trigger=='schedule' else
             (last_scheduled.isoformat() if last_scheduled else None),
+            'last_backstop_success_at':stamp if trigger=='backstop' else (last_backstop.isoformat() if last_backstop else None),
+            'last_automatic_success_at':stamp if trigger in ('schedule','backstop') else (last_auto.isoformat() if last_auto else None),
             'previous_success_gap_minutes':gap,
             'estimated_missed_intervals_since_previous_success':missed,
             'monitoring_note':'Missing schedule events cannot create an alert by themselves. Check the age of last_success_at; only successful completed refreshes write this file.'}
@@ -52,6 +56,7 @@ def record(previous,now,trigger):
 def main():
     now=datetime.now(timezone.utc)
     trigger=os.getenv('GITHUB_EVENT_NAME','workflow_dispatch')
+    if trigger=='workflow_dispatch' and os.getenv('REFRESH_ORIGIN')=='backstop':trigger='backstop'
     previous=load()
     result=record(previous,now,trigger)
     PATH.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')

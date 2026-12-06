@@ -8,7 +8,7 @@ import { mountPlayerPass } from "./player-pass-ui.js?v=inbox-20261202b";
 import { createPlayerPassTurnstile } from "./player-pass-turnstile.js";
 import { mountOperatorGitHubLogin } from "./player-pass-github-operator.js";
 import { installAdminControlRoomShortcut } from "./player-pass-admin-shortcut.js?v=rules-reset-room-20261204";
-import { mountOperatorReadiness } from "./operator-readiness.js?v=20261206";
+import { mountOperatorReadiness } from "./operator-readiness.js?v=refresh-recovery-20261206";
 import { mountDuelCutoffReview } from "./duel-cutoff-review.js?v=duel-cutoff-20261204";
 
 // The reset button is mounted only for the existing verified DON operator.

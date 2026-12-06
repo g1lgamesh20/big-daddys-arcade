@@ -1,5 +1,5 @@
 /* Player Pass production bootstrap. Public configuration only; server verifies authorization. */
-import { startArcadePlayerPass } from "./player-pass-startup.js?v=readiness-20261206";
+import { startArcadePlayerPass } from "./player-pass-startup.js?v=refresh-recovery-20261206";
 try {
   const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2");
   await startArcadePlayerPass({ createClient });

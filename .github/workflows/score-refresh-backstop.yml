@@ -1,13 +1,15 @@
 name: Score Refresh Backstop - Independent Recovery
 on:
   schedule:
-    # Staggered from primary refresh (:13/:43); GitHub schedule is best-effort.
-    - cron: '28,58 * * * *'
+    # Staggered checks around the primary :13/:43. Dispatch only when stale.
+    - cron: '7,21,37,51 * * * *'
   workflow_run:
     workflows:
       - 'Automatic Challenge Awards - Public iScored Approval Feed'
       - 'Thursday Challenge Announcement'
       - 'Monthly Challenge - Safe Launch and Provisional Board'
+      - 'Capture Daily and Thursday Trophy Candidates'
+      - 'Personalized Achievement Push Pipeline'
     types:
       - completed
   workflow_dispatch:
@@ -50,5 +52,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh workflow run update-legends.yml --repo "$GITHUB_REPOSITORY" --ref main
+          # Re-read current main in case a refresh completed between the gate and run check.
+          git fetch origin main
+          git show origin/main:refresh-health.json > /tmp/latest-refresh-health.json || rm -f /tmp/latest-refresh-health.json
+          python tools/refresh_backstop.py --heartbeat /tmp/latest-refresh-health.json --github-output /tmp/refresh-gate.txt
+          if ! grep -qx 'dispatch=true' /tmp/refresh-gate.txt; then
+            echo 'A fresh scoreboard was published while checking; no dispatch needed.'
+            exit 0
+          fi
+          gh workflow run update-legends.yml --repo "$GITHUB_REPOSITORY" --ref main -f refresh_origin=backstop
           echo 'Dispatched existing refresh workflow. Its own concurrency guard, medal deduplication and score updating remain authoritative.'

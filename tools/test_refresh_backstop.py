@@ -11,10 +11,10 @@ def health(minutes):
 class RefreshBackstopTests(unittest.TestCase):
     def test_fresh_30min_stays_idle(self):
         self.assertEqual(should_dispatch(health(30),NOW),(False,'fresh'))
-    def test_42min_boundary_stays_idle(self):
-        self.assertEqual(should_dispatch(health(42),NOW),(False,'fresh'))
-    def test_43min_stale_dispatches(self):
-        self.assertEqual(should_dispatch(health(43),NOW),(True,'stale'))
+    def test_35min_boundary_stays_idle(self):
+        self.assertEqual(should_dispatch(health(35),NOW),(False,'fresh'))
+    def test_36min_stale_dispatches(self):
+        self.assertEqual(should_dispatch(health(36),NOW),(True,'stale'))
     def test_four_hour_gap_dispatches(self):
         self.assertEqual(should_dispatch(health(289),NOW),(True,'stale'))
     def test_missing_heartbeat_dispatches(self):
@@ -25,7 +25,7 @@ class RefreshBackstopTests(unittest.TestCase):
     def test_future_stamp_is_not_blindly_trusted(self):
         self.assertEqual(should_dispatch(health(-20),NOW),(True,'untrusted_future_heartbeat'))
     def test_utc_z_supported(self):
-        a=health(40);a['last_success_at']=a['last_success_at'].replace('+00:00','Z')
+        a=health(34);a['last_success_at']=a['last_success_at'].replace('+00:00','Z')
         self.assertEqual(should_dispatch(a,NOW),(False,'fresh'))
     def test_reject_naive_now(self):
         with self.assertRaisesRegex(ValueError,'timezone-aware'):
