@@ -9,6 +9,14 @@ import {DUEL_OATH} from "./duel-mode-policy.js";
 
 const isUuid=v=>typeof v==="string"&&/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(v);
 const cleanLabel=v=>typeof v==="string"&&v.trim().length>0&&v.length<=160;
+// Random selection uses only the same verified eligible roster as the manual picker.
+export function randomEligibleRival(opponents,random=Math.random){
+ const ids=[...new Set((Array.isArray(opponents)?opponents:[])
+  .filter(p=>p?.eligible===true&&p.self!==true&&isUuid(p.id)).map(p=>p.id))];
+ if(!ids.length)return null;
+ return ids[Math.floor(random()*ids.length)]??null;
+}
+const RANDOM_RIVAL="__random_rival__";
 export function validateInvitationSelection({opponentId,gameId,oathAccepted,opponents,games}={}){
  if(!isUuid(opponentId)||!Array.isArray(opponents)||
     !opponents.some(p=>p.id===opponentId&&p.eligible===true))
@@ -65,6 +73,10 @@ export function createDuelInvitationComposer({mount,backend,documentRef=document
  }
  function fillRivals(items){
   opponent.length=1;
+  const randomOption=documentRef.createElement("option");
+  randomOption.value=RANDOM_RIVAL;randomOption.textContent="🎲 RANDOM RIVAL — SURPRISE ME!";
+  randomOption.disabled=!randomEligibleRival(items,()=>0);
+  opponent.append(randomOption);
   const ordered=[...items].sort((a,b)=>Number(b.eligible===true)-Number(a.eligible===true)||a.name.localeCompare(b.name));
   for(const item of ordered){
    const option=documentRef.createElement("option");
@@ -144,7 +156,15 @@ export function createDuelInvitationComposer({mount,backend,documentRef=document
   }finally{busy=false;if(!destroyed)update();}
  }
  root.querySelector("[data-duel-reload]").addEventListener("click",()=>void refresh({force:true}));
- form.addEventListener("change",update);
+ form.addEventListener("change",event=>{
+  if(event.target===opponent&&opponent.value===RANDOM_RIVAL){
+   const id=!destroyed&&!busy&&!loading&&backend.isVerified()?randomEligibleRival(opponents):null;
+   opponent.value=id||"";
+   const rival=opponents.find(p=>p.id===id);
+   message(rival?"🎲 RANDOM RIVAL: "+rival.name+"! Choose a game and swear the oath.":"No eligible rivals available. Refresh rivals and games.");
+  }
+  update();
+ });
  form.addEventListener("submit",onSubmit);
  return {element:root,refresh,deactivate(){++generation;loaded=false;loading=false;opponent.disabled=game.disabled=false;requestKey=null;requestFingerprint=null;opponents=[];games=[];fill(opponent,[]);fill(game,[]);submit.disabled=true;arena.update({});message("Verified Player Pass required.");},
  destroy(){destroyed=true;++generation;root.remove();}};
