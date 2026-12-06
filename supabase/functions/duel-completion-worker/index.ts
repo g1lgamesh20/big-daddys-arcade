@@ -1,7 +1,8 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { firstEligible, type ApprovedRow } from "./verification.ts";
+import { firstEligible, submittedMillis, type ApprovedRow } from "./verification.ts";
 import { completedRoast, type CompletedEvent } from "./roast.ts";
 import { cutoffState } from "./cutoff.ts";
+import { progressCopy } from "./progress.ts";
 const reply=(status:number,data:object)=>new Response(JSON.stringify(data),{status,headers:{"Content-Type":"application/json","Cache-Control":"no-store"}});
 async function stableUuid(s:string){
  const b=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)));
@@ -47,6 +48,36 @@ Deno.serve(async req=>{
      if(!dry){
       const {error:progressError}=await db.from("arcade_duel_public_events").update({challenger_live_score:a?.score??null,opponent_live_score:b?.score??null,live_scores_checked_at:new Date().toISOString()}).eq("duel_id",duel.id).eq("event_type","accepted");
       if(progressError){failed=true;results.push({duel_id:duel.id,status:"live-score-projection-failed"});}
+      if(!progressError&&state==="awaiting-scores"&&duel.status==="accepted"&&Boolean(a)!==Boolean(b)&&pushKey){
+       try{
+        const side=a?"challenger":"opponent";
+        const evidence=a||b;
+        const name=a?duel.challenger_name:i.opponent_handle;
+        const row=rows.find(r=>String(r.id)===evidence?.id&&String(r.game)===String(duel.game_id)&&String(r.name).trim().toUpperCase()===name.trim().toUpperCase());
+        if(!row)throw Error("missing-score-time");
+        const {data:recipient,error:claimError}=await db.rpc("arcade_duel_claim_progress",{p_duel_id:duel.id,p_side:side,p_submitted_at:new Date(submittedMillis(row.date)).toISOString()});
+        if(claimError)throw Error("progress-claim");
+        if(recipient){
+         let status="failed",providerId:string|null=null;
+         try{
+          const {data:targets,error:targetError}=await db.rpc("arcade_personal_push_targets",{p_player_id:recipient});
+          if(targetError)throw Error("targets");
+          const ids=[...new Set((targets||[]).map((r:{subscription_id:string})=>r.subscription_id))];
+          if(ids.some(id=>typeof id!=="string"||!/^[a-zA-Z0-9-]{8,200}$/.test(id)))throw Error("invalid-target");
+          if(!ids.length)status="suppressed";
+          else{
+           const copy=progressCopy(side,name,duel.game_name,duel.id);
+           const res=await fetch("https://api.onesignal.com/notifications",{method:"POST",headers:{Authorization:"Key "+pushKey,"Content-Type":"application/json"},body:JSON.stringify({app_id:app,target_channel:"push",include_subscription_ids:ids,headings:{en:copy.title},contents:{en:copy.body},url:"https://g1lgamesh20.github.io/big-daddys-arcade/duel.html?challenge="+encodeURIComponent(duel.id),idempotency_key:await stableUuid("duel-progress:"+duel.id)}),signal:AbortSignal.timeout(12000)});
+           const provider=await res.json();
+           if(res.ok&&typeof provider?.id==="string"&&provider.id){status="sent";providerId=provider.id;}
+          }
+         }catch{ /* ambiguous outcome is held, never replayed automatically */ }
+         const {data:finished,error:finishError}=await db.rpc("arcade_duel_finish_progress",{p_duel_id:duel.id,p_status:status,p_provider_id:providerId});
+         if(finishError||finished!==true||status==="failed")failed=true;
+         results.push({duel_id:duel.id,progress_push:finishError||finished!==true?"record-uncertain":status});
+        }
+       }catch{failed=true;results.push({duel_id:duel.id,progress_push:"claim-or-verification-failed"});}
+      }
      }
      if(state==="cutoff-review-required"&&!dry&&duel.status==="accepted"){
       const {data:marked,error:markError}=await db.rpc("arcade_duel_mark_awaiting_scores",{p_duel_id:duel.id,p_operator_id:operator});
