@@ -639,9 +639,11 @@ document.addEventListener('keydown',e=>{if(leadersDialog.hidden||!document.query
    const data=await response.json();const alerts=Array.isArray(data.alerts)?data.alerts:[];
    feed.replaceChildren();
    if(!alerts.length){const empty=document.createElement('p');empty.className='medal-empty';empty.textContent='THE PODIUM IS READY — WAITING FOR THE NEXT NEW MEDAL!';feed.append(empty)}
-   alerts.slice(0,20).forEach(a=>{
+   const target=new URLSearchParams(location.hash.startsWith('#medals?')?location.hash.slice(8):'').get('score');
+   const visible=alerts.slice(0,20);const exact=alerts.find(a=>String(a.id)===target);if(exact&&!visible.includes(exact))visible.unshift(exact);
+   visible.forEach(a=>{
     if(!['gold','silver','bronze'].includes(a.medal)||typeof a.player!=='string'||typeof a.game!=='string'||!Number.isFinite(Number(a.score)))return;
-    const card=document.createElement('article');card.className='medal-card';
+    const card=document.createElement('article');card.className='medal-card';card.dataset.notificationScore=String(a.id);
     const icon=document.createElement('span');icon.className='medal-icon';icon.textContent=({gold:'🥇',silver:'🥈',bronze:'🥉'})[a.medal];
     const body=document.createElement('div');
     const label=document.createElement('div');label.className='medal-label';label.textContent=a.medal.toUpperCase()+' • '+a.rank+(a.rank===1?'ST':a.rank===2?'ND':'RD')+' PLACE';
@@ -650,9 +652,15 @@ document.addEventListener('keydown',e=>{if(leadersDialog.hidden||!document.query
     const score=document.createElement('div');score.className='medal-score';score.textContent=Number(a.score).toLocaleString('en-US')+' POINTS';
     body.append(label,player,game,score);card.append(icon,body);arcadeAttachReactions(card,a);arcadeAttachTrashTalk(card,a);feed.append(card);
    });
+   if(target&&/^[0-9]+$/.test(target)&&window.arcadePendingMedal===target){
+    const card=[...feed.querySelectorAll('.medal-card')].find(x=>x.dataset.notificationScore===target);
+    if(card){card.scrollIntoView({block:'center'});card.style.outline='2px solid #76ff5a';window.arcadePendingMedal=null;}
+    else{status.textContent='This older medal is no longer in the recent Medal Club feed.';return;}
+   }
    status.textContent='NEW TOP-3 GAME SCORES ONLY • SYNCED '+(data.updated_at?new Date(data.updated_at).toLocaleString():'WITH iSCORED');
   }catch(e){status.textContent='MEDAL FEED AWAITING FIRST SYNC';}
  }
+ window.addEventListener('arcade-medal-link',()=>void refresh());
  await refresh();setInterval(refresh,10*60*1000);
 })();
 

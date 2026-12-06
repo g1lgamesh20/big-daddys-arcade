@@ -48,7 +48,7 @@ def make_payload(a):
         'included_segments': ['All'],
         'headings': {'en': f'{emoji} NEW {medal} MEDAL!'},
         'contents': {'en': f'{player} earned {rank}{"st" if rank == 1 else "nd" if rank == 2 else "rd"} place in {game} with {score:,} points!'},
-        'url': ARCADE_URL,
+        'url': ARCADE_URL+'#medals?score='+str(a['id']),
         'idempotency_key': key,
         'data': {'medal_score_id': str(a['id']), 'medal': a['medal']},
     }

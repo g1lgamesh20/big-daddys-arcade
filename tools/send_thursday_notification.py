@@ -36,7 +36,7 @@ def main():
     payload={'app_id':app,'included_segments':['All'],
              'headings':{'en':'🕹️ THURSDAY ARCADE CHALLENGE!'},
              'contents':{'en':f'This week: {data["game"]}! Highest Thursday score wins the crown. 🏆'},
-             'url':'https://g1lgamesh20.github.io/big-daddys-arcade/'}
+             'url':'https://g1lgamesh20.github.io/big-daddys-arcade/#thursday?date='+data['week']}
     if olympics:
         payload['headings']={'en':'🏆 THE ARCADE OLYMPICS!'}
         payload['contents']={'en':'No Thursday Challenge this week. Prepare yourself for the Arcade Olympics tonight at 7 PM!'}

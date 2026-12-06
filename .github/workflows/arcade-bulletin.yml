@@ -42,6 +42,7 @@ jobs:
       - name: Send push notification
         if: ${{ inputs.send_push }}
         env:
+          ARCADE_BULLETIN_PUSH: 'true'
           ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
           ANNOUNCEMENT_TITLE: ${{ inputs.title }}
           ANNOUNCEMENT_MESSAGE: ${{ inputs.message }}

@@ -65,7 +65,7 @@ def run(now=None, sender=None):
         'included_segments': ['All'],
         'headings': {'en': '🏆 THURSDAY NIGHT CHAMPION!'},
         'contents': {'en': f'{player} conquered {game} with {score:,} points! Think you can take the crown next Thursday? 👾'},
-        'url': URL,
+        'url': URL+'#thursday?mode=results&date='+expected_thursday,
     }
     if sender is None:
         req = Request('https://api.onesignal.com/notifications',

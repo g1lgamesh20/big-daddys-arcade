@@ -182,7 +182,7 @@ def run(kind, now=None, root=ROOT, sender=None, public_fetch=None):
     key = str(uuid.uuid5(uuid.NAMESPACE_URL,'big-daddys-arcade:monthly:'+event_id))
     payload = {
         'app_id': APP_ID, 'included_segments':['All'],
-        'headings':{'en':heading},'contents':{'en':message},'url':SITE,
+        'headings':{'en':heading},'contents':{'en':message},'url':SITE+'#monthly?mode='+kind+'&date='+event_month,
         'idempotency_key':key, 'data':{'kind':'monthly_'+kind,'event_month':event_month}
     }
     if sender is None:

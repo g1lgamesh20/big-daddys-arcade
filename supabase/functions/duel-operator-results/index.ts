@@ -96,7 +96,7 @@ Deno.serve(async req=>{
  if(claimError)return reply(503,{ok:true,finalized:true,push:"claim-unavailable"});
  if(!claim)return reply(200,{ok:true,finalized:true,push:"already-claimed"});
  let res:Response;
- try{res=await fetch("https://api.onesignal.com/notifications",{method:"POST",headers:{"Authorization":"Key "+pushKey,"Content-Type":"application/json"},body:JSON.stringify({app_id:app,target_channel:"push",included_segments:["Subscribed Users"],headings:{en:roast.title},contents:{en:roast.body.slice(0,220)},url:"https://g1lgamesh20.github.io/big-daddys-arcade/",idempotency_key:await stableUuid(eventKey)})});}
+ try{res=await fetch("https://api.onesignal.com/notifications",{method:"POST",headers:{"Authorization":"Key "+pushKey,"Content-Type":"application/json"},body:JSON.stringify({app_id:app,target_channel:"push",included_segments:["Subscribed Users"],headings:{en:roast.title},contents:{en:roast.body.slice(0,220)},url:"https://g1lgamesh20.github.io/big-daddys-arcade/duel.html?result="+encodeURIComponent(body.duel_id),idempotency_key:await stableUuid(eventKey)})});}
  catch{return reply(503,{ok:true,finalized:true,push:"delivery-unknown-claim-held"})}
  let response:{id?:string}={};try{response=await res.json()}catch{}
  if(!res.ok||!response.id)return reply(200,{ok:true,finalized:true,push:"provider-unavailable"});
