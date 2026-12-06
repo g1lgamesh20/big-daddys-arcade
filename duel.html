@@ -3,7 +3,7 @@
 <meta name="theme-color" content="#090615"><title>CHALLENGE YOUR RIVAL!!! — Big Daddy's Arcade</title>
 <link rel="stylesheet" href="./duel-offline-demo.css?v=pilot-20261203">
 <link rel="stylesheet" href="./duel-prompt.css?v=pilot-20261203">
-<link rel="stylesheet" href="./duel-arena.css?v=purple-victory-20261206">
+<link rel="stylesheet" href="./duel-arena.css?v=live-standings-20261206">
 <style>
 body{margin:0;min-height:100vh;padding:20px 12px 50px;box-sizing:border-box;background:#090615;color:#fff;font:16px system-ui,sans-serif}
 main{max-width:760px;margin:auto}a{color:#5cffb4}.pilot-head{text-align:center;padding:16px}
@@ -30,8 +30,8 @@ button,select{max-width:100%}
 <script src="./game-marquee.js?v=verified-logo-map-20261119"></script>
 <script type="module">
 import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
-import {createDuelTestExperience} from "./duel-test-experience.js?v=picker-20261206";
-import {mountDuelMatchHistory} from "./duel-arena.js?v=picker-20261206";
+import {createDuelTestExperience} from "./duel-test-experience.js?v=live-standings-20261206";
+import {mountDuelMatchHistory} from "./duel-arena.js?v=live-standings-20261206";
 const mount=document.getElementById("duel-mount");
 try{
  const supabase=createClient("https://jrqzwlowxofnyqpmjgkg.supabase.co","sb_publishable_AYOK3FB6Kw0Oun_Sugq1wQ_brAZ3VRi",{

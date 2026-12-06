@@ -62,3 +62,5 @@
 .duel-invite-composer button[type=submit]:hover:not(:disabled){box-shadow:0 0 23px #be76ffcc}
 .duel-winner .duel-fighter-frame{border-color:#e3b5ff;box-shadow:0 0 8px #e5b8ff,0 0 23px #c56aff,0 0 42px #8d38e9cc;animation:duel-purple-victory .7s ease-out}
 @keyframes duel-purple-victory{from{box-shadow:0 0 5px #bd72ff}to{box-shadow:0 0 8px #e5b8ff,0 0 23px #c56aff,0 0 42px #8d38e9cc}}
+
+.duel-starting-best,.duel-live-standing{display:block;margin-top:6px;font-size:clamp(.55rem,2vw,.75rem);font-weight:800;line-height:1.35;color:#c9c1e0;overflow-wrap:anywhere}.duel-live-standing{color:#b8ff8d;text-shadow:0 0 8px #65ff6955}.duel-starting-best[hidden],.duel-live-standing[hidden]{display:none!important}.duel-current-leader .duel-fighter-frame{border-color:#aaff83;box-shadow:0 0 14px #6eff6477}

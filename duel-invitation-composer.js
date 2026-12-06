@@ -3,7 +3,7 @@
  * eligible iScored games. Does not load in production and never sends pushes.
  * Server MUST independently validate actor, opponent, game, oath and schedule.
  */
-import {makeDuelArena} from "./duel-arena.js?v=picker-20261206";
+import {makeDuelArena} from "./duel-arena.js?v=live-standings-20261206";
 import {playDuelSound} from "./duel-sounds.js?v=arena-20261206";
 import {DUEL_OATH} from "./duel-mode-policy.js";
 
