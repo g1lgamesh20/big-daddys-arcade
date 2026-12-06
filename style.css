@@ -673,3 +673,10 @@ html, body { max-width: 100%; overflow-x: clip; }
 .achievement-victory-divine .achievement-victory-inner{border:3px solid #e9d8ff;box-shadow:0 0 42px #efe1ff;background:linear-gradient(145deg,#221637,#173344,#30223e);}
 @keyframes divine-pearl{0%,100%{background-position:0 0,0% 50%}50%{background-position:0 0,100% 50%}}
 @media(prefers-reduced-motion:reduce){.achievement-rarity-divine.achievement-tile-earned{animation:none}}
+
+/* Divine overrides the compact gallery's !important backgrounds. */
+#achievement-showcase-dialog .achievement-tile.achievement-rarity-divine{--rarity:#e9deff;--rarity-rgb:233,222,255;border:2px solid transparent!important;background:linear-gradient(135deg,#29253b,#172b38 48%,#30233d) padding-box,linear-gradient(120deg,#fffcea,#e8b9ff,#a3ecff,#c2ffdb,#ffe3bd,#fffcea) border-box!important;background-size:100% 100%,250% 250%!important;box-shadow:0 0 10px #d3c4ff70!important;filter:none;}
+#achievement-showcase-dialog .achievement-tile.achievement-rarity-divine .achievement-tile-name{color:#f7eaff;text-shadow:0 0 8px #c1b2ff80;}
+#achievement-showcase-dialog .achievement-tile.achievement-rarity-divine .achievement-tile-status{color:#d9d7ff;}
+#achievement-showcase-dialog .achievement-tile.achievement-rarity-divine.achievement-tile-earned{background:linear-gradient(135deg,#564263,#28505e 48%,#514563) padding-box,linear-gradient(120deg,#fffcea,#e8b9ff,#a3ecff,#c2ffdb,#ffe3bd,#fffcea) border-box!important;background-size:100% 100%,250% 250%!important;box-shadow:0 0 15px #e7d5ffb0!important;}
+@media(prefers-reduced-motion:no-preference){#achievement-showcase-dialog .achievement-rarity-divine{animation:divine-pearl 6s ease-in-out infinite;}}
