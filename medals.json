@@ -1,6 +1,26 @@
 {
-  "updated_at": "2026-12-06T05:31:12.743930+00:00",
+  "updated_at": "2026-12-06T06:46:12.172291+00:00",
   "alerts": [
+    {
+      "id": "393967",
+      "player": "SPC",
+      "game": "VENTURE",
+      "game_id": "50254",
+      "score": 6400,
+      "date": "2026-12-05 20:55:41",
+      "rank": 2,
+      "medal": "silver"
+    },
+    {
+      "id": "393959",
+      "player": "SPC",
+      "game": "Xevious",
+      "game_id": "50329",
+      "score": 17210,
+      "date": "2026-12-05 20:43:06",
+      "rank": 1,
+      "medal": "gold"
+    },
     {
       "id": "393931",
       "player": "DON",
@@ -978,26 +998,6 @@
       "game_id": "50020",
       "score": 2450,
       "date": "2026-11-18 19:40:15",
-      "rank": 2,
-      "medal": "silver"
-    },
-    {
-      "id": "387468",
-      "player": "VJG",
-      "game": "720 Degrees",
-      "game_id": "86253",
-      "score": 1800,
-      "date": "2026-11-18 19:39:25",
-      "rank": 2,
-      "medal": "silver"
-    },
-    {
-      "id": "387466",
-      "player": "VJG",
-      "game": "Bad Dudes Vs. Dragon Ninja",
-      "game_id": "112664",
-      "score": 85200,
-      "date": "2026-11-18 19:39:06",
       "rank": 2,
       "medal": "silver"
     }

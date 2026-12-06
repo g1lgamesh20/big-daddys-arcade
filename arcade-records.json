@@ -1,6 +1,17 @@
 {
-  "updated_at": "2026-12-06T05:31:12.743930+00:00",
+  "updated_at": "2026-12-06T06:46:12.172291+00:00",
   "records": [
+    {
+      "id": "393959",
+      "player": "SPC",
+      "game": "Xevious",
+      "game_id": "50329",
+      "score": 17210,
+      "date": "2026-12-05 20:43:06",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
     {
       "id": "393931",
       "player": "DON",

@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-06T05:31:12.743930+00:00",
+  "updated_at": "2026-12-06T06:46:12.172291+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
     {
       "player": "DON",
-      "points": 22322,
+      "points": 22312,
       "games": 229,
-      "gold": 178,
-      "silver": 38,
+      "gold": 177,
+      "silver": 39,
       "bronze": 11
     },
     {
@@ -21,10 +21,10 @@
     },
     {
       "player": "SPC",
-      "points": 5918,
-      "games": 62,
-      "gold": 37,
-      "silver": 19,
+      "points": 6108,
+      "games": 64,
+      "gold": 38,
+      "silver": 20,
       "bronze": 5
     },
     {
@@ -2691,12 +2691,12 @@
       "rank": 1
     },
     {
-      "player": "DON",
+      "player": "SPC",
       "game": "Xevious",
       "game_id": "50329",
-      "score": 14820,
-      "date": "2024-02-08 15:01:39",
-      "score_id": "13287",
+      "score": 17210,
+      "date": "2026-12-05 20:43:06",
+      "score_id": "393959",
       "rank": 1
     },
     {
@@ -5589,12 +5589,12 @@
     },
     {
       "kind": "champion",
-      "player": "DON",
+      "player": "SPC",
       "game": "Xevious",
       "game_id": "50329",
-      "score": 14820,
-      "date": "2024-02-08 15:01:39",
-      "score_id": "13287",
+      "score": 17210,
+      "date": "2026-12-05 20:43:06",
+      "score_id": "393959",
       "rank": 1
     },
     {
@@ -5636,6 +5636,24 @@
       "date": "2025-04-04 23:08:21",
       "score_id": "171683",
       "rank": 1
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "VENTURE",
+      "game_id": "50254",
+      "score": 6400,
+      "date": "2026-12-05 20:55:41",
+      "score_id": "393967"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "Xevious",
+      "game_id": "50329",
+      "score": 17210,
+      "date": "2026-12-05 20:43:06",
+      "score_id": "393959"
     },
     {
       "kind": "recent",
@@ -5726,24 +5744,6 @@
       "score": 4400,
       "date": "2026-12-03 20:51:53",
       "score_id": "393138"
-    },
-    {
-      "kind": "recent",
-      "player": "VJG",
-      "game": "Noahs Ark",
-      "game_id": "50307",
-      "score": 6450,
-      "date": "2026-12-03 20:51:23",
-      "score_id": "393135"
-    },
-    {
-      "kind": "recent",
-      "player": "POD",
-      "game": "Super Street Fighter 2 Turbo",
-      "game_id": "73286",
-      "score": 1800,
-      "date": "2026-12-03 20:50:28",
-      "score_id": "393134"
     }
   ],
   "total_games": 285,
