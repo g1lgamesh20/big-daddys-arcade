@@ -324,7 +324,7 @@
   // Validate the full catalog after every achievement has been registered.
   const unknownRarities=entries.filter(entry=>!Object.prototype.hasOwnProperty.call(APPROVED_RARITY,entry.id));
   const unusedRarities=Object.keys(APPROVED_RARITY).filter(id=>!entries.some(entry=>entry.id===id));
-  if(unknownRarities.length||unusedRarities.length||entries.length!==128)
+  if(unknownRarities.length||unusedRarities.length||entries.length!==129)
     throw new Error('Achievement rarity catalog mismatch: missing='+unknownRarities.map(entry=>entry.id).join(',')+' unused='+unusedRarities.join(',')+' count='+entries.length);
 
   // Public, read-only achievement descriptions for the verified Inbox trophy detail view.
