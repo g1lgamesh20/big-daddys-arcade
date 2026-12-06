@@ -38,3 +38,8 @@
 @keyframes duel-gold{from{box-shadow:0 0 5px #ffd65a}to{box-shadow:0 0 22px #ffce65cc}}
 @media(prefers-reduced-motion:reduce){.duel-arena *{animation:none!important;transition:none!important}}
 .duel-victory-replay{margin-top:9px;background:#2b2235;color:#ffe399;border:1px solid #ad925b;border-radius:8px;padding:8px 12px;font-weight:800;cursor:pointer}
+
+/* Red and blue arena storm, purple lightning at the exact VS center. */
+.duel-arena-stage{padding:14px 8px 12px;border-radius:12px;background:linear-gradient(90deg,#370b20,#25103d 50%,#071c48);background-image:url('./assets/duel-lightning.webp');background-size:100% 100%;background-position:center;background-repeat:no-repeat;box-shadow:inset 0 0 15px #08061466}
+.duel-arena-vs{text-shadow:2px 3px #35172a,0 0 5px #10071d,0 0 18px #ffad45;-webkit-text-stroke:.5px #4a233e}
+.duel-fighter-role,.duel-fighter-value-label{ text-shadow:0 1px 4px #05030c,0 0 5px #05030c }
