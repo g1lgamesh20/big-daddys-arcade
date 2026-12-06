@@ -2183,6 +2183,66 @@
       "historical_backfill": true
     },
     {
+      "id": "legacy_road_trip_2026:BGR",
+      "type": "legacy_road_trip_2026",
+      "name": "Arcade Road Trip 2026",
+      "player": "BGR",
+      "date": "2026",
+      "event_year": 2026,
+      "verification_method": "operator_confirmed_legacy_event",
+      "historical_backfill": true
+    },
+    {
+      "id": "legacy_road_trip_2026:DAY",
+      "type": "legacy_road_trip_2026",
+      "name": "Arcade Road Trip 2026",
+      "player": "DAY",
+      "date": "2026",
+      "event_year": 2026,
+      "verification_method": "operator_confirmed_legacy_event",
+      "historical_backfill": true
+    },
+    {
+      "id": "legacy_road_trip_2026:DON",
+      "type": "legacy_road_trip_2026",
+      "name": "Arcade Road Trip 2026",
+      "player": "DON",
+      "date": "2026",
+      "event_year": 2026,
+      "verification_method": "operator_confirmed_legacy_event",
+      "historical_backfill": true
+    },
+    {
+      "id": "legacy_road_trip_2026:POD",
+      "type": "legacy_road_trip_2026",
+      "name": "Arcade Road Trip 2026",
+      "player": "POD",
+      "date": "2026",
+      "event_year": 2026,
+      "verification_method": "operator_confirmed_legacy_event",
+      "historical_backfill": true
+    },
+    {
+      "id": "legacy_road_trip_2026:RDG",
+      "type": "legacy_road_trip_2026",
+      "name": "Arcade Road Trip 2026",
+      "player": "RDG",
+      "date": "2026",
+      "event_year": 2026,
+      "verification_method": "operator_confirmed_legacy_event",
+      "historical_backfill": true
+    },
+    {
+      "id": "legacy_road_trip_2026:SPC",
+      "type": "legacy_road_trip_2026",
+      "name": "Arcade Road Trip 2026",
+      "player": "SPC",
+      "date": "2026",
+      "event_year": 2026,
+      "verification_method": "operator_confirmed_legacy_event",
+      "historical_backfill": true
+    },
+    {
       "id": "arcade_olympics_milestone:KAK:10",
       "type": "arcade_olympics_milestone",
       "name": "OLYMPIC IMMORTAL",
@@ -3131,66 +3191,6 @@
       "verification_method": "server_verified_divine_milestone",
       "milestone": 100,
       "observed_count": 177
-    },
-    {
-      "id": "legacy_road_trip_2026:DON",
-      "type": "legacy_road_trip_2026",
-      "name": "Arcade Road Trip 2026",
-      "player": "DON",
-      "date": "2026",
-      "event_year": 2026,
-      "verification_method": "operator_confirmed_legacy_event",
-      "historical_backfill": true
-    },
-    {
-      "id": "legacy_road_trip_2026:SPC",
-      "type": "legacy_road_trip_2026",
-      "name": "Arcade Road Trip 2026",
-      "player": "SPC",
-      "date": "2026",
-      "event_year": 2026,
-      "verification_method": "operator_confirmed_legacy_event",
-      "historical_backfill": true
-    },
-    {
-      "id": "legacy_road_trip_2026:RDG",
-      "type": "legacy_road_trip_2026",
-      "name": "Arcade Road Trip 2026",
-      "player": "RDG",
-      "date": "2026",
-      "event_year": 2026,
-      "verification_method": "operator_confirmed_legacy_event",
-      "historical_backfill": true
-    },
-    {
-      "id": "legacy_road_trip_2026:DAY",
-      "type": "legacy_road_trip_2026",
-      "name": "Arcade Road Trip 2026",
-      "player": "DAY",
-      "date": "2026",
-      "event_year": 2026,
-      "verification_method": "operator_confirmed_legacy_event",
-      "historical_backfill": true
-    },
-    {
-      "id": "legacy_road_trip_2026:POD",
-      "type": "legacy_road_trip_2026",
-      "name": "Arcade Road Trip 2026",
-      "player": "POD",
-      "date": "2026",
-      "event_year": 2026,
-      "verification_method": "operator_confirmed_legacy_event",
-      "historical_backfill": true
-    },
-    {
-      "id": "legacy_road_trip_2026:BGR",
-      "type": "legacy_road_trip_2026",
-      "name": "Arcade Road Trip 2026",
-      "player": "BGR",
-      "date": "2026",
-      "event_year": 2026,
-      "verification_method": "operator_confirmed_legacy_event",
-      "historical_backfill": true
     }
   ],
   "verified_plays": [
