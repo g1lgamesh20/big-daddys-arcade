@@ -43,3 +43,6 @@ assert.equal(right.children[0].children[1].hidden,true);
 assert.equal(right.children[0].children[0].hidden,false);
 assert.equal(right.classes.has('duel-winner'),false);
 console.log('PASS: portrait mapping, unknown portrait fallback, victory styling, actual zero score and badge labels');
+assert.equal(arena.opponentSlot,right.children[0]);
+assert.equal(arena.gameSlot,arena.element.children[2]);
+console.log('PASS: embedded picker slots expose the existing portrait frame and Battleground panel');

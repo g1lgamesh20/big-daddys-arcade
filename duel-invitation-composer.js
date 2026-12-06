@@ -3,7 +3,7 @@
  * eligible iScored games. Does not load in production and never sends pushes.
  * Server MUST independently validate actor, opponent, game, oath and schedule.
  */
-import {makeDuelArena} from "./duel-arena.js?v=20261206";
+import {makeDuelArena} from "./duel-arena.js?v=picker-20261206";
 import {playDuelSound} from "./duel-sounds.js?v=arena-20261206";
 import {DUEL_OATH} from "./duel-mode-policy.js";
 
@@ -30,9 +30,8 @@ export function createDuelInvitationComposer({mount,backend,documentRef=document
  root.className="duel-invite-composer";
  root.setAttribute("aria-label","Challenge Your Rival");
  root.innerHTML=`<h2>⚔️ ISSUE A CHALLENGE</h2>
- <div data-duel-arena></div>
- <form><p data-duel-roster-note>Only players with an active Player Pass can be challenged.</p><label>YOUR RIVAL <select name="opponent" required><option value="">SELECT A RIVAL</option></select></label>
- <label>THE BATTLEGROUND <select name="game" required><option value="">SELECT A GAME</option></select></label>
+ <form><div data-duel-arena></div><p data-duel-roster-note>Only players with an active Player Pass can be challenged.</p><select name="opponent" aria-label="Select your rival" required><option value="">SELECT A RIVAL</option></select>
+ <select name="game" aria-label="Select a game" required><option value="">SELECT A GAME</option></select>
  <label><input name="oath" type="checkbox" required> <span data-duel-oath></span></label>
  <button type="button" data-duel-reload>↻ REFRESH RIVALS &amp; GAMES</button>
  <button type="submit" disabled>⚔️ ISSUE CHALLENGE</button>
@@ -43,8 +42,18 @@ export function createDuelInvitationComposer({mount,backend,documentRef=document
  const form=root.querySelector("form"),opponent=form.elements.namedItem("opponent"),
   game=form.elements.namedItem("game"),oath=form.elements.namedItem("oath"),
   submit=form.querySelector('button[type="submit"]'),status=root.querySelector("[data-duel-status]");
+ // Move the actual native selects into the arena, inside the same form.
+ // No proxy buttons, recreated selects, or browser-specific showPicker calls.
+ arena.opponentSlot.classList.add("duel-picker-slot");
+ arena.gameSlot.classList.add("duel-picker-slot");
+ opponent.classList.add("duel-arena-native-picker");
+ game.classList.add("duel-arena-native-picker");
+ const rivalHint=documentRef.createElement("span");rivalHint.className="duel-picker-hint";rivalHint.setAttribute("aria-hidden","true");
+ const gameHint=documentRef.createElement("span");gameHint.className="duel-game-picker-hint";gameHint.setAttribute("aria-hidden","true");
+ arena.opponentSlot.append(rivalHint,opponent);arena.gameSlot.append(gameHint,game);
  let opponents=[],games=[],generation=0,destroyed=false,busy=false,loaded=false,loading=false;
  let requestKey=null,requestFingerprint=null;
+ update();
  function message(text){status.textContent=text;}
  function fill(select,items){
   select.length=1;
@@ -76,6 +85,8 @@ export function createDuelInvitationComposer({mount,backend,documentRef=document
   const rival=opponents.find(p=>p.id===opponent.value&&p.eligible===true);
   const battleground=games.find(g=>String(g.id)===game.value);
   arena.update({challenger:backend.getVerifiedHandle?.(),opponent:rival?.name,game:battleground?.name,gameId:battleground?.id});
+  rivalHint.textContent=rival?"CHANGE RIVAL ▾":"SELECT RIVAL ▾";
+  gameHint.textContent=battleground?"CHANGE GAME ▾":"TAP TO SELECT ▾";
  }
  async function refresh({force=false}={}){
   if(loading||busy||(!force&&loaded))return;

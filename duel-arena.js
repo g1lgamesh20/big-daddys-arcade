@@ -37,7 +37,7 @@ export function makeDuelArena(doc=document){
   const value=element(doc,'strong','duel-fighter-value');value.hidden=true;
   const valueLabel=element(doc,'span','duel-fighter-value-label');valueLabel.hidden=true;
   box.append(frame,name,roleLabel,badge,value,valueLabel);
-  return {box,img,placeholder,name,badge,value,valueLabel};
+  return {box,frame,img,placeholder,name,badge,value,valueLabel};
  }
  const a=side('challenger'),b=side('defender');
  const vs=element(doc,'div','duel-arena-vs','VS');vs.setAttribute('aria-hidden','true');
@@ -71,7 +71,7 @@ export function makeDuelArena(doc=document){
   if(key!==previousGame){previousGame=key;logoFor(logo,model.gameId,model.game);}
   detail.textContent=model.detail||'';detail.hidden=!detail.textContent;
  }
- update();return {element:root,update};
+ update();return {element:root,update,opponentSlot:b.frame,gameSlot:game};
 }
 const priority={issued:0,accepted:1,declined:2,completed:3};
 export function groupDuelEvents(rows){
