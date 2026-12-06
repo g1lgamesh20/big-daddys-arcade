@@ -7,10 +7,10 @@
 - 🔥 **Unbroken** — Participate in 365 consecutive verified Daily Challenges. (verified-engine candidate)
 - 👑 **The Golden God** — Simultaneously hold first place on 100 different arcade games. (verified-engine candidate)
 - ⚔️ **The God of War** — Win 100 Duels. (planned; needs authoritative evidence)
-- 🎮 **The Grandmaster** — Submit verified scores on every eligible game in the arcade. (planned; needs authoritative evidence)
+- 🎮 **The Grandmaster** — Submit verified scores on every eligible game in the arcade. (enabled; verified approved score evidence)
 - 🏛️ **The Ascended Olympian** — Win overall Olympic Gold in five different years. (verified-engine candidate)
 - 🌍 **The Eternal Legion** — Participate in 250 different Thursday Challenges. (verified-engine candidate)
-- 🕰️ **Father Time** — Submit verified scores on 1,000 distinct calendar days. (planned; needs authoritative evidence)
+- 🕰️ **Father Time** — Submit verified scores on 1,000 distinct calendar days. (enabled; verified approved score evidence)
 - 🎆 **The Celestial Calendar** — Earn the Holiday Grand Slam in five different years. (verified-engine candidate)
 - 💎 **The Final Form** — Unlock every Legendary achievement. (planned; needs authoritative evidence)
 
