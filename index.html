@@ -501,6 +501,7 @@ body:not(.arcade-deck-modal-open) .thursday-challenge{display:none!important}
 <button type="button" class="deck-action deck-green" data-deck-action="achievements"><strong>ACHIEVEMENTS</strong></button>
 <button type="button" class="deck-action deck-pink" data-deck-action="hunters"><strong>TROPHY HUNTERS</strong></button>
 
+<button type="button" id="olympic-hof-open" class="deck-action deck-cyan" aria-haspopup="dialog" aria-controls="olympic-hof-dialog"><strong>🏛️ OLYMPIC HALL OF FAME</strong><small>HISTORY SINCE 2015</small></button>
 </div>
 <div class="deck-group" data-deck-panel="players" hidden>
 <button type="button" class="deck-action deck-cyan" data-deck-action="cards"><strong>🪪 PLAYER CARDS</strong></button>
@@ -1892,4 +1893,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 import {playDuelSound} from "./duel-sounds.js?v=20261205";
 document.querySelectorAll('[data-duel-sound-preview]').forEach(button=>button.addEventListener('click',()=>playDuelSound(button.dataset.duelSoundPreview)));
 </script>
+<link rel="stylesheet" href="olympic-hall-of-fame.css?v=20261206">
+<dialog id="olympic-hof-dialog" aria-labelledby="olympic-hof-title">
+  <div class="oh-head"><h2 id="olympic-hof-title">🏛️ OLYMPIC HALL OF FAME</h2><button class="oh-close" type="button" aria-label="Close Olympic Hall of Fame">✕</button></div>
+  <div class="oh-main">
+    <img class="oh-banner" src="assets/arcade-olympics.webp" alt="Arcade Olympics">
+    <p class="oh-status" role="status">Loading Olympic history…</p>
+    <div class="oh-tabs"><button type="button" data-oh-view="annual" aria-pressed="true">📜 YEAR BY YEAR</button><button type="button" data-oh-view="career" aria-pressed="false">🏅 ALL-TIME MEDALS</button></div>
+    <select class="oh-year" aria-label="Olympic year"></select>
+    <div class="oh-body"></div>
+  </div>
+</dialog>
+<script defer src="olympic-hall-of-fame.js?v=20261206"></script>
 </body></html>

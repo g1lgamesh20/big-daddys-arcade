@@ -1,0 +1,36 @@
+#olympic-hof-dialog{width:min(94vw,740px);max-height:90vh;box-sizing:border-box;overflow:auto;padding:0;color:#f6efff;background:linear-gradient(145deg,#210c32,#080e24);border:2px solid #ff68cf;border-radius:18px;box-shadow:0 0 25px #ff48bc66;font:600 14px/1.45 system-ui,sans-serif}
+#olympic-hof-dialog::backdrop{background:#03040bdb}
+#olympic-hof-dialog *{box-sizing:border-box}
+.oh-head{position:sticky;top:0;z-index:2;background:#180c2a;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid #ff68cf77}
+.oh-head h2{font:900 clamp(17px,4vw,26px) Impact,'Arial Black',sans-serif;color:#ffdc61;margin:0;letter-spacing:.04em}
+.oh-close,.oh-tabs button,.oh-game,.oh-year{font:inherit;color:#f6efff;background:#191b38;border:1px solid #78dbf3;border-radius:10px;padding:10px;cursor:pointer}
+.oh-close{min-width:44px;min-height:44px;color:#ffadf0}
+.oh-main{padding:14px}
+.oh-banner{display:block;width:min(100%,440px);margin:0 auto 12px;border-radius:10px}
+.oh-status{text-align:center;color:#a1ff83;font-size:12px;letter-spacing:.08em;margin:6px 0 15px}
+.oh-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.oh-tabs button[aria-pressed=true],.oh-game[aria-pressed=true]{border-color:#ffdc61;color:#ffdc61;background:#35213c;box-shadow:0 0 12px #ffce5650}
+.oh-year{display:block;width:100%;margin:0 0 14px;color:#75eaff}
+.oh-year[hidden]{display:none}
+.oh-section-title{text-align:center;color:#ffdc61;font:900 clamp(19px,5vw,27px) Impact,'Arial Black',sans-serif;letter-spacing:.045em;margin:20px 0 5px}
+.oh-note{color:#b6cfdf;text-align:center;font-size:12px;margin:0 0 12px}
+.oh-podium{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:6px;align-items:end;margin:20px 0}
+.oh-podium-card{display:flex;flex-direction:column;gap:4px;align-items:center;min-width:0;text-align:center}
+.oh-podium-card .oh-portrait{width:min(100%,96px);height:80px;object-fit:contain;image-rendering:pixelated}
+.oh-medal{font-size:24px}
+.oh-podium-name{font:900 clamp(22px,6vw,42px) Impact,'Arial Black',sans-serif;letter-spacing:.05em;overflow-wrap:anywhere}
+.oh-place-1 .oh-podium-name{font-size:clamp(32px,8vw,60px);color:#ffdc61;text-shadow:0 0 12px #dba600}
+.oh-place-2 .oh-podium-name{color:#d6e1ef}.oh-place-3 .oh-podium-name{color:#e8a477}
+.oh-podium-label{font-size:10px;letter-spacing:.12em}
+.oh-podium-step{display:grid;place-items:center;width:100%;border:1px solid #ffffff60;border-radius:7px 7px 0 0;font:900 25px Impact,sans-serif;color:#0e1020}
+.oh-place-1 .oh-podium-step{height:76px;background:#e6bb37}.oh-place-2 .oh-podium-step{height:55px;background:#b4bfce}.oh-place-3 .oh-podium-step{height:40px;background:#bd8055}
+.oh-table-wrap{overflow-x:auto;margin:10px 0 20px}
+.oh-table{width:100%;border-collapse:collapse;font-size:clamp(11px,3vw,14px);font-variant-numeric:tabular-nums}
+.oh-table th,.oh-table td{text-align:center;padding:8px 4px;border-bottom:1px solid #59637b55;white-space:nowrap}
+.oh-table th{color:#81f1ff;background:#151d35}
+.oh-table tr:nth-child(even){background:#ffffff06}
+.oh-player{display:inline-flex;gap:5px;align-items:center;justify-content:flex-start}.oh-player .oh-portrait{width:30px;height:30px;object-fit:contain;image-rendering:pixelated}
+.oh-games{display:grid;gap:7px}.oh-game{display:flex;justify-content:space-between;align-items:center;text-align:left;gap:8px}.oh-game span{color:#ffdc61;font-size:12px;text-align:right}
+#olympic-hof-dialog button:focus-visible,#olympic-hof-dialog select:focus-visible{outline:3px solid white;outline-offset:2px}
+.oh-podium-name{font-family:"Press Start 2P","Courier New",monospace;font-size:clamp(13px,3.2vw,27px);line-height:1.7}
+.oh-place-1 .oh-podium-name{font-size:clamp(20px,5vw,42px)}

@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict');
+const {validate,standings}=require('../olympic-hall-of-fame.js');
+const archive=require('../arcade-olympics-history.json');
+const events=validate(archive), rows=standings(events);
+assert.equal(events[0].year,2026);assert.equal(events.at(-1).year,2015);
+assert.equal(events.length,12);assert.equal(rows.reduce((n,p)=>n+p.podiums,0),36);
+assert.deepEqual(rows[0],{player:'DON',gold:8,silver:2,bronze:2,appearances:12,wins:18,podiums:12});
+assert.deepEqual(rows[1],{player:'SPC',gold:4,silver:5,bronze:2,appearances:12,wins:15,podiums:11});
+assert.equal(rows.find(p=>p.player==='KAK').bronze,2);
+assert.equal(rows.reduce((n,p)=>n+p.wins,0),60);
+assert.throws(()=>validate({schema_version:1,events:[events[0],events[0]]}));
+console.log('Olympic Hall of Fame historical totals and archive validation passed.');
