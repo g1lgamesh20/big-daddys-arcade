@@ -22,6 +22,7 @@
     {id:'olympics',name:'🏛️ Arcade Olympics'},
     {id:'duel',name:'⚔️ Duel Achievements'},
     {id:'special',name:'❓ Special Achievements'},
+    {id:'legacy',name:'🏛️ Legacy Achievements'},
   ];
   const entries=[];
   const add=(id,category,emoji,name,description,kind,threshold=0,status='live',note='')=>{
@@ -61,7 +62,7 @@
     "olympic_marksman": "legendary",
     "olympic_zero_to_hero": "legendary",
     "olympic_redemption": "epic",
-    "olympic_founding": "legendary",
+    "olympic_founding": "legacy",
     "olympic_ironman": "legendary",
     "olympic_eternal": "legendary",
     "olympic_stinky": "common",
@@ -289,9 +290,9 @@
   add("olympic_marksman",'olympics',"🏹","Olympic Marksman","Win an individual event in five different Olympics.","olympic_marksman",0,'live','Official finalized Olympic results.');
   add("olympic_zero_to_hero",'olympics',"🚀","From Zero to Hero","Finish last one year and win gold the next year.","olympic_zero_to_hero",0,'live','Official finalized Olympic results.');
   add("olympic_redemption",'olympics',"🐦‍🔥","Redemption","Finish last one year and earn a medal the next year.","olympic_redemption",0,'live','Official finalized Olympic results.');
-  add("olympic_founding",'olympics',"🏛️","Founding Olympian","Participate in the inaugural 2015 Olympics.","olympic_founding",0,'live','Official finalized Olympic results.');
+  add("olympic_founding",'legacy',"🏛️","Founding Olympian","Participate in the inaugural 2015 Olympics.","olympic_founding",0,'live','Historical exclusive. Legacy trophies do not count toward normal achievement completion.');
   add("olympic_ironman",'olympics',"💪","Olympic Ironman","Participate in ten consecutive Olympics.","olympic_ironman",0,'live','Official finalized Olympic results.');
-  add("olympic_eternal",'olympics',"♾️","Eternal Olympian","Participate in every Olympics since 2015 (at least ten editions).","olympic_eternal",0,'live','Official finalized Olympic results.');
+  add("olympic_eternal",'olympics',"♾️","Eternal Olympian","Participate in 15 consecutive Arcade Olympics.","olympic_eternal",0,'live','Previously earned Eternal Olympian trophies are honored under the original requirements.');
   add("olympic_stinky",'olympics',"💩","Stinky Olympian","Finish last overall.","olympic_stinky",0,'live','Official finalized Olympic results.');
   add("olympic_adequacy",'olympics',"🥔","Captain Adequacy","Finish exactly in the middle of an odd-sized field.","olympic_adequacy",0,'live','Official finalized Olympic results.');
   add("olympic_wooden",'olympics',"🪵","The Wooden Medal","Finish fourth overall.","olympic_wooden",0,'live','Official finalized Olympic results.');
@@ -494,7 +495,7 @@
     const glyph=el('span','achievement-tile-glyph',concealed&&entry.id!=='easter_egg'?'❓':entry.emoji);
     glyph.setAttribute('aria-hidden','true');
     const title=el('span','achievement-tile-name',concealed?'Secret Achievement':entry.name);
-    const status=el('span','achievement-tile-status',won?'★ UNLOCKED':planned?'COMING SOON':'🔒 LOCKED');
+    const status=el('span','achievement-tile-status',won?'★ UNLOCKED':planned?'COMING SOON':entry.category==='legacy'?'HISTORICAL EXCLUSIVE':'🔒 LOCKED');
     const chevron=el('span','achievement-tile-chevron','⌄');
     chevron.setAttribute('aria-hidden','true');
     toggle.append(glyph,title,status,chevron);
@@ -602,7 +603,8 @@
   }
   function draw(){
     gallery.replaceChildren();
-    const available=entries.filter(e=>e.status==='live');
+    const available=entries.filter(e=>e.status==='live'&&e.category!=='legacy');
+    const legacyCount=selected?entries.filter(e=>e.category==='legacy'&&unlocked(selected,e)).length:0;
     const total=selected?available.filter(e=>unlocked(selected,e)).length:0;
     const lifetime=selected?uniqueAwards(selected).length:0;
     updateRoomButton();
@@ -610,6 +612,7 @@
       '🏆 '+selected+'’S TROPHY ROOM • '+lifetime+' VERIFIED AWARDS • '+total+' / '+available.length+' ACTIVE TROPHY TYPES UNLOCKED':selected?
       selected+' • '+total+' / '+available.length+' ACTIVE ACHIEVEMENTS UNLOCKED • '+entries.filter(e=>e.status==='planned').length+' COMING SOON':
       'SELECT A PLAYER TO EXPLORE PERSONAL TROPHY PROGRESS • '+available.length+' ACTIVE ACHIEVEMENTS • '+entries.filter(e=>e.status==='planned').length+' COMING SOON';
+    if(selected&&legacyCount)summary.textContent+=' • '+legacyCount+' LEGACY';
     for(const group of CATEGORIES){
       if(category!=='all'&&category!==group.id)continue;
       const list=entries.filter(e=>e.category===group.id && (!roomMode || (selected && unlocked(selected,e))));
@@ -620,7 +623,7 @@
       for(const entry of list)grid.append(createTile(entry));
       section.append(grid);gallery.append(section);
     }
-    if(roomMode&&selected&&total===0){
+    if(roomMode&&selected&&total===0&&legacyCount===0){
       gallery.append(el('p','achievement-room-empty','No verified trophies yet. Play challenges and submit approved scores to start your collection!'));
     }
   }

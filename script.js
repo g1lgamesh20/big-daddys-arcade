@@ -163,7 +163,8 @@ window.arcadeCountableAwards=function(rows){
         ['Game of the Month',a=>String(a.type||'').startsWith('gotm_')||String(a.type||'').startsWith('monthly_')],
         ['Gold Mastery',a=>a.type==='golden_encore_milestone'],
         ['Duel Achievements',a=>String(a.type||'').startsWith('duel_')],
-        ['Arcade Olympics',a=>/^(arcade_olympics_|olympic_)/.test(a.type||'')],
+        ['Arcade Olympics',a=>/^(arcade_olympics_|olympic_)/.test(a.type||'')&&a.type!=='olympic_founding'],
+        ['Legacy Achievements',a=>a.type==='olympic_founding'],
         ['Other Achievements',a=>!/^(arcade_olympics_|olympic_)/.test(a.type||'')&&!String(a.type||'').startsWith('duel_')&&!['thursday_champion','golden_encore_milestone'].includes(a.type)&&!String(a.type||'').startsWith('daily_')&&!String(a.type||'').startsWith('gotm_')&&!String(a.type||'').startsWith('monthly_')]
       ];
       for(const [heading,belongs] of categories){

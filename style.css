@@ -662,3 +662,7 @@ html, body { max-width: 100%; overflow-x: clip; }
 .achievement-tile[class*="achievement-rarity-"].achievement-tile-earned{box-shadow:0 0 18px rgba(var(--rarity-rgb),.65),inset 0 0 13px rgba(var(--rarity-rgb),.18)}
 .achievement-tile[class*="achievement-rarity-"]:not(.achievement-tile-earned){filter:saturate(.68)}
 .achievement-tile[class*="achievement-rarity-"].achievement-tile-planned{border-style:dashed}
+
+/* Copper rose: unique historical Legacy Achievement rarity. */
+.achievement-tile.achievement-rarity-legacy{--rarity:#f49b77;--rarity-rgb:244,155,119}
+.achievement-tile.achievement-rarity-legacy:not(.achievement-tile-earned) .achievement-tile-status{color:#f49b77}

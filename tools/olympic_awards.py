@@ -19,9 +19,9 @@ CATALOG={
 'olympic_marksman':('Olympic Marksman','🏹','legendary','Win an individual event in five different Olympics.'),
 'olympic_zero_to_hero':('From Zero to Hero','🚀','legendary','Finish last one year and win gold the next year.'),
 'olympic_redemption':('Redemption','🐦‍🔥','epic','Finish last one year and earn a medal the next year.'),
-'olympic_founding':('Founding Olympian','🏛️','legendary','Participate in the inaugural 2015 Olympics.'),
+'olympic_founding':('Founding Olympian','🏛️','legacy','Participate in the inaugural 2015 Olympics.'),
 'olympic_ironman':('Olympic Ironman','💪','legendary','Participate in ten consecutive Olympics.'),
-'olympic_eternal':('Eternal Olympian','♾️','legendary','Participate in every Olympics since 2015 (at least ten editions).'),
+'olympic_eternal':('Eternal Olympian','♾️','legendary','Participate in 15 consecutive Arcade Olympics.'),
 'olympic_stinky':('Stinky Olympian','💩','common','Finish last overall.'),
 'olympic_adequacy':('Captain Adequacy','🥔','common','Finish exactly in the middle of an odd-sized field.'),
 'olympic_wooden':('The Wooden Medal','🪵','rare','Finish fourth overall.'),
@@ -73,7 +73,7 @@ def activate(history,ledger):
             award('redemption',last_before and place<=3)
             award('founding',year==2015)
             award('ironman',streak(10,lambda pp:True))
-            award('eternal',year==events[-1]['year'] and year>=2024 and len(prev)==year-2015+1 and streak(len(prev),lambda pp:True))
+            award('eternal',streak(15,lambda pp:True))
             award('stinky',place==n)
             award('adequacy',n%2==1 and place==(n+1)//2)
             award('wooden',place==4)
