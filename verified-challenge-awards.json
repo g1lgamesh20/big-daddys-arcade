@@ -3109,6 +3109,28 @@
       "original_submitted_at_et": "2026-12-05T20:42:22-05:00",
       "verified_at": "2026-12-06T02:01:14.489523+00:00",
       "verification_method": "postfix_approved_iscored_original_submission_time"
+    },
+    {
+      "id": "divine_ascended:DON",
+      "type": "divine_ascended",
+      "name": "The Ascended Olympian",
+      "player": "DON",
+      "date": "2026-12-06",
+      "verified_at": "2026-12-06T13:46:14.721541-05:00",
+      "verification_method": "server_verified_divine_milestone",
+      "milestone": 5,
+      "observed_count": 8
+    },
+    {
+      "id": "divine_golden_god:DON",
+      "type": "divine_golden_god",
+      "name": "The Golden God",
+      "player": "DON",
+      "date": "2026-12-06",
+      "verified_at": "2026-12-06T13:46:14.721541-05:00",
+      "verification_method": "server_verified_divine_milestone",
+      "milestone": 100,
+      "observed_count": 177
     }
   ],
   "verified_plays": [
