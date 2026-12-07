@@ -394,7 +394,7 @@
     roomButton.textContent=roomMode?'🏆 SHOW ALL ACHIEVEMENTS':'🏆 MY TROPHY ROOM';
     roomButton.setAttribute('aria-pressed',String(roomMode));
   }
-  roomButton.addEventListener('click',()=>{if(!selected)return;roomMode=!roomMode;category='all';drawFilters();draw();});
+  roomButton.addEventListener('click',()=>{if(!selected)return;deepEntryId=null;roomMode=!roomMode;category='all';drawFilters();draw();});
   const el=(tag,cls,text)=>{
     const node=document.createElement(tag);
     if(cls)node.className=cls;
@@ -506,7 +506,7 @@
     dismiss.focus();
     celebrationTimer=setTimeout(stop,5500);
   }
-  let deepAward=null;
+  let deepAward=null, deepEntryId=null;
   function createTile(entry){
     const won=Boolean(selected)&&unlocked(selected,entry);
     const planned=entry.status==='planned';
@@ -553,6 +553,7 @@
     }
     toggle.addEventListener('click',()=>{
       const expanding=detail.hidden;
+      if(!expanding&&deepEntryId===entry.id)deepEntryId=null;
       if(expanding&&!detail.dataset.built){
         detail.append(el('p','achievement-tile-desc',concealed?'A mystery trophy. Its name and unlock condition are hidden until earned.':entry.description));
         if(secret&&!concealed&&entry.kind!=='easter_egg'&&SECRET_GOALS[entry.id])
@@ -627,7 +628,7 @@
     for(const c of [{id:'all',name:'ALL'},...CATEGORIES]){
       const button=el('button','achievement-filter'+(category===c.id?' is-active':''),c.name);
       button.type='button';button.setAttribute('aria-pressed',category===c.id?'true':'false');
-      button.addEventListener('click',()=>{category=c.id;drawFilters();draw();});
+      button.addEventListener('click',()=>{deepEntryId=null;category=c.id;drawFilters();draw();});
       filters.append(button);
     }
   }
@@ -654,6 +655,11 @@
       const grid=el('div','achievement-gallery-grid');
       for(const entry of list)grid.append(createTile(entry));
       section.append(grid);gallery.append(section);
+    }
+    if(deepEntryId&&deepAward&&selected===String(deepAward.player).trim().toUpperCase()){
+      const target=[...gallery.querySelectorAll('.achievement-tile')].find(t=>t.dataset.achievementId===deepEntryId);
+      const toggle=target?.querySelector('.achievement-tile-toggle');
+      if(toggle?.getAttribute('aria-expanded')==='false')toggle.click();
     }
     if(roomMode&&selected&&total===0&&legacyCount===0&&divineCount===0){
       gallery.append(el('p','achievement-room-empty','No verified trophies yet. Play challenges and submit approved scores to start your collection!'));
@@ -741,7 +747,7 @@
     const aliases={gotm_beat_average:'monthly_benchmark',gotm_beat_player_average:'monthly_average',gotm_podium_1:'monthly_podium_1',gotm_podium_2:'monthly_podium_2',gotm_podium_3:'monthly_podium_3',gotm_champion:'monthly_podium_1'};
     const entry=entries.find(e=>e.id===(aliases[a.type]||prefix+':'+tail))||entries.find(e=>e.id===(aliases[a.type]||prefix));
     if(!entry||!unlocked(player,entry)){summary.textContent='This achievement is not currently available in the Trophy Room.';pendingAwardLink=null;return;}
-    pendingAwardLink=null;deepAward=a;selected=player;roomMode=true;category=entry.category;select.value=player;drawFilters();draw();
+    pendingAwardLink=null;deepAward=a;deepEntryId=entry.id;selected=player;roomMode=true;category=entry.category;select.value=player;drawFilters();draw();
     const tile=[...gallery.querySelectorAll('.achievement-tile')].find(t=>t.dataset.achievementId===entry.id);
     const button=tile?.querySelector('.achievement-tile-toggle');
     if(button?.getAttribute('aria-expanded')==='false')button.click();
@@ -752,13 +758,13 @@
     if(hash==='#achievements'){if(dialog.hidden)show();return;}
     if(!hash.startsWith('#achievements?'))return;
     const id=new URLSearchParams(hash.slice('#achievements?'.length)).get('award');
-    if(!id||!/^[A-Za-z0-9:_-]{1,145}$/.test(id))return;
-    pendingAwardLink=id;deepAward=null;
+    if(!id||id.length>250||/[\x00-\x1f\x7f]/.test(id))return;
+    pendingAwardLink=id;deepAward=null;deepEntryId=null;
     if(dialog.hidden)show();else loadData();
     if(!loading)applyAwardLink();
   }
   function hide(){
-    pendingAwardLink=null;deepAward=null;
+    pendingAwardLink=null;deepAward=null;deepEntryId=null;
     if(location.hash==='#achievements'||location.hash.startsWith('#achievements?'))historyReplaceAchievement();
     if(celebrationTimer!==null){clearTimeout(celebrationTimer);celebrationTimer=null;}
     dialog.querySelector('.achievement-victory')?.remove();
@@ -821,7 +827,7 @@
   open.addEventListener('click',show);
   close.addEventListener('click',hide);
   dialog.addEventListener('click',e=>{if(e.target===dialog)hide();});
-  select.addEventListener('change',()=>{selected=select.value;roomMode=Boolean(selected);category='all';drawFilters();draw();});
+  select.addEventListener('change',()=>{deepEntryId=null;selected=select.value;roomMode=Boolean(selected);category='all';drawFilters();draw();});
   dialog.addEventListener('keydown',e=>{
     if(e.key==='Escape'){e.preventDefault();hide();return;}
     if(e.key!=='Tab')return;
