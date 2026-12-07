@@ -42,4 +42,15 @@
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',route);else route();
  window.addEventListener('hashchange',()=>{last='';route();});
  window.addEventListener('pageshow',route);
+ // The SDK can focus an existing client without navigating its URL. Route the clicked payload explicitly.
+ window.arcadeHandleNotificationClick=event=>{
+  const raw=event?.result?.url||event?.notification?.launchURL||event?.notification?.url||event?.notification?.data?.url;
+  if(typeof raw!=='string')return;
+  let target;try{target=new URL(raw,location.href);}catch{return;}
+  if(target.origin!==location.origin||!['/big-daddys-arcade/','/big-daddys-arcade/index.html'].includes(target.pathname))return;
+  if(!/^#(?:achievements|duel|medals|thursday|daily|monthly|news|community|legends-inbox)(?:[?]|$)/.test(target.hash))return;
+  if(location.hash!==target.hash)location.hash=target.hash;
+  else window.dispatchEvent(new Event('hashchange'));
+ };
+ if(window.arcadePendingNotificationClick){const click=window.arcadePendingNotificationClick;delete window.arcadePendingNotificationClick;window.arcadeHandleNotificationClick(click);}
 })();
