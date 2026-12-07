@@ -10,7 +10,7 @@ export function mountDuelHomeReminder({supabase}){
  let pending=[],current=null,generation=0,busy=false,closed=false;
  const q=s=>dialog.querySelector(s);
  const hide=()=>{if(dialog.open)dialog.close();current=null;};
- function reset(){pending=[];hide();box.classList.remove('duel-incoming');link.href='./duel.html';summary.textContent='⚔️ CHALLENGE YOUR RIVAL!!!';note.textContent='ONE GAME. ONE CREDIT. ONE CHANCE. • LIVE PRE-TEST';}
+ function reset(){pending=[];hide();box.classList.remove('duel-incoming');link.href='./duel.html';summary.textContent='⚔️ CHALLENGE YOUR RIVAL!!!';note.textContent='ONE GAME. ONE CREDIT. ONE CHANCE.';}
  function tick(){
   const now=Date.now();pending=eligibleInvites(pending,now);
   if(!pending.length){reset();return;}
