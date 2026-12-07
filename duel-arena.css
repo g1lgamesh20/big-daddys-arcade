@@ -74,4 +74,7 @@
 
 /* Rare verified blowout: horizontal red stamp, winner glow untouched. */
 .duel-fatality .duel-fighter-frame{opacity:1}.duel-fatality .duel-fighter-image{filter:brightness(.48)}
-.duel-fatality-stamp{position:absolute;z-index:2;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;white-space:nowrap;font:400 clamp(1.05rem,5vw,2.65rem)/1 'Creepster',Impact,fantasy;color:#ff192e;text-shadow:0 0 3px #430000,0 0 8px #ff0000,0 0 15px #e00000;pointer-events:none}.duel-fatality-stamp[hidden]{display:none!important}.duel-history-list .duel-fatality-stamp,.duel-prompt .duel-fatality-stamp{font-size:clamp(1rem,3.7vw,1.65rem)}
+.duel-fatality-stamp{position:absolute;z-index:2;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;white-space:nowrap;font:400 clamp(2.1rem,10vw,5.3rem)/1 'Creepster',Impact,fantasy;color:#ff192e;text-shadow:0 0 3px #430000,0 0 8px #ff0000,0 0 15px #e00000;pointer-events:none}.duel-fatality-stamp[hidden]{display:none!important}.duel-history-list .duel-fatality-stamp,.duel-prompt .duel-fatality-stamp{font-size:clamp(2rem,7.4vw,3.3rem)}
+
+/* Let the enlarged stamp extend beyond the portrait rather than clipping its letters. */
+.duel-fatality .duel-fighter-frame{overflow:visible}.duel-fatality .duel-fighter-image{border-radius:10px}.duel-fatality-stamp{left:50%;right:auto;width:max-content;transform:translate(-50%,-50%)}
