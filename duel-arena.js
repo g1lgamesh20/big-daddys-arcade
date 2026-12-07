@@ -1,4 +1,4 @@
-import {playDuelSound} from "./duel-sounds.js?v=arena-20261206";
+import {playDuelSound} from "./duel-sounds.js?v=fatality-20261207";
 /* Visual-only Duel Arena. All results come from existing verified projections. */
 const PORTRAITS=new Set('DON SPC VJG POD DAY GPS FO KAK RDG BGR MAB RPS SMS LEY BOB'.split(' '));
 const BADGES={chicken:'🐔 Chicken',ghost:'👻 Ghost',gladiator:'⚔️ Gladiator',warrior:'🛡️ Valiant Warrior',valiant_warrior:'🛡️ Valiant Warrior'};
@@ -127,6 +127,7 @@ export function mountDuelMatchHistory({mount,supabase,documentRef=document,canRe
  const note=element(documentRef,'p','duel-history-note','Verified arcade Duel events • latest 100 events');
  const list=element(documentRef,'div','duel-history-list');list.append(element(documentRef,'p','duel-history-note','Loading verified matchups…'));section.append(heading,note,list);mount.append(section);
  let refreshTicket=0,previous='',linked=false;
+ const previousModes=new Map();let initialized=false;
  const params=new URLSearchParams(globalThis.location?.search||'');const requested=params.get('result')||params.get('challenge');const target=/^[0-9a-f-]{36}$/i.test(requested||'')?requested:null;
  async function refresh(){
   if(!canRefresh())return;
@@ -150,10 +151,17 @@ export function mountDuelMatchHistory({mount,supabase,documentRef=document,canRe
     const h2h=element(documentRef,'p','duel-head-to-head',row.challenger_name+' '+record.aw+' • HEAD TO HEAD • '+record.bw+' '+row.opponent_name+(record.draw?' • '+record.draw+' DRAW(S)':''));
     arena.element.append(h2h);
     if(Number.isFinite(Date.parse(row.occurred_at)))arena.element.append(element(documentRef,'p','duel-history-note',new Date(row.occurred_at).toLocaleDateString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',year:'numeric'})));
-    if(model.mode==="completed"&&model.winner){const replay=element(documentRef,"button","duel-victory-replay","▶ VICTORY SOUND");replay.type="button";replay.addEventListener("click",()=>playDuelSound("victory"));arena.element.append(replay);}
+    if(model.mode==="completed"&&model.winner){
+     const brutal=Boolean(fatalityLoser(model)),kind=brutal?"fatality":"victory";
+     const replay=element(documentRef,"button","duel-victory-replay",brutal?"▶ FATALITY SOUND":"▶ VICTORY SOUND");
+     replay.type="button";replay.addEventListener("click",()=>playDuelSound(kind));arena.element.append(replay);
+     if(brutal&&initialized&&previousModes.has(row.duel_id)&&previousModes.get(row.duel_id)!=="completed")playDuelSound(kind);
+    }
+    previousModes.set(row.duel_id,model.mode);
     list.append(arena.element);
     if(!linked&&target===row.duel_id&&(params.has('result')||row.event_type!=='issued'&&model.mode!=='pending')){linked=true;arena.element.style.outline='2px solid #bf7cff';arena.element.scrollIntoView({block:'center'});}
    }
+   initialized=true;
   }catch{if(ticket===refreshTicket&&canRefresh()&&!previous)list.replaceChildren(element(documentRef,'p','duel-history-note','Verified matchups temporarily unavailable.'));}
  }
  void refresh();return {refresh,destroy(){++refreshTicket;section.remove();}};
