@@ -855,7 +855,7 @@
       "date": "2026-12-07",
       "game_id": "50317",
       "game": "Dragons Lair",
-      "schedule_source": "daily-champion.json",
+      "schedule_source": "daily-champion-history.json",
       "participants": [],
       "champions": [],
       "verified_results": [],
