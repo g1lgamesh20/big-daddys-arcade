@@ -1,12 +1,7 @@
 {
-  "updated_at": "2026-12-07T04:46:11.422263+00:00",
+  "updated_at": "2026-12-07T06:01:12.995754+00:00",
   "timezone": "America/New_York",
   "days": [
-    {
-      "date": "2026-12-05",
-      "game_id": "50932",
-      "game": "Frogs and Flies"
-    },
     {
       "date": "2026-12-06",
       "game_id": "50238",
@@ -16,6 +11,11 @@
       "date": "2026-12-07",
       "game_id": "50317",
       "game": "Dragons Lair"
+    },
+    {
+      "date": "2026-12-08",
+      "game_id": "50170",
+      "game": "Shinobi"
     }
   ]
 }
