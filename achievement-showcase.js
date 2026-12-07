@@ -354,7 +354,7 @@
   add("legacy_road_trip_2026",'legacy',"🚐","Arcade Road Trip 2026","Legends take the show on the road. Attend the 2026 Arcade Road Trip.","legacy_road_trip_2026",0,'live','Historical exclusive. Legacy trophies do not count toward normal achievement completion.');
   const unknownRarities=entries.filter(entry=>!Object.prototype.hasOwnProperty.call(APPROVED_RARITY,entry.id));
   const unusedRarities=Object.keys(APPROVED_RARITY).filter(id=>!entries.some(entry=>entry.id===id));
-  if(unknownRarities.length||unusedRarities.length||entries.length!==143)
+  if(unknownRarities.length||unusedRarities.length||entries.length!==145)
     throw new Error('Achievement rarity catalog mismatch: missing='+unknownRarities.map(entry=>entry.id).join(',')+' unused='+unusedRarities.join(',')+' count='+entries.length);
 
   // Public, read-only achievement descriptions for the verified Inbox trophy detail view.
@@ -364,6 +364,8 @@
   ])));
   // These are discovery hints only; no client-side action can award a trophy.
   const SECRET_GOALS={
+    secret_fatality_dealt:'Win a verified played Duel with a positive score at least five times your rival’s positive score.',
+    secret_fatality_received:'Lose a verified played Duel in which your rival scores at least five times your positive score.',
     secret_frogger_management:'Challenge FO to a Duel on Frogger. FO earns this by submitting a verified qualifying score in a Frogger Duel.',
     secret_high_five:'Submit approved scores on five different games in one Eastern day.',
     secret_night_owl:'Submit an approved score between midnight and 3:00 AM Eastern.',

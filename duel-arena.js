@@ -5,6 +5,14 @@ const BADGES={chicken:'🐔 Chicken',ghost:'👻 Ghost',gladiator:'⚔️ Gladia
 const handle=v=>String(v||'').trim().toUpperCase();
 const score=v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v))?Number(v).toLocaleString('en-US'):'—';
 const validScore=v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v));
+export function fatalityLoser(model){
+ if(model.mode!=='completed'||model.resolution!=='played')return null;
+ const a=Number(model.challengerScore),b=Number(model.opponentScore),w=handle(model.winner);
+ if(!validScore(model.challengerScore)||!validScore(model.opponentScore)||a<=0||b<=0)return null;
+ if(w&&w===handle(model.challenger)&&a>=5*b)return 'defender';
+ if(w&&w===handle(model.opponent)&&b>=5*a)return 'challenger';
+ return null;
+}
 let latestCatalog;
 function gameCatalog(){
  return latestCatalog ||= fetch('./legends.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(data=>{
@@ -30,7 +38,8 @@ export function makeDuelArena(doc=document){
   placeholder.setAttribute('aria-hidden','true');
   const img=element(doc,'img','duel-fighter-image');img.hidden=true;img.decoding='async';
   img.addEventListener('error',()=>{img.hidden=true;placeholder.hidden=false;});
-  frame.append(placeholder,img);
+  const fatality=element(doc,'span','duel-fatality-stamp','FATALITY');fatality.hidden=true;
+  frame.append(placeholder,img,fatality);
   const name=element(doc,'strong','duel-fighter-name','—');
   const roleLabel=element(doc,'span','duel-fighter-role',role==='challenger'?'CHALLENGER':'DEFENDER');
   const badge=element(doc,'span','duel-fighter-badge');badge.hidden=true;
@@ -39,7 +48,7 @@ export function makeDuelArena(doc=document){
   const starting=element(doc,'span','duel-starting-best');starting.hidden=true;
   const standing=element(doc,'span','duel-live-standing');standing.hidden=true;
   box.append(frame,name,roleLabel,badge,value,valueLabel,starting,standing);
-  return {box,frame,img,placeholder,name,badge,value,valueLabel,starting,standing};
+  return {box,frame,img,placeholder,name,badge,value,valueLabel,starting,standing,fatality};
  }
  const a=side('challenger'),b=side('defender');
  const vs=element(doc,'div','duel-arena-vs','VS');vs.setAttribute('aria-hidden','true');
@@ -70,6 +79,8 @@ export function makeDuelArena(doc=document){
   else if(mode==='pending'){labelA='LOCKED STARTING BEST';labelB='LOCKED STARTING BEST';valueA=model.challengerBest;valueB=model.opponentBest;}
   paint(a,aName,valueA,labelA,model.challengerBadge,!!winner&&winner===aName,!!winner&&winner===bName);
   paint(b,bName,valueB,labelB,model.opponentBadge,!!winner&&winner===bName,!!winner&&winner===aName);
+  const fatality=fatalityLoser(model);
+  for(const [side,role] of [[a,'challenger'],[b,'defender']]){side.fatality.hidden=fatality!==role;side.box.classList.toggle('duel-fatality',fatality===role);}
   const comparable=model.hasSnapshot&&validScore(model.challengerBest)&&validScore(model.opponentBest);
   const underdog=comparable?(Number(model.challengerBest)<Number(model.opponentBest)?a:Number(model.opponentBest)<Number(model.challengerBest)?b:null):null;
   const liveA=model.challengerLockedIn===true,liveB=model.opponentLockedIn===true;
