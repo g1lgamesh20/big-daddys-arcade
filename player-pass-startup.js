@@ -1,5 +1,5 @@
 /* Production-only public configuration; NOT an Edge Function secret. */
-import {mountDuelHomeReminder} from "./duel-home-reminder.js?v=completion-deadline-20261205";
+import {mountDuelHomeReminder} from "./duel-home-reminder.js?v=label-cleanup-20261207";
 import { mountArcadePlayerPass } from "./player-pass-integration.js?v=refresh-recovery-20261206";
 import { startAutomaticPlayerPushBinding } from "./player-push-auto-bind.js?v=verified-device-proof-20261205";
 const URL = "https://jrqzwlowxofnyqpmjgkg.supabase.co";
