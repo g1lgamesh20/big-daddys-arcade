@@ -3,7 +3,7 @@
  * eligible iScored games. Does not load in production and never sends pushes.
  * Server MUST independently validate actor, opponent, game, oath and schedule.
  */
-import {makeDuelArena} from "./duel-arena.js?v=picker-guard-20261206";
+import {makeDuelArena} from "./duel-arena.js?v=slogans-20261208";
 import {playDuelSound} from "./duel-sounds.js?v=arena-20261206";
 import {DUEL_OATH} from "./duel-mode-policy.js";
 
@@ -17,9 +17,19 @@ export function randomEligibleRival(opponents,random=Math.random){
  return ids[Math.floor(random()*ids.length)]??null;
 }
 const RANDOM_RIVAL="__random_rival__";
+const thumbnailHandle=name=>/^[A-Z0-9_-]{1,24}$/.test(name);
+export function characterRoster(items){
+ const seen=new Set();
+ const roster=(Array.isArray(items)?items:[]).filter(p=>{
+  if(p?.eligible!==true||p.self===true||!isUuid(p.id)||!cleanLabel(p.name)||seen.has(p.id))return false;
+  seen.add(p.id);return true;
+ }).sort((a,b)=>a.name.localeCompare(b.name));
+ if(roster.length)roster.splice(Math.floor(roster.length/2),0,{id:RANDOM_RIVAL,name:"RANDOM"});
+ return roster;
+}
 export function validateInvitationSelection({opponentId,gameId,oathAccepted,opponents,games}={}){
  if(!isUuid(opponentId)||!Array.isArray(opponents)||
-    !opponents.some(p=>p.id===opponentId&&p.eligible===true))
+    !opponents.some(p=>p.id===opponentId&&p.eligible===true&&p.self!==true))
   return {ok:false,reason:"Choose an eligible rival."};
  if(!Number.isSafeInteger(gameId)||gameId<=0||!Array.isArray(games)||
     !games.some(g=>g.id===gameId&&g.eligible===true))
@@ -38,27 +48,30 @@ export function createDuelInvitationComposer({mount,backend,documentRef=document
  root.className="duel-invite-composer";
  root.setAttribute("aria-label","Challenge Your Rival");
  root.innerHTML=`<h2>⚔️ ISSUE A CHALLENGE</h2>
- <form><div data-duel-arena></div><p data-duel-roster-note>Only players with an active Player Pass can be challenged.</p><select name="opponent" aria-label="Select your rival" required><option value="">SELECT A RIVAL</option></select>
+ <form><div data-duel-arena></div><p data-duel-roster-note>Only players with an active Player Pass can be challenged.</p><select name="opponent" aria-label="Select your rival" hidden><option value="">SELECT A RIVAL</option></select>
  <select name="game" aria-label="Select a game" required><option value="">SELECT A GAME</option></select>
  <label><input name="oath" type="checkbox" required> <span data-duel-oath></span></label>
  <button type="button" data-duel-reload>↻ REFRESH RIVALS &amp; GAMES</button>
  <button type="submit" disabled>⚔️ ISSUE CHALLENGE</button>
- <p role="status" aria-live="polite" data-duel-status></p></form>`;
+ <p role="status" aria-live="polite" data-duel-status></p></form>
+ <dialog class="duel-character-dialog" aria-label="Select your rival"><div class="duel-character-header"><h2>CHOOSE YOUR RIVAL</h2><button type="button" data-character-close aria-label="Close character select">✕</button></div><p class="duel-character-note">Select a fighter or let fate decide.</p><div class="duel-character-grid"></div><p data-character-empty role="status"></p></dialog>`;
  root.querySelector("[data-duel-oath]").textContent=DUEL_OATH;
  mount.append(root);
  const arena=makeDuelArena(documentRef);root.querySelector("[data-duel-arena]").append(arena.element);
  const form=root.querySelector("form"),opponent=form.elements.namedItem("opponent"),
   game=form.elements.namedItem("game"),oath=form.elements.namedItem("oath"),
   submit=form.querySelector('button[type="submit"]'),status=root.querySelector("[data-duel-status]");
- // Move the actual native selects into the arena, inside the same form.
- // No proxy buttons, recreated selects, or browser-specific showPicker calls.
+ // Keep the native game selector stable; the rival portrait opens the roster dialog.
  arena.opponentSlot.classList.add("duel-picker-slot");
  arena.gameSlot.classList.add("duel-picker-slot");
- opponent.classList.add("duel-arena-native-picker");
+ const rivalButton=documentRef.createElement("button");
+ rivalButton.type="button";rivalButton.className="duel-arena-native-picker duel-character-trigger";rivalButton.setAttribute("aria-label","Choose your rival");rivalButton.setAttribute("aria-haspopup","dialog");
+ const dialog=root.querySelector(".duel-character-dialog"),grid=dialog.querySelector(".duel-character-grid"),empty=dialog.querySelector("[data-character-empty]");
+ const closeButton=dialog.querySelector("[data-character-close]");
  game.classList.add("duel-arena-native-picker");
  const rivalHint=documentRef.createElement("span");rivalHint.className="duel-picker-hint";rivalHint.setAttribute("aria-hidden","true");
  const gameHint=documentRef.createElement("span");gameHint.className="duel-game-picker-hint";gameHint.setAttribute("aria-hidden","true");
- arena.opponentSlot.append(rivalHint,opponent);arena.gameSlot.append(gameHint,game);
+ arena.opponentSlot.append(rivalHint,rivalButton);arena.gameSlot.append(gameHint,game);
  let opponents=[],games=[],generation=0,destroyed=false,busy=false,loaded=false,loading=false;
  let requestKey=null,requestFingerprint=null;
  update();
@@ -87,6 +100,54 @@ export function createDuelInvitationComposer({mount,backend,documentRef=document
    opponent.append(option);
   }
  }
+ function closeRoster(){if(dialog.open)dialog.close();}
+ function renderRoster(){
+  grid.replaceChildren();
+  const roster=characterRoster(opponents);
+  // Balance the rows around a centered mystery fighter, regardless of roster size.
+  const middle=roster.findIndex(p=>p.id===RANDOM_RIVAL);
+  const flank=Math.min(1,middle,roster.length-middle-1);
+  const rows=middle<0?[]:[roster.slice(0,middle-flank),roster.slice(middle-flank,middle+flank+1),roster.slice(middle+flank+1)];
+  for(const group of rows){
+   if(!group.length)continue;
+   const row=documentRef.createElement("div");row.className="duel-character-row";grid.append(row);
+   for(const p of group){
+   const tile=documentRef.createElement("button");tile.type="button";tile.className="duel-character-tile";
+   tile.setAttribute("aria-label",p.id===RANDOM_RIVAL?"Random rival":p.name);
+   tile.setAttribute("aria-pressed",String(p.id===opponent.value));
+   const face=documentRef.createElement("span");face.className="duel-character-face";
+   const name=documentRef.createElement("span");name.className="duel-character-name";name.textContent=p.name;
+   const silhouette=documentRef.createElement("span");silhouette.className="duel-character-silhouette";silhouette.setAttribute("aria-hidden","true");face.append(silhouette);
+   if(p.id===RANDOM_RIVAL){tile.classList.add("duel-character-random");silhouette.textContent="?";}
+   else if(thumbnailHandle(p.name.trim().toUpperCase())){
+    const img=documentRef.createElement("img");img.alt="";img.width=128;img.height=128;img.decoding="async";img.loading="lazy";
+    img.addEventListener("load",()=>{silhouette.hidden=true;});img.addEventListener("error",()=>{img.hidden=true;silhouette.hidden=false;});
+    img.src="./player-portraits/thumbs/"+p.name.trim().toUpperCase()+".webp";face.append(img);
+   }
+   tile.append(face,name);row.append(tile);
+   tile.addEventListener("click",()=>{
+    if(destroyed||busy||loading||!backend.isVerified())return;
+    const id=p.id===RANDOM_RIVAL?randomEligibleRival(opponents):p.id;
+    if(!opponents.some(r=>r.id===id&&r.eligible===true&&r.self!==true))return;
+    opponent.value=id;
+    if(p.id===RANDOM_RIVAL)message("🎲 RANDOM RIVAL: "+opponents.find(r=>r.id===id).name+"! Choose a game and swear the oath.");
+    update();closeRoster();
+   });
+  }
+  }
+  empty.textContent=roster.length?"":"No eligible rivals available. Activate Player Pass or refresh the roster.";
+ }
+ rivalButton.addEventListener("click",async()=>{
+  if(destroyed||busy||loading||!backend.isVerified()||dialog.open)return;
+  // Requery on each opening so newly activated Player Passes appear without an app reload.
+  dialog.showModal();grid.replaceChildren();empty.textContent="Loading eligible fighters…";
+  const refreshed=await refresh({force:true});
+  if(dialog.open&&!destroyed&&backend.isVerified()){
+   if(refreshed)renderRoster();else empty.textContent="Unable to load eligible fighters. Close and try again.";
+  }
+ });
+ closeButton.addEventListener("click",closeRoster);
+ dialog.addEventListener("close",()=>rivalButton.focus());
  function selected(){
   return {opponentId:opponent.value,gameId:Number(game.value),
    oathAccepted:oath.checked,opponents,games};
@@ -94,6 +155,7 @@ export function createDuelInvitationComposer({mount,backend,documentRef=document
  function update(){
   const result=validateInvitationSelection(selected());
   submit.disabled=destroyed||busy||loading||!backend.isVerified()||!result.ok;
+  rivalButton.disabled=destroyed||busy||loading||!backend.isVerified();
   const rival=opponents.find(p=>p.id===opponent.value&&p.eligible===true);
   const battleground=games.find(g=>String(g.id)===game.value);
   arena.update({challenger:backend.getVerifiedHandle?.(),opponent:rival?.name,game:battleground?.name,gameId:battleground?.id});
@@ -122,7 +184,7 @@ export function createDuelInvitationComposer({mount,backend,documentRef=document
    if(games.some(g=>String(g.id)===previousGame&&g.eligible===true))game.value=previousGame;
    loaded=true;
    message("Choose your rival, game, and swear the oath.");
-   update();
+   update();return true;
   }catch{
    if(ticket===generation&&!destroyed)message("Unable to load verified Duel choices.");
   }finally{if(ticket===generation){loading=false;opponent.disabled=game.disabled=false;update();}}
@@ -166,6 +228,7 @@ export function createDuelInvitationComposer({mount,backend,documentRef=document
   update();
  });
  form.addEventListener("submit",onSubmit);
- return {element:root,refresh,deactivate(){++generation;loaded=false;loading=false;opponent.disabled=game.disabled=false;requestKey=null;requestFingerprint=null;opponents=[];games=[];fill(opponent,[]);fill(game,[]);submit.disabled=true;arena.update({});message("Verified Player Pass required.");},
- destroy(){destroyed=true;++generation;root.remove();}};
+ return {element:root,refresh,deactivate(){closeRoster();++generation;loaded=false;loading=false;opponent.disabled=game.disabled=false;requestKey=null;requestFingerprint=null;opponents=[];games=[];fill(opponent,[]);fill(game,[]);submit.disabled=true;rivalButton.disabled=true;arena.update({});message("Verified Player Pass required.");},
+ destroy(){closeRoster();destroyed=true;++generation;root.remove();}};
 }
+

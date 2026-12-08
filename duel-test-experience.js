@@ -3,7 +3,7 @@
  * Backend RPCs and staging schema must be deployed/reviewed before real use.
  */
 import { createDuelSupabaseBackend } from "./duel-supabase-adapter.js?v=duel-awards-20261205";
-import { createDuelInvitationComposer } from "./duel-invitation-composer.js?v=random-rival-20261206";
+import { createDuelInvitationComposer } from "./duel-invitation-composer.js?v=character-select-20261208";
 import { createVerifiedDuelInbox } from "./duel-inbox-controller.js?v=picker-guard-20261206";
 
 export function createDuelTestExperience({
@@ -82,3 +82,4 @@ export function createDuelTestExperience({
     },
   };
 }
+

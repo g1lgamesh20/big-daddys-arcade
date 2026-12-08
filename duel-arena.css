@@ -86,3 +86,24 @@
 .duel-arena[data-result-border="yellow"]{border-color:#ffda43;box-shadow:0 0 16px #ffda4377,inset 0 0 12px #ffda4324}
 .duel-fighter-slogan{margin:7px 0 4px;color:#f4e6ff;font-size:clamp(.72rem,2.5vw,.95rem);font-style:italic;font-weight:700;line-height:1.35;overflow-wrap:anywhere;text-shadow:0 2px 4px #08030b}
 .duel-fighter-slogan[hidden]{display:none!important}
+
+
+/* Original arcade fighter roster: compact low-bandwidth tiles, blue defender highlight. */
+.duel-character-dialog{box-sizing:border-box;width:min(94vw,390px);max-height:85vh;overflow:auto;padding:14px;background:#100c23;color:#f2efff;border:2px solid #8c6ad1;border-radius:14px;box-shadow:0 0 25px #713cb480}
+.duel-character-dialog::backdrop{background:#070411d9}
+.duel-character-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.duel-character-header h2{margin:0;color:#d9c4ff;font-size:clamp(1rem,5vw,1.5rem);letter-spacing:.04em}
+.duel-character-header button{min-width:44px;min-height:44px;background:#231638;color:#fff;border:1px solid #a58bd9;border-radius:8px}
+.duel-character-note{text-align:center;color:#c5b8e9;font-size:.85rem;margin:8px 0 12px}
+.duel-character-grid{display:flex;flex-direction:column;gap:7px}
+.duel-character-row{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.duel-character-grid .duel-character-tile{flex:0 0 calc((100% - 14px)/3);min-width:0;min-height:64px;box-sizing:border-box;padding:4px;margin:0;display:flex;flex-direction:column;align-items:center;gap:3px;background:#151a32;color:#e7edff;border:1px solid #655888;border-radius:7px;cursor:pointer}
+.duel-character-grid .duel-character-tile[aria-pressed=true],.duel-character-grid .duel-character-tile:focus-visible{border-color:#65cfff;outline:2px solid #65cfff;box-shadow:0 0 9px #31aaff}
+.duel-character-face{display:block;position:relative;width:100%;max-width:100px;aspect-ratio:1;overflow:hidden;background:#0b1022;border-radius:4px}
+.duel-character-face img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.duel-character-silhouette{position:absolute;inset:0;background:radial-gradient(ellipse 22% 23% at 50% 31%,#060711 98%,transparent),radial-gradient(ellipse 40% 43% at 50% 95%,#060711 98%,transparent),linear-gradient(135deg,#57517c,#242c52)}
+.duel-character-random .duel-character-face{background:#3e255b}
+.duel-character-random .duel-character-silhouette{display:grid;place-items:center;color:#fff;font-size:2rem;font-weight:900;text-shadow:0 0 8px #9981ff}
+.duel-invite-composer select[name=opponent][hidden]{display:none!important}
+.duel-character-name{max-width:100%;overflow-wrap:anywhere;font-size:clamp(.65rem,2.7vw,.88rem);font-weight:900;line-height:1.15}
+

@@ -1,7 +1,8 @@
-# Future Duel Character Select
-Approved concept, deferred (2026-12-07 Eastern).
-- Tap the unselected opponent portrait on the existing VS screen to open a fighting-game-inspired grid of miniature existing player portraits.
-- Challenger is always red; challenged player is always blue. Selected rival uses blue highlight only.
-- Include an anonymous silhouette for Random Rival, keeping existing random eligibility and self-exclusion rules.
-- Preserve Player Pass eligibility, picker refresh/scroll stability, game selection, and existing issuance authorization.
-- Mobile-first accessible grid; no change to existing native picker until this feature is deliberately implemented.
+# Duel Character Select — implemented 2026-12-08
+- Tap the defender portrait to open a compact, original fighting-game-inspired roster.
+- Active eligible Player Pass holders are queried on each opening; self and duplicate IDs excluded.
+- Centered anonymous Random Rival silhouette, using the existing eligible-only random draw.
+- Three-column centered rows; selected rival uses blue highlighting (challenger always red, defender always blue).
+- 128px WebP thumbnails for existing portraits; unknown/new handles get a tappable silhouette until a thumbnail is supplied.
+- Background refresh pauses during character select; native game picker and server-side issuance rules remain intact.
+- Device validation outstanding.
