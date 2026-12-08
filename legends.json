@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T05:01:11.940838+00:00",
+  "updated_at": "2026-12-08T06:16:21.953638+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
@@ -29,9 +29,9 @@
     },
     {
       "player": "DAY",
-      "points": 3186,
-      "games": 35,
-      "gold": 14,
+      "points": 3286,
+      "games": 36,
+      "gold": 15,
       "silver": 4,
       "bronze": 5
     },
@@ -726,6 +726,15 @@
       "score": 46825,
       "date": "2025-04-04 20:30:46",
       "score_id": "171609",
+      "rank": 1
+    },
+    {
+      "player": "DAY",
+      "game": "Deadpool (2018)",
+      "game_id": "114533",
+      "score": 14731130,
+      "date": "2026-11-26 20:01:10",
+      "score_id": "390472",
       "rank": 1
     },
     {
@@ -3409,6 +3418,16 @@
     },
     {
       "kind": "champion",
+      "player": "DAY",
+      "game": "Deadpool (2018)",
+      "game_id": "114533",
+      "score": 14731130,
+      "date": "2026-11-26 20:01:10",
+      "score_id": "390472",
+      "rank": 1
+    },
+    {
+      "kind": "champion",
       "player": "SPC",
       "game": "Defender",
       "game_id": "50039",
@@ -5746,6 +5765,6 @@
       "score_id": "393967"
     }
   ],
-  "total_games": 285,
+  "total_games": 286,
   "total_players": 15
 }

@@ -1,6 +1,16 @@
 {
-  "updated_at": "2026-12-08T05:01:11.940838+00:00",
+  "updated_at": "2026-12-08T06:16:21.953638+00:00",
   "alerts": [
+    {
+      "id": "390472",
+      "player": "DAY",
+      "game": "Deadpool (2018)",
+      "game_id": "114533",
+      "score": 14731130,
+      "date": "2026-11-26 20:01:10",
+      "rank": 1,
+      "medal": "gold"
+    },
     {
       "id": "394592",
       "player": "VJG",
@@ -990,16 +1000,6 @@
       "date": "2026-11-19 21:03:20",
       "rank": 2,
       "medal": "silver"
-    },
-    {
-      "id": "387965",
-      "player": "DON",
-      "game": "After Burner Climax",
-      "game_id": "73126",
-      "score": 161470,
-      "date": "2026-11-19 19:42:10",
-      "rank": 1,
-      "medal": "gold"
     }
   ]
 }

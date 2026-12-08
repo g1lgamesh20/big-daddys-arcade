@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T05:01:11.940838+00:00",
+  "updated_at": "2026-12-08T06:16:21.953638+00:00",
   "records": [
     {
       "id": "394592",
@@ -217,6 +217,17 @@
       "game_id": "113827",
       "score": 23559790,
       "date": "2026-11-26 20:08:01",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "390472",
+      "player": "DAY",
+      "game": "Deadpool (2018)",
+      "game_id": "114533",
+      "score": 14731130,
+      "date": "2026-11-26 20:01:10",
       "rank": 1,
       "medal": "gold",
       "record_type": "new_first_place"

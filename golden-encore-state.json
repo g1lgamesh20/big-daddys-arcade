@@ -4310,6 +4310,21 @@
           "game": "Stampede (Atari2600)"
         }
       ]
+    },
+    "114533": {
+      "score": 14731130,
+      "holders": [
+        "DAY"
+      ],
+      "game": "Deadpool (2018)",
+      "winning_scores": [
+        {
+          "player": "DAY",
+          "score": 14731130,
+          "score_id": "390472",
+          "game": "Deadpool (2018)"
+        }
+      ]
     }
   },
   "improvements": [
