@@ -5,6 +5,16 @@ const BADGES={chicken:'🐔 Chicken',ghost:'👻 Ghost',gladiator:'⚔️ Gladia
 const handle=v=>String(v||'').trim().toUpperCase();
 const score=v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v))?Number(v).toLocaleString('en-US'):'—';
 const validScore=v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v));
+export function duelResultBorder(model){
+ const mode=model.mode||'compose';
+ if(mode==='pending'||mode==='accepted')return 'purple';
+ if(mode!=='completed')return 'neutral';
+ const w=handle(model.winner);
+ if(w&&w===handle(model.challenger))return 'red';
+ if(w&&w===handle(model.opponent))return 'blue';
+ if(!w&&model.resolution==='played')return 'yellow';
+ return 'neutral';
+}
 export function fatalityLoser(model){
  if(model.mode!=='completed'||model.resolution!=='played')return null;
  const a=Number(model.challengerScore),b=Number(model.opponentScore),w=handle(model.winner);
@@ -47,8 +57,9 @@ export function makeDuelArena(doc=document){
   const valueLabel=element(doc,'span','duel-fighter-value-label');valueLabel.hidden=true;
   const starting=element(doc,'span','duel-starting-best');starting.hidden=true;
   const standing=element(doc,'span','duel-live-standing');standing.hidden=true;
-  box.append(frame,name,roleLabel,badge,value,valueLabel,starting,standing);
-  return {box,frame,img,placeholder,name,badge,value,valueLabel,starting,standing,fatality};
+  const slogan=element(doc,'p','duel-fighter-slogan');slogan.hidden=true;
+  box.append(frame,name,roleLabel,badge,value,valueLabel,starting,standing,slogan);
+  return {box,frame,img,placeholder,name,badge,value,valueLabel,starting,standing,fatality,slogan};
  }
  const a=side('challenger'),b=side('defender');
  const vs=element(doc,'div','duel-arena-vs','VS');vs.setAttribute('aria-hidden','true');
@@ -72,13 +83,17 @@ export function makeDuelArena(doc=document){
   const aName=handle(model.challenger),bName=handle(model.opponent),winner=handle(model.winner);
   const mode=model.mode||'compose';
   const captions={compose:'SELECT YOUR RIVAL',pending:'CHALLENGE ISSUED',accepted:'BATTLE IN PROGRESS',completed:winner?'VICTORY!':model.resolution==='played'?'DRAW!':'DUEL COMPLETE',declined:'CHICKEN OUT!',closed:'DUEL CLOSED'};
-  root.dataset.mode=mode;root.dataset.resolution=model.resolution||"";title.textContent=captions[mode]||'THE DUEL ARENA';
+  root.dataset.mode=mode;root.dataset.resultBorder=duelResultBorder(model);root.dataset.resolution=model.resolution||"";title.textContent=captions[mode]||'THE DUEL ARENA';
   let labelA='',labelB='',valueA,valueB;
   if(mode==='completed'){labelA=validScore(model.challengerScore)?'VERIFIED SCORE':'NO VERIFIED SCORE';labelB=validScore(model.opponentScore)?'VERIFIED SCORE':'NO VERIFIED SCORE';valueA=model.challengerScore;valueB=model.opponentScore;}
   // Active Duel score values are intentionally never rendered.
   else if(mode==='pending'){labelA='LOCKED STARTING BEST';labelB='LOCKED STARTING BEST';valueA=model.challengerBest;valueB=model.opponentBest;}
   paint(a,aName,valueA,labelA,model.challengerBadge,!!winner&&winner===aName,!!winner&&winner===bName);
   paint(b,bName,valueB,labelB,model.opponentBadge,!!winner&&winner===bName,!!winner&&winner===aName);
+  for(const [side,quote] of [[a,model.challengerSlogan],[b,model.opponentSlogan]]){
+   const line=mode==='completed'&&winner&&typeof quote==='string'?quote.trim().slice(0,80):'';
+   side.slogan.textContent=line?'“'+line+'”':'';side.slogan.hidden=!line;
+  }
   const fatality=fatalityLoser(model);
   for(const [side,role] of [[a,'challenger'],[b,'defender']]){side.fatality.hidden=fatality!==role;side.box.classList.toggle('duel-fatality',fatality===role);}
   const comparable=model.hasSnapshot&&validScore(model.challengerBest)&&validScore(model.opponentBest);
@@ -114,7 +129,7 @@ export function groupDuelEvents(rows){
 }
 export function matchModel(row,badges=[]){
  const badgeFor=name=>badges.find(b=>b.duel_id===row.duel_id&&handle(b.player)===handle(name))?.badge;
- return {mode:{issued:'pending',accepted:'accepted',declined:'declined',completed:'completed'}[row.event_type],challenger:row.challenger_name,opponent:row.opponent_name,game:row.game_name,winner:row.event_type==='completed'?row.winner_name:null,hasSnapshot:!!row.starting_bests_observed_at,challengerBest:row.challenger_starting_best,opponentBest:row.opponent_starting_best,challengerLockedIn:row.challenger_locked_in,opponentLockedIn:row.opponent_locked_in,liveCheckedAt:row.live_scores_checked_at,challengerScore:row.challenger_score,opponentScore:row.opponent_score,resolution:row.resolution_type,challengerBadge:badgeFor(row.challenger_name),opponentBadge:badgeFor(row.opponent_name),detail:row.event_type==='accepted'?'Scores concealed until the Duel is finalized.':row.event_type==='issued'?'Challenge issued • awaiting response or final status.':row.result_detail||''};
+ return {mode:{issued:'pending',accepted:'accepted',declined:'declined',completed:'completed'}[row.event_type],challenger:row.challenger_name,opponent:row.opponent_name,game:row.game_name,winner:row.event_type==='completed'?row.winner_name:null,hasSnapshot:!!row.starting_bests_observed_at,challengerBest:row.challenger_starting_best,opponentBest:row.opponent_starting_best,challengerLockedIn:row.challenger_locked_in,opponentLockedIn:row.opponent_locked_in,liveCheckedAt:row.live_scores_checked_at,challengerScore:row.challenger_score,opponentScore:row.opponent_score,challengerSlogan:row.challenger_slogan,opponentSlogan:row.opponent_slogan,resolution:row.resolution_type,challengerBadge:badgeFor(row.challenger_name),opponentBadge:badgeFor(row.opponent_name),detail:row.event_type==='accepted'?'Scores concealed until the Duel is finalized.':row.event_type==='issued'?'Challenge issued • awaiting response or final status.':row.result_detail||''};
 }
 export function headToHead(rows,a,b){
  a=handle(a);b=handle(b);let aw=0,bw=0,draw=0;
@@ -133,11 +148,11 @@ export function mountDuelMatchHistory({mount,supabase,documentRef=document,canRe
   if(!canRefresh())return;
   const ticket=++refreshTicket;
   try{
-   const [events,badges]=await Promise.all([supabase.from('arcade_duel_public_events').select('duel_id,event_type,challenger_name,opponent_name,game_name,winner_name,result_detail,occurred_at,challenger_score,opponent_score,resolution_type,challenger_starting_best,opponent_starting_best,starting_bests_observed_at,challenger_locked_in,opponent_locked_in,live_scores_checked_at').order('occurred_at',{ascending:false}).limit(100),supabase.rpc('arcade_duel_active_badges')]);
+   const [events,badges]=await Promise.all([supabase.from('arcade_duel_public_events').select('duel_id,event_type,challenger_name,opponent_name,game_name,winner_name,result_detail,occurred_at,challenger_score,opponent_score,resolution_type,challenger_starting_best,opponent_starting_best,starting_bests_observed_at,challenger_locked_in,opponent_locked_in,live_scores_checked_at,challenger_slogan,opponent_slogan').order('occurred_at',{ascending:false}).limit(100),supabase.rpc('arcade_duel_active_badges')]);
    if(ticket!==refreshTicket||!canRefresh())return;if(events.error||!Array.isArray(events.data)){if(!previous)list.replaceChildren(element(documentRef,'p','duel-history-note','Verified matchups temporarily unavailable.'));return;}
    let all=events.data;
    if(target&&!all.some(e=>e.duel_id===target)){
-    const exact=await supabase.from('arcade_duel_public_events').select('duel_id,event_type,challenger_name,opponent_name,game_name,winner_name,result_detail,occurred_at,challenger_score,opponent_score,resolution_type,challenger_starting_best,opponent_starting_best,starting_bests_observed_at,challenger_locked_in,opponent_locked_in,live_scores_checked_at').eq('duel_id',target).limit(20);
+    const exact=await supabase.from('arcade_duel_public_events').select('duel_id,event_type,challenger_name,opponent_name,game_name,winner_name,result_detail,occurred_at,challenger_score,opponent_score,resolution_type,challenger_starting_best,opponent_starting_best,starting_bests_observed_at,challenger_locked_in,opponent_locked_in,live_scores_checked_at,challenger_slogan,opponent_slogan').eq('duel_id',target).limit(20);
     if(ticket!==refreshTicket||!canRefresh())return;
     if(!exact.error&&Array.isArray(exact.data))all=all.concat(exact.data);
    }

@@ -78,3 +78,11 @@
 
 /* Let the enlarged stamp extend beyond the portrait rather than clipping its letters. */
 .duel-fatality .duel-fighter-frame{overflow:visible}.duel-fatality .duel-fighter-image{border-radius:10px}.duel-fatality-stamp{left:50%;right:auto;width:max-content;transform:translate(-50%,-50%)}
+
+/* Outer result rim follows the winning side, independent of portrait halo. */
+.duel-arena[data-result-border="red"]{border-color:#ff414d;box-shadow:0 0 16px #ff344d88,inset 0 0 12px #ff344d24}
+.duel-arena[data-result-border="blue"]{border-color:#42a5ff;box-shadow:0 0 16px #318dff88,inset 0 0 12px #318dff24}
+.duel-arena[data-result-border="purple"]{border-color:#b966ff;box-shadow:0 0 16px #a852ff77,inset 0 0 12px #a852ff24}
+.duel-arena[data-result-border="yellow"]{border-color:#ffda43;box-shadow:0 0 16px #ffda4377,inset 0 0 12px #ffda4324}
+.duel-fighter-slogan{margin:7px 0 4px;color:#f4e6ff;font-size:clamp(.72rem,2.5vw,.95rem);font-style:italic;font-weight:700;line-height:1.35;overflow-wrap:anywhere;text-shadow:0 2px 4px #08030b}
+.duel-fighter-slogan[hidden]{display:none!important}

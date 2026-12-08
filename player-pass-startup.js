@@ -1,4 +1,5 @@
 /* Production-only public configuration; NOT an Edge Function secret. */
+import {mountDuelSlogans} from './duel-slogan-settings.js?v=20261208';
 import {mountDuelHomeReminder} from "./duel-home-reminder.js?v=label-cleanup-20261207";
 import { mountArcadePlayerPass } from "./player-pass-integration.js?v=refresh-recovery-20261206";
 import { startAutomaticPlayerPushBinding } from "./player-push-auto-bind.js?v=verified-device-proof-20261205";
@@ -20,6 +21,7 @@ export async function startArcadePlayerPass({ createClient } = {}) {
       storageKey:"big-daddys-production-player-pass-session" },
   });
   mountDuelHomeReminder({supabase});
+  mountDuelSlogans({supabase});
   // This is a PUBLIC site key, not the server-side secret. Must be configured
   // for the production GitHub Pages hostname and verified before activation.
   const siteKey = "0x4AAAAAAF7pNMnGbksEUOCw";
