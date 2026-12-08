@@ -27,7 +27,17 @@ function standings(events){
   }
   return [...stats.values()].sort((a,b)=>b.gold-a.gold||b.silver-a.silver||b.bronze-a.bronze||b.appearances-a.appearances||a.player.localeCompare(b.player));
 }
-const model={validate,standings,name};
+// Raw average (spreadsheet column R): annual placement points / appearances.
+// First place earns the number of entrants; last place earns one point.
+function placementAverages(events){
+  const stats=new Map();
+  for(const e of events)for(const p of e.participants){
+    if(!stats.has(p.player))stats.set(p.player,{player:p.player,points:0,appearances:0});
+    const v=stats.get(p.player);v.points+=e.participants.length-p.place+1;v.appearances++;
+  }
+  return [...stats.values()].map(p=>({...p,average:p.points/p.appearances})).sort((a,b)=>b.average-a.average||a.player.localeCompare(b.player));
+}
+const model={validate,standings,name,placementAverages};
 if(typeof module!=='undefined'&&module.exports)module.exports=model;
 if(!root.document)return;
 const doc=root.document,launch=doc.getElementById('olympic-hof-open'),dialog=doc.getElementById('olympic-hof-dialog');
@@ -79,6 +89,9 @@ function career(){
   body.append(table(['#','Player','🥇','🥈','🥉','Total'],medalRows));
   heading('CAREER STATISTICS','All recorded participants, including players without medals.');
   body.append(table(['Player','Olympics','Event wins','Podiums'],[...rows].sort((a,b)=>b.appearances-a.appearances||b.wins-a.wins||a.player.localeCompare(b.player)).map(p=>[playerCell(p.player),p.appearances,p.wins,p.podiums])));
+  heading('AVERAGE PLACEMENT POINTS','Raw average • First place earns one point per entrant; last place earns one point. Annual points divided by Olympics attended. Higher is better.');
+  let avgRank=0,previousAverage=null;
+  body.append(table(['#','Player','Raw avg.'],placementAverages(events).map((p,i)=>{if(p.average!==previousAverage)avgRank=i+1;previousAverage=p.average;return [avgRank,playerCell(p.player),p.average.toFixed(3)];})));
 }
 function render(){
   body.replaceChildren();for(const t of tabs)t.setAttribute('aria-pressed',String(t.dataset.ohView===view));
