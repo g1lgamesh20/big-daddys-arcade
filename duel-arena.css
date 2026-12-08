@@ -20,7 +20,7 @@
 .duel-arena-logo:empty{display:none}.duel-arena-marquee{display:block;max-width:min(100%,220px);max-height:70px;object-fit:contain;margin:4px auto}
 .duel-arena-detail,.duel-head-to-head,.duel-history-note{color:#d2c6e6;font-size:.8rem;line-height:1.5;margin:10px 0 0;overflow-wrap:anywhere}
 .duel-winner .duel-fighter-frame{border-color:#ffda69;box-shadow:0 0 22px #ffce65cc;animation:duel-gold .7s ease-out}
-.duel-winner .duel-fighter-name{color:#ffe28f}.duel-loser .duel-fighter-frame{opacity:.68}
+.duel-winner .duel-fighter-name{color:#ffe28f}.duel-loser .duel-fighter-frame{opacity:.42;box-shadow:none}
 .duel-arena[data-mode=completed] .duel-arena-status{color:#ffe28f;text-shadow:0 0 15px #ffbb45}
 .duel-arena[data-mode=declined] .duel-arena-status{color:#ffc47b}
 .duel-match-history{margin:24px 0}.duel-section-title{text-align:center;letter-spacing:.12em;color:#e7d4ff;font-size:1.15rem}
@@ -60,8 +60,8 @@
 /* Purple arena action and champion aura; retain the gold victory lettering. */
 .duel-invite-composer button[type=submit]{background:linear-gradient(135deg,#51237f,#7933a8,#4e247c);border-color:#d4a3ff;color:#fff;box-shadow:0 0 15px #a65cff66}
 .duel-invite-composer button[type=submit]:hover:not(:disabled){box-shadow:0 0 23px #be76ffcc}
-.duel-winner .duel-fighter-frame{border-color:#e3b5ff;box-shadow:0 0 8px #e5b8ff,0 0 23px #c56aff,0 0 42px #8d38e9cc;animation:duel-purple-victory .7s ease-out}
-@keyframes duel-purple-victory{from{box-shadow:0 0 5px #bd72ff}to{box-shadow:0 0 8px #e5b8ff,0 0 23px #c56aff,0 0 42px #8d38e9cc}}
+.duel-winner .duel-fighter-frame{border-color:#f3dcff;box-shadow:0 0 0 2px #dca0ff,0 0 12px 4px #eed0ff,0 0 28px 7px #b958ff,0 0 48px 10px #8d38e9cc;animation:duel-purple-victory .7s ease-out}
+@keyframes duel-purple-victory{from{box-shadow:0 0 5px #bd72ff}to{box-shadow:0 0 0 2px #dca0ff,0 0 12px 4px #eed0ff,0 0 28px 7px #b958ff,0 0 48px 10px #8d38e9cc}}
 
 .duel-starting-best,.duel-live-standing{display:block;margin-top:6px;font-size:clamp(.55rem,2vw,.75rem);font-weight:800;line-height:1.35;color:#c9c1e0;overflow-wrap:anywhere}.duel-live-standing{color:#b8ff8d;text-shadow:0 0 8px #65ff6955}.duel-starting-best[hidden],.duel-live-standing[hidden]{display:none!important}.duel-current-leader .duel-fighter-frame{border-color:#aaff83;box-shadow:0 0 14px #6eff6477}
 
@@ -73,7 +73,7 @@
 @media(prefers-reduced-motion:reduce){.duel-awaiting-score .duel-fighter-value-label{animation:none}}
 
 /* Rare verified blowout: horizontal red stamp, winner glow untouched. */
-.duel-fatality .duel-fighter-frame{opacity:1}.duel-fatality .duel-fighter-image{filter:brightness(.48)}
+.duel-fatality .duel-fighter-frame{opacity:1}.duel-fatality .duel-fighter-image{filter:brightness(.33)}
 .duel-fatality-stamp{position:absolute;z-index:2;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;white-space:nowrap;font:400 clamp(2.1rem,10vw,5.3rem)/1 'Creepster',Impact,fantasy;color:#ff192e;text-shadow:0 0 3px #430000,0 0 8px #ff0000,0 0 15px #e00000;pointer-events:none}.duel-fatality-stamp[hidden]{display:none!important}.duel-history-list .duel-fatality-stamp,.duel-prompt .duel-fatality-stamp{font-size:clamp(2rem,7.4vw,3.3rem)}
 
 /* Let the enlarged stamp extend beyond the portrait rather than clipping its letters. */
