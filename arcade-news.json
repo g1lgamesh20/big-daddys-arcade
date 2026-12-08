@@ -1,6 +1,12 @@
 {
   "bulletins": [
     {
+      "id": "acbf5a1c-2b79-4a56-86c2-b7c8233351d9",
+      "title": "New Features",
+      "message": "You can now edit your victory and defeat slogans under Arcade control panel. New Fatalities.  Lots of visual enhancements",
+      "created_at": "2026-12-08T02:04:54.475417+00:00"
+    },
+    {
       "id": "7fa4b3e2-6ae1-4d58-878a-78d269d00123",
       "title": "Arcade Olympics  Hall of Fame!!!",
       "message": "Browse every Arcade Olympics since inception 2015. Find it under Trophies > Olympic Hall of Fame",
