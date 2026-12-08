@@ -42,15 +42,29 @@
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',route);else route();
  window.addEventListener('hashchange',()=>{last='';route();});
  window.addEventListener('pageshow',route);
- // The SDK can focus an existing client without navigating its URL. Route the clicked payload explicitly.
+ // Handle both SDK and direct service-worker click delivery.
+ let recentClick=null;
  window.arcadeHandleNotificationClick=event=>{
   const raw=event?.result?.url||event?.notification?.launchURL||event?.notification?.url||event?.notification?.data?.url;
   if(typeof raw!=='string')return;
   let target;try{target=new URL(raw,location.href);}catch{return;}
-  if(target.origin!==location.origin||!['/big-daddys-arcade/','/big-daddys-arcade/index.html'].includes(target.pathname))return;
-  if(!/^#(?:achievements|duel|medals|thursday|daily|monthly|news|community|legends-inbox)(?:[?]|$)/.test(target.hash))return;
+  const root='/big-daddys-arcade/';
+  if(target.origin!==location.origin)return;
+  const home=[root,root+'index.html'].includes(target.pathname);
+  const duel=target.pathname===root+'duel.html'&&(/^\?(?:challenge|result)=/.test(target.search));
+  if(!(duel||(home&&/^#(?:achievements|duel|medals|thursday|daily|monthly|news|community|legends-inbox)(?:[?]|$)/.test(target.hash))))return;
+  const id=event?.notification?.notificationId;
+  if(id&&recentClick?.id===id&&recentClick.url===target.href&&Date.now()-recentClick.at<2000)return;
+  recentClick={id,url:target.href,at:Date.now()};
+  if(duel||![root,root+'index.html'].includes(location.pathname)){
+   if(location.href===target.href)location.reload();else location.assign(target.href);
+   return;
+  }
   if(location.hash!==target.hash)location.hash=target.hash;
   else window.dispatchEvent(new Event('hashchange'));
  };
+ globalThis.navigator?.serviceWorker?.addEventListener('message',event=>{
+  if(event.data?.type==='arcade-notification-click')window.arcadeHandleNotificationClick(event.data.click);
+ });
  if(window.arcadePendingNotificationClick){const click=window.arcadePendingNotificationClick;delete window.arcadePendingNotificationClick;window.arcadeHandleNotificationClick(click);}
 })();
