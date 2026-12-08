@@ -29,15 +29,20 @@
   const [kind,query='']=hash.slice(1).split('?');
   const p=new URLSearchParams(query);
   const scroll=id=>document.getElementById(id)?.scrollIntoView({block:'start'});
+  const open=id=>{const panel=document.getElementById(id);if(panel)panel.open=true;};
+  const feed=()=>{open('legends-hub-entry');document.getElementById('legends-feed-tab')?.click();};
+  const attract=document.getElementById('arcade-attract');if(attract&&!attract.hidden)document.getElementById('arcade-attract-exit')?.click();
   if(kind==='medals'){
+   feed();
    const score=p.get('score');
    if(score&&/^\d+$/.test(score)){window.arcadePendingMedal=score;window.dispatchEvent(new Event('arcade-medal-link'));}
    scroll('medal-feed');
-  }else if(kind==='thursday'){scroll('thursday-challenge-panel');void dated(kind,p,hash);}
+  }else if(kind==='thursday'){open('thursday-challenge-panel');scroll('thursday-challenge-panel');void dated(kind,p,hash);}
   else if(kind==='daily'||kind==='monthly'){
    document.querySelector('[data-showcase-page="'+(kind==='daily'?0:1)+'"]')?.click();scroll('arcade-showcase');if(kind==='monthly')void dated(kind,p,hash);
   }else if(kind==='news'){document.getElementById('arcade-news-open')?.click();}
-  else if(kind==='community'){scroll('arcade-community');}
+  else if(kind==='community'){feed();scroll('arcade-community');}
+  else if(kind==='legends-inbox'){open('legends-hub-entry');if(document.getElementById('legends-inbox-panel')?.hidden)document.getElementById('legends-inbox-tab')?.click();scroll('legends-hub-entry');}
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',route);else route();
  window.addEventListener('hashchange',()=>{last='';route();});

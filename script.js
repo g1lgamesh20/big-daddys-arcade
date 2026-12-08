@@ -653,9 +653,9 @@ document.addEventListener('keydown',e=>{if(leadersDialog.hidden||!document.query
     const score=document.createElement('div');score.className='medal-score';score.textContent=Number(a.score).toLocaleString('en-US')+' POINTS';
     body.append(label,player,game,score);card.append(icon,body);arcadeAttachReactions(card,a);arcadeAttachTrashTalk(card,a);feed.append(card);
    });
-   if(target&&/^[0-9]+$/.test(target)&&window.arcadePendingMedal===target){
+   if(target&&/^[0-9]+$/.test(target)){
     const card=[...feed.querySelectorAll('.medal-card')].find(x=>x.dataset.notificationScore===target);
-    if(card){card.scrollIntoView({block:'center'});card.style.outline='2px solid #76ff5a';window.arcadePendingMedal=null;}
+    if(card){card.style.outline='2px solid #76ff5a';if(window.arcadePendingMedal===target){window.arcadePendingMedal=null;card.scrollIntoView({block:'center'});}}
     else{status.textContent='This older medal is no longer in the recent Medal Club feed.';return;}
    }
    status.textContent='NEW TOP-3 GAME SCORES ONLY • SYNCED '+(data.updated_at?new Date(data.updated_at).toLocaleString():'WITH iSCORED');
