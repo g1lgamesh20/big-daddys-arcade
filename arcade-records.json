@@ -1,6 +1,39 @@
 {
-  "updated_at": "2026-12-08T03:49:56.727618+00:00",
+  "updated_at": "2026-12-08T05:01:11.940838+00:00",
   "records": [
+    {
+      "id": "394592",
+      "player": "VJG",
+      "game": "freeway",
+      "game_id": "50343",
+      "score": 32,
+      "date": "2026-12-07 22:09:48",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "394589",
+      "player": "VJG",
+      "game": "Keystone Kapers",
+      "game_id": "50342",
+      "score": 11650,
+      "date": "2026-12-07 22:05:51",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "394577",
+      "player": "VJG",
+      "game": "Barnstorming (Atari2600)",
+      "game_id": "84683",
+      "score": 57890,
+      "date": "2026-12-07 20:52:56",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
     {
       "id": "393959",
       "player": "SPC",

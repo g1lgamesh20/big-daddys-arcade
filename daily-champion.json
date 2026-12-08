@@ -1,12 +1,7 @@
 {
-  "updated_at": "2026-12-08T03:49:56.727618+00:00",
+  "updated_at": "2026-12-08T05:01:11.940838+00:00",
   "timezone": "America/New_York",
   "days": [
-    {
-      "date": "2026-12-06",
-      "game_id": "50238",
-      "game": "Make Trax"
-    },
     {
       "date": "2026-12-07",
       "game_id": "50317",
@@ -16,6 +11,11 @@
       "date": "2026-12-08",
       "game_id": "50170",
       "game": "Shinobi"
+    },
+    {
+      "date": "2026-12-09",
+      "game_id": "50314",
+      "game": "Pac & Pal"
     }
   ]
 }

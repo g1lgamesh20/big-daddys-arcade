@@ -1,31 +1,31 @@
 {
-  "updated_at": "2026-12-08T03:49:56.727618+00:00",
+  "updated_at": "2026-12-08T05:01:11.940838+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
     {
       "player": "DON",
-      "points": 22312,
+      "points": 22282,
       "games": 229,
-      "gold": 177,
-      "silver": 39,
+      "gold": 174,
+      "silver": 42,
       "bronze": 11
     },
     {
       "player": "VJG",
-      "points": 7563,
-      "games": 83,
-      "gold": 18,
-      "silver": 50,
+      "points": 8043,
+      "games": 88,
+      "gold": 21,
+      "silver": 52,
       "bronze": 5
     },
     {
       "player": "SPC",
-      "points": 6103,
+      "points": 6098,
       "games": 64,
       "gold": 38,
-      "silver": 19,
-      "bronze": 6
+      "silver": 18,
+      "bronze": 7
     },
     {
       "player": "DAY",
@@ -37,7 +37,7 @@
     },
     {
       "player": "KAK",
-      "points": 2793,
+      "points": 2792,
       "games": 31,
       "gold": 8,
       "silver": 11,
@@ -45,7 +45,7 @@
     },
     {
       "player": "RDG",
-      "points": 2520,
+      "points": 2519,
       "games": 28,
       "gold": 9,
       "silver": 4,
@@ -53,11 +53,11 @@
     },
     {
       "player": "POD",
-      "points": 2248,
+      "points": 2247,
       "games": 25,
       "gold": 8,
       "silver": 4,
-      "bronze": 5
+      "bronze": 4
     },
     {
       "player": "RPS",
@@ -69,11 +69,11 @@
     },
     {
       "player": "FO",
-      "points": 1408,
+      "points": 1407,
       "games": 16,
       "gold": 3,
       "silver": 2,
-      "bronze": 6
+      "bronze": 5
     },
     {
       "player": "SMS",
@@ -85,7 +85,7 @@
     },
     {
       "player": "BGR",
-      "points": 700,
+      "points": 699,
       "games": 8,
       "gold": 1,
       "silver": 3,
@@ -101,11 +101,11 @@
     },
     {
       "player": "MAB",
-      "points": 638,
+      "points": 637,
       "games": 7,
       "gold": 2,
       "silver": 3,
-      "bronze": 1
+      "bronze": 0
     },
     {
       "player": "LEY",
@@ -351,12 +351,12 @@
       "rank": 1
     },
     {
-      "player": "DON",
+      "player": "VJG",
       "game": "Barnstorming (Atari2600)",
       "game_id": "84683",
-      "score": 40440,
-      "date": "2025-10-31 21:39:08",
-      "score_id": "228399",
+      "score": 57890,
+      "date": "2026-12-07 20:52:56",
+      "score_id": "394577",
       "rank": 1
     },
     {
@@ -1008,12 +1008,12 @@
       "rank": 1
     },
     {
-      "player": "DON",
+      "player": "VJG",
       "game": "freeway",
       "game_id": "50343",
-      "score": 30,
-      "date": "2024-01-22 13:37:56",
-      "score_id": "74513",
+      "score": 32,
+      "date": "2026-12-07 22:09:48",
+      "score_id": "394592",
       "rank": 1
     },
     {
@@ -1413,12 +1413,12 @@
       "rank": 1
     },
     {
-      "player": "DON",
+      "player": "VJG",
       "game": "Keystone Kapers",
       "game_id": "50342",
-      "score": 10400,
-      "date": "2024-01-22 13:41:02",
-      "score_id": "74521",
+      "score": 11650,
+      "date": "2026-12-07 22:05:51",
+      "score_id": "394589",
       "rank": 1
     },
     {
@@ -2989,12 +2989,12 @@
     },
     {
       "kind": "champion",
-      "player": "DON",
+      "player": "VJG",
       "game": "Barnstorming (Atari2600)",
       "game_id": "84683",
-      "score": 40440,
-      "date": "2025-10-31 21:39:08",
-      "score_id": "228399",
+      "score": 57890,
+      "date": "2026-12-07 20:52:56",
+      "score_id": "394577",
       "rank": 1
     },
     {
@@ -3719,12 +3719,12 @@
     },
     {
       "kind": "champion",
-      "player": "DON",
+      "player": "VJG",
       "game": "freeway",
       "game_id": "50343",
-      "score": 30,
-      "date": "2024-01-22 13:37:56",
-      "score_id": "74513",
+      "score": 32,
+      "date": "2026-12-07 22:09:48",
+      "score_id": "394592",
       "rank": 1
     },
     {
@@ -4169,12 +4169,12 @@
     },
     {
       "kind": "champion",
-      "player": "DON",
+      "player": "VJG",
       "game": "Keystone Kapers",
       "game_id": "50342",
-      "score": 10400,
-      "date": "2024-01-22 13:41:02",
-      "score_id": "74521",
+      "score": 11650,
+      "date": "2026-12-07 22:05:51",
+      "score_id": "394589",
       "rank": 1
     },
     {
@@ -5640,6 +5640,78 @@
     {
       "kind": "recent",
       "player": "VJG",
+      "game": "freeway",
+      "game_id": "50343",
+      "score": 32,
+      "date": "2026-12-07 22:09:48",
+      "score_id": "394592"
+    },
+    {
+      "kind": "recent",
+      "player": "VJG",
+      "game": "Keystone Kapers",
+      "game_id": "50342",
+      "score": 11650,
+      "date": "2026-12-07 22:05:51",
+      "score_id": "394589"
+    },
+    {
+      "kind": "recent",
+      "player": "VJG",
+      "game": "freeway",
+      "game_id": "50343",
+      "score": 30,
+      "date": "2026-12-07 21:55:08",
+      "score_id": "394586"
+    },
+    {
+      "kind": "recent",
+      "player": "VJG",
+      "game": "freeway",
+      "game_id": "50343",
+      "score": 29,
+      "date": "2026-12-07 21:47:08",
+      "score_id": "394583"
+    },
+    {
+      "kind": "recent",
+      "player": "VJG",
+      "game": "Fast Food",
+      "game_id": "84662",
+      "score": 397,
+      "date": "2026-12-07 21:34:23",
+      "score_id": "394581"
+    },
+    {
+      "kind": "recent",
+      "player": "VJG",
+      "game": "Cosmic Ark",
+      "game_id": "84714",
+      "score": 8790,
+      "date": "2026-12-07 21:19:24",
+      "score_id": "394580"
+    },
+    {
+      "kind": "recent",
+      "player": "VJG",
+      "game": "Barnstorming (Atari2600)",
+      "game_id": "84683",
+      "score": 37710,
+      "date": "2026-12-07 20:58:57",
+      "score_id": "394578"
+    },
+    {
+      "kind": "recent",
+      "player": "VJG",
+      "game": "Barnstorming (Atari2600)",
+      "game_id": "84683",
+      "score": 57890,
+      "date": "2026-12-07 20:52:56",
+      "score_id": "394577"
+    },
+    {
+      "kind": "recent",
+      "player": "VJG",
       "game": "Zookeeper",
       "game_id": "50046",
       "score": 40470,
@@ -5672,78 +5744,6 @@
       "score": 6400,
       "date": "2026-12-05 20:55:41",
       "score_id": "393967"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "Xevious",
-      "game_id": "50329",
-      "score": 17210,
-      "date": "2026-12-05 20:43:06",
-      "score_id": "393959"
-    },
-    {
-      "kind": "recent",
-      "player": "DON",
-      "game": "Stampede (Atari2600)",
-      "game_id": "84686",
-      "score": 813,
-      "date": "2026-12-05 19:42:22",
-      "score_id": "393931"
-    },
-    {
-      "kind": "recent",
-      "player": "DON",
-      "game": "H.E.R.O. (Atari 2600)",
-      "game_id": "84685",
-      "score": 12140,
-      "date": "2026-12-05 19:39:29",
-      "score_id": "393930"
-    },
-    {
-      "kind": "recent",
-      "player": "DON",
-      "game": "Clowns",
-      "game_id": "114356",
-      "score": 1850,
-      "date": "2026-12-04 21:27:15",
-      "score_id": "393473"
-    },
-    {
-      "kind": "recent",
-      "player": "DON",
-      "game": "Kick",
-      "game_id": "114354",
-      "score": 3785,
-      "date": "2026-12-04 21:24:15",
-      "score_id": "393470"
-    },
-    {
-      "kind": "recent",
-      "player": "RDG",
-      "game": "New Rally-X",
-      "game_id": "50242",
-      "score": 39060,
-      "date": "2026-12-03 22:42:31",
-      "score_id": "393195"
-    },
-    {
-      "kind": "recent",
-      "player": "RDG",
-      "game": "Star Wars",
-      "game_id": "50001",
-      "score": 203520,
-      "date": "2026-12-03 22:41:52",
-      "score_id": "393193"
-    },
-    {
-      "kind": "recent",
-      "player": "POD",
-      "game": "New Rally-X",
-      "game_id": "50242",
-      "score": 10650,
-      "date": "2026-12-03 22:35:04",
-      "score_id": "393188"
     }
   ],
   "total_games": 285,

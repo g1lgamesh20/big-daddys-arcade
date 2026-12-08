@@ -1,6 +1,56 @@
 {
-  "updated_at": "2026-12-08T03:49:56.727618+00:00",
+  "updated_at": "2026-12-08T05:01:11.940838+00:00",
   "alerts": [
+    {
+      "id": "394592",
+      "player": "VJG",
+      "game": "freeway",
+      "game_id": "50343",
+      "score": 32,
+      "date": "2026-12-07 22:09:48",
+      "rank": 1,
+      "medal": "gold"
+    },
+    {
+      "id": "394589",
+      "player": "VJG",
+      "game": "Keystone Kapers",
+      "game_id": "50342",
+      "score": 11650,
+      "date": "2026-12-07 22:05:51",
+      "rank": 1,
+      "medal": "gold"
+    },
+    {
+      "id": "394581",
+      "player": "VJG",
+      "game": "Fast Food",
+      "game_id": "84662",
+      "score": 397,
+      "date": "2026-12-07 21:34:23",
+      "rank": 2,
+      "medal": "silver"
+    },
+    {
+      "id": "394580",
+      "player": "VJG",
+      "game": "Cosmic Ark",
+      "game_id": "84714",
+      "score": 8790,
+      "date": "2026-12-07 21:19:24",
+      "rank": 2,
+      "medal": "silver"
+    },
+    {
+      "id": "394577",
+      "player": "VJG",
+      "game": "Barnstorming (Atari2600)",
+      "game_id": "84683",
+      "score": 57890,
+      "date": "2026-12-07 20:52:56",
+      "rank": 1,
+      "medal": "gold"
+    },
     {
       "id": "394408",
       "player": "VJG",
@@ -950,56 +1000,6 @@
       "date": "2026-11-19 19:42:10",
       "rank": 1,
       "medal": "gold"
-    },
-    {
-      "id": "387964",
-      "player": "RDG",
-      "game": "Ghosts 'n Goblins",
-      "game_id": "50042",
-      "score": 29100,
-      "date": "2026-11-19 19:37:36",
-      "rank": 3,
-      "medal": "bronze"
-    },
-    {
-      "id": "387462",
-      "player": "VJG",
-      "game": "Altered Beast",
-      "game_id": "62267",
-      "score": 10600,
-      "date": "2026-11-18 22:38:16",
-      "rank": 2,
-      "medal": "silver"
-    },
-    {
-      "id": "387560",
-      "player": "DON",
-      "game": "Fast Food",
-      "game_id": "84662",
-      "score": 692,
-      "date": "2026-11-18 22:38:14",
-      "rank": 1,
-      "medal": "gold"
-    },
-    {
-      "id": "387476",
-      "player": "VJG",
-      "game": "Black widow v2",
-      "game_id": "50021",
-      "score": 8050,
-      "date": "2026-11-18 19:51:16",
-      "rank": 2,
-      "medal": "silver"
-    },
-    {
-      "id": "387474",
-      "player": "VJG",
-      "game": "Frenzy",
-      "game_id": "50038",
-      "score": 2333,
-      "date": "2026-11-18 19:41:04",
-      "rank": 2,
-      "medal": "silver"
     }
   ]
 }

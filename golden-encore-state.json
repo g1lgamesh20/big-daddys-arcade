@@ -1877,16 +1877,16 @@
       ]
     },
     "84683": {
-      "score": 40440,
+      "score": 57890,
       "holders": [
-        "DON"
+        "VJG"
       ],
       "game": "Barnstorming (Atari2600)",
       "winning_scores": [
         {
-          "player": "DON",
-          "score": 40440,
-          "score_id": "228399",
+          "player": "VJG",
+          "score": 57890,
+          "score_id": "394577",
           "game": "Barnstorming (Atari2600)"
         }
       ]
@@ -3152,16 +3152,16 @@
       ]
     },
     "50342": {
-      "score": 10400,
+      "score": 11650,
       "holders": [
-        "DON"
+        "VJG"
       ],
       "game": "Keystone Kapers",
       "winning_scores": [
         {
-          "player": "DON",
-          "score": 10400,
-          "score_id": "74521",
+          "player": "VJG",
+          "score": 11650,
+          "score_id": "394589",
           "game": "Keystone Kapers"
         }
       ]
@@ -3937,16 +3937,16 @@
       ]
     },
     "50343": {
-      "score": 30,
+      "score": 32,
       "holders": [
-        "DON"
+        "VJG"
       ],
       "game": "freeway",
       "winning_scores": [
         {
-          "player": "DON",
-          "score": 30,
-          "score_id": "74513",
+          "player": "VJG",
+          "score": 32,
+          "score_id": "394592",
           "game": "freeway"
         }
       ]
