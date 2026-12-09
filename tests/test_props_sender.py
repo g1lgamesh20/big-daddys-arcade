@@ -19,9 +19,12 @@ class SenderTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             authorized("true", "wrong", datetime(2026, 11, 23, 15, 0, tzinfo=timezone.utc))
 
-    def test_outside_window_disabled(self):
-        with self.assertRaisesRegex(RuntimeError, "Outside"):
-            authorized("true", CONFIRMATION, datetime(2026, 11, 23, 18, 0, tzinfo=timezone.utc))
+    def test_late_delivery_allowed(self):
+        self.assertTrue(authorized("true", CONFIRMATION, datetime(2026, 11, 23, 23, 0, tzinfo=timezone.utc)))
+
+    def test_early_delivery_waits(self):
+        self.assertFalse(authorized("true", CONFIRMATION, datetime(2026, 11, 23, 14, 29, tzinfo=timezone.utc)))
+        self.assertTrue(authorized("true", CONFIRMATION, datetime(2026, 11, 23, 14, 30, tzinfo=timezone.utc)))
 
     def test_existing_reservation_never_sends(self):
         calls = []

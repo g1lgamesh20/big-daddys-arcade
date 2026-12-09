@@ -22,7 +22,7 @@ class LockTests(unittest.TestCase):
         content = (ROOT / "tools/send_props_digest.py").read_text(encoding="utf-8")
         self.assertIn("ENABLE_PROPS_COMMUNITY_SEND", content)
         self.assertIn("PROPS_SEND_CONFIRMATION", content)
-        self.assertIn("eligible_time(now)", content)
+        self.assertIn("if not authorized(", content)
 
     def test_no_manual_input_bypasses_lock(self):
         content = WORKFLOW.read_text(encoding="utf-8")

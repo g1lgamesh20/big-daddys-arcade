@@ -3,9 +3,10 @@ on:
   workflow_dispatch:
   schedule:
     # UTC slots covering 09:30–11:00 ET in EST and EDT.
-    # The sender enforces the actual Eastern window.
+    # Morning preferred; later same-day attempts recover delayed runs.
     - cron: '30,45 13-15 * * *'
     - cron: '0,15 14-16 * * *'
+    - cron: '17 18,21,23 * * *'
 permissions:
   contents: read
 concurrency:

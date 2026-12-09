@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-from dry_run_props_schedule import eligible_time
+from zoneinfo import ZoneInfo
 from preview_props_digest import target_window
 from preview_props_onesignal_payload import build_payload, validate_payload
 from preview_props_reconciliation import current_reactions, read_history, reconcile, score_index
@@ -25,8 +25,8 @@ RPC_BASE = BASE + "/rest/v1/rpc/"
 def authorized(flag, confirmation, now):
     if flag != "true" or confirmation != CONFIRMATION:
         raise RuntimeError("Production sender disabled: explicit authorization required")
-    if not eligible_time(now):
-        raise RuntimeError("Outside 09:30–11:00 Eastern delivery window")
+    # A delayed run may send the previous Eastern day until midnight.
+    return now.astimezone(ZoneInfo("America/New_York")).hour * 60 + now.astimezone(ZoneInfo("America/New_York")).minute >= 570
 
 
 def rpc(key, name, body):
@@ -90,8 +90,10 @@ def deliver(day, payload, key, api_key, reserve_fn=reserve,
 
 def main():
     now = datetime.now(timezone.utc)
-    authorized(os.environ.get("ENABLE_PROPS_COMMUNITY_SEND", ""),
-               os.environ.get("PROPS_SEND_CONFIRMATION", ""), now)
+    if not authorized(os.environ.get("ENABLE_PROPS_COMMUNITY_SEND", ""),
+                      os.environ.get("PROPS_SEND_CONFIRMATION", ""), now):
+        print("Before 09:30 Eastern — waiting for scheduled delivery")
+        return
     day, start, end = target_window(now)
     key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
     api_key = os.environ.get("ONESIGNAL_REST_API_KEY", "").strip()
