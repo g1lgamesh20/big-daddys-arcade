@@ -1,6 +1,6 @@
 /* Hall of Legends Attract Mode Phase 2.
-   Read-only from already-rendered public content; never fetch, publish, or award.
-   Single 60-second idle clock; independently rotate four arcade display modes. */
+   Read-only from public content and the Olympic historical archive; never publish or award.
+   Single 60-second idle clock; independently rotate arcade display modes. */
 (() => {
  'use strict';
  const overlay=document.getElementById('arcade-attract');
@@ -22,7 +22,7 @@
   const lab=document.getElementById('arcade-test-lab-panel');
   const celebrate=document.getElementById('arcade-celebrate');
   const leaders=document.getElementById('leaders-dialog');
-  return Boolean(settings?.open||lab?.open||document.hidden||
+  return Boolean(document.querySelector("dialog[open], [role=dialog][aria-modal=true]:not([hidden]):not(#arcade-attract)")||settings?.open||lab?.open||document.hidden||
    (celebrate&&!celebrate.hidden)||(leaders&&!leaders.hidden)||
    document.activeElement?.matches('input,textarea,select'));
  }
@@ -98,6 +98,39 @@
   if(player)player.textContent=entry?(source?.querySelector('h3')?.textContent||'ARCADE LEGEND'):'YOUR NAME COULD BE HERE';
   if(detail)detail.textContent=entry?.querySelector('span')?.textContent||'EARN A VERIFIED ACHIEVEMENT';
  }
+ const text=(selector)=>document.querySelector(selector)?.textContent?.trim()||'';
+ function refreshChallenges(){
+  const entries=[['attract-daily-live',text('#champion-spotlight .legend-detail')],['attract-thursday-live',text('#thursday-challenge-game')],['attract-monthly-live',text('#showcase-monthly .legend-headline')]];
+  for(const [id,value] of entries){const el=document.getElementById(id);if(el)el.textContent=/LOADING|AWAITING/i.test(value)?'':value.slice(0,90);}
+ }
+ function podiumItem(rank,name,detail){
+  const item=document.createElement('div');item.className='attract-podium-item';
+  for(const [tag,copy] of [['span',rank],['strong',name],['small',detail]]){const node=document.createElement(tag);node.textContent=copy;item.append(node);}
+  return item;
+ }
+ function refreshHunters(){
+  const target=document.getElementById('attract-hunters');if(!target)return;
+  const rows=[...document.querySelectorAll('#trophy-hunters-podium .trophy-hunters-podium-card')].slice(0,6);
+  target.replaceChildren(...rows.map(row=>podiumItem(row.querySelector('.trophy-hunters-rank')?.textContent||'',row.querySelector('strong')?.textContent||'',row.querySelector('.trophy-hunters-count')?.textContent||'')));
+  if(!rows.length)target.textContent='THE HUNT IS ON!';
+ }
+ let olympicsArchive=null,olympicsRequest=null,olympicsIndex=0;
+ function renderOlympics(){
+  const stage=document.getElementById('attract-olympics-podium'),title=document.getElementById('attract-olympics-title');
+  if(!stage||!title||!olympicsArchive?.length)return;
+  const event=olympicsArchive[olympicsIndex++%olympicsArchive.length];
+  title.textContent=event.year+' • OFFICIAL OLYMPIC PODIUM';
+  stage.replaceChildren(...[2,1,3].map(place=>{const p=event.participants.find(x=>x.place===place);return podiumItem(['🥇','🥈','🥉'][place-1],p.player.replace(/^historical:/,'').toUpperCase(),['GOLD','SILVER','BRONZE'][place-1]);}));
+ }
+ function refreshOlympics(){
+  if(olympicsArchive){renderOlympics();return;}
+  if(olympicsRequest)return;
+  olympicsRequest=fetch('./arcade-olympics-history.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('archive');return r.json();}).then(data=>{
+   if(data.schema_version!==1||!Array.isArray(data.events))throw Error('archive');
+   olympicsArchive=data.events.filter(e=>Number.isInteger(e.year)&&Array.isArray(e.participants)&&[1,2,3].every(place=>e.participants.filter(p=>p.place===place&&typeof p.player==='string'&&p.player).length===1)).sort((a,b)=>b.year-a.year);
+   if(!overlay.hidden&&overlay.dataset.attractMode==='olympics')renderOlympics();
+  }).catch(()=>{}).finally(()=>{olympicsRequest=null;});
+ }
  function showStage(){
   if(!stages.length)return;
   const stage=stages[stageIndex++%stages.length];
@@ -105,6 +138,9 @@
   if(stage.dataset.attractStage==='medals')refreshMedal();
   if(stage.dataset.attractStage==='player')refreshPlayer();
   if(stage.dataset.attractStage==='trophy')refreshTrophy();
+  if(stage.dataset.attractStage==='challenge')refreshChallenges();
+  if(stage.dataset.attractStage==='hunters')refreshHunters();
+  if(stage.dataset.attractStage==='olympics')refreshOlympics();
   for(const item of stages)item.hidden=item!==stage;
   overlay.dataset.attractMode=stage.dataset.attractStage;
  }

@@ -233,7 +233,7 @@
 .arcade-rules-panel h2{color:#ff61c5;font-size:clamp(19px,5vw,26px);margin:0 0 19px}.arcade-rules-panel p{font-size:15px;line-height:1.5;margin:15px 0}.arcade-rules-panel .arcade-rules-first{padding:13px 7px;border:1px solid #ffcf4b;border-radius:9px;background:#36203a;color:#ffdb59;font-size:clamp(15px,4.3vw,19px);font-weight:900}
 .arcade-rules-skip{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;margin:22px 0 16px;color:#e4d8ef}.arcade-rules-skip input{width:18px;height:18px;accent-color:#75ff4c}
 .arcade-rules-buttons{display:flex;flex-direction:column;gap:10px;align-items:center}.arcade-rules-buttons button{cursor:pointer;border-radius:9px;padding:12px 15px;font:800 13px system-ui,sans-serif;min-height:44px}.arcade-rules-buttons #arcade-rules-continue{background:#ee3ab1;color:#fff;border:2px solid #ff8ddf;width:100%}.arcade-rules-buttons #arcade-rules-cancel{background:transparent;color:#aeefff;border:1px solid #6deeff}
-</style><link rel="stylesheet" href="arcade-news.css"><link rel="stylesheet" href="attract-visuals.css?v=trophy-intermission-20261126"><link rel="stylesheet" href="player-profile-preview.css?v=style-switch-20261127"><style id="arcade-easter-egg-styles">
+</style><link rel="stylesheet" href="arcade-news.css"><link rel="stylesheet" href="attract-visuals.css?v=expanded-20261209"><link rel="stylesheet" href="player-profile-preview.css?v=style-switch-20261127"><style id="arcade-easter-egg-styles">
 #arcade-egg-backdrop[hidden]{display:none!important}
 #arcade-egg-backdrop{position:fixed;inset:0;z-index:2147483645;background:#05020def;display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box}
 .arcade-egg-panel{width:min(420px,100%);border:2px solid #69ff56;box-shadow:0 0 28px #65ff5777,0 0 50px #ff50b844;border-radius:16px;background:#140a27;color:#fff;text-align:center;padding:22px 18px;font-family:system-ui,sans-serif}
@@ -985,15 +985,33 @@ See you on the leaderboard! 🏆`;
   <section class="attract-stage attract-challenge-stage" data-attract-stage="challenge" aria-label="Arcade challenge invitations" hidden>
     <div class="arcade-attract-kicker">★ READY PLAYER ONE ★</div>
     <div class="arcade-attract-heading">TAKE THE CHALLENGE!</div>
-    <div class="attract-challenge-line">⚔️ BEAT THE CHAMPION</div>
-    <div class="attract-challenge-line">🏆 THURSDAY ARCADE CHALLENGE</div>
-    <div class="attract-challenge-line">👑 GAME OF THE MONTH</div>
+    <div class="attract-challenge-line">⚔️ BEAT THE CHAMPION<span id="attract-daily-live" class="attract-live-line"></span></div>
+    <div class="attract-challenge-line">🏆 THURSDAY ARCADE CHALLENGE<span id="attract-thursday-live" class="attract-live-line"></span></div>
+    <div class="attract-challenge-line">👑 GAME OF THE MONTH<span id="attract-monthly-live" class="attract-live-line"></span></div>
     <div class="arcade-attract-detail">ONE CREDIT ONLY • NO CONTINUES</div>
+  </section>
+  <section class="attract-stage attract-duel-stage" data-attract-stage="duel" aria-label="Duel Arena" hidden>
+    <div class="arcade-attract-kicker">⚔️ THE DUEL ARENA ⚔️</div>
+    <div class="attract-versus"><div class="attract-versus-side"><span>🥊</span><strong>CHALLENGER</strong></div><b>VS</b><div class="attract-versus-side"><span>❔</span><strong>YOUR RIVAL</strong></div></div>
+    <div class="arcade-attract-heading">CHALLENGE YOUR RIVAL!</div><p class="attract-stage-caption">ONE GAME. ONE CREDIT. ONE CHANCE.</p>
+    <div class="attract-duel-teasers"><span>⚔️ GLADIATOR</span><span>🐔 CHICKEN OUT!</span><span>👻 GHOSTED</span><span>🩸 FATALITY</span></div>
+  </section>
+  <section class="attract-stage attract-hunters-stage" data-attract-stage="hunters" aria-label="Trophy Hunters leaderboard" hidden>
+    <div class="arcade-attract-kicker">🏆 TROPHY HUNTERS 🏆</div><div class="arcade-attract-heading">CHASE THE GLORY</div>
+    <div id="attract-hunters" class="attract-hunters"></div><p class="attract-stage-caption">VERIFIED ACHIEVEMENTS • YOUR LEGACY</p>
+  </section>
+  <section class="attract-stage attract-olympics-stage" data-attract-stage="olympics" aria-label="Arcade Olympics history" hidden>
+    <div class="arcade-attract-kicker">★ EST. 2015 ★</div><img class="attract-feature-banner" src="assets/arcade-olympics.webp" alt="Arcade Olympics" loading="lazy">
+    <div id="attract-olympics-title" class="arcade-attract-type">FIVE GAMES. ONE CHAMPION.</div><div id="attract-olympics-podium" class="attract-hunters"></div><p class="attract-stage-caption">HOLY THURSDAY • THE ARCADE OLYMPICS</p>
+  </section>
+  <section class="attract-stage attract-hub-stage" data-attract-stage="hub" aria-label="Legends Hub" hidden>
+    <div class="arcade-attract-kicker">★ THE COMMUNITY ★</div><img class="attract-feature-banner" src="assets/legends-hub-green-rounded.webp?v=20261206" alt="The Legends Hub" loading="lazy">
+    <div class="arcade-attract-heading">THE LEGENDS HUB</div><p class="attract-stage-caption">NEWS • MESSAGES • MEDALS • TRASH TALK • GIVE PROPS</p>
   </section>
   <div class="arcade-attract-prompt">★ TAP ANYWHERE TO PLAY ★</div>
   <button id="arcade-attract-exit" class="arcade-attract-exit" type="button">BACK TO THE ARCADE</button>
 </div></div>
-<script src="attract-mode.js?v=trophy-intermission-20261126" defer></script><script>
+<script src="attract-mode.js?v=expanded-20261209" defer></script><script>
 /* Thursday Challenge: server-selected game, Thursday-only results and champion. */
 (() => {
  const get=id=>document.getElementById(id);
