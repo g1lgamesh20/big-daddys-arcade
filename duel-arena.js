@@ -1,4 +1,4 @@
-import {playDuelSound} from "./duel-sounds.js?v=fatality-20261207";
+import {playDuelSound} from "./duel-sounds.js?v=outcomes-20261209";
 /* Visual-only Duel Arena. All results come from existing verified projections. */
 const PORTRAITS=new Set('DON SPC VJG POD DAY GPS FO KAK RDG BGR MAB RPS SMS LEY BOB'.split(' '));
 const BADGES={chicken:'🐔 Chicken',ghost:'👻 Ghost',gladiator:'⚔️ Gladiator',warrior:'🛡️ Valiant Warrior',valiant_warrior:'🛡️ Valiant Warrior'};
@@ -21,6 +21,22 @@ export function fatalityLoser(model){
  if(!validScore(model.challengerScore)||!validScore(model.opponentScore)||a<=0||b<=0)return null;
  if(w&&w===handle(model.challenger)&&a>=5*b)return 'defender';
  if(w&&w===handle(model.opponent)&&b>=5*a)return 'challenger';
+ return null;
+}
+export function outcomeEffects(model){
+ if(model.mode==='declined')return {defender:'chicken'};
+ if(model.mode!=='completed')return {};
+ switch(model.resolution){
+  case 'challenger_no_show':return {challenger:'ghost'};
+  case 'opponent_no_show':return {defender:'ghost'};
+  case 'double_no_show':return {challenger:'ghost',defender:'ghost'};
+  default:return {};
+ }
+}
+export function outcomeSound(model){
+ if(model.mode==='declined')return 'decline';
+ if(Object.values(outcomeEffects(model)).includes('ghost'))return 'ghost';
+ if(model.mode==='completed'&&model.winner)return fatalityLoser(model)?'fatality':'victory';
  return null;
 }
 let latestCatalog;
@@ -49,7 +65,12 @@ export function makeDuelArena(doc=document){
   const img=element(doc,'img','duel-fighter-image');img.hidden=true;img.decoding='async';
   img.addEventListener('error',()=>{img.hidden=true;placeholder.hidden=false;});
   const fatality=element(doc,'span','duel-fatality-stamp','FATALITY');fatality.hidden=true;
-  frame.append(placeholder,img,fatality);
+  const effect=element(doc,'span','duel-outcome-effect');effect.hidden=true;
+  const symbol=element(doc,'span','duel-outcome-symbol');
+  const stamp=element(doc,'span','duel-outcome-stamp');
+  const feathers=element(doc,'span','duel-outcome-feathers','🪶  🪶  🪶');feathers.setAttribute('aria-hidden','true');
+  effect.append(symbol,stamp,feathers);
+  frame.append(placeholder,img,fatality,effect);
   const name=element(doc,'strong','duel-fighter-name','—');
   const roleLabel=element(doc,'span','duel-fighter-role',role==='challenger'?'CHALLENGER':'DEFENDER');
   const badge=element(doc,'span','duel-fighter-badge');badge.hidden=true;
@@ -59,7 +80,7 @@ export function makeDuelArena(doc=document){
   const standing=element(doc,'span','duel-live-standing');standing.hidden=true;
   const slogan=element(doc,'p','duel-fighter-slogan');slogan.hidden=true;
   box.append(frame,name,roleLabel,badge,value,valueLabel,starting,standing,slogan);
-  return {box,frame,img,placeholder,name,badge,value,valueLabel,starting,standing,fatality,slogan};
+  return {box,frame,img,placeholder,name,badge,value,valueLabel,starting,standing,fatality,slogan,effect,symbol,stamp};
  }
  const a=side('challenger'),b=side('defender');
  const vs=element(doc,'div','duel-arena-vs','VS');vs.setAttribute('aria-hidden','true');
@@ -94,8 +115,11 @@ export function makeDuelArena(doc=document){
    const line=mode==='completed'&&winner&&typeof quote==='string'?quote.trim().slice(0,80):'';
    side.slogan.textContent=line?'“'+line+'”':'';side.slogan.hidden=!line;
   }
-  const fatality=fatalityLoser(model);
-  for(const [side,role] of [[a,'challenger'],[b,'defender']]){side.fatality.hidden=fatality!==role;side.box.classList.toggle('duel-fatality',fatality===role);}
+  const fatality=fatalityLoser(model),effects=outcomeEffects(model);
+  if(model.resolution==='double_no_show'&&mode==='completed')title.textContent='DOUBLE GHOSTED!';
+  for(const [side,role] of [[a,'challenger'],[b,'defender']]){side.fatality.hidden=fatality!==role;side.box.classList.toggle('duel-fatality',fatality===role);
+   const effect=effects[role]||'';side.effect.hidden=!effect;side.box.classList.toggle('duel-chicken',effect==='chicken');side.box.classList.toggle('duel-ghost',effect==='ghost');side.symbol.textContent=effect==='chicken'?'🐔':effect==='ghost'?'👻':'';side.stamp.textContent=effect==='chicken'?'CHICKEN OUT!':effect==='ghost'?'GHOSTED':'';
+  }
   const comparable=model.hasSnapshot&&validScore(model.challengerBest)&&validScore(model.opponentBest);
   const underdog=comparable?(Number(model.challengerBest)<Number(model.opponentBest)?a:Number(model.opponentBest)<Number(model.challengerBest)?b:null):null;
   const liveA=model.challengerLockedIn===true,liveB=model.opponentLockedIn===true;
@@ -166,11 +190,12 @@ export function mountDuelMatchHistory({mount,supabase,documentRef=document,canRe
     const h2h=element(documentRef,'p','duel-head-to-head',row.challenger_name+' '+record.aw+' • HEAD TO HEAD • '+record.bw+' '+row.opponent_name+(record.draw?' • '+record.draw+' DRAW(S)':''));
     arena.element.append(h2h);
     if(Number.isFinite(Date.parse(row.occurred_at)))arena.element.append(element(documentRef,'p','duel-history-note',new Date(row.occurred_at).toLocaleDateString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',year:'numeric'})));
-    if(model.mode==="completed"&&model.winner){
-     const brutal=Boolean(fatalityLoser(model)),kind=brutal?"fatality":"victory";
-     const replay=element(documentRef,"button","duel-victory-replay",brutal?"▶ FATALITY SOUND":"▶ VICTORY SOUND");
+    const kind=outcomeSound(model);
+    if(kind){
+     const labels={fatality:'FATALITY',victory:'VICTORY',decline:'CHICKEN',ghost:'GHOSTED'};
+     const replay=element(documentRef,"button","duel-victory-replay","▶ "+labels[kind]+" SOUND");
      replay.type="button";replay.addEventListener("click",()=>playDuelSound(kind));arena.element.append(replay);
-     if(brutal&&initialized&&previousModes.has(row.duel_id)&&previousModes.get(row.duel_id)!=="completed")playDuelSound(kind);
+     if(kind!=='victory'&&initialized&&previousModes.has(row.duel_id)&&previousModes.get(row.duel_id)!==model.mode)playDuelSound(kind);
     }
     previousModes.set(row.duel_id,model.mode);
     list.append(arena.element);

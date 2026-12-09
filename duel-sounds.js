@@ -40,6 +40,7 @@ export function playDuelSound(kind, soundEnabled=()=>true){
     sweep(120,38,t+.40,.75,"sawtooth",.09);sweep(76,28,t+.44,.80,"triangle",.13);
     impact(t+1.18,.63,280,.24,"lowpass");sweep(83,24,t+1.18,.79,"sine",.25);
    }
+   if(kind==="ghost"){[440,349,261,196].forEach((f,i)=>{tone(f,t+i*.16,.48,"sine");tone(f*1.013,t+i*.16,.48,"triangle");});}
    if(kind==="decline"){for(let i=0;i<3;i++){tone(480,t+i*.23,.18,"square");tone(310,t+i*.23+.09,.13,"square");}}
   }catch{/* audio is optional */}
  }

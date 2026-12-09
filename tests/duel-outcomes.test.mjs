@@ -1,0 +1,7 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {outcomeEffects,outcomeSound,fatalityLoser,matchModel} from '../duel-arena.js';
+const base={mode:'completed',challenger:'DON',opponent:'FO',winner:'DON',challengerScore:100,opponentScore:10};
+test('declined only targets opponent',()=>{assert.deepEqual(outcomeEffects({mode:'declined'}),{defender:'chicken'});assert.equal(outcomeSound({mode:'declined'}),'decline')});
+test('verified no show targets correct side including double',()=>{for(const [resolution,expected] of [['challenger_no_show',{challenger:'ghost'}],['opponent_no_show',{defender:'ghost'}],['double_no_show',{challenger:'ghost',defender:'ghost'}]]){const m={...base,resolution};assert.deepEqual(outcomeEffects(m),expected);assert.equal(outcomeSound(m),'ghost');assert.equal(fatalityLoser(m),null)}});
+test('pending, accepted and unknown outcomes do not infer ghost from missing scores or badges',()=>{for(const mode of ['pending','accepted','completed'])assert.deepEqual(outcomeEffects({mode,opponentScore:null,opponentBadge:'ghost'}),{})});
+test('normal victory, fatality and draw unchanged',()=>{assert.equal(outcomeSound({...base,resolution:'played'}),'fatality');assert.equal(outcomeSound({...base,resolution:'played',opponentScore:90}),'victory');assert.equal(outcomeSound({...base,resolution:'played',winner:null} ),null)});
+test('historical event uses verified resolution',()=>{assert.deepEqual(outcomeEffects(matchModel({event_type:'completed',resolution_type:'double_no_show'})),{challenger:'ghost',defender:'ghost'})});
