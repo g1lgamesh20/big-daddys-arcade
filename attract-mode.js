@@ -17,14 +17,17 @@
  let enabled=true,idleTimer=null,rotation=null,stageIndex=0,medalIndex=0,priorFocus=null;
  try{enabled=localStorage.getItem(storageKey)!=='false';}catch(_){}
  toggle.checked=enabled;
+ function visible(node){
+  return Boolean(node&&!node.hidden&&node.getClientRects().length&&getComputedStyle(node).visibility!=='hidden');
+ }
  function isBlocked(){
-  const settings=document.getElementById('arcade-settings-panel');
-  const lab=document.getElementById('arcade-test-lab-panel');
-  const celebrate=document.getElementById('arcade-celebrate');
-  const leaders=document.getElementById('leaders-dialog');
-  return Boolean(document.querySelector("dialog[open], [role=dialog][aria-modal=true]:not([hidden]):not(#arcade-attract)")||settings?.open||lab?.open||document.hidden||
-   (celebrate&&!celebrate.hidden)||(leaders&&!leaders.hidden)||
-   document.activeElement?.matches('input,textarea,select'));
+  const active=document.activeElement;
+  const dialogs=Array.from(document.querySelectorAll('dialog[open], [role="dialog"][aria-modal="true"]:not([hidden]):not(#arcade-attract)'));
+  const panels=['arcade-settings-panel','arcade-test-lab-panel'].map(id=>document.getElementById(id));
+  // A closed ancestor can leave a nested details element open but invisible.
+  // A focused checkbox/button is not active text entry.
+  return document.hidden||dialogs.some(visible)||panels.some(p=>p?.open&&visible(p))||
+   Boolean(visible(active)&&active.matches('textarea,select,input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]),[contenteditable=true]'));
  }
  function refreshCRT(){
   if(!board)return;
@@ -158,13 +161,15 @@
   exitButton?.focus({preventScroll:true});
   rotation=setInterval(showStage,STAGE_MS);
  }
+ function checkIdle(){
+  if(!enabled||!overlay.hidden)return;
+  if(isBlocked()){idleTimer=setTimeout(checkIdle,1000);return;}
+  start();
+ }
  function resetIdle(){
   clearTimeout(idleTimer);
   if(!overlay.hidden)return;
-  if(enabled)idleTimer=setTimeout(()=>{
-   if(isBlocked()){resetIdle();return;}
-   start();
-  },IDLE_MS);
+  if(enabled)idleTimer=setTimeout(checkIdle,IDLE_MS);
  }
  function exit(){stop();resetIdle();}
  toggle.addEventListener('change',()=>{
@@ -180,8 +185,16 @@
   }
   resetIdle();
  },{capture:true});
- ['pointerdown','pointermove','touchstart','scroll'].forEach(event=>
-  document.addEventListener(event,()=>{if(overlay.hidden)resetIdle();},{passive:true}));
+ // Only actual user input resets the clock; layout/automatic scrolling does not.
+ ['pointerdown','touchstart','touchmove','wheel'].forEach(event=>
+  document.addEventListener(event,e=>{if(e.isTrusted&&overlay.hidden)resetIdle();},{passive:true}));
+ let lastPointer=null;
+ document.addEventListener('pointermove',e=>{
+  if(!e.isTrusted)return;
+  const next=[e.clientX,e.clientY];
+  if(lastPointer&&next[0]===lastPointer[0]&&next[1]===lastPointer[1])return;
+  lastPointer=next;if(overlay.hidden)resetIdle();
+ },{passive:true});
  document.addEventListener('visibilitychange',()=>{
   if(document.hidden){clearTimeout(idleTimer);stop();}
   else resetIdle();
