@@ -122,7 +122,7 @@
   "2026-12-10": {
     "game_id": "101601",
     "starting_champion_score": 9700,
-    "observed_at": "2026-12-10T01:01:48.742947+00:00",
+    "observed_at": "2026-12-10T02:16:13.283209+00:00",
     "evidence": "pre_start_approved_iscored_score_snapshot"
   }
 }
