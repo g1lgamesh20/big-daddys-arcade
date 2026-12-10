@@ -904,6 +904,20 @@
       "unverified_candidates": [],
       "verified_participant_count": 0,
       "verified_champion_count": 0
+    },
+    {
+      "event_key": "thursday:2026-12-10",
+      "kind": "thursday",
+      "date": "2026-12-10",
+      "game_id": "50391",
+      "game": "Castlevania",
+      "schedule_source": "thursday-challenge-state.json",
+      "participants": [],
+      "champions": [],
+      "verified_results": [],
+      "unverified_candidates": [],
+      "verified_participant_count": 0,
+      "verified_champion_count": 0
     }
   ],
   "players": {
