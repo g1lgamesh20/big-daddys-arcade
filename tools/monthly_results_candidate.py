@@ -82,6 +82,9 @@ def main():
     now = datetime.now(timezone.utc).astimezone(NY)
     previous = (now.replace(day=1).date()).toordinal() - 1
     month = datetime.fromordinal(previous).strftime('%Y-%m')
+    from monthly_challenge_control import eligible
+    if not eligible(month):
+        print('Monthly Challenge not eligible for this month.');return
     if now.day != 2:
         print('Not the second Eastern calendar day; no monthly snapshot capture')
         return

@@ -3,7 +3,7 @@
 from pathlib import Path
 index=Path(__file__).resolve().parents[1]/'index.html'
 html=index.read_text(encoding='utf-8')
-tag='<script src="monthly-challenge-display.js" defer></script>'
+tag='<script src="monthly-challenge-display.js?v=coming-soon-20261210" defer></script>'
 if tag in html:
     print('Monthly display loader already present')
 elif '</body></html>' in html:

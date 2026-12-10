@@ -199,6 +199,9 @@ def finalize(rows, archive, ledger, final, now, enabled=False, snapshot=None):
 def main():
     now=datetime.now(timezone.utc).astimezone(NY)
     month=previous_month(now)
+    from monthly_challenge_control import eligible
+    if not eligible(month):
+        print('Monthly Challenge not eligible for this month.');return
     snapshot=load('monthly-candidate-snapshots/'+month+'.json',None)
     if now.day==2 and now.hour>=9 and month>='2026-12' and snapshot is None:
         print('Awaiting immutable monthly snapshot; scheduled retry will finalize.')

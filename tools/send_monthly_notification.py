@@ -209,4 +209,8 @@ if __name__=='__main__':
     import sys
     if len(sys.argv)!=2 or sys.argv[1] not in ('reveal','results'):
         raise SystemExit('Usage: python tools/send_monthly_notification.py reveal|results')
-    run(sys.argv[1])
+    from monthly_challenge_control import eligible, month_now
+    month=month_now()
+    if sys.argv[1]=='results':month=previous_month(month)
+    if eligible(month):run(sys.argv[1])
+    else:print('Monthly Challenge not eligible for this month; no push.')

@@ -135,4 +135,6 @@ def run(now=None, rows=None):
     return 'published'
 
 if __name__=='__main__':
-    run()
+    from monthly_challenge_control import eligible, month_now
+    if eligible(month_now()):run()
+    else:print('Monthly Challenge paused or awaiting first active month.')

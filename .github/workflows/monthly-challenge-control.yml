@@ -1,0 +1,36 @@
+name: Monthly Challenge - Enable or Pause
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'Pause now or enable from the next full Eastern calendar month'
+        type: choice
+        required: true
+        options:
+          - pause
+          - enable
+permissions:
+  contents: write
+concurrency:
+  group: arcade-monthly-private-selection
+  cancel-in-progress: false
+jobs:
+  toggle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Change monthly availability
+        env:
+          MONTHLY_ACTION: ${{ inputs.action }}
+        run: python tools/monthly_challenge_control.py "$MONTHLY_ACTION"
+      - name: Publish control state only
+        run: |
+          git add monthly-challenge-control.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update Monthly Challenge availability'
+          git pull --rebase origin main
+          git push origin HEAD:main

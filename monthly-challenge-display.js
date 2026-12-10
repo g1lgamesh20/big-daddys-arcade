@@ -2,7 +2,8 @@
    Never use sealed state in the browser. */
 (() => {
  const slide=document.getElementById('showcase-monthly');
- if(!slide)return;
+ if(!slide||slide.dataset.monthlyController)return;
+ slide.dataset.monthlyController='yes';
  const spotlight=slide.querySelector('.legend-spotlight');
  const note=slide.querySelector('.legends-note');
  const kicker=slide.querySelector('.arcade-showcase-kicker');
@@ -15,9 +16,17 @@
  const add=(cls,text)=>{
    const p=document.createElement('p');p.className=cls;p.textContent=text;spotlight.append(p);return p;
  };
- let last=null;
+ let last=null,control=null;
+ function comingSoon(){
+  if(spotlight.dataset.monthlyPublished==='paused')return;
+  spotlight.replaceChildren();add('legend-headline','COMING SOON');add('legend-detail','ONE GAME. ONE MONTH. ONE LEGEND.');
+  spotlight.dataset.monthlyPublished='paused';delete spotlight.dataset.monthlyReleaseTime;
+  kicker.textContent='A NEW ARCADE SHOWDOWN IS COMING';note.textContent='STAY TUNED FOR THE OFFICIAL LAUNCH';
+ }
  function draw(){
   const et=etParts();
+  if(control?.enabled!==true||typeof control.eligible_from!=='string'||et.month<control.eligible_from){comingSoon();return;}
+  if(spotlight.dataset.monthlyPublished==='paused'){spotlight.replaceChildren();add('legend-headline','MYSTERY GAME REVEAL');add('legend-score','AWAITING OFFICIAL REVEAL').id='monthly-countdown';add('legend-detail','A NEW GAME IS REVEALED AT 9 AM EASTERN ON THE 1ST');spotlight.dataset.monthlyPublished='no';}
   const canReveal=et.day>=1&&(et.day>1||et.hour>=9);
   if(!last||last.month!==et.month||!canReveal){
     const countdown=document.getElementById('monthly-countdown');
@@ -71,15 +80,17 @@
  }
  async function poll(){
   try{
+   const state=await fetch('./monthly-challenge-control.json?refresh='+Date.now(),{cache:'no-store'});if(!state.ok)throw Error('control unavailable');control=await state.json();
+   if(control?.enabled!==true||typeof control.eligible_from!=='string'||etParts().month<control.eligible_from){last=null;draw();return;}
    const response=await fetch('./monthly-challenge-live.json?refresh='+Date.now(),{cache:'no-store'});
-   if(!response.ok)return;
+   if(!response.ok){draw();return;}
    const data=await response.json();
    if(data&&data.schema_version===1&&data.status==='provisional'
       &&typeof data.game==='string'&&/^\d{1,12}$/.test(String(data.game_id||''))
       &&Number.isSafeInteger(data.starting_record)
       &&Number.isSafeInteger(data.benchmark)&&Array.isArray(data.leaderboard))
      last=data;
-  }catch(_){}
+  }catch(_){control=null;last=null;}
   draw();
  }
  poll();setInterval(poll,5*60*1000);setInterval(draw,30*1000);
