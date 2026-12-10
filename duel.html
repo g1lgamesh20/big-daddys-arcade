@@ -84,4 +84,4 @@ try{
  supabase.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"){activeUserId=null;experience.deactivate();operator.hidden=true;}else if(event==="SIGNED_IN"){const nextId=session?.user?.id||null;if(nextId&&nextId===activeUserId&&experience.isVerified())return;activeUserId=nextId;queueMicrotask(()=>void experience.activate());}});
  setInterval(()=>{if(!document.hidden&&canRefresh()){void experience.refresh();void history.refresh();}},20000);
 }catch(_){mount.textContent="Duel pilot unavailable. Return to the Hall of Legends and try again.";}
-</script><script defer src="notification-navigation.js?v=warm-click-20261207"></script></body></html>
+</script><script defer src="notification-target.js?v=warm-nav-20261210"></script><script defer src="notification-navigation.js?v=warm-nav-20261210"></script></body></html>

@@ -1,18 +1,24 @@
-// Supplement OneSignal's normal click handling; do not intercept its cold-start or analytics.
+// Preserve OneSignal's native click and analytics; supplement warm PWA routing.
+importScripts("./notification-target.js");
+self.addEventListener('install',event=>event.waitUntil(self.skipWaiting()));
 self.addEventListener('notificationclick',event=>{
  const notice=event.notification?.data;
- const button=notice?.actionButtons?.find(b=>b.actionId===event.action);
- const raw=button?.launchURL||notice?.launchURL;
- if(typeof raw!=='string')return;
- let url;try{url=new URL(raw,self.location.origin);}catch{return;}
+ const url=self.arcadeNotificationTarget.resolve(notice,self.location.origin,event.action);
+ if(!url)return;
  const root='/big-daddys-arcade/';
- if(url.origin!==self.location.origin||![root,root+'index.html',root+'duel.html'].includes(url.pathname))return;
- if(!url.hash&&!url.search)return;
  event.waitUntil((async()=>{
   const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});
   const arcade=windows.filter(c=>{const u=new URL(c.url);return u.origin===url.origin&&[root,root+'index.html',root+'duel.html'].includes(u.pathname);});
   const client=arcade.find(c=>c.url===url.href)||arcade.find(c=>c.focused)||arcade[0];
-  if(client)client.postMessage({type:'arcade-notification-click',click:{result:{url:url.href},notification:{notificationId:notice.notificationId}}});
+  if(!client)return; // normal OneSignal cold start remains responsible
+  const message={type:'arcade-notification-click',click:{result:{url:url.href},notification:{notificationId:notice?.notificationId||notice?.id}}};
+  // Native navigation also works when the page is suspended and cannot process a message.
+  // Avoid a second reload when the exact destination already exists.
+  if(client.url!==url.href&&typeof client.navigate==='function'){
+   try{const navigated=await client.navigate(url.href);if(navigated){await navigated.focus().catch(()=>{});return;}}catch{}
+  }
+  client.postMessage(message);
+  try{await client.focus();}catch{}
  })().catch(()=>{}));
 });
 importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");

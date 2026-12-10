@@ -6,8 +6,11 @@
     await OneSignal.init({
       appId: "6aca5b1a-5845-489a-a739-4d979d7f7cb4",
       serviceWorkerPath: "OneSignalSDKWorker.js",
+      notificationClickHandlerMatch: "origin",
+      notificationClickHandlerAction: "navigate",
       serviceWorkerParam: { scope: "/big-daddys-arcade/onesignal/" }
     });
+    navigator.serviceWorker?.getRegistration('/big-daddys-arcade/onesignal/').then(reg=>reg?.update()).catch(()=>{});
     OneSignal.Notifications.addEventListener('click', event => {
       if(window.arcadeHandleNotificationClick) window.arcadeHandleNotificationClick(event);
       else window.arcadePendingNotificationClick=event;
@@ -1948,4 +1951,4 @@ document.querySelectorAll('[data-duel-sound-preview]').forEach(button=>button.ad
   </div>
 </dialog>
 <script defer src="olympic-hall-of-fame.js?v=placement-average-20261208"></script>
-<script defer src="notification-navigation.js?v=medal-route-20261207"></script></body></html>
+<script defer src="notification-target.js?v=warm-nav-20261210"></script><script defer src="notification-navigation.js?v=warm-nav-20261210"></script></body></html>

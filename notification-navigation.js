@@ -31,7 +31,7 @@
   const scroll=id=>document.getElementById(id)?.scrollIntoView({block:'start'});
   const open=id=>{const panel=document.getElementById(id);if(panel)panel.open=true;};
   const feed=()=>{open('legends-hub-entry');document.getElementById('legends-feed-tab')?.click();};
-  const attract=document.getElementById('arcade-attract');if(attract&&!attract.hidden)document.getElementById('arcade-attract-exit')?.click();
+  const attract=document.getElementById('arcade-attract');if(attract&&!attract.hidden)document.getElementById('arcade-attract-exit')?.dispatchEvent(new Event('pointerdown',{bubbles:true}));
   if(kind==='medals'){
    feed();
    const score=p.get('score');
@@ -50,15 +50,11 @@
  // Handle both SDK and direct service-worker click delivery.
  let recentClick=null;
  window.arcadeHandleNotificationClick=event=>{
-  const raw=event?.result?.url||event?.notification?.launchURL||event?.notification?.url||event?.notification?.data?.url;
-  if(typeof raw!=='string')return;
-  let target;try{target=new URL(raw,location.href);}catch{return;}
+  const target=globalThis.arcadeNotificationTarget?.resolve(event,location.origin);
+  if(!target)return;
   const root='/big-daddys-arcade/';
-  if(target.origin!==location.origin)return;
-  const home=[root,root+'index.html'].includes(target.pathname);
-  const duel=target.pathname===root+'duel.html'&&(/^\?(?:challenge|result)=/.test(target.search));
-  if(!(duel||(home&&/^#(?:achievements|duel|medals|thursday|daily|monthly|news|community|legends-inbox)(?:[?]|$)/.test(target.hash))))return;
-  const id=event?.notification?.notificationId;
+  const duel=target.pathname===root+'duel.html';
+  const id=event?.notification?.notificationId||event?.notification?.id;
   if(id&&recentClick?.id===id&&recentClick.url===target.href&&Date.now()-recentClick.at<2000)return;
   recentClick={id,url:target.href,at:Date.now()};
   if(duel||![root,root+'index.html'].includes(location.pathname)){
