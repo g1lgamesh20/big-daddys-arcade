@@ -1,12 +1,7 @@
 {
-  "updated_at": "2026-12-10T04:41:37.740374+00:00",
+  "updated_at": "2026-12-10T06:01:12.149059+00:00",
   "timezone": "America/New_York",
   "days": [
-    {
-      "date": "2026-12-08",
-      "game_id": "50170",
-      "game": "Shinobi"
-    },
     {
       "date": "2026-12-09",
       "game_id": "50314",
@@ -16,6 +11,11 @@
       "date": "2026-12-10",
       "game_id": "101601",
       "game": "Food Fight"
+    },
+    {
+      "date": "2026-12-11",
+      "game_id": "50263",
+      "game": "LIBERATOR"
     }
   ]
 }
