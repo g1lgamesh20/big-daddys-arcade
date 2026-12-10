@@ -1,6 +1,36 @@
 {
-  "updated_at": "2026-12-10T04:31:13.446031+00:00",
+  "updated_at": "2026-12-10T04:41:37.740374+00:00",
   "alerts": [
+    {
+      "id": "395083",
+      "player": "VJG",
+      "game": "Dig Dug",
+      "game_id": "49991",
+      "score": 22750,
+      "date": "2026-12-09 21:18:21",
+      "rank": 3,
+      "medal": "bronze"
+    },
+    {
+      "id": "395075",
+      "player": "VJG",
+      "game": "Tapper",
+      "game_id": "49997",
+      "score": 49400,
+      "date": "2026-12-09 21:10:39",
+      "rank": 1,
+      "medal": "gold"
+    },
+    {
+      "id": "395054",
+      "player": "VJG",
+      "game": "Ms. Pac-Man",
+      "game_id": "101598",
+      "score": 17670,
+      "date": "2026-12-09 20:45:49",
+      "rank": 3,
+      "medal": "bronze"
+    },
     {
       "id": "390472",
       "player": "DAY",
@@ -968,36 +998,6 @@
       "game_id": "50167",
       "score": 20400,
       "date": "2026-11-19 21:36:56",
-      "rank": 2,
-      "medal": "silver"
-    },
-    {
-      "id": "388036",
-      "player": "VJG",
-      "game": "Reactor",
-      "game_id": "70359",
-      "score": 1609,
-      "date": "2026-11-19 21:21:18",
-      "rank": 2,
-      "medal": "silver"
-    },
-    {
-      "id": "388028",
-      "player": "VJG",
-      "game": "Q*berts Cubes",
-      "game_id": "50320",
-      "score": 33140,
-      "date": "2026-11-19 21:13:00",
-      "rank": 2,
-      "medal": "silver"
-    },
-    {
-      "id": "388020",
-      "player": "VJG",
-      "game": "Q*bert",
-      "game_id": "49999",
-      "score": 16190,
-      "date": "2026-11-19 21:03:20",
       "rank": 2,
       "medal": "silver"
     }

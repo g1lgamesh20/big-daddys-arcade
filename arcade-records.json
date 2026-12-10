@@ -1,6 +1,17 @@
 {
-  "updated_at": "2026-12-10T04:31:13.446031+00:00",
+  "updated_at": "2026-12-10T04:41:37.740374+00:00",
   "records": [
+    {
+      "id": "395075",
+      "player": "VJG",
+      "game": "Tapper",
+      "game_id": "49997",
+      "score": 49400,
+      "date": "2026-12-09 21:10:39",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
     {
       "id": "394592",
       "player": "VJG",

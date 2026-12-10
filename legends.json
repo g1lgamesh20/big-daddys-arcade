@@ -1,23 +1,23 @@
 {
-  "updated_at": "2026-12-10T04:31:13.446031+00:00",
+  "updated_at": "2026-12-10T04:41:37.740374+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
     {
       "player": "DON",
-      "points": 22282,
+      "points": 22272,
       "games": 229,
-      "gold": 174,
-      "silver": 42,
+      "gold": 173,
+      "silver": 43,
       "bronze": 11
     },
     {
       "player": "VJG",
-      "points": 8043,
-      "games": 88,
-      "gold": 21,
-      "silver": 52,
-      "bronze": 5
+      "points": 8139,
+      "games": 89,
+      "gold": 22,
+      "silver": 51,
+      "bronze": 7
     },
     {
       "player": "SPC",
@@ -29,11 +29,11 @@
     },
     {
       "player": "DAY",
-      "points": 3286,
+      "points": 3284,
       "games": 36,
       "gold": 15,
       "silver": 4,
-      "bronze": 5
+      "bronze": 4
     },
     {
       "player": "KAK",
@@ -61,11 +61,11 @@
     },
     {
       "player": "RPS",
-      "points": 2029,
+      "points": 2028,
       "games": 23,
       "gold": 4,
       "silver": 6,
-      "bronze": 6
+      "bronze": 5
     },
     {
       "player": "FO",
@@ -2412,12 +2412,12 @@
       "rank": 1
     },
     {
-      "player": "DON",
+      "player": "VJG",
       "game": "Tapper",
       "game_id": "49997",
-      "score": 45900,
-      "date": "2025-11-09 17:20:05",
-      "score_id": "232349",
+      "score": 49400,
+      "date": "2026-12-09 21:10:39",
+      "score_id": "395075",
       "rank": 1
     },
     {
@@ -5288,12 +5288,12 @@
     },
     {
       "kind": "champion",
-      "player": "DON",
+      "player": "VJG",
       "game": "Tapper",
       "game_id": "49997",
-      "score": 45900,
-      "date": "2025-11-09 17:20:05",
-      "score_id": "232349",
+      "score": 49400,
+      "date": "2026-12-09 21:10:39",
+      "score_id": "395075",
       "rank": 1
     },
     {
@@ -5677,6 +5677,33 @@
     {
       "kind": "recent",
       "player": "VJG",
+      "game": "Dig Dug",
+      "game_id": "49991",
+      "score": 22750,
+      "date": "2026-12-09 21:18:21",
+      "score_id": "395083"
+    },
+    {
+      "kind": "recent",
+      "player": "VJG",
+      "game": "Tapper",
+      "game_id": "49997",
+      "score": 49400,
+      "date": "2026-12-09 21:10:39",
+      "score_id": "395075"
+    },
+    {
+      "kind": "recent",
+      "player": "VJG",
+      "game": "Ms. Pac-Man",
+      "game_id": "101598",
+      "score": 17670,
+      "date": "2026-12-09 20:45:49",
+      "score_id": "395054"
+    },
+    {
+      "kind": "recent",
+      "player": "VJG",
       "game": "freeway",
       "game_id": "50343",
       "score": 32,
@@ -5736,33 +5763,6 @@
       "score": 37710,
       "date": "2026-12-07 20:58:57",
       "score_id": "394578"
-    },
-    {
-      "kind": "recent",
-      "player": "VJG",
-      "game": "Barnstorming (Atari2600)",
-      "game_id": "84683",
-      "score": 57890,
-      "date": "2026-12-07 20:52:56",
-      "score_id": "394577"
-    },
-    {
-      "kind": "recent",
-      "player": "VJG",
-      "game": "Zookeeper",
-      "game_id": "50046",
-      "score": 40470,
-      "date": "2026-12-06 20:54:11",
-      "score_id": "394408"
-    },
-    {
-      "kind": "recent",
-      "player": "DON",
-      "game": "Zookeeper",
-      "game_id": "50046",
-      "score": 12370,
-      "date": "2026-12-06 14:58:08",
-      "score_id": "394258"
     }
   ],
   "total_games": 286,
