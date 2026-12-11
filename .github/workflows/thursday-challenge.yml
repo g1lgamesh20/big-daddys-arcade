@@ -6,6 +6,9 @@ on:
   schedule:
     # Both UTC hours cover 9 AM New York across daylight-saving changes.
     - cron: '0 13,14 * * 4,5'
+    # Retry Friday results off the hour, including late-evening catch-up (ET guard in sender).
+    - cron: '17,47 13-23 * * 5'
+    - cron: '17,47 0-4 * * 6'
     # Refresh standings and finalize Thursday winners through the week.
     - cron: '37 */2 * * *'
   workflow_dispatch:
