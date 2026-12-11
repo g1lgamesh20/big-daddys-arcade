@@ -3255,6 +3255,15 @@
       "milestone": 3,
       "verified_at": "2026-12-11T00:46:10.590409-05:00",
       "verification_method": "permanent_verified_event_history"
+    },
+    {
+      "id": "social_trash_talk:SPC:1",
+      "type": "social_trash_talk",
+      "name": "Trash Talk Rookie",
+      "player": "SPC",
+      "date": "2026-12-11",
+      "verification_method": "prospective_server_recorded_social_event_self_entered_initials",
+      "milestone": 1
     }
   ],
   "verified_plays": [
