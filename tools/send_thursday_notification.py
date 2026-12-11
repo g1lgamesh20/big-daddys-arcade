@@ -2,7 +2,7 @@
 """OneSignal Thursday 9 AM ET announcement, deduplicated via committed state.
 Run only in the scheduled workflow; avoid sending until the correct local hour.
 """
-import json,os
+import json,os,uuid
 from thursday_calendar import olympics_thursday
 from datetime import datetime,timezone
 from pathlib import Path
@@ -12,13 +12,10 @@ ROOT=Path(__file__).resolve().parents[1]
 STATE=ROOT/'thursday-notification-state.json'
 DATA=ROOT/'thursday-challenge.json'
 
-def main():
-    now=datetime.now(timezone.utc).astimezone(ZoneInfo('America/New_York'))
-    recovery=os.environ.get('THURSDAY_RECOVERY_SEND')=='true'
-    normal=now.weekday()==3 and now.hour==9
-    # Recovery is opt-in, Thursday only, after the scheduled announcement hour.
-    # Do not send on a different day or before the normal 9 AM window.
-    if not normal and not (recovery and now.weekday()==3 and 9<=now.hour<=23):
+def main(now=None,sender=None):
+    now=(now or datetime.now(timezone.utc)).astimezone(ZoneInfo('America/New_York'))
+    # Retry automatically throughout Thursday; never send on Friday.
+    if now.weekday()!=3 or now.hour<9:
         print('Outside Thursday announcement window; skipping');return
     data=json.loads(DATA.read_text())
     if data['week']!=now.date().isoformat():raise RuntimeError('Challenge week mismatch; not sending')
@@ -33,8 +30,9 @@ def main():
         print('Already announced');return
     key=os.environ.get('ONESIGNAL_REST_API_KEY')
     app=os.environ.get('ONESIGNAL_APP_ID','6aca5b1a-5845-489a-a739-4d979d7f7cb4')
-    if not key:raise RuntimeError('Missing ONESIGNAL_REST_API_KEY secret')
+    if not key and sender is None:raise RuntimeError('Missing ONESIGNAL_REST_API_KEY secret')
     payload={'app_id':app,'included_segments':['All'],
+             'idempotency_key':str(uuid.uuid5(uuid.NAMESPACE_URL,'big-daddys-arcade:thursday:'+data['week'])),
              'headings':{'en':'🕹️ THURSDAY ARCADE CHALLENGE!'},
              'contents':{'en':f'This week: {data["game"]}! Highest Thursday score wins the crown. 🏆'},
              'url':'https://g1lgamesh20.github.io/big-daddys-arcade/#thursday?date='+data['week']}
@@ -44,9 +42,11 @@ def main():
     if fight:
         payload['headings']={'en':'🥊 FIGHT CLUB IS OPEN!'}
         payload['contents']={'en':'THE FIRST RULE OF FIGHT CLUB: YOU NEVER KNOW WHEN FIGHT CLUB WILL OPEN! No regular Thursday Challenge tonight.'}
-    req=Request('https://api.onesignal.com/notifications',data=json.dumps(payload).encode(),
-                headers={'Authorization':'Key '+key,'Content-Type':'application/json'},method='POST')
-    with urlopen(req,timeout=25) as r:response=json.load(r)
+    if sender is None:
+        req=Request('https://api.onesignal.com/notifications',data=json.dumps(payload).encode(),
+                    headers={'Authorization':'Key '+key,'Content-Type':'application/json'},method='POST')
+        with urlopen(req,timeout=25) as r:response=json.load(r)
+    else:response=sender(payload)
     if not response.get('id') or response.get('errors'):
         raise RuntimeError('OneSignal did not confirm notification: '+str(response))
     sent['announced_weeks']=sorted(set(sent['announced_weeks']+[data['week']]))[-52:]

@@ -6,9 +6,9 @@ on:
   schedule:
     # Both UTC hours cover 9 AM New York across daylight-saving changes.
     - cron: '0 13,14 * * 4,5'
-    # Retry Friday results off the hour, including late-evening catch-up (ET guard in sender).
-    - cron: '17,47 13-23 * * 5'
-    - cron: '17,47 0-4 * * 6'
+    # Retry Thursday announcements and Friday results off the hour (ET guards in senders).
+    - cron: '17,47 13-23 * * 4,5'
+    - cron: '17,47 0-4 * * 5,6'
     # Refresh standings and finalize Thursday winners through the week.
     - cron: '37 */2 * * *'
   workflow_dispatch:
@@ -36,6 +36,7 @@ jobs:
           python tools/test_thursday_olympics_freeze.py
           python tools/test_fight_club.py
           python tools/test_fight_club_flow.py
+          python tools/test_fight_club_notifications.py
       - name: Build or refresh featured game
         run: python tools/thursday_challenge.py
       - name: Persist Fight Club decision before announcement
@@ -50,12 +51,12 @@ jobs:
               git push
             fi
           fi
-      - name: Send once at 9 AM Eastern or explicit same-day recovery
+      - name: Send Thursday announcement with automatic same-day recovery
         env:
           THURSDAY_RECOVERY_SEND: ${{ inputs.send_missed_thursday_push || 'false' }}
           ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
         run: python tools/send_thursday_notification.py
-      - name: Send Friday champion notification at 9 AM Eastern
+      - name: Send Friday champion or Fight Club result
         env:
           ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
         run: python tools/send_friday_champion_notification.py
