@@ -66,7 +66,7 @@ def active_on(day, kind):
     return day >= date(2027, 1, 1)
 
 
-def activate(journal, ledger, now, *, enabled=False):
+def activate(journal, ledger, now, *, enabled=False, birthday_config=None):
     """Pure, fail-closed transformation; no live API calls or file mutations."""
     if not enabled:
         return copy.deepcopy(ledger), []
@@ -83,8 +83,11 @@ def activate(journal, ledger, now, *, enabled=False):
         if not isinstance(award, dict) or not isinstance(award.get("id"), str) or not award["id"] or award["id"] in seen:
             raise ValueError("Malformed or duplicate existing award")
         seen.add(award["id"])
-        if award.get("type") in {config[0] for config in HOLIDAYS.values()}:
+        if award.get("type") in {config[0] for config in HOLIDAYS.values()} | {"holiday_birthday"}:
             awarded.add((award["type"], str(award.get("player") or "").upper()))
+    birthday_config = birthday_config or {"effective_from": "2026-12-11", "birthdays": {}}
+    birthday_start = date.fromisoformat(birthday_config["effective_from"])
+    birthdays = birthday_config["birthdays"]
     now_et = now.astimezone(EASTERN)
     candidates = {}
     for sid, row in journal["scores"].items():
@@ -98,13 +101,14 @@ def activate(journal, ledger, now, *, enabled=False):
             continue
         day = timestamp.date()
         holiday = HOLIDAYS.get((day.month, day.day))
-        if not holiday:
-            continue
-        kind, name, game_ids = holiday
-        if not active_on(day, kind) or (kind, player) in awarded:
+        if day >= birthday_start and birthdays.get(player) == day.strftime("%m-%d"):
+            birthday = ("holiday_birthday", "BIRTHDAY BONUS!", None)
+        else:
+            birthday = None
+        if not holiday and not birthday:
             continue
         gid = str(row.get("game") or "").strip()
-        if not gid or (game_ids is not None and gid not in game_ids):
+        if not gid:
             continue
         if isinstance(row.get("score"), bool):
             continue
@@ -114,10 +118,18 @@ def activate(journal, ledger, now, *, enabled=False):
             continue
         if numeric_score < 0:
             continue
-        key = kind, player
-        candidate = (timestamp, str(sid), row, numeric_score, name)
-        if key not in candidates or candidate[:2] < candidates[key][:2]:
-            candidates[key] = candidate
+        for event in (holiday, birthday):
+            if event is None:
+                continue
+            kind, name, game_ids = event
+            if (kind != "holiday_birthday" and not active_on(day, kind)) or (kind, player) in awarded:
+                continue
+            if game_ids is not None and gid not in game_ids:
+                continue
+            key = kind, player
+            candidate = (timestamp, str(sid), row, numeric_score, name)
+            if key not in candidates or candidate[:2] < candidates[key][:2]:
+                candidates[key] = candidate
     new = []
     for (kind, player), (timestamp, sid, row, numeric_score, name) in sorted(candidates.items()):
         award_id = kind + ":" + player
@@ -152,7 +164,8 @@ def main():
         return
     journal = json.loads(JOURNAL.read_text(encoding="utf-8"))
     ledger = json.loads(LEDGER.read_text(encoding="utf-8"))
-    updated, new = activate(journal, ledger, datetime.now(timezone.utc), enabled=True)
+    birthday_config = json.loads((ROOT / "player-birthdays.json").read_text(encoding="utf-8"))
+    updated, new = activate(journal, ledger, datetime.now(timezone.utc), enabled=True, birthday_config=birthday_config)
     if new:
         with tempfile.NamedTemporaryFile(
             mode="w", encoding="utf-8", dir=LEDGER.parent,

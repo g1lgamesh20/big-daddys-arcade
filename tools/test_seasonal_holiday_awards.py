@@ -19,6 +19,24 @@ class SeasonalHolidayTests(unittest.TestCase):
             for sid, (player, game, when) in rows.items()
         }}
 
+    def test_birthdays_own_date_lifetime_and_no_retroactive_awards(self):
+        config={"effective_from":"2026-12-11","birthdays":{"DON":"01-02","SPC":"12-04","SMS":"02-13"}}
+        j=self.journal({
+            1:("DON","50010","2027-01-02T05:00:00Z"),
+            2:("DON","50010","2027-01-03T04:59:59Z"),
+            3:("SMS","50010","2027-01-02T12:00:00Z"),
+            4:("SPC","50010","2026-12-04T12:00:00Z"),
+            5:("SMS","50010","2027-02-13T12:00:00Z"),
+            6:("DON","50010","2027-01-02T04:59:59Z"),
+        })
+        updated,new=activate(j,self.ledger,self.now,enabled=True,birthday_config=config)
+        birthday=[a for a in new if a["type"]=="holiday_birthday"]
+        self.assertEqual({a["player"] for a in birthday},{"DON","SMS"})
+        self.assertEqual(len(birthday),2)
+        self.assertEqual(next(a for a in birthday if a["player"]=="DON")["score_id"],"1")
+        _,again=activate(j,updated,self.now,enabled=True,birthday_config=config)
+        self.assertEqual(again,[])
+
     def test_calendar_and_midnight_edges(self):
         j = self.journal({
             1: ("DON", "50010", "2026-12-25T05:00:00Z"),  # 00:00 ET Christmas

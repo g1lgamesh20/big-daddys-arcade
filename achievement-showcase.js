@@ -179,6 +179,7 @@
     "social_give_props:5": "common",
     "holiday_thanksgiving": "common",
     "holiday_christmas": "common",
+    "holiday_birthday": "common",
     "holiday_new_years_day": "common",
     "holiday_valentines": "common",
     "holiday_st_patricks": "common",
@@ -271,6 +272,9 @@
   }
   add('easter_egg','special','🥚','Easter Egg',"It's a Secret to Everybody.",'easter_egg',0,
       'live','Secret discovery achievement. Unlocking mechanism is not displayed.');
+  add('holiday_birthday','holiday','🎂','BIRTHDAY BONUS!',
+      'Level up in real life! Submit any approved arcade score on your own birthday (Eastern time).',
+      'holiday_birthday',0,'live','One lifetime trophy per player. Your original birthday submission counts even if approved afterward.');
   add('holiday_thanksgiving','holiday','🦃','TURKEY DAY GAMER',
       "Pass the stuffing. I'm going for the high score! Submit an approved arcade score on Thanksgiving Day (Eastern time).",
       'holiday_thanksgiving',0,'live',
