@@ -180,6 +180,14 @@
     "holiday_thanksgiving": "common",
     "holiday_christmas": "common",
     "holiday_birthday": "common",
+    "holiday_birthday_milestone_3": "rare",
+    "holiday_birthday_milestone_5": "epic",
+    "holiday_birthday_milestone_10": "legendary",
+    "holiday_birthday_milestone_20": "divine",
+    "holiday_birthday_streak_3": "rare",
+    "holiday_birthday_streak_5": "epic",
+    "holiday_birthday_streak_10": "legendary",
+    "holiday_birthday_streak_20": "divine",
     "holiday_new_years_day": "common",
     "holiday_valentines": "common",
     "holiday_st_patricks": "common",
@@ -275,6 +283,14 @@
   add('holiday_birthday','holiday','🎂','BIRTHDAY BONUS!',
       'Level up in real life! Submit any approved arcade score on your own birthday (Eastern time).',
       'holiday_birthday',0,'live','One lifetime trophy per player. Your original birthday submission counts even if approved afterward.');
+  add('holiday_birthday_milestone_3','holiday','🎈','PARTY ANIMAL','Submit an approved arcade score on 3 birthdays.','holiday_birthday_milestone_3',0,'live','One lifetime trophy. Each birthday counts once; original Eastern submission date applies.');
+  add('holiday_birthday_milestone_5','holiday','🎁','THE GIFT OF GAMING','Submit an approved arcade score on 5 birthdays.','holiday_birthday_milestone_5',0,'live','One lifetime trophy. Each birthday counts once; original Eastern submission date applies.');
+  add('holiday_birthday_milestone_10','holiday','🕯️','STILL GOT GAME!','Submit an approved arcade score on 10 birthdays.','holiday_birthday_milestone_10',0,'live','One lifetime trophy. Each birthday counts once; original Eastern submission date applies.');
+  add('holiday_birthday_milestone_20','divine','♾️','FOREVER YOUNG','Submit an approved arcade score on 20 birthdays.','holiday_birthday_milestone_20',0,'live','One lifetime trophy. Each birthday counts once; original Eastern submission date applies.');
+  add('holiday_birthday_streak_3','holiday','🥳','BIRTHDAY TRADITION','Submit an approved arcade score on 3 consecutive birthdays.','holiday_birthday_streak_3',0,'live','One lifetime trophy. Each birthday counts once; original Eastern submission date applies.');
+  add('holiday_birthday_streak_5','holiday','🔥','THE BIRTHDAY RITUAL','Submit an approved arcade score on 5 consecutive birthdays.','holiday_birthday_streak_5',0,'live','One lifetime trophy. Each birthday counts once; original Eastern submission date applies.');
+  add('holiday_birthday_streak_10','holiday','👑','AGELESS LEGEND','Submit an approved arcade score on 10 consecutive birthdays.','holiday_birthday_streak_10',0,'live','One lifetime trophy. Each birthday counts once; original Eastern submission date applies.');
+  add('holiday_birthday_streak_20','divine','💎','IMMORTAL GAMER','Submit an approved arcade score on 20 consecutive birthdays.','holiday_birthday_streak_20',0,'live','One lifetime trophy. Each birthday counts once; original Eastern submission date applies.');
   add('holiday_thanksgiving','holiday','🦃','TURKEY DAY GAMER',
       "Pass the stuffing. I'm going for the high score! Submit an approved arcade score on Thanksgiving Day (Eastern time).",
       'holiday_thanksgiving',0,'live',
@@ -314,7 +330,7 @@
     [100,'THE HOLIDAY IMMORTAL','🥇']
   ]) add('holiday_milestone:'+days,'holiday',emoji,name,
       'Play on '+days+' distinct eligible Holiday Legends occasions across years. Each holiday counts once per annual occurrence; each Friday the 13th may count independently. A single score can earn other eligible trophies too.',
-      'holiday_milestone',days,'live','Calendar-aware lifetime progress. Holiday Eve/Day windows count as one event. April Fools and Olympics do not count.');
+      'holiday_milestone',days,'live','Calendar-aware lifetime progress. Holiday Eve/Day windows count as one event. Birthdays count; April Fools and Olympics do not count.');
   add('holiday_grand_slam','holiday','👑','HOLIDAY GRAND SLAM!',
       'Complete all designated Holiday Legends event types in the same calendar year. Friday the 13th requires one appearance that year. Repeatable by qualifying year.',
       'holiday_grand_slam',0,'live','Awarded after the calendar year ends; New Year’s Eve credits the following New Year celebration.');

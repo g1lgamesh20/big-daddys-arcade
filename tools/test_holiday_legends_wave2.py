@@ -115,6 +115,30 @@ class Wave2Tests(unittest.TestCase):
         _,new=activate(j,blank(),datetime(2027,1,1,tzinfo=timezone.utc),enabled=True)
         self.assertEqual(new,[])
 
+    def test_birthdays_milestones_streaks_and_holiday_count(self):
+        config={"effective_from":"2026-12-11","birthdays":{"DON":"01-02","SPC":"12-24"}}
+        rows=[("DON",f"{year}-01-02T12:00:00-05:00","50010") for year in range(2027,2047)]
+        rows += [("DON","2027-01-02T13:00:00-05:00","50011"),("SPC","2027-01-02T12:00:00-05:00","50010")]
+        now=datetime(2048,1,1,tzinfo=timezone.utc)
+        updated,new=activate(sample(rows),blank(),now,enabled=True,birthday_config=config)
+        ids={a["id"] for a in new}
+        for kind in ("milestone","streak"):
+            for n in (3,5,10,20):
+                self.assertIn(f"holiday_birthday_{kind}_{n}:DON",ids)
+        self.assertIn("holiday_milestone:DON:10",ids)
+        self.assertFalse(any(a["player"]=="SPC" for a in new))
+        self.assertNotIn("holiday_grand_slam:DON:2027",ids)
+        _,again=activate(sample(rows),updated,now,enabled=True,birthday_config=config)
+        self.assertEqual(again,[])
+        gap=[r for r in rows if not r[1].startswith("2029")]
+        _,awards=activate(sample(gap),blank(),datetime(2031,1,3,tzinfo=timezone.utc),enabled=True,birthday_config=config)
+        self.assertIn("holiday_birthday_milestone_3:DON",{a["id"] for a in awards})
+        self.assertNotIn("holiday_birthday_streak_3:DON",{a["id"] for a in awards})
+        overlap=sample([("SPC","2027-12-24T12:00:00-05:00","50010")]+[("SPC",f"{year}-12-24T12:00:00-05:00","50010") for year in (2028,2029)])
+        _,awards=activate(overlap,blank(),datetime(2030,1,1,tzinfo=timezone.utc),enabled=True,birthday_config=config)
+        self.assertIn("holiday_milestone:SPC:5",{a["id"] for a in awards})
+        self.assertIn("holiday_birthday_streak_3:SPC",{a["id"] for a in awards})
+
     def test_disabled_by_default(self):
         j=sample([("DON","2027-02-14T12:00:00-05:00","50010")])
         out,new=activate(j,blank(),datetime(2027,3,1,tzinfo=timezone.utc))

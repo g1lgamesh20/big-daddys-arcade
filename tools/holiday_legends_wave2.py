@@ -97,7 +97,9 @@ def occasion_key(day,kind,year):
     # A holiday has one annual occurrence, except each Friday 13 is distinct.
     return f"{kind}:{day.isoformat() if kind=='holiday_friday_13' else year}"
 
-def eligible_scores(journal,now):
+def eligible_scores(journal,now,birthday_config=None):
+    birthdays=(birthday_config or {}).get('birthdays',{})
+    birthday_start=date.fromisoformat((birthday_config or {}).get('effective_from','2026-12-11'))
     if journal.get("schema_version")!=1 or not isinstance(journal.get("scores"),dict):
         raise ValueError("Malformed approved-score evidence journal")
     now_et=now.astimezone(EASTERN)
@@ -112,7 +114,8 @@ def eligible_scores(journal,now):
         day=when.date()
         event=holiday_on(day)
         olympics=day>=WAVE_START and day==holy_thursday(day.year)
-        if not event and not olympics:continue
+        birthday=day>=birthday_start and birthdays.get(player)==day.strftime('%m-%d')
+        if not event and not olympics and not birthday:continue
         gid=str(row.get("game") or "").strip()
         if not gid or isinstance(row.get("score"),bool):continue
         try:points=int(row.get("score"))
@@ -121,8 +124,10 @@ def eligible_scores(journal,now):
         if event and event[1] is not None and gid not in event[1]:event=None
         if event or olympics:
             yield player,when,str(sid),row,points,event,olympics
+        if birthday:
+            yield player,when,str(sid),row,points,('holiday_birthday',None,day.year),False
 
-def activate(journal,ledger,now,*,enabled=False):
+def activate(journal,ledger,now,*,enabled=False,birthday_config=None):
     if not enabled:return copy.deepcopy(ledger),[]
     if now.tzinfo is None or now.utcoffset() is None:raise ValueError("Timezone-aware now required")
     if ledger.get("schema_version")!=1 or not isinstance(ledger.get("awards"),list) or not isinstance(ledger.get("verified_plays"),list):
@@ -134,7 +139,7 @@ def activate(journal,ledger,now,*,enabled=False):
         ids.add(award["id"])
     # Earliest approved score for each holiday occasion and each annual Olympics.
     occasions={};olympics={}
-    for player,when,sid,row,points,event,is_olympics in eligible_scores(journal,now):
+    for player,when,sid,row,points,event,is_olympics in eligible_scores(journal,now,birthday_config):
         payload=(when,sid,row,points)
         if event:
             kind,_,year=event
@@ -168,10 +173,26 @@ def activate(journal,ledger,now,*,enabled=False):
             when,key,kind,year,payload=events[threshold-1]
             issue("holiday_milestone",name,player,*payload,
                   f"holiday_milestone:{player}:{threshold}",milestone=threshold,occasion_key=key)
+        birthday_events=[e for e in events if e[2]=="holiday_birthday"]
+        birthday_events.sort(key=lambda e:e[3])
+        for threshold,name in ((3,"PARTY ANIMAL"),(5,"THE GIFT OF GAMING"),(10,"STILL GOT GAME!"),(20,"FOREVER YOUNG")):
+            if len(birthday_events)>=threshold:
+                _,key,_,year,payload=birthday_events[threshold-1]
+                kind=f"holiday_birthday_milestone_{threshold}"
+                issue(kind,name,player,*payload,kind+":"+player,milestone=threshold,occasion_key=key)
+        streak=0;previous=None
+        for _,key,_,year,payload in birthday_events:
+            streak=streak+1 if previous is not None and year==previous+1 else 1
+            previous=year
+            for threshold,name in ((3,"BIRTHDAY TRADITION"),(5,"THE BIRTHDAY RITUAL"),(10,"AGELESS LEGEND"),(20,"IMMORTAL GAMER")):
+                if streak==threshold:
+                    kind=f"holiday_birthday_streak_{threshold}"
+                    issue(kind,name,player,*payload,kind+":"+player,milestone=threshold,occasion_key=key)
         # Full year requires all designated holiday TYPES (not repeated Friday 13s),
         # and is only issued when that Eastern calendar year has ended.
         years=defaultdict(set);first_by_year={}
         for when,key,kind,year,payload in events:
+            if kind=='holiday_birthday':continue
             years[year].add(kind)
             first_by_year[(year,kind)]=(when,payload)
         required=ALL_HOLIDAYS
@@ -211,7 +232,8 @@ def main():
         print("Wave 2 holiday awards disabled");return
     journal=json.loads(JOURNAL.read_text(encoding="utf-8"))
     ledger=json.loads(LEDGER.read_text(encoding="utf-8"))
-    updated,added=activate(journal,ledger,datetime.now(timezone.utc),enabled=True)
+    birthday_config=json.loads((ROOT / 'player-birthdays.json').read_text(encoding='utf-8'))
+    updated,added=activate(journal,ledger,datetime.now(timezone.utc),enabled=True,birthday_config=birthday_config)
     if added:
         with tempfile.NamedTemporaryFile(mode="w",encoding="utf-8",dir=LEDGER.parent,
              prefix=".holiday-wave2-",suffix=".json",delete=False) as t:
