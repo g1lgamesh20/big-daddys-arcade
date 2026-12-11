@@ -85,16 +85,16 @@
     "fight_club_participation_10":"uncommon",
     "fight_club_participation_15":"rare",
     "fight_club_participation_25":"legendary",
-    "fight_club_participation_50":"legendary",
+    "fight_club_participation_50":"divine",
     "fight_club_streak_3":"uncommon",
     "fight_club_streak_5":"rare",
     "fight_club_streak_10":"epic",
-    "fight_club_streak_20":"legendary",
+    "fight_club_streak_20":"divine",
     "fight_club_victory":"rare",
     "fight_club_victory_3":"uncommon",
     "fight_club_victory_5":"rare",
     "fight_club_victory_10":"epic",
-    "fight_club_victory_25":"legendary",
+    "fight_club_victory_25":"divine",
     "olympic_ironman": "legendary",
     "olympic_eternal": "legendary",
     "olympic_stinky": "common",
@@ -232,16 +232,16 @@
   add("fight_club_participation_10",'fight_club',"🥉","Underground Warrior","Participate in 10 completed Fight Club events.","fight_club_participation_10");
   add("fight_club_participation_15",'fight_club',"🥈","Fight Club Veteran","Participate in 15 completed Fight Club events.","fight_club_participation_15");
   add("fight_club_participation_25",'fight_club',"🥇","Underground Legend","Participate in 25 completed Fight Club events.","fight_club_participation_25");
-  add("fight_club_participation_50",'fight_club',"💎","Immortal Fighter","Participate in 50 completed Fight Club events.","fight_club_participation_50");
+  add("fight_club_participation_50",'divine',"💎","Immortal Fighter","Participate in 50 completed Fight Club events.","fight_club_participation_50");
   add("fight_club_streak_3",'fight_club',"🔥","Always Ready","Participate in 3 consecutive completed Fight Club events across calendar years.","fight_club_streak_3");
   add("fight_club_streak_5",'fight_club',"⚔️","Never Back Down","Participate in 5 consecutive completed Fight Club events across calendar years.","fight_club_streak_5");
   add("fight_club_streak_10",'fight_club',"🛡️","The Unbreakable","Participate in 10 consecutive completed Fight Club events across calendar years.","fight_club_streak_10");
-  add("fight_club_streak_20",'fight_club',"👑","Fight Club Faithful","Participate in 20 consecutive completed Fight Club events across calendar years.","fight_club_streak_20");
+  add("fight_club_streak_20",'divine',"👑","Fight Club Faithful","Participate in 20 consecutive completed Fight Club events across calendar years.","fight_club_streak_20");
   add("fight_club_victory",'fight_club',"🏆","Fight Club Champion","Win 1 Fight Club event, individually or as a team.","fight_club_victory");
   add("fight_club_victory_3",'fight_club',"🥉","Street Warrior","Win 3 Fight Club events, individually or as a team.","fight_club_victory_3");
   add("fight_club_victory_5",'fight_club',"🥈","King of the Underground","Win 5 Fight Club events, individually or as a team.","fight_club_victory_5");
   add("fight_club_victory_10",'fight_club',"🥇","Fight Club Dominator","Win 10 Fight Club events, individually or as a team.","fight_club_victory_10");
-  add("fight_club_victory_25",'fight_club',"💎","The Final Boss","Win 25 Fight Club events, individually or as a team.","fight_club_victory_25");
+  add("fight_club_victory_25",'divine',"💎","The Final Boss","Win 25 Fight Club events, individually or as a team.","fight_club_victory_25");
   add('legacy_fight_club_2026','legacy','🧼','The Original Eight-Bit Brawlers','You were there when Fight Club first opened.','legacy_fight_club_2026',0,'live','Historical exclusive: attend the official December 17, 2026 debut.');
   add('never_give_up','special','💪','NEVER GIVE UP!',
       'Make five distinct verified unsuccessful score submissions on the same game, then take Gold (#1) with a new verified score.',
