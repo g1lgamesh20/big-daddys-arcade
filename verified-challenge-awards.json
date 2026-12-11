@@ -3257,19 +3257,19 @@
       "verification_method": "permanent_verified_event_history"
     },
     {
-      "id": "social_trash_talk:SPC:1",
+      "id": "social_trash_talk:MAB:1",
       "type": "social_trash_talk",
       "name": "Trash Talk Rookie",
-      "player": "SPC",
+      "player": "MAB",
       "date": "2026-12-11",
       "verification_method": "prospective_server_recorded_social_event_self_entered_initials",
       "milestone": 1
     },
     {
-      "id": "social_trash_talk:MAB:1",
+      "id": "social_trash_talk:SPC:1",
       "type": "social_trash_talk",
       "name": "Trash Talk Rookie",
-      "player": "MAB",
+      "player": "SPC",
       "date": "2026-12-11",
       "verification_method": "prospective_server_recorded_social_event_self_entered_initials",
       "milestone": 1
