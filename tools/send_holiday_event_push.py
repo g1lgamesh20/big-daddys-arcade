@@ -69,6 +69,14 @@ def event_for(day):
     matches = events_for(day)
     return matches[0] if matches else None
 
+def within_announcement_window(now):
+    """Retry same Eastern day from 9 AM through 11 PM; never overnight."""
+    local = now.astimezone(EASTERN)
+    return dt.time(9) <= local.time() <= dt.time(23)
+
+def event_idempotency_key(day, kind):
+    return str(uuid.uuid5(uuid.NAMESPACE_URL,"big-daddys-arcade:holiday-push:"+day.isoformat()+":"+kind))
+
 def run():
     parser=argparse.ArgumentParser()
     parser.add_argument("--date",help="Eastern YYYY-MM-DD for dry-run preview")
@@ -77,8 +85,8 @@ def run():
     now=dt.datetime.now(EASTERN)
     day=dt.date.fromisoformat(args.date) if args.date else now.date()
     if args.date and args.send: raise ValueError("Date overrides are preview-only")
-    if args.send and now.hour!=9:
-        print("Outside 9 AM Eastern announcement hour; skipping.")
+    if args.send and not within_announcement_window(now):
+        print("Outside 9 AM–11 PM Eastern announcement window; skipping.")
         return
     events=events_for(day)
     if not events:
@@ -86,11 +94,12 @@ def run():
         return
     key=os.environ.get("ONESIGNAL_REST_API_KEY","").strip() if args.send else ""
     if args.send and not key: raise ValueError("Missing ONESIGNAL_REST_API_KEY")
+    failures = []
     for kind,title,body in events:
         print(json.dumps({"date":day.isoformat(),"event":kind,"title":title,"message":body,"send":args.send},ensure_ascii=False))
         if not args.send: continue
         # Stable per-event/date idempotency: overlapping events remain independent.
-        idem=str(uuid.uuid5(uuid.NAMESPACE_URL,"big-daddys-arcade:holiday-push:"+day.isoformat()+":"+kind))
+        idem=event_idempotency_key(day, kind)
         payload={"app_id":APP_ID,"included_segments":["All"],"headings":{"en":title},
                  "contents":{"en":body},"url":ARCADE_URL,"idempotency_key":idem,
                  "data":{"kind":"holiday_announcement","holiday":kind,"date":day.isoformat()}}
@@ -103,8 +112,12 @@ def run():
                 result=json.load(response)
             if not result.get("id"): raise RuntimeError("OneSignal did not confirm notification ID")
             print("OneSignal accepted holiday push:",result["id"])
-        except HTTPError as exc: raise RuntimeError("OneSignal HTTP "+str(exc.code)) from None
-        except URLError as exc: raise RuntimeError("OneSignal connection failed") from exc
+        except (HTTPError, URLError, TimeoutError, RuntimeError, ValueError) as exc:
+            # Let other overlapping events proceed even when one fails.
+            failures.append(kind)
+            print(f"Holiday push {kind} failed: {type(exc).__name__}", file=sys.stderr)
+    if failures:
+        raise RuntimeError("Retry required for: " + ", ".join(failures))
 
 if __name__=="__main__":
     try:run()

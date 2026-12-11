@@ -75,3 +75,14 @@ finally:
     module.easter = original_easter
 
 print(f"Holiday calendar tests passed: {days_checked} dates (2026-2032), all 15 events, overlap handling, and 400-year Friday-the-13th guarantee.")
+
+# Retry gate and stable idempotency across winter/summer and overlapping events.
+from send_holiday_event_push import within_announcement_window, event_idempotency_key, EASTERN
+for day in [date(2026,12,24), date(2027,7,4)]:
+    for hour, minute, expected in [(8,59,False),(9,0,True),(9,30,True),(10,30,True),(22,59,True),(23,0,True),(23,1,False),(0,0,False)]:
+        local = dt.datetime.combine(day, dt.time(hour,minute), EASTERN)
+        assert within_announcement_window(local.astimezone(dt.timezone.utc)) == expected
+    assert event_idempotency_key(day,'christmas') == event_idempotency_key(day,'christmas')
+    assert event_idempotency_key(day,'christmas') != event_idempotency_key(day,'new_year')
+    assert event_idempotency_key(day,'christmas') != event_idempotency_key(day+dt.timedelta(days=1),'christmas')
+print("Holiday retry window and stable idempotency tests passed.")

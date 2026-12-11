@@ -1,8 +1,9 @@
 name: Holiday Legends Event Push
 on:
   schedule:
-    # 9 AM Eastern: 14 UTC in winter, 13 UTC in summer.
-    - cron: '0 13,14 * * *'
+    # Cover 9 AM–11 PM Eastern year-round; retry every 30 minutes.
+    # Eastern time gate and stable per-event idempotency protect against duplicates.
+    - cron: '0,30 13-23,0-4 * * *'
   workflow_dispatch:
     inputs:
       preview_date:
@@ -10,7 +11,7 @@ on:
         required: false
         type: string
       send_push:
-        description: 'Send a real push for TODAY at 9 AM Eastern (otherwise preview)'
+        description: 'Send a real push for TODAY during 9 AM–11 PM Eastern (otherwise preview)'
         required: true
         default: false
         type: boolean
@@ -29,7 +30,7 @@ jobs:
           python-version: '3.12'
       - name: Test holiday dates and windows
         run: python3 tools/test_holiday_event_push.py
-      - name: Announce holiday (scheduled 9 AM Eastern only)
+      - name: Announce holiday (9 AM Eastern target, same-day retries)
         if: github.event_name == 'schedule' || inputs.send_push == true
         env:
           ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
