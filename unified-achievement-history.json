@@ -920,7 +920,9 @@
         "RDG",
         "SPC"
       ],
-      "champions": [],
+      "champions": [
+        "SPC"
+      ],
       "verified_results": [
         {
           "player": "DAY",
@@ -964,6 +966,15 @@
         },
         {
           "player": "SPC",
+          "role": "champion",
+          "score": 34500,
+          "score_id": "395385",
+          "verified": true,
+          "award_id": "thursday_champion:2026-12-10",
+          "evidence_source": "verified-challenge-awards.json:awards"
+        },
+        {
+          "player": "SPC",
           "role": "participant",
           "score": 34500,
           "score_id": "395385",
@@ -975,7 +986,7 @@
       "result_status": "final",
       "archived_winner_unverified_by_this_report": "SPC",
       "verified_participant_count": 6,
-      "verified_champion_count": 0
+      "verified_champion_count": 1
     },
     {
       "event_key": "daily:2026-12-11",
@@ -1120,7 +1131,7 @@
       },
       "championships": {
         "daily": 2,
-        "thursday": 1,
+        "thursday": 2,
         "monthly": 0
       },
       "longest_verified_streaks": {

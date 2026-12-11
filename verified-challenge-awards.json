@@ -3193,6 +3193,22 @@
       "observed_count": 177
     },
     {
+      "id": "thursday_champion:2026-12-10",
+      "event_key": "thursday:2026-12-10:50391:SPC",
+      "type": "thursday_champion",
+      "name": "Thursday Champion",
+      "date": "2026-12-10",
+      "player": "SPC",
+      "game_id": "50391",
+      "game": "Castlevania",
+      "score": 34500,
+      "score_id": "395385",
+      "verified_at": "2026-12-11T09:16:38.304095-05:00",
+      "original_submitted_at_et": "2026-12-10T23:53:01-05:00",
+      "verification_method": "iscored_postfix_submission_time_operator_9am_approval_cutoff",
+      "approval_cutoff_et": "2026-12-11T09:00:00-05:00"
+    },
+    {
       "id": "thursday_participation:DAY:3",
       "event_key": "thursday_participation:DAY:3",
       "type": "thursday_participation_milestone",
