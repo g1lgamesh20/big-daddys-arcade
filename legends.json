@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T01:16:27.474897+00:00",
+  "updated_at": "2026-12-11T02:31:14.042242+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
@@ -29,11 +29,11 @@
     },
     {
       "player": "DAY",
-      "points": 3284,
-      "games": 36,
+      "points": 3369,
+      "games": 37,
       "gold": 15,
       "silver": 4,
-      "bronze": 4
+      "bronze": 5
     },
     {
       "player": "KAK",
@@ -53,8 +53,8 @@
     },
     {
       "player": "POD",
-      "points": 2247,
-      "games": 25,
+      "points": 2331,
+      "games": 26,
       "gold": 8,
       "silver": 4,
       "bronze": 4
@@ -5658,6 +5658,33 @@
     },
     {
       "kind": "recent",
+      "player": "POD",
+      "game": "Zaxxon",
+      "game_id": "50176",
+      "score": 1200,
+      "date": "2026-12-10 19:44:17",
+      "score_id": "395323"
+    },
+    {
+      "kind": "recent",
+      "player": "DAY",
+      "game": "Zaxxon",
+      "game_id": "50176",
+      "score": 2450,
+      "date": "2026-12-10 19:41:44",
+      "score_id": "395321"
+    },
+    {
+      "kind": "recent",
+      "player": "KAK",
+      "game": "CIRCUS CHARLIE",
+      "game_id": "70346",
+      "score": 22900,
+      "date": "2026-12-10 19:27:34",
+      "score_id": "395309"
+    },
+    {
+      "kind": "recent",
       "player": "RPS",
       "game": "Frogger",
       "game_id": "49992",
@@ -5736,33 +5763,6 @@
       "score": 29,
       "date": "2026-12-07 21:47:08",
       "score_id": "394583"
-    },
-    {
-      "kind": "recent",
-      "player": "VJG",
-      "game": "Fast Food",
-      "game_id": "84662",
-      "score": 397,
-      "date": "2026-12-07 21:34:23",
-      "score_id": "394581"
-    },
-    {
-      "kind": "recent",
-      "player": "VJG",
-      "game": "Cosmic Ark",
-      "game_id": "84714",
-      "score": 8790,
-      "date": "2026-12-07 21:19:24",
-      "score_id": "394580"
-    },
-    {
-      "kind": "recent",
-      "player": "VJG",
-      "game": "Barnstorming (Atari2600)",
-      "game_id": "84683",
-      "score": 37710,
-      "date": "2026-12-07 20:58:57",
-      "score_id": "394578"
     }
   ],
   "total_games": 286,

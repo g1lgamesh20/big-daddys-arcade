@@ -1,6 +1,16 @@
 {
-  "updated_at": "2026-12-11T01:16:27.474897+00:00",
+  "updated_at": "2026-12-11T02:31:14.042242+00:00",
   "alerts": [
+    {
+      "id": "395321",
+      "player": "DAY",
+      "game": "Zaxxon",
+      "game_id": "50176",
+      "score": 2450,
+      "date": "2026-12-10 19:41:44",
+      "rank": 3,
+      "medal": "bronze"
+    },
     {
       "id": "395083",
       "player": "VJG",
@@ -988,16 +998,6 @@
       "game_id": "70348",
       "score": 19990,
       "date": "2026-11-20 17:06:58",
-      "rank": 2,
-      "medal": "silver"
-    },
-    {
-      "id": "388047",
-      "player": "VJG",
-      "game": "ROBOTRON",
-      "game_id": "50167",
-      "score": 20400,
-      "date": "2026-11-19 21:36:56",
       "rank": 2,
       "medal": "silver"
     }
