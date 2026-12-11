@@ -449,7 +449,7 @@ window.arcadeCountableAwards=function(rows){
     if(!res.ok)return;
     const data=await res.json();
     if(data.schema_version!==1||!Array.isArray(data.awards))return;
-    data.awards.push(...await window.arcadeFetchDuelAwards());
+    data.awards.push(...await window.arcadeFetchDuelAwards(),...await (window.arcadeFetchFightClubAwards?.()||[]));
     const counts={}, monthly={}, detail={}, seen=new Set(), dailyDays={};
     for(const award of data.awards){
       if(!award||typeof award.id!=='string'||!award.id.trim()
@@ -1039,7 +1039,7 @@ async function arcadeSubmitTrash(){
       if(!response.ok)throw Error('Trophy ledger unavailable');
       const data=await response.json();
       if(data.schema_version!==1||!Array.isArray(data.awards))throw Error('Invalid verified trophy ledger');
-      hunters=rankPlayers([...data.awards,...await window.arcadeFetchDuelAwards()]);
+      hunters=rankPlayers([...data.awards,...await window.arcadeFetchDuelAwards(),...await (window.arcadeFetchFightClubAwards?.()||[])]);
       render();
     }catch(_){
       // Keep the last verified snapshot if temporarily offline; never infer new awards.

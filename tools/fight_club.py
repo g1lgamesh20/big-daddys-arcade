@@ -36,3 +36,45 @@ def reveal(record,attendance,history,rng=random.SystemRandom()):
     event=rng.choices(choices,weights=weights,k=1)[0]
     record.update(attendance=attendance,event_id=event,event_name=LABELS[event])
     return record
+
+POOL=ROOT/'fight-club-game-pools.json'
+def roster():
+    data=json.loads((ROOT/'legends.json').read_text())
+    return {str(x['player']).strip().upper() for x in data['standings'] if x.get('player')}
+def begin(record,players,history,rng=random.SystemRandom(),allowed=None,pools=None):
+    players=[p.strip().upper() for p in players]
+    if record.get('participants'):
+        if set(players)!=set(record['participants']):raise ValueError('Attendance already locked')
+        return record
+    if record.get('event_id'):raise ValueError('Legacy count-only reveal already locked')
+    if len(players)!=len(set(players)) or not 2<=len(players)<=15 or not set(players)<= (roster() if allowed is None else allowed):raise ValueError('Select 2–15 distinct roster players')
+    reveal(record,len(players),history,rng)
+    event=record['event_id']
+    pool=(json.loads(POOL.read_text())['pools'] if pools is None else pools)[event]
+    if not pool:raise ValueError('No eligible games')
+    order=players[:];rng.shuffle(order)
+    teams=[];boss=None
+    size=3 if event=='three_lives' or (event=='relay' and len(players)%3==0) else 2
+    if event in ('three_lives','relay','tag_team'):
+        if len(players)%size:raise ValueError('Uneven teams')
+        teams=[{'id':'team'+str(i//size+1),'players':order[i:i+size]} for i in range(0,len(order),size)]
+    elif event in ('boss_battle','boss_raid'):boss=order[0]
+    games=rng.sample(pool,size if event=='relay' else 1)
+    record.update(participants=players,order=order,teams=teams,boss=boss,games=games,status='open')
+    if event=='boss_raid':record['boss_hp']=max(1,len(players)-4);record['shared_lives']=3
+    if event=='mortal_kombat':record['bracket']=[order[i:i+2] for i in range(0,len(order),2)]
+    return record
+def winner_options(record):
+    if record.get('teams'):return {x['id']:x['players'] for x in record['teams']}
+    if record.get('event_id')=='boss_raid':
+        boss=record['boss'];return {'boss':[boss],'challengers':[p for p in record['order'] if p!=boss]}
+    return {p:[p] for p in record.get('participants',[])}
+def finish(record,winner):
+    if not record.get('participants'):raise ValueError('Select attendance first')
+    options=winner_options(record)
+    if winner not in options:raise ValueError('Invalid winning player or team')
+    if record.get('status')=='completed':
+        if winner!=record.get('winner'):raise ValueError('Result already finalized')
+        return record
+    record.update(status='completed',winner=winner,winners=options[winner])
+    return record

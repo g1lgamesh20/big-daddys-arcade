@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "status": "proposed_for_operator_review",
-  "notes": "Game IDs are from live monthly catalog. These are candidates, not yet enabled for automatic game selection. Shared-life titles require cabinet settings verification: exactly three usable lives, bonus lives disabled or stop at third loss. Score-based pools require suitable cabinet controls and reasonable credit duration. Relay games require normalization rules before play.",
+  "status": "active_candidate_pools",
+  "notes": "Candidate pools used for automatic game selection. Operator should verify actual cabinet availability and settings before play. Three Lives: stop after third death regardless of bonus lives. Score-based competition is judged locally; no scores recorded by Fight Club.",
   "pools": {
     "king": [
       {

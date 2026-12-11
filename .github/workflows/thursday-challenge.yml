@@ -13,8 +13,13 @@ on:
     - cron: '37 */2 * * *'
   workflow_dispatch:
     inputs:
-      fight_club_attendance:
-        description: 'Fight Club attendance (2–15), only on an active Fight Club week; blank for normal refresh'
+      fight_club_players:
+        description: 'Fight Club selected player handles, comma-separated (blank for normal refresh)'
+        type: string
+        required: false
+        default: ''
+      fight_club_winner:
+        description: 'Fight Club winning player or team ID (blank until event ends)'
         type: string
         required: false
         default: ''
@@ -40,9 +45,11 @@ jobs:
         run: |
           python tools/test_thursday_olympics_freeze.py
           python tools/test_fight_club.py
+          python tools/test_fight_club_flow.py
       - name: Build or refresh featured game
         env:
-          FIGHT_CLUB_ATTENDANCE: ${{ inputs.fight_club_attendance || '' }}
+          FIGHT_CLUB_PLAYERS: ${{ inputs.fight_club_players || '' }}
+          FIGHT_CLUB_WINNER: ${{ inputs.fight_club_winner || '' }}
         run: python tools/thursday_challenge.py
       - name: Persist Fight Club decision before announcement
         run: |

@@ -23,7 +23,7 @@ def get_week(now):
 
 from iscored_timestamp import parse_iscored_time
 from thursday_calendar import olympics_thursday
-from fight_club import decide,config,reveal
+from fight_club import decide,config,reveal,begin,finish
 
 # Legacy import name retained for callers; timestamps without offsets are
 # iScored server-local America/Chicago, per iScored developer confirmation.
@@ -54,16 +54,17 @@ def build(now=None,rows=None):
         return result
     if decide(week,state,config()):
         record=state['fight_club_history'][key]
-        attendance=os.environ.get('FIGHT_CLUB_ATTENDANCE','').strip()
-        if attendance:
-            reveal(record,int(attendance),state['fight_club_history'])
+        players=os.environ.get('FIGHT_CLUB_PLAYERS','').strip()
+        winner=os.environ.get('FIGHT_CLUB_WINNER','').strip()
+        if players:begin(record,players.split(','),state['fight_club_history'])
+        if winner:finish(record,winner)
         weeks[key]={'status':'frozen','event':'fight_club','game_id':None,'game':None}
         result={'week':key,'thursday_date':key,'status':'frozen','event':'fight_club','game_id':None,'game':None,'winner':None,'standings':[],'eligible_scores':0,'updated_at':now.isoformat(),'fight_club':record}
         state['weeks']={k:v for k,v in sorted(weeks.items())[-20:]}
         OUT.write_text(json.dumps(result,indent=2)+'\\n')
         STATE.write_text(json.dumps(state,indent=2)+'\\n')
         return result
-    if os.environ.get('FIGHT_CLUB_ATTENDANCE','').strip():raise ValueError('No active Fight Club this week')
+    if os.environ.get('FIGHT_CLUB_PLAYERS','').strip() or os.environ.get('FIGHT_CLUB_WINNER','').strip():raise ValueError('No active Fight Club this week')
     rows=rows if rows is not None else fetch()
     games={}
     for r in rows:

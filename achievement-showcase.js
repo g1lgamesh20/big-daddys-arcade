@@ -210,6 +210,8 @@
       'Earn '+threshold+' verified score improvement'+(threshold===1?'':'s')+' on your own previous approved scores. Only post-November 20, 2026 evidence counts.',
       'personal_best_milestone',threshold,'live',
       'Each improvement must be a new approved score strictly higher than your earlier recorded best for that game.');
+  add('fight_club_participation','special','🥊','Fight Club Initiate','Participate in a completed Fight Club event.','fight_club_participation');
+  add('fight_club_victory','special','🏆','Fight Club Champion','Win a Fight Club event, individually or as a team.','fight_club_victory');
   add('never_give_up','special','💪','NEVER GIVE UP!',
       'Make five distinct verified unsuccessful score submissions on the same game, then take Gold (#1) with a new verified score.',
       'never_give_up',0,'live',
@@ -433,6 +435,7 @@
   function unlocked(player,entry){
     const playerAwards=uniqueAwards(player);
     if(entry.kind.startsWith('legacy_')||entry.kind.startsWith('divine_')||entry.kind.startsWith('olympic_'))return playerAwards.some(a=>a.type===entry.kind);
+    if(entry.kind.startsWith('fight_club_'))return playerAwards.some(a=>a.type===entry.kind);
     if(entry.kind.startsWith('duel_'))return playerAwards.some(a=>a.type===entry.kind);
     if(entry.kind==='daily_champion'||entry.kind==='thursday_champion'||entry.kind==='gotm_champion')
       return playerAwards.some(a=>a.type===entry.kind);
@@ -579,7 +582,7 @@
         if(won){
           const matches=uniqueAwards(selected).filter(a=>{
             // Duel awards use kind:PLAYER IDs; match the verified award type.
-            if(entry.kind.startsWith('legacy_')||entry.kind.startsWith('divine_')||entry.kind.startsWith('duel_')||entry.kind.startsWith('olympic_'))return a.type===entry.kind;
+            if(entry.kind.startsWith('legacy_')||entry.kind.startsWith('divine_')||entry.kind.startsWith('duel_')||entry.kind.startsWith('fight_club_')||entry.kind.startsWith('olympic_'))return a.type===entry.kind;
             if(entry.kind==='daily_champion'||entry.kind==='thursday_champion'||entry.kind==='gotm_champion')
               return a.type===entry.kind;
             if(entry.kind==='holiday_milestone'||entry.kind==='arcade_olympics_milestone')
@@ -710,7 +713,7 @@
           seenIds.add(entry.id);awards.push(entry);
         }
       }
-      const duelAwards=await window.arcadeFetchDuelAwards();
+      const duelAwards=[...await window.arcadeFetchDuelAwards(),...await (window.arcadeFetchFightClubAwards?.()||[])];
       const duelSeen=new Set(awards.map(a=>a.id));
       for(const entry of duelAwards)if(!duelSeen.has(entry.id)){duelSeen.add(entry.id);awards.push(entry);}
       history=rawHistory?.schema_version===1?rawHistory:{};
