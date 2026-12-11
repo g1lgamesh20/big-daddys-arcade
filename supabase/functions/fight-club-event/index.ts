@@ -1,0 +1,77 @@
+import {createClient} from "npm:@supabase/supabase-js@2";
+const origin="https://g1lgamesh20.github.io",base=origin+"/big-daddys-arcade/";
+const headers={"Access-Control-Allow-Origin":origin,"Access-Control-Allow-Headers":"authorization,apikey,content-type,x-client-info","Access-Control-Allow-Methods":"GET,POST,OPTIONS","Content-Type":"application/json","Cache-Control":"no-store"};
+const reply=(status:number,data:object)=>new Response(JSON.stringify(data),{status,headers});
+const preferred=["","","mortal_kombat","king","tag_team","boss_raid","three_lives","boss_raid","mortal_kombat","three_lives","relay","boss_raid","relay","king","tag_team","relay"];
+const alternative=["","","king","boss_battle","mortal_kombat","king","tag_team","king","tag_team","boss_raid","tag_team","king","tag_team","boss_raid","relay","boss_raid"];
+const labels:Record<string,string>={mortal_kombat:"Mortal Kombat",king:"King of the Arcade",tag_team:"Mystery Tag Team",boss_raid:"Boss Raid",three_lives:"Three Lives, Three Legends",relay:"Arcade Relay",boss_battle:"Boss Battle"};
+const rand=(n:number)=>Math.floor(crypto.getRandomValues(new Uint32Array(1))[0]/4294967296*n);
+function shuffle<T>(a:T[]){a=[...a];for(let i=a.length-1;i>0;i--){const j=rand(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
+function week(){const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()).map(x=>[x.type,x.value]));const d=new Date(p.year+"-"+p.month+"-"+p.day+"T00:00:00Z");d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+3)%7);return d.toISOString().slice(0,10);}
+async function load(path:string){const r=await fetch(base+path+"?t="+Date.now(),{signal:AbortSignal.timeout(12000),cache:"no-store"});if(!r.ok)throw Error("feed unavailable");return await r.json();}
+function options(r:any):Record<string,string[]>{
+ if(r.teams?.length)return Object.fromEntries(r.teams.map((t:any)=>[t.id,t.players]));
+ if(r.event_id==="boss_raid")return {boss:[r.boss],challengers:r.order.filter((p:string)=>p!==r.boss)};
+ return Object.fromEntries(r.participants.map((p:string)=>[p,[p]]));
+}
+Deno.serve(async req=>{
+ if(req.method==="OPTIONS")return new Response(null,{status:204,headers});
+ const url=Deno.env.get("SUPABASE_URL"),key=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"),operator=Deno.env.get("PLAYER_PASS_OPERATOR_USER_ID");
+ if(!url||!key||!operator)return reply(503,{ok:false});
+ const db=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});
+ if(req.method==="GET"){
+  const {data,error}=await db.from("arcade_fight_club_events").select("week,record,revision").order("week",{ascending:false});
+  return error?reply(503,{ok:false}):reply(200,{ok:true,events:data});
+ }
+ if(req.method!=="POST"||req.headers.get("origin")!==origin)return reply(403,{ok:false});
+ const token=(req.headers.get("authorization")||"").replace(/^Bearer\s+/i,"");
+ if(!token)return reply(401,{ok:false});
+ const {data:{user},error}=await db.auth.getUser(token);
+ if(error||!user||user.id!==operator||user.is_anonymous===true||!user.app_metadata?.providers?.includes("github"))return reply(403,{ok:false});
+ const {data:admin,error:adminError}=await db.rpc("arcade_operator_is_active_admin",{p_auth_user_id:user.id});
+ if(adminError||admin!==true)return reply(403,{ok:false});
+ try{
+  const input=await req.json();
+  if(input.action==="authorize")return reply(200,{ok:true,operator:true});
+  const current=week();
+  if(input.week!==current)return reply(409,{ok:false,reason:"week-changed"});
+  const feed=await load("thursday-challenge.json");
+  if(feed.week!==current||feed.status!=="frozen"||feed.event!=="fight_club")return reply(409,{ok:false,reason:"fight-club-not-open"});
+  const {data:existing,error:readError}=await db.from("arcade_fight_club_events").select("record,revision").eq("week",current).maybeSingle();
+  if(readError)throw Error("database");
+  if(input.action==="begin"){
+   if(existing)return reply(409,{ok:false,reason:"attendance-already-locked"});
+   const players=input.players;
+   if(!Array.isArray(players)||players.length<2||players.length>15||players.some(p=>typeof p!=="string"||!/^[A-Z0-9 ]{1,24}$/.test(p))||new Set(players).size!==players.length)return reply(400,{ok:false,reason:"invalid-roster"});
+   const [legends,pools]=await Promise.all([load("legends.json"),load("fight-club-game-pools.json")]);
+   const allowed=new Set(legends.standings.map((x:any)=>String(x.player).trim().toUpperCase()));
+   if(players.some(p=>!allowed.has(p)))return reply(400,{ok:false,reason:"unknown-player"});
+   const n=players.length,a=preferred[n],b=alternative[n];
+   const {data:prior,error:priorError}=await db.from("arcade_fight_club_events").select("record").lt("week",current).order("week",{ascending:false}).limit(1);
+   if(priorError)throw Error("history");
+   const last=prior?.[0]?.record?.event_id;
+   const event=rand(last===a?2:4)===0?b:a;
+   const order=shuffle<string>(players),size=event==="three_lives"||(event==="relay"&&n%3===0)?3:2;
+   const teams=[];let boss=null;
+   if(["three_lives","relay","tag_team"].includes(event)){if(n%size)throw Error("uneven teams");for(let i=0;i<n;i+=size)teams.push({id:"team"+(i/size+1),players:order.slice(i,i+size)});}
+   if(event==="boss_battle"||event==="boss_raid")boss=order[0];
+   const pool=pools.pools[event];if(!Array.isArray(pool)||pool.length<(event==="relay"?size:1))throw Error("empty pool");
+   const record:any={attendance:n,event_id:event,event_name:labels[event],participants:players,order,teams,boss,games:shuffle(pool).slice(0,event==="relay"?size:1),status:"open"};
+   if(event==="boss_raid"){record.boss_hp=Math.max(1,n-4);record.shared_lives=3;}
+   if(event==="mortal_kombat")record.bracket=Array.from({length:n/2},(_,i)=>order.slice(i*2,i*2+2));
+   const {data,error}=await db.from("arcade_fight_club_events").insert({week:current,record}).select("week,record,revision").single();
+   return error?reply(409,{ok:false,reason:"attendance-already-locked"}):reply(200,{ok:true,event:data});
+  }
+  if(input.action==="finish"||input.action==="correct"){
+   if(!existing||input.revision!==existing.revision)return reply(409,{ok:false,reason:"refresh-required"});
+   const record=existing.record,choices=options(record);
+   if(typeof input.winner!=="string"||!Object.hasOwn(choices,input.winner))return reply(400,{ok:false,reason:"invalid-winner"});
+   if(input.action==="finish"&&record.status==="completed")return reply(409,{ok:false,reason:"already-completed"});
+   if(input.action==="correct"&&record.status!=="completed")return reply(409,{ok:false,reason:"not-completed"});
+   const updated={...record,status:"completed",winner:input.winner,winners:choices[input.winner]};
+   const {data,error}=await db.from("arcade_fight_club_events").update({record:updated,revision:existing.revision+1,updated_at:new Date().toISOString()}).eq("week",current).eq("revision",existing.revision).select("week,record,revision").maybeSingle();
+   return error||!data?reply(409,{ok:false,reason:"refresh-required"}):reply(200,{ok:true,event:data});
+  }
+  return reply(400,{ok:false});
+ }catch{return reply(503,{ok:false,reason:"verification-unavailable"});}
+});

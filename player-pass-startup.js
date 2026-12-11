@@ -20,6 +20,8 @@ export async function startArcadePlayerPass({ createClient } = {}) {
     auth: { detectSessionInUrl:true, persistSession:true, autoRefreshToken:true,
       storageKey:"big-daddys-production-player-pass-session" },
   });
+  if(window.arcadeMountFightClubAuth)window.arcadeMountFightClubAuth(supabase);
+  else window.addEventListener('arcade-fight-club-ready',()=>window.arcadeMountFightClubAuth(supabase),{once:true});
   mountDuelHomeReminder({supabase});
   mountDuelSlogans({supabase});
   // This is a PUBLIC site key, not the server-side secret. Must be configured

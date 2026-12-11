@@ -54,17 +54,12 @@ def build(now=None,rows=None):
         return result
     if decide(week,state,config()):
         record=state['fight_club_history'][key]
-        players=os.environ.get('FIGHT_CLUB_PLAYERS','').strip()
-        winner=os.environ.get('FIGHT_CLUB_WINNER','').strip()
-        if players:begin(record,players.split(','),state['fight_club_history'])
-        if winner:finish(record,winner)
         weeks[key]={'status':'frozen','event':'fight_club','game_id':None,'game':None}
         result={'week':key,'thursday_date':key,'status':'frozen','event':'fight_club','game_id':None,'game':None,'winner':None,'standings':[],'eligible_scores':0,'updated_at':now.isoformat(),'fight_club':record}
         state['weeks']={k:v for k,v in sorted(weeks.items())[-20:]}
         OUT.write_text(json.dumps(result,indent=2)+'\\n')
         STATE.write_text(json.dumps(state,indent=2)+'\\n')
         return result
-    if os.environ.get('FIGHT_CLUB_PLAYERS','').strip() or os.environ.get('FIGHT_CLUB_WINNER','').strip():raise ValueError('No active Fight Club this week')
     rows=rows if rows is not None else fetch()
     games={}
     for r in rows:

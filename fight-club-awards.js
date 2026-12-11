@@ -1,7 +1,7 @@
 window.arcadeFetchFightClubAwards=async()=>{
  try{
-  const r=await fetch('./thursday-challenge-state.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return [];
-  const history=(await r.json()).fight_club_history||{}, awards=[],seen=new Set();
+  const r=await fetch('https://jrqzwlowxofnyqpmjgkg.supabase.co/functions/v1/fight-club-event',{cache:'no-store',headers:{apikey:'sb_publishable_AYOK3FB6Kw0Oun_Sugq1wQ_brAZ3VRi'}});if(!r.ok)return [];
+  const history=Object.fromEntries(((await r.json()).events||[]).map(e=>[e.week,e.record])), awards=[],seen=new Set();
   for(const [date,event] of Object.entries(history).sort()){
    if(event.status!=='completed')continue;
    for(const [players,type,name] of [[event.participants,'fight_club_participation','Fight Club Initiate'],[event.winners,'fight_club_victory','Fight Club Champion']]){
