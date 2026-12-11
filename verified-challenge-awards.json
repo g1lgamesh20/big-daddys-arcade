@@ -3264,6 +3264,15 @@
       "date": "2026-12-11",
       "verification_method": "prospective_server_recorded_social_event_self_entered_initials",
       "milestone": 1
+    },
+    {
+      "id": "social_trash_talk:MAB:1",
+      "type": "social_trash_talk",
+      "name": "Trash Talk Rookie",
+      "player": "MAB",
+      "date": "2026-12-11",
+      "verification_method": "prospective_server_recorded_social_event_self_entered_initials",
+      "milestone": 1
     }
   ],
   "verified_plays": [
