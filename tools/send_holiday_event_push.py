@@ -64,6 +64,17 @@ def events_for(day):
     if d==13 and day.weekday()==4: matches.append(("friday_13","😱 WATCH OUT! IT'S FRIDAY THE 13TH!","Unlucky for some, legendary for you! Play today for UNLUCKY FOR SOME!"))
     return matches
 
+def birthday_events_for(day, config):
+    """Annual community greetings; each birthday has its own retry key."""
+    if day < dt.date.fromisoformat(config["effective_from"]):
+        return []
+    return [
+        (f"birthday:{player}", f"🎂 HAPPY BIRTHDAY, {player}!",
+         f"Another year, another level! {player}, submit an arcade score today for a shot at BIRTHDAY BONUS! Let's wish our fellow legend a happy birthday!")
+        for player, birthday in sorted(config["birthdays"].items())
+        if birthday == day.strftime("%m-%d")
+    ]
+
 def event_for(day):
     """Backward-compatible first event for existing callers."""
     matches = events_for(day)
@@ -88,7 +99,8 @@ def run():
     if args.send and not within_announcement_window(now):
         print("Outside 9 AM–11 PM Eastern announcement window; skipping.")
         return
-    events=events_for(day)
+    config = json.loads((Path(__file__).resolve().parents[1] / 'player-birthdays.json').read_text(encoding='utf-8'))
+    events=events_for(day) + birthday_events_for(day, config)
     if not events:
         print("No Holiday Legends announcement on",day)
         return

@@ -86,3 +86,20 @@ for day in [date(2026,12,24), date(2027,7,4)]:
     assert event_idempotency_key(day,'christmas') != event_idempotency_key(day,'new_year')
     assert event_idempotency_key(day,'christmas') != event_idempotency_key(day+dt.timedelta(days=1),'christmas')
 print("Holiday retry window and stable idempotency tests passed.")
+
+# Birthday greetings are annual, independent of existing holiday announcements.
+from pathlib import Path
+import json
+from send_holiday_event_push import birthday_events_for
+config = json.loads((Path(__file__).resolve().parents[1] / "player-birthdays.json").read_text())
+for player, monthday in config["birthdays"].items():
+    month, day = map(int, monthday.split("-"))
+    for year in (2027, 2028):
+        matches = birthday_events_for(date(year, month, day), config)
+        assert any(kind == "birthday:" + player and player in title for kind,title,body in matches)
+assert not birthday_events_for(date(2026,12,4), config)
+same_day = {"effective_from":"2026-12-11","birthdays":{"AAA":"12-24","BBB":"12-24"}}
+matches = birthday_events_for(date(2026,12,24), same_day) + events_for(date(2026,12,24))
+assert {e[0] for e in matches} == {"birthday:AAA","birthday:BBB","christmas"}
+assert len({event_idempotency_key(date(2026,12,24),e[0]) for e in matches}) == 3
+print("Annual birthday greetings, independent retry keys and holiday overlap passed.")
