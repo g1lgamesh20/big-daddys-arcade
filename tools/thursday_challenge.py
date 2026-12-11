@@ -22,7 +22,8 @@ def get_week(now):
     return today-timedelta(days=(today.weekday()-3)%7)
 
 from iscored_timestamp import parse_iscored_time
-from thursday_calendar import frozen_thursday
+from thursday_calendar import olympics_thursday
+from fight_club import decide,config,reveal
 
 # Legacy import name retained for callers; timestamps without offsets are
 # iScored server-local America/Chicago, per iScored developer confirmation.
@@ -41,7 +42,7 @@ def build(now=None,rows=None):
     week=get_week(now); key=week.isoformat()
     state=json.loads(STATE.read_text()) if STATE.exists() else {'weeks':{}}
     weeks=state.setdefault('weeks',{})
-    if frozen_thursday(week):
+    if olympics_thursday(week):
         weeks[key]={'status':'frozen','event':'arcade_olympics','game_id':None,'game':None}
         result={'week':key,'thursday_date':key,'status':'frozen','event':'arcade_olympics',
                 'game_id':None,'game':None,'winner':None,'standings':[],'eligible_scores':0,
@@ -51,6 +52,18 @@ def build(now=None,rows=None):
         STATE.write_text(json.dumps(state,indent=2)+'\n')
         print(f'Thursday {key}: Arcade Olympics; regular challenge frozen')
         return result
+    if decide(week,state,config()):
+        record=state['fight_club_history'][key]
+        attendance=os.environ.get('FIGHT_CLUB_ATTENDANCE','').strip()
+        if attendance:
+            reveal(record,int(attendance),state['fight_club_history'])
+        weeks[key]={'status':'frozen','event':'fight_club','game_id':None,'game':None}
+        result={'week':key,'thursday_date':key,'status':'frozen','event':'fight_club','game_id':None,'game':None,'winner':None,'standings':[],'eligible_scores':0,'updated_at':now.isoformat(),'fight_club':record}
+        state['weeks']={k:v for k,v in sorted(weeks.items())[-20:]}
+        OUT.write_text(json.dumps(result,indent=2)+'\\n')
+        STATE.write_text(json.dumps(state,indent=2)+'\\n')
+        return result
+    if os.environ.get('FIGHT_CLUB_ATTENDANCE','').strip():raise ValueError('No active Fight Club this week')
     rows=rows if rows is not None else fetch()
     games={}
     for r in rows:

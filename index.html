@@ -591,6 +591,7 @@ body:not(.arcade-deck-modal-open) .thursday-challenge{display:none!important}
 <!-- Second secret: developer shortcuts are hidden inside the Test Lab,
      and reveal only after holding the robot for five seconds. -->
 <div id="arcade-developer-control" hidden style="display:none!important"></div><template id="arcade-developer-template"><details id="arcade-developer-control-inner" class="arcade-settings-item" hidden><summary>🤖 DEVELOPER CONTROL ROOM — ROBOT ONLY ▾</summary><div class="arcade-control-room"><p>Hidden operator shortcuts. This menu is not authentication. GitHub login is required to send announcements.</p>
+<section style="margin:12px 0;padding:12px;border:1px solid #ff4141;border-radius:10px;background:#200b10"><strong>🥊 FIGHT CLUB — OPERATOR CONTROLS</strong><p>Enable, disable, blacklist dates or force a Thursday using the configuration. During Fight Club, enter attendance to reveal the event. GitHub sign-in required.</p><a href="https://github.com/g1lgamesh20/big-daddys-arcade/edit/main/fight-club-config.json" target="_blank" rel="noopener noreferrer">MANAGE FIGHT CLUB ↗</a><p><a href="https://github.com/g1lgamesh20/big-daddys-arcade/actions/workflows/thursday-challenge.yml" target="_blank" rel="noopener noreferrer">SET ATTENDANCE / REVEAL EVENT ↗</a></p></section>
 <section id="arcade-score-rules-reset-slot" style="margin:12px 0;padding:10px;border:1px solid #6deeff;border-radius:9px;background:#170d2c;text-align:center">
 <button type="button" id="arcade-reset-score-rules" disabled aria-describedby="arcade-reset-score-rules-status" style="width:100%;padding:12px;border:1px solid #6deeff;border-radius:8px;background:#31134c;color:#8defff;font:800 13px system-ui,sans-serif;cursor:pointer">📋 RESET HIGH SCORE RULES — ALL PLAYERS</button>
 <p id="arcade-reset-score-rules-status" role="status" aria-live="polite" style="margin:9px 0 0">Waiting for verified DON operator access.</p>
@@ -1042,10 +1043,20 @@ See you on the leaderboard! 🏆`;
      const r=await fetch('./thursday-challenge.json?t='+Date.now(),{cache:'no-store'});
      if(!r.ok)throw Error('Challenge feed not yet published');
      d=await r.json();
-     if(d.status==='frozen')throw Error('Next regular challenge not published yet');
+     if(d.status==='frozen' && (d.event!=='fight_club'||d.week!==(()=>{const t=new Date(easternDay()+'T00:00:00Z');t.setUTCDate(t.getUTCDate()-(t.getUTCDay()+3)%7);return t.toISOString().slice(0,10)})()))throw Error('Next regular challenge not published yet');
    }
    window.arcadeThursdayChampion=d;
    const link=document.querySelector('#thursday-challenge-panel .thursday-challenge-link');
+   if(d.status==='frozen' && d.event==='fight_club'){
+     visibleGameId='fight-club';if(marqueeSlot)marqueeSlot.replaceChildren();
+     game.textContent='🥊 FIGHT CLUB IS OPEN!';
+     date.textContent='THE FIRST RULE OF FIGHT CLUB: YOU NEVER KNOW WHEN FIGHT CLUB WILL OPEN!';
+     champ.textContent=d.fight_club?.event_name||'TONIGHT, THE RULES HAVE CHANGED.';
+     score.textContent=d.fight_club?.attendance?d.fight_club.attendance+' PLAYERS':'EVENT REVEALED AT THE ARCADE';
+     note.textContent='No regular Thursday Challenge. Regular Thursday participation and streaks are frozen.';
+     teaser.textContent='🥊 FIGHT CLUB — TAP TO VIEW ▾';
+     if(link)link.style.display='none';return;
+   }
    if(d.status==='frozen' && d.event==='arcade_olympics'){
      if(marqueeSlot && visibleGameId!=='olympics'){
        visibleGameId='olympics';marqueeSlot.replaceChildren();

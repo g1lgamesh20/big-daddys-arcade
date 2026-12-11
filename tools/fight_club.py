@@ -1,0 +1,38 @@
+"""Fight Club weekly replacement and attendance selection. Decisions persist in Thursday state."""
+from datetime import date
+from pathlib import Path
+import json,random
+ROOT=Path(__file__).resolve().parents[1]
+CONFIG=ROOT/'fight-club-config.json'
+START=date(2027,1,7)
+PREFERRED={2:'mortal_kombat',3:'king',4:'tag_team',5:'boss_raid',6:'three_lives',7:'boss_raid',8:'mortal_kombat',9:'three_lives',10:'relay',11:'boss_raid',12:'relay',13:'king',14:'tag_team',15:'relay'}
+ALTERNATIVE={2:'king',3:'boss_battle',4:'mortal_kombat',5:'king',6:'tag_team',7:'king',8:'tag_team',9:'boss_raid',10:'tag_team',11:'king',12:'tag_team',13:'boss_raid',14:'relay',15:'boss_raid'}
+LABELS={'mortal_kombat':'Mortal Kombat','king':'King of the Arcade','tag_team':'Mystery Tag Team','boss_raid':'Boss Raid','three_lives':'Three Lives, Three Legends','relay':'Arcade Relay','boss_battle':'Boss Battle'}
+def config():
+    return json.loads(CONFIG.read_text()) if CONFIG.exists() else {'enabled':False}
+def probability(weeks):
+    return 0 if weeks<8 else .05 if weeks<13 else .10 if weeks<18 else .20 if weeks<22 else .35 if weeks<26 else 1
+def decide(week,state,cfg,rng=random.SystemRandom()):
+    key=week.isoformat()
+    history=state.setdefault('fight_club_history',{})
+    if key in history:return True
+    if key in state.get('weeks',{}):return False
+    if week<START or not cfg.get('enabled') or key in cfg.get('blackout_dates',[]):return False
+    past=sorted(date.fromisoformat(d) for d in history if d<key)
+    if sum(d.year==week.year for d in past)>=4:return False
+    gap=(week-(past[-1] if past else START)).days//7
+    forced=key==cfg.get('force_date')
+    # Force is subject to the annual cap and blackout restrictions.
+    if not forced and rng.random()>=probability(gap):return False
+    history[key]={'attendance':None,'event_id':None}
+    return True
+def reveal(record,attendance,history,rng=random.SystemRandom()):
+    if record.get('event_id'):return record
+    if attendance not in PREFERRED:raise ValueError('Attendance must be 2–15')
+    choices=[PREFERRED[attendance],ALTERNATIVE[attendance]]
+    weights=[3,1]
+    prior=[r.get('event_id') for r in history.values() if r is not record and r.get('event_id')]
+    if prior and prior[-1] in choices:weights[choices.index(prior[-1])]=1
+    event=rng.choices(choices,weights=weights,k=1)[0]
+    record.update(attendance=attendance,event_id=event,event_name=LABELS[event])
+    return record

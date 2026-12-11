@@ -3,7 +3,7 @@
 Run only in the scheduled workflow; avoid sending until the correct local hour.
 """
 import json,os
-from thursday_calendar import frozen_thursday
+from thursday_calendar import olympics_thursday
 from datetime import datetime,timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -22,10 +22,11 @@ def main():
         print('Outside Thursday announcement window; skipping');return
     data=json.loads(DATA.read_text())
     if data['week']!=now.date().isoformat():raise RuntimeError('Challenge week mismatch; not sending')
-    olympics=frozen_thursday(now.date())
+    olympics=olympics_thursday(now.date())
+    fight=data.get('status')=='frozen' and data.get('event')=='fight_club'
     if olympics and data.get('status')!='frozen':
         raise RuntimeError('Olympics freeze not confirmed; not sending')
-    if not olympics and (data.get('status')=='frozen' or not data.get('game')):
+    if not olympics and not fight and (data.get('status')=='frozen' or not data.get('game')):
         raise RuntimeError('Regular Thursday game unavailable; not sending')
     sent=json.loads(STATE.read_text()) if STATE.exists() else {'announced_weeks':[]}
     if data['week'] in sent['announced_weeks']:
@@ -40,6 +41,9 @@ def main():
     if olympics:
         payload['headings']={'en':'🏆 THE ARCADE OLYMPICS!'}
         payload['contents']={'en':'No Thursday Challenge this week. Prepare yourself for the Arcade Olympics tonight at 7 PM!'}
+    if fight:
+        payload['headings']={'en':'🥊 FIGHT CLUB IS OPEN!'}
+        payload['contents']={'en':'THE FIRST RULE OF FIGHT CLUB: YOU NEVER KNOW WHEN FIGHT CLUB WILL OPEN! No regular Thursday Challenge tonight.'}
     req=Request('https://api.onesignal.com/notifications',data=json.dumps(payload).encode(),
                 headers={'Authorization':'Key '+key,'Content-Type':'application/json'},method='POST')
     with urlopen(req,timeout=25) as r:response=json.load(r)

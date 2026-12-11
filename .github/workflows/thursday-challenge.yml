@@ -13,6 +13,11 @@ on:
     - cron: '37 */2 * * *'
   workflow_dispatch:
     inputs:
+      fight_club_attendance:
+        description: 'Fight Club attendance (2–15), only on an active Fight Club week; blank for normal refresh'
+        type: string
+        required: false
+        default: ''
       send_missed_thursday_push:
         description: 'Send missed Thursday announcement today (9 AM–midnight ET only; deduplicated)'
         type: boolean
@@ -32,9 +37,25 @@ jobs:
         with:
           python-version: '3.12'
       - name: Test annual Olympics freeze (offline)
-        run: python tools/test_thursday_olympics_freeze.py
+        run: |
+          python tools/test_thursday_olympics_freeze.py
+          python tools/test_fight_club.py
       - name: Build or refresh featured game
+        env:
+          FIGHT_CLUB_ATTENDANCE: ${{ inputs.fight_club_attendance || '' }}
         run: python tools/thursday_challenge.py
+      - name: Persist Fight Club decision before announcement
+        run: |
+          if python -c "import json,sys; sys.exit(0 if json.load(open('thursday-challenge.json')).get('event')=='fight_club' else 1)"; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add thursday-challenge.json thursday-challenge-state.json
+            if ! git diff --cached --quiet; then
+              git commit -m "Persist Fight Club takeover and event reveal"
+              git pull --rebase origin main
+              git push
+            fi
+          fi
       - name: Send once at 9 AM Eastern or explicit same-day recovery
         env:
           THURSDAY_RECOVERY_SEND: ${{ inputs.send_missed_thursday_push || 'false' }}
