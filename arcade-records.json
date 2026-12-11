@@ -1,6 +1,17 @@
 {
-  "updated_at": "2026-12-11T03:38:04.049839+00:00",
+  "updated_at": "2026-12-11T04:46:12.894595+00:00",
   "records": [
+    {
+      "id": "395364",
+      "player": "VJG",
+      "game": "CIRCUS CHARLIE",
+      "game_id": "70346",
+      "score": 34860,
+      "date": "2026-12-10 21:28:33",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
     {
       "id": "395075",
       "player": "VJG",

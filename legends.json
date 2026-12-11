@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-11T03:38:04.049839+00:00",
+  "updated_at": "2026-12-11T04:46:12.894595+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
     {
       "player": "DON",
-      "points": 22272,
+      "points": 22267,
       "games": 229,
       "gold": 173,
-      "silver": 43,
-      "bronze": 11
+      "silver": 42,
+      "bronze": 12
     },
     {
       "player": "VJG",
-      "points": 8139,
-      "games": 89,
-      "gold": 22,
+      "points": 8238,
+      "games": 90,
+      "gold": 23,
       "silver": 51,
       "bronze": 7
     },
@@ -29,7 +29,7 @@
     },
     {
       "player": "DAY",
-      "points": 3369,
+      "points": 3368,
       "games": 37,
       "gold": 15,
       "silver": 4,
@@ -37,16 +37,16 @@
     },
     {
       "player": "KAK",
-      "points": 2792,
+      "points": 2782,
       "games": 31,
-      "gold": 8,
-      "silver": 11,
+      "gold": 7,
+      "silver": 12,
       "bronze": 4
     },
     {
       "player": "RDG",
-      "points": 2519,
-      "games": 28,
+      "points": 2603,
+      "games": 29,
       "gold": 9,
       "silver": 4,
       "bronze": 7
@@ -61,7 +61,7 @@
     },
     {
       "player": "RPS",
-      "points": 2028,
+      "points": 2027,
       "games": 23,
       "gold": 4,
       "silver": 6,
@@ -101,7 +101,7 @@
     },
     {
       "player": "MAB",
-      "points": 637,
+      "points": 636,
       "games": 7,
       "gold": 2,
       "silver": 3,
@@ -612,12 +612,12 @@
       "rank": 1
     },
     {
-      "player": "KAK",
+      "player": "VJG",
       "game": "CIRCUS CHARLIE",
       "game_id": "70346",
-      "score": 34240,
-      "date": "2026-11-25 18:55:00",
-      "score_id": "389972",
+      "score": 34860,
+      "date": "2026-12-10 21:28:33",
+      "score_id": "395364",
       "rank": 1
     },
     {
@@ -3288,12 +3288,12 @@
     },
     {
       "kind": "champion",
-      "player": "KAK",
+      "player": "VJG",
       "game": "CIRCUS CHARLIE",
       "game_id": "70346",
-      "score": 34240,
-      "date": "2026-11-25 18:55:00",
-      "score_id": "389972",
+      "score": 34860,
+      "date": "2026-12-10 21:28:33",
+      "score_id": "395364",
       "rank": 1
     },
     {
@@ -5658,6 +5658,42 @@
     },
     {
       "kind": "recent",
+      "player": "VJG",
+      "game": "CIRCUS CHARLIE",
+      "game_id": "70346",
+      "score": 34860,
+      "date": "2026-12-10 21:28:33",
+      "score_id": "395364"
+    },
+    {
+      "kind": "recent",
+      "player": "VJG",
+      "game": "CIRCUS CHARLIE",
+      "game_id": "70346",
+      "score": 32900,
+      "date": "2026-12-10 21:15:54",
+      "score_id": "395360"
+    },
+    {
+      "kind": "recent",
+      "player": "RDG",
+      "game": "BurgerTime",
+      "game_id": "50024",
+      "score": 9550,
+      "date": "2026-12-10 19:52:25",
+      "score_id": "395328"
+    },
+    {
+      "kind": "recent",
+      "player": "KAK",
+      "game": "BurgerTime",
+      "game_id": "50024",
+      "score": 6400,
+      "date": "2026-12-10 19:48:10",
+      "score_id": "395325"
+    },
+    {
+      "kind": "recent",
       "player": "POD",
       "game": "Zaxxon",
       "game_id": "50176",
@@ -5727,42 +5763,6 @@
       "score": 17670,
       "date": "2026-12-09 20:45:49",
       "score_id": "395054"
-    },
-    {
-      "kind": "recent",
-      "player": "VJG",
-      "game": "freeway",
-      "game_id": "50343",
-      "score": 32,
-      "date": "2026-12-07 22:09:48",
-      "score_id": "394592"
-    },
-    {
-      "kind": "recent",
-      "player": "VJG",
-      "game": "Keystone Kapers",
-      "game_id": "50342",
-      "score": 11650,
-      "date": "2026-12-07 22:05:51",
-      "score_id": "394589"
-    },
-    {
-      "kind": "recent",
-      "player": "VJG",
-      "game": "freeway",
-      "game_id": "50343",
-      "score": 30,
-      "date": "2026-12-07 21:55:08",
-      "score_id": "394586"
-    },
-    {
-      "kind": "recent",
-      "player": "VJG",
-      "game": "freeway",
-      "game_id": "50343",
-      "score": 29,
-      "date": "2026-12-07 21:47:08",
-      "score_id": "394583"
     }
   ],
   "total_games": 286,

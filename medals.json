@@ -1,6 +1,16 @@
 {
-  "updated_at": "2026-12-11T03:38:04.049839+00:00",
+  "updated_at": "2026-12-11T04:46:12.894595+00:00",
   "alerts": [
+    {
+      "id": "395364",
+      "player": "VJG",
+      "game": "CIRCUS CHARLIE",
+      "game_id": "70346",
+      "score": 34860,
+      "date": "2026-12-10 21:28:33",
+      "rank": 1,
+      "medal": "gold"
+    },
     {
       "id": "395321",
       "player": "DAY",
@@ -990,16 +1000,6 @@
       "date": "2026-11-20 18:22:19",
       "rank": 1,
       "medal": "gold"
-    },
-    {
-      "id": "388243",
-      "player": "VJG",
-      "game": "Eyes",
-      "game_id": "70348",
-      "score": 19990,
-      "date": "2026-11-20 17:06:58",
-      "rank": 2,
-      "medal": "silver"
     }
   ]
 }
