@@ -387,8 +387,9 @@
   add("legacy_road_trip_2026",'legacy',"🚐","Arcade Road Trip 2026","Legends take the show on the road. Attend the 2026 Arcade Road Trip.","legacy_road_trip_2026",0,'live','Historical exclusive. Legacy trophies do not count toward normal achievement completion.');
   const unknownRarities=entries.filter(entry=>!Object.prototype.hasOwnProperty.call(APPROVED_RARITY,entry.id));
   const unusedRarities=Object.keys(APPROVED_RARITY).filter(id=>!entries.some(entry=>entry.id===id));
-  if(unknownRarities.length||unusedRarities.length||entries.length!==145)
-    throw new Error('Achievement rarity catalog mismatch: missing='+unknownRarities.map(entry=>entry.id).join(',')+' unused='+unusedRarities.join(',')+' count='+entries.length);
+  const duplicateIds=entries.filter((entry,i)=>entries.findIndex(other=>other.id===entry.id)!==i);
+  if(unknownRarities.length||unusedRarities.length||duplicateIds.length)
+    throw new Error('Achievement rarity catalog mismatch: missing='+unknownRarities.map(entry=>entry.id).join(',')+' unused='+unusedRarities.join(',')+' duplicate='+duplicateIds.map(entry=>entry.id).join(',')+' count='+entries.length);
 
   // Public, read-only achievement descriptions for the verified Inbox trophy detail view.
   // Never export SECRET_GOALS or operator-only reveal data.
