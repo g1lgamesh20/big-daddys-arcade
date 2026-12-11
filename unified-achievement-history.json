@@ -912,6 +912,76 @@
       "game_id": "50391",
       "game": "Castlevania",
       "schedule_source": "thursday-challenge-state.json",
+      "participants": [
+        "DAY",
+        "DON",
+        "KAK",
+        "POD",
+        "RDG",
+        "SPC"
+      ],
+      "champions": [],
+      "verified_results": [
+        {
+          "player": "DAY",
+          "role": "participant",
+          "score": 19910,
+          "score_id": "395378",
+          "verified": true,
+          "evidence_source": "verified-challenge-awards.json:verified_plays"
+        },
+        {
+          "player": "DON",
+          "role": "participant",
+          "score": 26410,
+          "score_id": "395387",
+          "verified": true,
+          "evidence_source": "verified-challenge-awards.json:verified_plays"
+        },
+        {
+          "player": "KAK",
+          "role": "participant",
+          "score": 17220,
+          "score_id": "395375",
+          "verified": true,
+          "evidence_source": "verified-challenge-awards.json:verified_plays"
+        },
+        {
+          "player": "POD",
+          "role": "participant",
+          "score": 16880,
+          "score_id": "395377",
+          "verified": true,
+          "evidence_source": "verified-challenge-awards.json:verified_plays"
+        },
+        {
+          "player": "RDG",
+          "role": "participant",
+          "score": 23780,
+          "score_id": "395381",
+          "verified": true,
+          "evidence_source": "verified-challenge-awards.json:verified_plays"
+        },
+        {
+          "player": "SPC",
+          "role": "participant",
+          "score": 34500,
+          "score_id": "395385",
+          "verified": true,
+          "evidence_source": "verified-challenge-awards.json:verified_plays"
+        }
+      ],
+      "unverified_candidates": [],
+      "verified_participant_count": 6,
+      "verified_champion_count": 0
+    },
+    {
+      "event_key": "daily:2026-12-11",
+      "kind": "daily",
+      "date": "2026-12-11",
+      "game_id": "50263",
+      "game": "LIBERATOR",
+      "schedule_source": "daily-champion.json",
       "participants": [],
       "champions": [],
       "verified_results": [],
@@ -941,7 +1011,7 @@
     "DAY": {
       "participation": {
         "daily": 0,
-        "thursday": 2,
+        "thursday": 3,
         "monthly": 0
       },
       "championships": {
@@ -951,14 +1021,14 @@
       },
       "longest_verified_streaks": {
         "daily": 0,
-        "thursday": 1,
+        "thursday": 2,
         "monthly": 0
       }
     },
     "DON": {
       "participation": {
         "daily": 13,
-        "thursday": 3,
+        "thursday": 4,
         "monthly": 0
       },
       "championships": {
@@ -992,7 +1062,7 @@
     "KAK": {
       "participation": {
         "daily": 1,
-        "thursday": 2,
+        "thursday": 3,
         "monthly": 0
       },
       "championships": {
@@ -1002,14 +1072,14 @@
       },
       "longest_verified_streaks": {
         "daily": 1,
-        "thursday": 1,
+        "thursday": 2,
         "monthly": 0
       }
     },
     "POD": {
       "participation": {
         "daily": 1,
-        "thursday": 2,
+        "thursday": 3,
         "monthly": 0
       },
       "championships": {
@@ -1019,14 +1089,14 @@
       },
       "longest_verified_streaks": {
         "daily": 1,
-        "thursday": 1,
+        "thursday": 2,
         "monthly": 0
       }
     },
     "RDG": {
       "participation": {
         "daily": 2,
-        "thursday": 3,
+        "thursday": 4,
         "monthly": 0
       },
       "championships": {
@@ -1043,7 +1113,7 @@
     "SPC": {
       "participation": {
         "daily": 2,
-        "thursday": 2,
+        "thursday": 3,
         "monthly": 0
       },
       "championships": {
@@ -1053,7 +1123,7 @@
       },
       "longest_verified_streaks": {
         "daily": 1,
-        "thursday": 1,
+        "thursday": 2,
         "monthly": 0
       }
     },

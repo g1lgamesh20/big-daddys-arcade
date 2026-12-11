@@ -4,10 +4,71 @@
   "policy": "approved_score_within_event_start_to_end_plus_24h",
   "approval_timezone_assumption": "America/Chicago for naive iScored API timestamps; verify with source",
   "caveat": "Approval timestamp is NOT original submission time. Grace policy can include scores not originally played during event.",
-  "matches": 39,
-  "new_participation_credits": 0,
+  "matches": 45,
+  "new_participation_credits": 6,
   "unparseable_dates": 0,
-  "proposed_credits": [],
+  "proposed_credits": [
+    {
+      "kind": "thursday",
+      "date": "2026-12-10",
+      "player": "DAY",
+      "game_id": "50391",
+      "game": "Castlevania",
+      "score": 19910,
+      "score_id": "395378",
+      "approved_at_policy_et": "2026-12-10T23:35:33-05:00"
+    },
+    {
+      "kind": "thursday",
+      "date": "2026-12-10",
+      "player": "DON",
+      "game_id": "50391",
+      "game": "Castlevania",
+      "score": 26410,
+      "score_id": "395387",
+      "approved_at_policy_et": "2026-12-10T23:59:39-05:00"
+    },
+    {
+      "kind": "thursday",
+      "date": "2026-12-10",
+      "player": "KAK",
+      "game_id": "50391",
+      "game": "Castlevania",
+      "score": 17220,
+      "score_id": "395375",
+      "approved_at_policy_et": "2026-12-10T23:17:48-05:00"
+    },
+    {
+      "kind": "thursday",
+      "date": "2026-12-10",
+      "player": "POD",
+      "game_id": "50391",
+      "game": "Castlevania",
+      "score": 16880,
+      "score_id": "395377",
+      "approved_at_policy_et": "2026-12-10T23:34:55-05:00"
+    },
+    {
+      "kind": "thursday",
+      "date": "2026-12-10",
+      "player": "RDG",
+      "game_id": "50391",
+      "game": "Castlevania",
+      "score": 23780,
+      "score_id": "395381",
+      "approved_at_policy_et": "2026-12-10T23:44:40-05:00"
+    },
+    {
+      "kind": "thursday",
+      "date": "2026-12-10",
+      "player": "SPC",
+      "game_id": "50391",
+      "game": "Castlevania",
+      "score": 34500,
+      "score_id": "395385",
+      "approved_at_policy_et": "2026-12-10T23:53:01-05:00"
+    }
+  ],
   "new_championships": [],
   "no_push_notifications": true
 }
