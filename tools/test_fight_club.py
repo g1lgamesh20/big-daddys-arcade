@@ -19,6 +19,16 @@ class FightClubTests(unittest.TestCase):
   self.assertFalse(decide(day,{'weeks':{}},cfg))
   cfg['blackout_dates']=[]
   self.assertFalse(decide(day,{'weeks':{},'fight_club_history':{d:{} for d in ['2027-01-07','2027-04-08','2027-07-08','2027-10-07']}},cfg))
+ def test_official_2026_launch(self):
+  cfg={'enabled':True,'force_date':'2026-12-17'}
+  state={'weeks':{}}
+  self.assertFalse(decide(date(2026,12,10),state,cfg))
+  self.assertTrue(decide(date(2026,12,17),state,cfg))
+  self.assertTrue(decide(date(2026,12,17),state,cfg))
+  self.assertFalse(decide(date(2026,12,24),state,cfg))
+  self.assertFalse(decide(date(2026,12,31),state,cfg))
+  self.assertFalse(decide(date(2027,2,25),state,cfg))
+  self.assertFalse(decide(date(2026,12,17),{'weeks':{}},{**cfg,'enabled':False}))
  def test_pool(self):
   self.assertEqual(set(PREFERRED),set(range(2,16)))
   for n in PREFERRED:

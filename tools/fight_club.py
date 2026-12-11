@@ -17,11 +17,13 @@ def decide(week,state,cfg,rng=random.SystemRandom()):
     history=state.setdefault('fight_club_history',{})
     if key in history:return True
     if key in state.get('weeks',{}):return False
-    if week<START or not cfg.get('enabled') or key in cfg.get('blackout_dates',[]):return False
+    if not cfg.get('enabled') or key in cfg.get('blackout_dates',[]):return False
+    # Only the explicitly approved 2026 launch date may precede the random draw.
+    forced=key==cfg.get('force_date')
+    if week<START and not (forced and key=='2026-12-17'):return False
     past=sorted(date.fromisoformat(d) for d in history if d<key)
     if sum(d.year==week.year for d in past)>=4:return False
-    gap=(week-(past[-1] if past else START)).days//7
-    forced=key==cfg.get('force_date')
+    gap=(week-max(START,past[-1] if past else START)).days//7
     # Force is subject to the annual cap and blackout restrictions.
     if not forced and rng.random()>=probability(gap):return False
     history[key]={'attendance':None,'event_id':None}
