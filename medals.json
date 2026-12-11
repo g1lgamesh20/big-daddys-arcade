@@ -1,6 +1,26 @@
 {
-  "updated_at": "2026-12-11T04:46:12.894595+00:00",
+  "updated_at": "2026-12-11T06:01:17.339348+00:00",
   "alerts": [
+    {
+      "id": "395385",
+      "player": "SPC",
+      "game": "Castlevania",
+      "game_id": "50391",
+      "score": 34500,
+      "date": "2026-12-10 22:53:01",
+      "rank": 1,
+      "medal": "gold"
+    },
+    {
+      "id": "395381",
+      "player": "RDG",
+      "game": "Castlevania",
+      "game_id": "50391",
+      "score": 23780,
+      "date": "2026-12-10 22:44:40",
+      "rank": 3,
+      "medal": "bronze"
+    },
     {
       "id": "395364",
       "player": "VJG",
@@ -978,26 +998,6 @@
       "game_id": "73335",
       "score": 79,
       "date": "2026-11-20 18:49:38",
-      "rank": 1,
-      "medal": "gold"
-    },
-    {
-      "id": "388283",
-      "player": "VJG",
-      "game": "Ghostbusters",
-      "game_id": "72623",
-      "score": 40400,
-      "date": "2026-11-20 18:28:00",
-      "rank": 1,
-      "medal": "gold"
-    },
-    {
-      "id": "388280",
-      "player": "VJG",
-      "game": "Gauntlet",
-      "game_id": "72620",
-      "score": 2700,
-      "date": "2026-11-20 18:22:19",
       "rank": 1,
       "medal": "gold"
     }

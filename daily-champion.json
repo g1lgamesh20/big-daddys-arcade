@@ -1,12 +1,7 @@
 {
-  "updated_at": "2026-12-11T04:46:12.894595+00:00",
+  "updated_at": "2026-12-11T06:01:17.339348+00:00",
   "timezone": "America/New_York",
   "days": [
-    {
-      "date": "2026-12-09",
-      "game_id": "50314",
-      "game": "Pac & Pal"
-    },
     {
       "date": "2026-12-10",
       "game_id": "101601",
@@ -16,6 +11,11 @@
       "date": "2026-12-11",
       "game_id": "50263",
       "game": "LIBERATOR"
+    },
+    {
+      "date": "2026-12-12",
+      "game_id": "50317",
+      "game": "Dragons Lair"
     }
   ]
 }

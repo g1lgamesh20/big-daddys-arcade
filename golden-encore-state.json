@@ -2252,16 +2252,16 @@
       ]
     },
     "50391": {
-      "score": 29100,
+      "score": 34500,
       "holders": [
-        "DON"
+        "SPC"
       ],
       "game": "Castlevania",
       "winning_scores": [
         {
-          "player": "DON",
-          "score": 29100,
-          "score_id": "74679",
+          "player": "SPC",
+          "score": 34500,
+          "score_id": "395385",
           "game": "Castlevania"
         }
       ]

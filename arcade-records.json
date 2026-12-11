@@ -1,6 +1,17 @@
 {
-  "updated_at": "2026-12-11T04:46:12.894595+00:00",
+  "updated_at": "2026-12-11T06:01:17.339348+00:00",
   "records": [
+    {
+      "id": "395385",
+      "player": "SPC",
+      "game": "Castlevania",
+      "game_id": "50391",
+      "score": 34500,
+      "date": "2026-12-10 22:53:01",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
     {
       "id": "395364",
       "player": "VJG",

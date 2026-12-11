@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-11T04:46:12.894595+00:00",
+  "updated_at": "2026-12-11T06:01:17.339348+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
     {
       "player": "DON",
-      "points": 22267,
+      "points": 22257,
       "games": 229,
-      "gold": 173,
-      "silver": 42,
+      "gold": 172,
+      "silver": 43,
       "bronze": 12
     },
     {
@@ -21,40 +21,40 @@
     },
     {
       "player": "SPC",
-      "points": 6098,
-      "games": 64,
-      "gold": 38,
+      "points": 6198,
+      "games": 65,
+      "gold": 39,
       "silver": 18,
       "bronze": 7
     },
     {
       "player": "DAY",
-      "points": 3368,
-      "games": 37,
+      "points": 3452,
+      "games": 38,
       "gold": 15,
       "silver": 4,
       "bronze": 5
     },
     {
       "player": "KAK",
-      "points": 2782,
-      "games": 31,
+      "points": 2865,
+      "games": 32,
       "gold": 7,
       "silver": 12,
       "bronze": 4
     },
     {
       "player": "RDG",
-      "points": 2603,
-      "games": 29,
+      "points": 2688,
+      "games": 30,
       "gold": 9,
       "silver": 4,
-      "bronze": 7
+      "bronze": 8
     },
     {
       "player": "POD",
-      "points": 2331,
-      "games": 26,
+      "points": 2413,
+      "games": 27,
       "gold": 8,
       "silver": 4,
       "bronze": 4
@@ -576,12 +576,12 @@
       "rank": 1
     },
     {
-      "player": "DON",
+      "player": "SPC",
       "game": "Castlevania",
       "game_id": "50391",
-      "score": 29100,
-      "date": "2024-01-25 13:17:36",
-      "score_id": "74679",
+      "score": 34500,
+      "date": "2026-12-10 22:53:01",
+      "score_id": "395385",
       "rank": 1
     },
     {
@@ -3248,12 +3248,12 @@
     },
     {
       "kind": "champion",
-      "player": "DON",
+      "player": "SPC",
       "game": "Castlevania",
       "game_id": "50391",
-      "score": 29100,
-      "date": "2024-01-25 13:17:36",
-      "score_id": "74679",
+      "score": 34500,
+      "date": "2026-12-10 22:53:01",
+      "score_id": "395385",
       "rank": 1
     },
     {
@@ -5658,6 +5658,60 @@
     },
     {
       "kind": "recent",
+      "player": "DON",
+      "game": "Castlevania",
+      "game_id": "50391",
+      "score": 26410,
+      "date": "2026-12-10 22:59:39",
+      "score_id": "395387"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "Castlevania",
+      "game_id": "50391",
+      "score": 34500,
+      "date": "2026-12-10 22:53:01",
+      "score_id": "395385"
+    },
+    {
+      "kind": "recent",
+      "player": "RDG",
+      "game": "Castlevania",
+      "game_id": "50391",
+      "score": 23780,
+      "date": "2026-12-10 22:44:40",
+      "score_id": "395381"
+    },
+    {
+      "kind": "recent",
+      "player": "DAY",
+      "game": "Castlevania",
+      "game_id": "50391",
+      "score": 19910,
+      "date": "2026-12-10 22:35:33",
+      "score_id": "395378"
+    },
+    {
+      "kind": "recent",
+      "player": "POD",
+      "game": "Castlevania",
+      "game_id": "50391",
+      "score": 16880,
+      "date": "2026-12-10 22:34:55",
+      "score_id": "395377"
+    },
+    {
+      "kind": "recent",
+      "player": "KAK",
+      "game": "Castlevania",
+      "game_id": "50391",
+      "score": 17220,
+      "date": "2026-12-10 22:17:48",
+      "score_id": "395375"
+    },
+    {
+      "kind": "recent",
       "player": "VJG",
       "game": "CIRCUS CHARLIE",
       "game_id": "70346",
@@ -5709,60 +5763,6 @@
       "score": 2450,
       "date": "2026-12-10 19:41:44",
       "score_id": "395321"
-    },
-    {
-      "kind": "recent",
-      "player": "KAK",
-      "game": "CIRCUS CHARLIE",
-      "game_id": "70346",
-      "score": 22900,
-      "date": "2026-12-10 19:27:34",
-      "score_id": "395309"
-    },
-    {
-      "kind": "recent",
-      "player": "RPS",
-      "game": "Frogger",
-      "game_id": "49992",
-      "score": 4280,
-      "date": "2026-12-09 21:58:08",
-      "score_id": "395108"
-    },
-    {
-      "kind": "recent",
-      "player": "DON",
-      "game": "Frogger",
-      "game_id": "49992",
-      "score": 11020,
-      "date": "2026-12-09 21:54:17",
-      "score_id": "395105"
-    },
-    {
-      "kind": "recent",
-      "player": "VJG",
-      "game": "Dig Dug",
-      "game_id": "49991",
-      "score": 22750,
-      "date": "2026-12-09 21:18:21",
-      "score_id": "395083"
-    },
-    {
-      "kind": "recent",
-      "player": "VJG",
-      "game": "Tapper",
-      "game_id": "49997",
-      "score": 49400,
-      "date": "2026-12-09 21:10:39",
-      "score_id": "395075"
-    },
-    {
-      "kind": "recent",
-      "player": "VJG",
-      "game": "Ms. Pac-Man",
-      "game_id": "101598",
-      "score": 17670,
-      "date": "2026-12-09 20:45:49",
-      "score_id": "395054"
     }
   ],
   "total_games": 286,
