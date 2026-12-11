@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "target_interval_minutes": 30,
-  "last_success_at": "2026-12-11T06:01:21.505396+00:00",
+  "last_success_at": "2026-12-11T07:31:15.947317+00:00",
   "last_trigger": "workflow_dispatch",
   "last_scheduled_success_at": "2026-12-10T20:20:18.269454+00:00",
   "last_backstop_success_at": "2026-12-11T03:38:07.162129+00:00",
   "last_automatic_success_at": "2026-12-11T03:38:07.162129+00:00",
-  "previous_success_gap_minutes": 75.1,
+  "previous_success_gap_minutes": 89.9,
   "estimated_missed_intervals_since_previous_success": 1,
   "monitoring_note": "Missing schedule events cannot create an alert by themselves. Check the age of last_success_at; only successful completed refreshes write this file."
 }
