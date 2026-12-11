@@ -1,0 +1,2480 @@
+{
+  "schema_version": 1,
+  "status": "proposed_for_operator_review",
+  "notes": "Game IDs are from live monthly catalog. These are candidates, not yet enabled for automatic game selection. Shared-life titles require cabinet settings verification: exactly three usable lives, bonus lives disabled or stop at third loss. Score-based pools require suitable cabinet controls and reasonable credit duration. Relay games require normalization rules before play.",
+  "pools": {
+    "king": [
+      {
+        "id": "49991",
+        "name": "Dig Dug"
+      },
+      {
+        "id": "49992",
+        "name": "Frogger"
+      },
+      {
+        "id": "49994",
+        "name": "PAC-MAN"
+      },
+      {
+        "id": "49999",
+        "name": "Q*bert"
+      },
+      {
+        "id": "50005",
+        "name": "Time Pilot"
+      },
+      {
+        "id": "50007",
+        "name": "Dig Dug II"
+      },
+      {
+        "id": "50014",
+        "name": "Amidar"
+      },
+      {
+        "id": "50017",
+        "name": "Asteroids"
+      },
+      {
+        "id": "50018",
+        "name": "Asteroids Deluxe"
+      },
+      {
+        "id": "50020",
+        "name": "Berzerk"
+      },
+      {
+        "id": "50024",
+        "name": "BurgerTime"
+      },
+      {
+        "id": "50025",
+        "name": "CENTIPEDE"
+      },
+      {
+        "id": "50027",
+        "name": "Congo Bongo"
+      },
+      {
+        "id": "50029",
+        "name": "Crystal Castles"
+      },
+      {
+        "id": "50032",
+        "name": "Donkey Kong"
+      },
+      {
+        "id": "50033",
+        "name": "DONKEY KONG JR."
+      },
+      {
+        "id": "50034",
+        "name": "DONKEY KONG 3"
+      },
+      {
+        "id": "50035",
+        "name": "Elevator Action"
+      },
+      {
+        "id": "50037",
+        "name": "Flicky"
+      },
+      {
+        "id": "50038",
+        "name": "Frenzy"
+      },
+      {
+        "id": "50041",
+        "name": "Galaga"
+      },
+      {
+        "id": "50044",
+        "name": "Gorf"
+      },
+      {
+        "id": "50046",
+        "name": "Zookeeper"
+      },
+      {
+        "id": "50051",
+        "name": "Joust"
+      },
+      {
+        "id": "50052",
+        "name": "Millipede"
+      },
+      {
+        "id": "50053",
+        "name": "MISSILE COMMAND"
+      },
+      {
+        "id": "50054",
+        "name": "Moon Patrol"
+      },
+      {
+        "id": "50057",
+        "name": "Tron"
+      },
+      {
+        "id": "50059",
+        "name": "Wizard of Wor"
+      },
+      {
+        "id": "50060",
+        "name": "Tempest"
+      },
+      {
+        "id": "50061",
+        "name": "Popeye (arcade)"
+      },
+      {
+        "id": "50062",
+        "name": "Mappy"
+      },
+      {
+        "id": "50064",
+        "name": "Mario Bros."
+      },
+      {
+        "id": "50157",
+        "name": "BUMP N JUMP"
+      },
+      {
+        "id": "50163",
+        "name": "SPACE INVADERS"
+      },
+      {
+        "id": "50167",
+        "name": "ROBOTRON"
+      },
+      {
+        "id": "50172",
+        "name": "JR. PAC-MAN"
+      },
+      {
+        "id": "50176",
+        "name": "Zaxxon"
+      },
+      {
+        "id": "50221",
+        "name": "Bomb jack"
+      },
+      {
+        "id": "50223",
+        "name": "Gyruss"
+      },
+      {
+        "id": "50229",
+        "name": "Hopping Mappy"
+      },
+      {
+        "id": "50230",
+        "name": "Mr. Do!"
+      },
+      {
+        "id": "50231",
+        "name": "Mr. Do's Castle"
+      },
+      {
+        "id": "50232",
+        "name": "Mr. Do's Wild Ride!"
+      },
+      {
+        "id": "50238",
+        "name": "Make Trax"
+      },
+      {
+        "id": "50241",
+        "name": "RALLY X"
+      },
+      {
+        "id": "50242",
+        "name": "New Rally-X"
+      },
+      {
+        "id": "50247",
+        "name": "PENGO"
+      },
+      {
+        "id": "50248",
+        "name": "Phoenix"
+      },
+      {
+        "id": "50251",
+        "name": "POOYAN"
+      },
+      {
+        "id": "50254",
+        "name": "VENTURE"
+      },
+      {
+        "id": "50301",
+        "name": "Lock n Chase"
+      },
+      {
+        "id": "50314",
+        "name": "Pac & Pal"
+      },
+      {
+        "id": "50316",
+        "name": "Qix"
+      },
+      {
+        "id": "50320",
+        "name": "Q*berts Cubes"
+      },
+      {
+        "id": "50323",
+        "name": "Slither"
+      },
+      {
+        "id": "50325",
+        "name": "Solar Fox"
+      },
+      {
+        "id": "50326",
+        "name": "Star Castle"
+      },
+      {
+        "id": "50329",
+        "name": "Xevious"
+      },
+      {
+        "id": "50930",
+        "name": "Mouse Trap"
+      },
+      {
+        "id": "51765",
+        "name": "Carnival"
+      },
+      {
+        "id": "52039",
+        "name": "DONKEY KONG (Japan)"
+      },
+      {
+        "id": "70346",
+        "name": "CIRCUS CHARLIE"
+      },
+      {
+        "id": "70348",
+        "name": "Eyes"
+      },
+      {
+        "id": "70359",
+        "name": "Reactor"
+      },
+      {
+        "id": "70363",
+        "name": "Turtles"
+      },
+      {
+        "id": "70364",
+        "name": "Fix it Felix Jr."
+      },
+      {
+        "id": "71989",
+        "name": "Anteater"
+      },
+      {
+        "id": "72179",
+        "name": "Cameltry"
+      },
+      {
+        "id": "101598",
+        "name": "Ms. Pac-Man"
+      },
+      {
+        "id": "101601",
+        "name": "Food Fight"
+      },
+      {
+        "id": "101602",
+        "name": "Galaxian"
+      },
+      {
+        "id": "101604",
+        "name": "Pac-Man Plus"
+      },
+      {
+        "id": "101605",
+        "name": "Super Pac-Man"
+      },
+      {
+        "id": "101606",
+        "name": "Tempest Tubes"
+      },
+      {
+        "id": "112566",
+        "name": "SUPER BREAKOUT"
+      },
+      {
+        "id": "112913",
+        "name": "Bosconian"
+      },
+      {
+        "id": "113422",
+        "name": "Guzzler"
+      },
+      {
+        "id": "113424",
+        "name": "LADYBUG"
+      },
+      {
+        "id": "114095",
+        "name": "Bubbles"
+      },
+      {
+        "id": "114354",
+        "name": "Kick"
+      },
+      {
+        "id": "114356",
+        "name": "Clowns"
+      }
+    ],
+    "boss_battle": [
+      {
+        "id": "49991",
+        "name": "Dig Dug"
+      },
+      {
+        "id": "49992",
+        "name": "Frogger"
+      },
+      {
+        "id": "49994",
+        "name": "PAC-MAN"
+      },
+      {
+        "id": "49999",
+        "name": "Q*bert"
+      },
+      {
+        "id": "50005",
+        "name": "Time Pilot"
+      },
+      {
+        "id": "50007",
+        "name": "Dig Dug II"
+      },
+      {
+        "id": "50014",
+        "name": "Amidar"
+      },
+      {
+        "id": "50017",
+        "name": "Asteroids"
+      },
+      {
+        "id": "50018",
+        "name": "Asteroids Deluxe"
+      },
+      {
+        "id": "50020",
+        "name": "Berzerk"
+      },
+      {
+        "id": "50024",
+        "name": "BurgerTime"
+      },
+      {
+        "id": "50025",
+        "name": "CENTIPEDE"
+      },
+      {
+        "id": "50027",
+        "name": "Congo Bongo"
+      },
+      {
+        "id": "50029",
+        "name": "Crystal Castles"
+      },
+      {
+        "id": "50032",
+        "name": "Donkey Kong"
+      },
+      {
+        "id": "50033",
+        "name": "DONKEY KONG JR."
+      },
+      {
+        "id": "50034",
+        "name": "DONKEY KONG 3"
+      },
+      {
+        "id": "50035",
+        "name": "Elevator Action"
+      },
+      {
+        "id": "50037",
+        "name": "Flicky"
+      },
+      {
+        "id": "50038",
+        "name": "Frenzy"
+      },
+      {
+        "id": "50041",
+        "name": "Galaga"
+      },
+      {
+        "id": "50044",
+        "name": "Gorf"
+      },
+      {
+        "id": "50046",
+        "name": "Zookeeper"
+      },
+      {
+        "id": "50051",
+        "name": "Joust"
+      },
+      {
+        "id": "50052",
+        "name": "Millipede"
+      },
+      {
+        "id": "50053",
+        "name": "MISSILE COMMAND"
+      },
+      {
+        "id": "50054",
+        "name": "Moon Patrol"
+      },
+      {
+        "id": "50057",
+        "name": "Tron"
+      },
+      {
+        "id": "50059",
+        "name": "Wizard of Wor"
+      },
+      {
+        "id": "50060",
+        "name": "Tempest"
+      },
+      {
+        "id": "50061",
+        "name": "Popeye (arcade)"
+      },
+      {
+        "id": "50062",
+        "name": "Mappy"
+      },
+      {
+        "id": "50064",
+        "name": "Mario Bros."
+      },
+      {
+        "id": "50157",
+        "name": "BUMP N JUMP"
+      },
+      {
+        "id": "50163",
+        "name": "SPACE INVADERS"
+      },
+      {
+        "id": "50167",
+        "name": "ROBOTRON"
+      },
+      {
+        "id": "50172",
+        "name": "JR. PAC-MAN"
+      },
+      {
+        "id": "50176",
+        "name": "Zaxxon"
+      },
+      {
+        "id": "50221",
+        "name": "Bomb jack"
+      },
+      {
+        "id": "50223",
+        "name": "Gyruss"
+      },
+      {
+        "id": "50229",
+        "name": "Hopping Mappy"
+      },
+      {
+        "id": "50230",
+        "name": "Mr. Do!"
+      },
+      {
+        "id": "50231",
+        "name": "Mr. Do's Castle"
+      },
+      {
+        "id": "50232",
+        "name": "Mr. Do's Wild Ride!"
+      },
+      {
+        "id": "50238",
+        "name": "Make Trax"
+      },
+      {
+        "id": "50241",
+        "name": "RALLY X"
+      },
+      {
+        "id": "50242",
+        "name": "New Rally-X"
+      },
+      {
+        "id": "50247",
+        "name": "PENGO"
+      },
+      {
+        "id": "50248",
+        "name": "Phoenix"
+      },
+      {
+        "id": "50251",
+        "name": "POOYAN"
+      },
+      {
+        "id": "50254",
+        "name": "VENTURE"
+      },
+      {
+        "id": "50301",
+        "name": "Lock n Chase"
+      },
+      {
+        "id": "50314",
+        "name": "Pac & Pal"
+      },
+      {
+        "id": "50316",
+        "name": "Qix"
+      },
+      {
+        "id": "50320",
+        "name": "Q*berts Cubes"
+      },
+      {
+        "id": "50323",
+        "name": "Slither"
+      },
+      {
+        "id": "50325",
+        "name": "Solar Fox"
+      },
+      {
+        "id": "50326",
+        "name": "Star Castle"
+      },
+      {
+        "id": "50329",
+        "name": "Xevious"
+      },
+      {
+        "id": "50930",
+        "name": "Mouse Trap"
+      },
+      {
+        "id": "51765",
+        "name": "Carnival"
+      },
+      {
+        "id": "52039",
+        "name": "DONKEY KONG (Japan)"
+      },
+      {
+        "id": "70346",
+        "name": "CIRCUS CHARLIE"
+      },
+      {
+        "id": "70348",
+        "name": "Eyes"
+      },
+      {
+        "id": "70359",
+        "name": "Reactor"
+      },
+      {
+        "id": "70363",
+        "name": "Turtles"
+      },
+      {
+        "id": "70364",
+        "name": "Fix it Felix Jr."
+      },
+      {
+        "id": "71989",
+        "name": "Anteater"
+      },
+      {
+        "id": "72179",
+        "name": "Cameltry"
+      },
+      {
+        "id": "101598",
+        "name": "Ms. Pac-Man"
+      },
+      {
+        "id": "101601",
+        "name": "Food Fight"
+      },
+      {
+        "id": "101602",
+        "name": "Galaxian"
+      },
+      {
+        "id": "101604",
+        "name": "Pac-Man Plus"
+      },
+      {
+        "id": "101605",
+        "name": "Super Pac-Man"
+      },
+      {
+        "id": "101606",
+        "name": "Tempest Tubes"
+      },
+      {
+        "id": "112566",
+        "name": "SUPER BREAKOUT"
+      },
+      {
+        "id": "112913",
+        "name": "Bosconian"
+      },
+      {
+        "id": "113422",
+        "name": "Guzzler"
+      },
+      {
+        "id": "113424",
+        "name": "LADYBUG"
+      },
+      {
+        "id": "114095",
+        "name": "Bubbles"
+      },
+      {
+        "id": "114354",
+        "name": "Kick"
+      },
+      {
+        "id": "114356",
+        "name": "Clowns"
+      }
+    ],
+    "boss_raid": [
+      {
+        "id": "49991",
+        "name": "Dig Dug"
+      },
+      {
+        "id": "49992",
+        "name": "Frogger"
+      },
+      {
+        "id": "49994",
+        "name": "PAC-MAN"
+      },
+      {
+        "id": "49999",
+        "name": "Q*bert"
+      },
+      {
+        "id": "50017",
+        "name": "Asteroids"
+      },
+      {
+        "id": "50018",
+        "name": "Asteroids Deluxe"
+      },
+      {
+        "id": "50024",
+        "name": "BurgerTime"
+      },
+      {
+        "id": "50025",
+        "name": "CENTIPEDE"
+      },
+      {
+        "id": "50027",
+        "name": "Congo Bongo"
+      },
+      {
+        "id": "50032",
+        "name": "Donkey Kong"
+      },
+      {
+        "id": "50037",
+        "name": "Flicky"
+      },
+      {
+        "id": "50038",
+        "name": "Frenzy"
+      },
+      {
+        "id": "50041",
+        "name": "Galaga"
+      },
+      {
+        "id": "50044",
+        "name": "Gorf"
+      },
+      {
+        "id": "50046",
+        "name": "Zookeeper"
+      },
+      {
+        "id": "50051",
+        "name": "Joust"
+      },
+      {
+        "id": "50052",
+        "name": "Millipede"
+      },
+      {
+        "id": "50053",
+        "name": "MISSILE COMMAND"
+      },
+      {
+        "id": "50054",
+        "name": "Moon Patrol"
+      },
+      {
+        "id": "50059",
+        "name": "Wizard of Wor"
+      },
+      {
+        "id": "50060",
+        "name": "Tempest"
+      },
+      {
+        "id": "50157",
+        "name": "BUMP N JUMP"
+      },
+      {
+        "id": "50163",
+        "name": "SPACE INVADERS"
+      },
+      {
+        "id": "50167",
+        "name": "ROBOTRON"
+      },
+      {
+        "id": "50221",
+        "name": "Bomb jack"
+      },
+      {
+        "id": "50223",
+        "name": "Gyruss"
+      },
+      {
+        "id": "50230",
+        "name": "Mr. Do!"
+      },
+      {
+        "id": "50241",
+        "name": "RALLY X"
+      },
+      {
+        "id": "50242",
+        "name": "New Rally-X"
+      },
+      {
+        "id": "50248",
+        "name": "Phoenix"
+      },
+      {
+        "id": "50316",
+        "name": "Qix"
+      },
+      {
+        "id": "50326",
+        "name": "Star Castle"
+      },
+      {
+        "id": "70346",
+        "name": "CIRCUS CHARLIE"
+      },
+      {
+        "id": "70348",
+        "name": "Eyes"
+      },
+      {
+        "id": "70359",
+        "name": "Reactor"
+      },
+      {
+        "id": "70364",
+        "name": "Fix it Felix Jr."
+      },
+      {
+        "id": "101598",
+        "name": "Ms. Pac-Man"
+      },
+      {
+        "id": "101601",
+        "name": "Food Fight"
+      },
+      {
+        "id": "101602",
+        "name": "Galaxian"
+      },
+      {
+        "id": "112566",
+        "name": "SUPER BREAKOUT"
+      },
+      {
+        "id": "112913",
+        "name": "Bosconian"
+      },
+      {
+        "id": "113422",
+        "name": "Guzzler"
+      },
+      {
+        "id": "114095",
+        "name": "Bubbles"
+      },
+      {
+        "id": "114354",
+        "name": "Kick"
+      },
+      {
+        "id": "114356",
+        "name": "Clowns"
+      }
+    ],
+    "tag_team": [
+      {
+        "id": "49991",
+        "name": "Dig Dug"
+      },
+      {
+        "id": "49992",
+        "name": "Frogger"
+      },
+      {
+        "id": "49994",
+        "name": "PAC-MAN"
+      },
+      {
+        "id": "49999",
+        "name": "Q*bert"
+      },
+      {
+        "id": "50017",
+        "name": "Asteroids"
+      },
+      {
+        "id": "50018",
+        "name": "Asteroids Deluxe"
+      },
+      {
+        "id": "50024",
+        "name": "BurgerTime"
+      },
+      {
+        "id": "50025",
+        "name": "CENTIPEDE"
+      },
+      {
+        "id": "50027",
+        "name": "Congo Bongo"
+      },
+      {
+        "id": "50032",
+        "name": "Donkey Kong"
+      },
+      {
+        "id": "50033",
+        "name": "DONKEY KONG JR."
+      },
+      {
+        "id": "50037",
+        "name": "Flicky"
+      },
+      {
+        "id": "50038",
+        "name": "Frenzy"
+      },
+      {
+        "id": "50041",
+        "name": "Galaga"
+      },
+      {
+        "id": "50044",
+        "name": "Gorf"
+      },
+      {
+        "id": "50046",
+        "name": "Zookeeper"
+      },
+      {
+        "id": "50051",
+        "name": "Joust"
+      },
+      {
+        "id": "50052",
+        "name": "Millipede"
+      },
+      {
+        "id": "50053",
+        "name": "MISSILE COMMAND"
+      },
+      {
+        "id": "50054",
+        "name": "Moon Patrol"
+      },
+      {
+        "id": "50059",
+        "name": "Wizard of Wor"
+      },
+      {
+        "id": "50060",
+        "name": "Tempest"
+      },
+      {
+        "id": "50061",
+        "name": "Popeye (arcade)"
+      },
+      {
+        "id": "50062",
+        "name": "Mappy"
+      },
+      {
+        "id": "50157",
+        "name": "BUMP N JUMP"
+      },
+      {
+        "id": "50163",
+        "name": "SPACE INVADERS"
+      },
+      {
+        "id": "50167",
+        "name": "ROBOTRON"
+      },
+      {
+        "id": "50221",
+        "name": "Bomb jack"
+      },
+      {
+        "id": "50223",
+        "name": "Gyruss"
+      },
+      {
+        "id": "50230",
+        "name": "Mr. Do!"
+      },
+      {
+        "id": "50241",
+        "name": "RALLY X"
+      },
+      {
+        "id": "50242",
+        "name": "New Rally-X"
+      },
+      {
+        "id": "50247",
+        "name": "PENGO"
+      },
+      {
+        "id": "50248",
+        "name": "Phoenix"
+      },
+      {
+        "id": "50316",
+        "name": "Qix"
+      },
+      {
+        "id": "50326",
+        "name": "Star Castle"
+      },
+      {
+        "id": "70346",
+        "name": "CIRCUS CHARLIE"
+      },
+      {
+        "id": "70348",
+        "name": "Eyes"
+      },
+      {
+        "id": "70359",
+        "name": "Reactor"
+      },
+      {
+        "id": "70364",
+        "name": "Fix it Felix Jr."
+      },
+      {
+        "id": "101598",
+        "name": "Ms. Pac-Man"
+      },
+      {
+        "id": "101601",
+        "name": "Food Fight"
+      },
+      {
+        "id": "101602",
+        "name": "Galaxian"
+      },
+      {
+        "id": "101604",
+        "name": "Pac-Man Plus"
+      },
+      {
+        "id": "112566",
+        "name": "SUPER BREAKOUT"
+      },
+      {
+        "id": "112913",
+        "name": "Bosconian"
+      },
+      {
+        "id": "113422",
+        "name": "Guzzler"
+      },
+      {
+        "id": "114095",
+        "name": "Bubbles"
+      },
+      {
+        "id": "114354",
+        "name": "Kick"
+      },
+      {
+        "id": "114356",
+        "name": "Clowns"
+      }
+    ],
+    "relay": [
+      {
+        "id": "49992",
+        "name": "Frogger"
+      },
+      {
+        "id": "49999",
+        "name": "Q*bert"
+      },
+      {
+        "id": "50017",
+        "name": "Asteroids"
+      },
+      {
+        "id": "50018",
+        "name": "Asteroids Deluxe"
+      },
+      {
+        "id": "50025",
+        "name": "CENTIPEDE"
+      },
+      {
+        "id": "50027",
+        "name": "Congo Bongo"
+      },
+      {
+        "id": "50037",
+        "name": "Flicky"
+      },
+      {
+        "id": "50038",
+        "name": "Frenzy"
+      },
+      {
+        "id": "50044",
+        "name": "Gorf"
+      },
+      {
+        "id": "50046",
+        "name": "Zookeeper"
+      },
+      {
+        "id": "50052",
+        "name": "Millipede"
+      },
+      {
+        "id": "50053",
+        "name": "MISSILE COMMAND"
+      },
+      {
+        "id": "50054",
+        "name": "Moon Patrol"
+      },
+      {
+        "id": "50059",
+        "name": "Wizard of Wor"
+      },
+      {
+        "id": "50060",
+        "name": "Tempest"
+      },
+      {
+        "id": "50157",
+        "name": "BUMP N JUMP"
+      },
+      {
+        "id": "50163",
+        "name": "SPACE INVADERS"
+      },
+      {
+        "id": "50167",
+        "name": "ROBOTRON"
+      },
+      {
+        "id": "50221",
+        "name": "Bomb jack"
+      },
+      {
+        "id": "50223",
+        "name": "Gyruss"
+      },
+      {
+        "id": "50241",
+        "name": "RALLY X"
+      },
+      {
+        "id": "50242",
+        "name": "New Rally-X"
+      },
+      {
+        "id": "50248",
+        "name": "Phoenix"
+      },
+      {
+        "id": "50316",
+        "name": "Qix"
+      },
+      {
+        "id": "50326",
+        "name": "Star Castle"
+      },
+      {
+        "id": "70346",
+        "name": "CIRCUS CHARLIE"
+      },
+      {
+        "id": "70348",
+        "name": "Eyes"
+      },
+      {
+        "id": "70359",
+        "name": "Reactor"
+      },
+      {
+        "id": "70364",
+        "name": "Fix it Felix Jr."
+      },
+      {
+        "id": "101601",
+        "name": "Food Fight"
+      },
+      {
+        "id": "101602",
+        "name": "Galaxian"
+      },
+      {
+        "id": "112566",
+        "name": "SUPER BREAKOUT"
+      },
+      {
+        "id": "112913",
+        "name": "Bosconian"
+      },
+      {
+        "id": "113422",
+        "name": "Guzzler"
+      },
+      {
+        "id": "114095",
+        "name": "Bubbles"
+      },
+      {
+        "id": "114354",
+        "name": "Kick"
+      },
+      {
+        "id": "114356",
+        "name": "Clowns"
+      }
+    ],
+    "three_lives": [
+      {
+        "id": "49991",
+        "name": "Dig Dug"
+      },
+      {
+        "id": "49992",
+        "name": "Frogger"
+      },
+      {
+        "id": "49994",
+        "name": "PAC-MAN"
+      },
+      {
+        "id": "49999",
+        "name": "Q*bert"
+      },
+      {
+        "id": "50024",
+        "name": "BurgerTime"
+      },
+      {
+        "id": "50032",
+        "name": "Donkey Kong"
+      },
+      {
+        "id": "50033",
+        "name": "DONKEY KONG JR."
+      },
+      {
+        "id": "50034",
+        "name": "DONKEY KONG 3"
+      },
+      {
+        "id": "50041",
+        "name": "Galaga"
+      },
+      {
+        "id": "50051",
+        "name": "Joust"
+      },
+      {
+        "id": "50061",
+        "name": "Popeye (arcade)"
+      },
+      {
+        "id": "50062",
+        "name": "Mappy"
+      },
+      {
+        "id": "50230",
+        "name": "Mr. Do!"
+      },
+      {
+        "id": "50247",
+        "name": "PENGO"
+      },
+      {
+        "id": "50316",
+        "name": "Qix"
+      },
+      {
+        "id": "101598",
+        "name": "Ms. Pac-Man"
+      },
+      {
+        "id": "101601",
+        "name": "Food Fight"
+      },
+      {
+        "id": "101602",
+        "name": "Galaxian"
+      },
+      {
+        "id": "101604",
+        "name": "Pac-Man Plus"
+      }
+    ],
+    "mortal_kombat": [
+      {
+        "id": "73279",
+        "name": "Marvel vs. Capcom - Arcade"
+      },
+      {
+        "id": "73280",
+        "name": "Marvel Vs Capcom 2"
+      },
+      {
+        "id": "73281",
+        "name": "Marvel Super Heroes"
+      },
+      {
+        "id": "73282",
+        "name": "Marvel Super Heroes vs. Street Fighter"
+      },
+      {
+        "id": "73284",
+        "name": "Street Fighter II Championship Edition"
+      },
+      {
+        "id": "73285",
+        "name": "Street Fighter II Hyper Fighting"
+      },
+      {
+        "id": "73286",
+        "name": "Super Street Fighter 2 Turbo"
+      },
+      {
+        "id": "73287",
+        "name": "Street Fighter V: CE"
+      },
+      {
+        "id": "73288",
+        "name": "X-Men vs Street Fighter"
+      },
+      {
+        "id": "73289",
+        "name": "Mortal Kombat - Arcade"
+      },
+      {
+        "id": "73290",
+        "name": "mortal kombat 2"
+      },
+      {
+        "id": "73291",
+        "name": "Ultimate Mortal Kombat 3"
+      },
+      {
+        "id": "73294",
+        "name": "Virtua Fighter 3"
+      },
+      {
+        "id": "73295",
+        "name": "Tekken 3"
+      },
+      {
+        "id": "73296",
+        "name": "Samurai Shodown II"
+      },
+      {
+        "id": "73894",
+        "name": "Guilty Gear XX Accent Core Plus"
+      },
+      {
+        "id": "86388",
+        "name": "Killer Instinct"
+      },
+      {
+        "id": "101607",
+        "name": "X-Men Children of the Atom"
+      }
+    ]
+  },
+  "unassigned": [
+    {
+      "id": "1",
+      "name": "Test Game",
+      "reason": "test title"
+    },
+    {
+      "id": "49995",
+      "name": "Sinistar",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "49996",
+      "name": "Jungle King",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "49997",
+      "name": "Tapper",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "49998",
+      "name": "Track & Field",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50000",
+      "name": "Kangaroo",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50001",
+      "name": "Star Wars",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50002",
+      "name": "The Empire Strikes Back",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50003",
+      "name": "Return of the Jedi",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50006",
+      "name": "Time Pilot 84",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50008",
+      "name": "Tutankham",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50009",
+      "name": "Marble Madness",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50010",
+      "name": "1942",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50011",
+      "name": "1943",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50012",
+      "name": "afterburner 2",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50013",
+      "name": "Alien Syndrome",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50015",
+      "name": "Arkanoid",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50016",
+      "name": "Arkanoid Revenge of DoH",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50019",
+      "name": "Battlezone",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50021",
+      "name": "Black widow v2",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50022",
+      "name": "Bubble Bobble",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50023",
+      "name": "Buck Rogers",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50026",
+      "name": "Commando",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50028",
+      "name": "Contra",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50031",
+      "name": "Do Run Run!",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50036",
+      "name": "Elevator Action Returns",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50039",
+      "name": "Defender",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50042",
+      "name": "Ghosts 'n Goblins",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50043",
+      "name": "Ghouls'n Ghosts",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50045",
+      "name": "GUN SMOKE",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50047",
+      "name": "Indiana Jones and The Temple of Doom",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50048",
+      "name": "Jackal",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50049",
+      "name": "journey",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50050",
+      "name": "Hang On",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50055",
+      "name": "Star Trek: The Next Generation",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50056",
+      "name": "Star Trek",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50058",
+      "name": "Super Contra",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50101",
+      "name": "Outrun",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50160",
+      "name": "Crazy Climber",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50164",
+      "name": "Rastan",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50165",
+      "name": "Rampage",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50166",
+      "name": "RoadBlasters",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50168",
+      "name": "ROLLING THUNDER",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50169",
+      "name": "STUN Runner",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50170",
+      "name": "Shinobi",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50171",
+      "name": "Spy Hunter",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50175",
+      "name": "VS. Excitebike",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50177",
+      "name": "Punch Out",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50178",
+      "name": "Super Punch Out",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50215",
+      "name": "A.P.B.",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50216",
+      "name": "Arabian",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50217",
+      "name": "Angler Dangler",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50219",
+      "name": "Black Tiger",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50220",
+      "name": "Blue Shark",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50224",
+      "name": "Gradius",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50226",
+      "name": "Crazy Climber 2",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50228",
+      "name": "Hammerin' Harry",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50234",
+      "name": "Krull",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50236",
+      "name": "The Legend of Kage",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50237",
+      "name": "Major Havoc",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50239",
+      "name": "Mighty Pang",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50240",
+      "name": "NIBBLER",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50244",
+      "name": "Pac-Land",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50245",
+      "name": "Paperboy",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50249",
+      "name": "Pole Position",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50250",
+      "name": "Pole Position II",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50252",
+      "name": "Tac/Scan",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50253",
+      "name": "Tetris",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50255",
+      "name": "VIRTUA RACING",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50256",
+      "name": "hyper sports",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50257",
+      "name": "I, ROBOT",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50258",
+      "name": "Joust II",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50259",
+      "name": "Karate Champ",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50260",
+      "name": "KARNOV",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50261",
+      "name": "KID NIKI",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50263",
+      "name": "LIBERATOR",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50306",
+      "name": "Super Zaxxon",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50307",
+      "name": "Noahs Ark",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50309",
+      "name": "sea wolf",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50313",
+      "name": "Operation Wolf",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50315",
+      "name": "Parodius Da!",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50317",
+      "name": "Dragons Lair",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50318",
+      "name": "Dragon's Lair 2",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50319",
+      "name": "Space Ace",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50321",
+      "name": "Rock n Rope",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50322",
+      "name": "ROLLING THUNDER 2",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50327",
+      "name": "Super Hang-On",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50328",
+      "name": "Turbo Outrun",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50330",
+      "name": "Yie-Ar Kung Fu",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50331",
+      "name": "up n down",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50333",
+      "name": "Dragster",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50336",
+      "name": "pitfall",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50339",
+      "name": "pac-man atari 2600",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50340",
+      "name": "megamania",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50341",
+      "name": "Yars Revenge",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50342",
+      "name": "Keystone Kapers",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50343",
+      "name": "freeway",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50346",
+      "name": "Super Mario Bros.",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50347",
+      "name": "Super Mario 1-1 Speed Run",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50348",
+      "name": "Super Mario Bros. 3",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50350",
+      "name": "Dr. Mario",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50353",
+      "name": "Space Harrier",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50354",
+      "name": "World Class Bowling",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50355",
+      "name": "Shuffleshot",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50388",
+      "name": "Crazy Taxi",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50391",
+      "name": "Castlevania",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50406",
+      "name": "Sega Star Wars Trilogy",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50434",
+      "name": "Goonies",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50485",
+      "name": "Alien Crush",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50860",
+      "name": "Bonks Adventure",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50861",
+      "name": "Air Zonk",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50862",
+      "name": "Devils Crush",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50931",
+      "name": "Laser Gates",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "50932",
+      "name": "Frogs and Flies",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "58286",
+      "name": "Crazy Taxi",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "58287",
+      "name": "Spider-Man (Zen)",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "58357",
+      "name": "Medieval Madness",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "58358",
+      "name": "Gorgar",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "58359",
+      "name": "Black Knight 2000",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "58360",
+      "name": "Teenage Mutant Ninja Turtles (Data East 1991)",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "58361",
+      "name": "Creature from the Black Lagoon",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "58362",
+      "name": "Tales of the Arabian Nights",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "62265",
+      "name": "X-Men: Pinball",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "62267",
+      "name": "Altered Beast",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "62268",
+      "name": "Battletoads",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "62269",
+      "name": "ICE COLD BEER",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "70343",
+      "name": "afterburner",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "71977",
+      "name": "Toobin'",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "71990",
+      "name": "Alien Isolation",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "71993",
+      "name": "Black Hole",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "72188",
+      "name": "Munch Mobile",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "72478",
+      "name": "Bubble Bobble II",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "72616",
+      "name": "Monster Bash (Williams, 1998)",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "72617",
+      "name": "Hercules (Atari 1979)",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "72620",
+      "name": "Gauntlet",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "72621",
+      "name": "X-Men - Arcade",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "72623",
+      "name": "Ghostbusters",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "72950",
+      "name": "Baby Pacman",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "72954",
+      "name": "Pac Man Battle Royale",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "73125",
+      "name": "Fishing Derby",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "73126",
+      "name": "After Burner Climax",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "73127",
+      "name": "Duck Hunt",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "73168",
+      "name": "Crossbow",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "73212",
+      "name": "Terminator 2: Judgement Day",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "73335",
+      "name": "Golden Tee Fore!",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "73962",
+      "name": "Strider",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "73963",
+      "name": "Tetris (Game Boy)",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "74010",
+      "name": "Cheyenne",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "74011",
+      "name": "Chiller",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "75251",
+      "name": "Road Runner",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "84662",
+      "name": "Fast Food",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "84683",
+      "name": "Barnstorming (Atari2600)",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "84685",
+      "name": "H.E.R.O. (Atari 2600)",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "84686",
+      "name": "Stampede (Atari2600)",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "84699",
+      "name": "Contra (Arcade)",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "84713",
+      "name": "Lunar Lander",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "84714",
+      "name": "Cosmic Ark",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "86253",
+      "name": "720 Degrees",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "86258",
+      "name": "Back to the Future",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "86260",
+      "name": "The Infinity Gauntlet",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "86262",
+      "name": "Moon Knight",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "86263",
+      "name": "Doom Fx3",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "86264",
+      "name": "Aliens",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "86265",
+      "name": "Aliens vs Predator",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "86266",
+      "name": "Marvel Antman (Zen Pinball)",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "86267",
+      "name": "Marvel Deadpool (Zen Pinball)",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "86385",
+      "name": "Battletoads Pinball",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "86386",
+      "name": "Teenage Mutant Ninja Turtles (Legends)",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "86393",
+      "name": "Sea Of Thieves",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "86395",
+      "name": "Skyrim",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "86396",
+      "name": "The Walking Dead",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "86746",
+      "name": "Captain America Pinball",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "86751",
+      "name": "Wolverine",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "86756",
+      "name": "Fantastic Four",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "86776",
+      "name": "Batman 66",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "86901",
+      "name": "ATTACK from MARS",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "90287",
+      "name": "Ikari Warriors",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "101599",
+      "name": "Discs of Tron",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "101600",
+      "name": "Captain America and The Avengers - Arcade",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "101603",
+      "name": "Kung fu master",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "101611",
+      "name": "Simpsons Bowling",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "101612",
+      "name": "IRON MAN",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "106101",
+      "name": "Family Guy FX3",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "106139",
+      "name": "No Good Gofers",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "106140",
+      "name": "Ghost Rider",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "106165",
+      "name": "Thor FX",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "106166",
+      "name": "Civil War",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "106167",
+      "name": "Jurassic Park (FX3)",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "106169",
+      "name": "Guardians of the Galaxy",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "106171",
+      "name": "Venom 2025",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "106174",
+      "name": "Jaws",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "106681",
+      "name": "Avengers, The: Age of Ultron",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "106682",
+      "name": "The Avengers",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "106683",
+      "name": "Blade",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "106684",
+      "name": "Doctor Strange",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "108927",
+      "name": "VS. Duck Hunt",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "108928",
+      "name": "Hogans Alley",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "109043",
+      "name": "Out Run 2",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "109052",
+      "name": "Freedom Force",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "111842",
+      "name": "Zeke's Peak",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "112573",
+      "name": "Pong",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "112574",
+      "name": "Batman (Driving)",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "112664",
+      "name": "Bad Dudes Vs. Dragon Ninja",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "112914",
+      "name": "Smash T.V.",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "112915",
+      "name": "Crater Raider",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "112918",
+      "name": "Jurassic Park",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "112919",
+      "name": "Demolition Man",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "112920",
+      "name": "Adventures of Rocky and Bullwinkle and Friends",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "112922",
+      "name": "Popeye",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "112923",
+      "name": "Batman Forever",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "113220",
+      "name": "Tesla",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "113221",
+      "name": "E.T.",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "113225",
+      "name": "Solomons Key",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "113231",
+      "name": "Ghostbusters",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "113274",
+      "name": "Class of 1812",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "113815",
+      "name": "Super Off-Road",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "113816",
+      "name": "Cactus Canyon",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "113817",
+      "name": "Transformers: More Than Meets the Eye (2026)",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "113818",
+      "name": "Pokemon (Stern 2026)",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "113819",
+      "name": "JAWS (LE) (Stern 2024)",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "113824",
+      "name": "Beetlejuice (Spooky)",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "113827",
+      "name": "Sonic The Hedgehog Pinball",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "113844",
+      "name": "King Kong",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "114096",
+      "name": "Michael Jackson's Moonwalker",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    },
+    {
+      "id": "114533",
+      "name": "Deadpool (2018)",
+      "reason": "not yet reviewed for Fight Club; includes pinball, specialty controls, long credits, console or ambiguous versions"
+    }
+  ]
+}
