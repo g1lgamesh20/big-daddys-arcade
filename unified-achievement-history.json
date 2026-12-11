@@ -972,6 +972,8 @@
         }
       ],
       "unverified_candidates": [],
+      "result_status": "final",
+      "archived_winner_unverified_by_this_report": "SPC",
       "verified_participant_count": 6,
       "verified_champion_count": 0
     },
@@ -981,7 +983,7 @@
       "date": "2026-12-11",
       "game_id": "50263",
       "game": "LIBERATOR",
-      "schedule_source": "daily-champion.json",
+      "schedule_source": "daily-champion-history.json",
       "participants": [],
       "champions": [],
       "verified_results": [],
