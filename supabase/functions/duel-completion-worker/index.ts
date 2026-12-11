@@ -74,6 +74,19 @@ Deno.serve(async req=>{
     const a=firstEligible(rows,duel.challenger_name,duel.game_id,duel.created_at,duel.score_deadline);
     const b=firstEligible(rows,i.opponent_handle,duel.game_id,duel.created_at,duel.score_deadline);
     const state=cutoffState(a,b,duel.score_deadline,Date.now());
+    // Midnight remains the submission deadline; 9 AM Eastern is the approval grace cutoff.
+    const ny=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+    const local=(t:number)=>Object.fromEntries(ny.formatToParts(new Date(t)).filter(p=>p.type!=="literal").map(p=>[p.type,p.value]));
+    const due=local(Date.parse(duel.score_deadline)), current=local(Date.now());
+    const day=(p:Record<string,string>)=>p.year+p.month+p.day;
+    const graceExpired=Date.now()>=Date.parse(duel.score_deadline)&&(day(current)>day(due)||(day(current)===day(due)&&Number(current.hour)>=9));
+    if(state==="cutoff-review-required"&&graceExpired){
+     const outcome=cutoffState(a,b,duel.score_deadline,Date.now(),true);
+     if(dry){results.push({duel_id:duel.id,status:"automatic-no-show-ready",resolution_type:outcome});continue;}
+     const {data:result,error:finalError}=await db.rpc("arcade_duel_finalize_no_show_automatic",{p_duel_id:duel.id,p_challenger_score:a?.score??null,p_opponent_score:b?.score??null,p_challenger_score_id:a?.id??null,p_opponent_score_id:b?.id??null,p_operator_id:operator});
+     if(finalError||result?.ok!==true){if(result?.reason!=="not-open")failed=true;results.push({duel_id:duel.id,status:"automatic-finalization-not-applied"});continue;}
+     results.push({duel_id:duel.id,status:"completed",resolution_type:outcome,winner:result.winner});continue;
+    }
     if(state!=="played"){
      if(!dry){
       const {error:progressError}=await db.from("arcade_duel_public_events").update({challenger_locked_in:a!==null,opponent_locked_in:b!==null,live_scores_checked_at:new Date().toISOString()}).eq("duel_id",duel.id).eq("event_type","accepted");
