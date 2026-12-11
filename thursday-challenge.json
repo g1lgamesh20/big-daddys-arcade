@@ -4,10 +4,45 @@
   "game": "Castlevania",
   "thursday_date": "2026-12-10",
   "cutoff": "Thursday 11:59 PM America/New_York",
-  "status": "live",
-  "winner": null,
-  "standings": [],
-  "eligible_scores": 0,
+  "status": "final",
+  "winner": {
+    "player": "SPC",
+    "score": 34500,
+    "submitted_at": "2026-12-10T23:53:01-05:00"
+  },
+  "standings": [
+    {
+      "player": "SPC",
+      "score": 34500,
+      "submitted_at": "2026-12-10T23:53:01-05:00"
+    },
+    {
+      "player": "DON",
+      "score": 26410,
+      "submitted_at": "2026-12-10T23:59:39-05:00"
+    },
+    {
+      "player": "RDG",
+      "score": 23780,
+      "submitted_at": "2026-12-10T23:44:40-05:00"
+    },
+    {
+      "player": "DAY",
+      "score": 19910,
+      "submitted_at": "2026-12-10T23:35:33-05:00"
+    },
+    {
+      "player": "KAK",
+      "score": 17220,
+      "submitted_at": "2026-12-10T23:17:48-05:00"
+    },
+    {
+      "player": "POD",
+      "score": 16880,
+      "submitted_at": "2026-12-10T23:34:55-05:00"
+    }
+  ],
+  "eligible_scores": 6,
   "unparseable_game_dates": 0,
-  "updated_at": "2026-12-10T10:45:22.807028+00:00"
+  "updated_at": "2026-12-11T06:06:52.814905+00:00"
 }
