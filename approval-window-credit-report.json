@@ -4,10 +4,21 @@
   "policy": "approved_score_within_event_start_to_end_plus_24h",
   "approval_timezone_assumption": "America/Chicago for naive iScored API timestamps; verify with source",
   "caveat": "Approval timestamp is NOT original submission time. Grace policy can include scores not originally played during event.",
-  "matches": 45,
-  "new_participation_credits": 0,
+  "matches": 46,
+  "new_participation_credits": 1,
   "unparseable_dates": 0,
-  "proposed_credits": [],
+  "proposed_credits": [
+    {
+      "kind": "daily",
+      "date": "2026-12-10",
+      "player": "VJG",
+      "game_id": "101601",
+      "game": "Food Fight",
+      "score": 5700,
+      "score_id": "395348",
+      "approved_at_policy_et": "2026-12-10T21:56:13-05:00"
+    }
+  ],
   "new_championships": [],
   "no_push_notifications": true
 }

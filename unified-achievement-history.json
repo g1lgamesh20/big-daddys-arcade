@@ -898,11 +898,22 @@
       "game_id": "101601",
       "game": "Food Fight",
       "schedule_source": "daily-champion-history.json",
-      "participants": [],
+      "participants": [
+        "VJG"
+      ],
       "champions": [],
-      "verified_results": [],
+      "verified_results": [
+        {
+          "player": "VJG",
+          "role": "participant",
+          "score": 5700,
+          "score_id": "395348",
+          "verified": true,
+          "evidence_source": "verified-challenge-awards.json:verified_plays"
+        }
+      ],
       "unverified_candidates": [],
-      "verified_participant_count": 0,
+      "verified_participant_count": 1,
       "verified_champion_count": 0
     },
     {
@@ -1142,7 +1153,7 @@
     },
     "VJG": {
       "participation": {
-        "daily": 2,
+        "daily": 3,
         "thursday": 0,
         "monthly": 0
       },

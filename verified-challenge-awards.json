@@ -3804,6 +3804,20 @@
       "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
     },
     {
+      "kind": "daily",
+      "date": "2026-12-10",
+      "player": "VJG",
+      "game_id": "101601",
+      "game": "Food Fight",
+      "score": 5700,
+      "score_id": "395348",
+      "event_key": "daily:2026-12-10:101601:VJG",
+      "verified_at": "2026-12-11T20:46:12.770544-05:00",
+      "trophy_issued": false,
+      "original_submitted_at_et": "2026-12-10T21:56:13-05:00",
+      "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
+    },
+    {
       "kind": "thursday",
       "date": "2026-12-10",
       "player": "DAY",
