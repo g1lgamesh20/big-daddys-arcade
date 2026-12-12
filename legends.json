@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T01:01:14.528292+00:00",
+  "updated_at": "2026-12-12T02:16:15.875311+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
@@ -13,10 +13,10 @@
     },
     {
       "player": "VJG",
-      "points": 8238,
-      "games": 90,
+      "points": 8328,
+      "games": 91,
       "gold": 23,
-      "silver": 51,
+      "silver": 52,
       "bronze": 7
     },
     {
@@ -5730,6 +5730,15 @@
     },
     {
       "kind": "recent",
+      "player": "VJG",
+      "game": "Food Fight",
+      "game_id": "101601",
+      "score": 5700,
+      "date": "2026-12-10 20:56:13",
+      "score_id": "395348"
+    },
+    {
+      "kind": "recent",
       "player": "RDG",
       "game": "BurgerTime",
       "game_id": "50024",
@@ -5754,15 +5763,6 @@
       "score": 1200,
       "date": "2026-12-10 19:44:17",
       "score_id": "395323"
-    },
-    {
-      "kind": "recent",
-      "player": "DAY",
-      "game": "Zaxxon",
-      "game_id": "50176",
-      "score": 2450,
-      "date": "2026-12-10 19:41:44",
-      "score_id": "395321"
     }
   ],
   "total_games": 286,

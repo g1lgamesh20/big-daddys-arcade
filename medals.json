@@ -1,6 +1,16 @@
 {
-  "updated_at": "2026-12-12T01:01:14.528292+00:00",
+  "updated_at": "2026-12-12T02:16:15.875311+00:00",
   "alerts": [
+    {
+      "id": "395348",
+      "player": "VJG",
+      "game": "Food Fight",
+      "game_id": "101601",
+      "score": 5700,
+      "date": "2026-12-10 20:56:13",
+      "rank": 2,
+      "medal": "silver"
+    },
     {
       "id": "395385",
       "player": "SPC",
@@ -990,16 +1000,6 @@
       "date": "2026-11-21 10:58:32",
       "rank": 2,
       "medal": "silver"
-    },
-    {
-      "id": "388296",
-      "player": "VJG",
-      "game": "Golden Tee Fore!",
-      "game_id": "73335",
-      "score": 79,
-      "date": "2026-11-20 18:49:38",
-      "rank": 1,
-      "medal": "gold"
     }
   ]
 }
