@@ -1,6 +1,17 @@
 {
-  "updated_at": "2026-12-13T22:22:17.935415+00:00",
+  "updated_at": "2026-12-13T23:06:11.493804+00:00",
   "records": [
+    {
+      "id": "396787",
+      "player": "SPC",
+      "game": "Elevator Action Returns",
+      "game_id": "50036",
+      "score": 66600,
+      "date": "2026-12-13 14:32:23",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
     {
       "id": "396417",
       "player": "SPC",

@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-13T22:22:17.935415+00:00",
+  "updated_at": "2026-12-13T23:06:11.493804+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
     {
       "player": "DON",
-      "points": 22252,
+      "points": 22242,
       "games": 229,
-      "gold": 172,
-      "silver": 42,
+      "gold": 171,
+      "silver": 43,
       "bronze": 13
     },
     {
@@ -21,9 +21,9 @@
     },
     {
       "player": "SPC",
-      "points": 6738,
-      "games": 71,
-      "gold": 40,
+      "points": 6838,
+      "games": 72,
+      "gold": 41,
       "silver": 21,
       "bronze": 9
     },
@@ -900,12 +900,12 @@
       "rank": 1
     },
     {
-      "player": "DON",
+      "player": "SPC",
       "game": "Elevator Action Returns",
       "game_id": "50036",
-      "score": 54900,
-      "date": "2025-02-27 15:31:30",
-      "score_id": "151687",
+      "score": 66600,
+      "date": "2026-12-13 14:32:23",
+      "score_id": "396787",
       "rank": 1
     },
     {
@@ -3617,12 +3617,12 @@
     },
     {
       "kind": "champion",
-      "player": "DON",
+      "player": "SPC",
       "game": "Elevator Action Returns",
       "game_id": "50036",
-      "score": 54900,
-      "date": "2025-02-27 15:31:30",
-      "score_id": "151687",
+      "score": 66600,
+      "date": "2026-12-13 14:32:23",
+      "score_id": "396787",
       "rank": 1
     },
     {
@@ -5678,6 +5678,15 @@
     {
       "kind": "recent",
       "player": "SPC",
+      "game": "Elevator Action Returns",
+      "game_id": "50036",
+      "score": 66600,
+      "date": "2026-12-13 14:32:23",
+      "score_id": "396787"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
       "game": "Time Pilot 84",
       "game_id": "50006",
       "score": 33500,
@@ -5773,15 +5782,6 @@
       "score": 19910,
       "date": "2026-12-10 22:35:33",
       "score_id": "395378"
-    },
-    {
-      "kind": "recent",
-      "player": "POD",
-      "game": "Castlevania",
-      "game_id": "50391",
-      "score": 16880,
-      "date": "2026-12-10 22:34:55",
-      "score_id": "395377"
     }
   ],
   "total_games": 287,

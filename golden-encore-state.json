@@ -1547,16 +1547,16 @@
       ]
     },
     "50036": {
-      "score": 54900,
+      "score": 66600,
       "holders": [
-        "DON"
+        "SPC"
       ],
       "game": "Elevator Action Returns",
       "winning_scores": [
         {
-          "player": "DON",
-          "score": 54900,
-          "score_id": "151687",
+          "player": "SPC",
+          "score": 66600,
+          "score_id": "396787",
           "game": "Elevator Action Returns"
         }
       ]
