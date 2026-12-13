@@ -1,12 +1,7 @@
 {
-  "updated_at": "2026-12-13T04:46:11.608812+00:00",
+  "updated_at": "2026-12-13T06:01:14.744492+00:00",
   "timezone": "America/New_York",
   "days": [
-    {
-      "date": "2026-12-11",
-      "game_id": "50263",
-      "game": "LIBERATOR"
-    },
     {
       "date": "2026-12-12",
       "game_id": "50317",
@@ -16,6 +11,11 @@
       "date": "2026-12-13",
       "game_id": "50036",
       "game": "Elevator Action Returns"
+    },
+    {
+      "date": "2026-12-14",
+      "game_id": "50031",
+      "game": "Do Run Run!"
     }
   ]
 }

@@ -1,35 +1,35 @@
 {
-  "updated_at": "2026-12-13T04:46:11.608812+00:00",
+  "updated_at": "2026-12-13T06:01:14.744492+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
     {
       "player": "DON",
-      "points": 22257,
+      "points": 22252,
       "games": 229,
       "gold": 172,
-      "silver": 43,
-      "bronze": 12
+      "silver": 42,
+      "bronze": 13
     },
     {
       "player": "VJG",
-      "points": 8328,
-      "games": 91,
+      "points": 8412,
+      "games": 92,
       "gold": 23,
       "silver": 52,
       "bronze": 7
     },
     {
       "player": "SPC",
-      "points": 6198,
-      "games": 65,
-      "gold": 39,
-      "silver": 18,
-      "bronze": 7
+      "points": 6738,
+      "games": 71,
+      "gold": 40,
+      "silver": 21,
+      "bronze": 9
     },
     {
       "player": "DAY",
-      "points": 3452,
+      "points": 3450,
       "games": 38,
       "gold": 15,
       "silver": 4,
@@ -37,7 +37,7 @@
     },
     {
       "player": "KAK",
-      "points": 2865,
+      "points": 2864,
       "games": 32,
       "gold": 7,
       "silver": 12,
@@ -45,11 +45,11 @@
     },
     {
       "player": "RDG",
-      "points": 2688,
+      "points": 2687,
       "games": 30,
       "gold": 9,
       "silver": 4,
-      "bronze": 8
+      "bronze": 7
     },
     {
       "player": "POD",
@@ -61,7 +61,7 @@
     },
     {
       "player": "RPS",
-      "points": 2027,
+      "points": 2024,
       "games": 23,
       "gold": 4,
       "silver": 6,
@@ -109,11 +109,11 @@
     },
     {
       "player": "LEY",
-      "points": 260,
+      "points": 259,
       "games": 3,
       "gold": 0,
       "silver": 1,
-      "bronze": 2
+      "bronze": 1
     },
     {
       "player": "GPS",
@@ -2544,6 +2544,15 @@
       "score": 141500,
       "date": "2024-01-19 15:23:56",
       "score_id": "74116",
+      "rank": 1
+    },
+    {
+      "player": "SPC",
+      "game": "Time Pilot 84",
+      "game_id": "50006",
+      "score": 33500,
+      "date": "2026-12-12 18:56:06",
+      "score_id": "396417",
       "rank": 1
     },
     {
@@ -5438,6 +5447,16 @@
     },
     {
       "kind": "champion",
+      "player": "SPC",
+      "game": "Time Pilot 84",
+      "game_id": "50006",
+      "score": 33500,
+      "date": "2026-12-12 18:56:06",
+      "score_id": "396417",
+      "rank": 1
+    },
+    {
+      "kind": "champion",
       "player": "DON",
       "game": "Toobin'",
       "game_id": "71977",
@@ -5658,6 +5677,69 @@
     },
     {
       "kind": "recent",
+      "player": "SPC",
+      "game": "Time Pilot 84",
+      "game_id": "50006",
+      "score": 33500,
+      "date": "2026-12-12 18:56:06",
+      "score_id": "396417"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "Tac/Scan",
+      "game_id": "50252",
+      "score": 26700,
+      "date": "2026-12-12 18:48:46",
+      "score_id": "396412"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "Strider",
+      "game_id": "73962",
+      "score": 10560,
+      "date": "2026-12-12 18:37:51",
+      "score_id": "396403"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "Ms. Pac-Man",
+      "game_id": "101598",
+      "score": 20890,
+      "date": "2026-12-12 18:25:06",
+      "score_id": "396395"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "PAC-MAN",
+      "game_id": "49994",
+      "score": 17570,
+      "date": "2026-12-12 16:46:00",
+      "score_id": "396353"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "Frogger",
+      "game_id": "49992",
+      "score": 7330,
+      "date": "2026-12-12 16:38:09",
+      "score_id": "396349"
+    },
+    {
+      "kind": "recent",
+      "player": "VJG",
+      "game": "Bomb jack",
+      "game_id": "50221",
+      "score": 11380,
+      "date": "2026-12-12 08:54:06",
+      "score_id": "396030"
+    },
+    {
+      "kind": "recent",
       "player": "DON",
       "game": "Castlevania",
       "game_id": "50391",
@@ -5700,71 +5782,8 @@
       "score": 16880,
       "date": "2026-12-10 22:34:55",
       "score_id": "395377"
-    },
-    {
-      "kind": "recent",
-      "player": "KAK",
-      "game": "Castlevania",
-      "game_id": "50391",
-      "score": 17220,
-      "date": "2026-12-10 22:17:48",
-      "score_id": "395375"
-    },
-    {
-      "kind": "recent",
-      "player": "VJG",
-      "game": "CIRCUS CHARLIE",
-      "game_id": "70346",
-      "score": 34860,
-      "date": "2026-12-10 21:28:33",
-      "score_id": "395364"
-    },
-    {
-      "kind": "recent",
-      "player": "VJG",
-      "game": "CIRCUS CHARLIE",
-      "game_id": "70346",
-      "score": 32900,
-      "date": "2026-12-10 21:15:54",
-      "score_id": "395360"
-    },
-    {
-      "kind": "recent",
-      "player": "VJG",
-      "game": "Food Fight",
-      "game_id": "101601",
-      "score": 5700,
-      "date": "2026-12-10 20:56:13",
-      "score_id": "395348"
-    },
-    {
-      "kind": "recent",
-      "player": "RDG",
-      "game": "BurgerTime",
-      "game_id": "50024",
-      "score": 9550,
-      "date": "2026-12-10 19:52:25",
-      "score_id": "395328"
-    },
-    {
-      "kind": "recent",
-      "player": "KAK",
-      "game": "BurgerTime",
-      "game_id": "50024",
-      "score": 6400,
-      "date": "2026-12-10 19:48:10",
-      "score_id": "395325"
-    },
-    {
-      "kind": "recent",
-      "player": "POD",
-      "game": "Zaxxon",
-      "game_id": "50176",
-      "score": 1200,
-      "date": "2026-12-10 19:44:17",
-      "score_id": "395323"
     }
   ],
-  "total_games": 286,
+  "total_games": 287,
   "total_players": 15
 }

@@ -4325,6 +4325,21 @@
           "game": "Deadpool (2018)"
         }
       ]
+    },
+    "50006": {
+      "score": 33500,
+      "holders": [
+        "SPC"
+      ],
+      "game": "Time Pilot 84",
+      "winning_scores": [
+        {
+          "player": "SPC",
+          "score": 33500,
+          "score_id": "396417",
+          "game": "Time Pilot 84"
+        }
+      ]
     }
   },
   "improvements": [

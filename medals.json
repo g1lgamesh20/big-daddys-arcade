@@ -1,6 +1,76 @@
 {
-  "updated_at": "2026-12-13T04:46:11.608812+00:00",
+  "updated_at": "2026-12-13T06:01:14.744492+00:00",
   "alerts": [
+    {
+      "id": "396417",
+      "player": "SPC",
+      "game": "Time Pilot 84",
+      "game_id": "50006",
+      "score": 33500,
+      "date": "2026-12-12 18:56:06",
+      "rank": 1,
+      "medal": "gold"
+    },
+    {
+      "id": "396412",
+      "player": "SPC",
+      "game": "Tac/Scan",
+      "game_id": "50252",
+      "score": 26700,
+      "date": "2026-12-12 18:48:46",
+      "rank": 2,
+      "medal": "silver"
+    },
+    {
+      "id": "396403",
+      "player": "SPC",
+      "game": "Strider",
+      "game_id": "73962",
+      "score": 10560,
+      "date": "2026-12-12 18:37:51",
+      "rank": 2,
+      "medal": "silver"
+    },
+    {
+      "id": "396395",
+      "player": "SPC",
+      "game": "Ms. Pac-Man",
+      "game_id": "101598",
+      "score": 20890,
+      "date": "2026-12-12 18:25:06",
+      "rank": 2,
+      "medal": "silver"
+    },
+    {
+      "id": "396353",
+      "player": "SPC",
+      "game": "PAC-MAN",
+      "game_id": "49994",
+      "score": 17570,
+      "date": "2026-12-12 16:46:00",
+      "rank": 3,
+      "medal": "bronze"
+    },
+    {
+      "id": "396349",
+      "player": "SPC",
+      "game": "Frogger",
+      "game_id": "49992",
+      "score": 7330,
+      "date": "2026-12-12 16:38:09",
+      "rank": 3,
+      "medal": "bronze"
+    },
+    {
+      "id": "396030",
+      "player": "VJG",
+      "game": "Bomb jack",
+      "game_id": "50221",
+      "score": 11380,
+      "date": "2026-12-12 08:54:06",
+      "rank": 3,
+      "medal": "bronze"
+    },
     {
       "id": "395348",
       "player": "VJG",
@@ -928,76 +998,6 @@
       "game_id": "50048",
       "score": 4400,
       "date": "2026-11-21 16:12:12",
-      "rank": 2,
-      "medal": "silver"
-    },
-    {
-      "id": "388657",
-      "player": "VJG",
-      "game": "Indiana Jones and The Temple of Doom",
-      "game_id": "50047",
-      "score": 11850,
-      "date": "2026-11-21 16:03:34",
-      "rank": 2,
-      "medal": "silver"
-    },
-    {
-      "id": "388649",
-      "player": "VJG",
-      "game": "Ikari Warriors",
-      "game_id": "90287",
-      "score": 3200,
-      "date": "2026-11-21 15:39:21",
-      "rank": 1,
-      "medal": "gold"
-    },
-    {
-      "id": "388602",
-      "player": "VJG",
-      "game": "Hammerin' Harry",
-      "game_id": "50228",
-      "score": 9800,
-      "date": "2026-11-21 13:47:08",
-      "rank": 2,
-      "medal": "silver"
-    },
-    {
-      "id": "388595",
-      "player": "VJG",
-      "game": "GUN SMOKE",
-      "game_id": "50045",
-      "score": 3350,
-      "date": "2026-11-21 13:27:31",
-      "rank": 2,
-      "medal": "silver"
-    },
-    {
-      "id": "388539",
-      "player": "VJG",
-      "game": "Gradius",
-      "game_id": "50224",
-      "score": 15500,
-      "date": "2026-11-21 11:27:04",
-      "rank": 2,
-      "medal": "silver"
-    },
-    {
-      "id": "388533",
-      "player": "VJG",
-      "game": "Gorf",
-      "game_id": "50044",
-      "score": 4620,
-      "date": "2026-11-21 11:17:15",
-      "rank": 3,
-      "medal": "bronze"
-    },
-    {
-      "id": "388513",
-      "player": "VJG",
-      "game": "Goonies",
-      "game_id": "50434",
-      "score": 11020,
-      "date": "2026-11-21 10:58:32",
       "rank": 2,
       "medal": "silver"
     }
