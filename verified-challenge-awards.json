@@ -3929,6 +3929,20 @@
       "trophy_issued": false,
       "original_submitted_at_et": "2026-12-10T23:53:01-05:00",
       "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
+    },
+    {
+      "kind": "daily",
+      "date": "2026-12-13",
+      "player": "SPC",
+      "game_id": "50036",
+      "game": "Elevator Action Returns",
+      "score": 66600,
+      "score_id": "396787",
+      "event_key": "daily:2026-12-13:50036:SPC",
+      "verified_at": "2026-12-13T19:10:43.643787-05:00",
+      "trophy_issued": false,
+      "original_submitted_at_et": "2026-12-13T15:32:23-05:00",
+      "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
     }
   ]
 }
