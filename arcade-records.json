@@ -1,6 +1,39 @@
 {
-  "updated_at": "2026-12-14T03:46:12.337817+00:00",
+  "updated_at": "2026-12-14T05:01:11.572929+00:00",
   "records": [
+    {
+      "id": "396914",
+      "player": "SPC",
+      "game": "Bubble Bobble II",
+      "game_id": "72478",
+      "score": 221820,
+      "date": "2026-12-13 19:19:05",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "396910",
+      "player": "SPC",
+      "game": "Blue Shark",
+      "game_id": "50220",
+      "score": 11100,
+      "date": "2026-12-13 19:06:35",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "396899",
+      "player": "SPC",
+      "game": "Bad Dudes Vs. Dragon Ninja",
+      "game_id": "112664",
+      "score": 152700,
+      "date": "2026-12-13 18:37:53",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
     {
       "id": "396889",
       "player": "SPC",

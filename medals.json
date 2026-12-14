@@ -1,6 +1,56 @@
 {
-  "updated_at": "2026-12-14T03:46:12.337817+00:00",
+  "updated_at": "2026-12-14T05:01:11.572929+00:00",
   "alerts": [
+    {
+      "id": "396914",
+      "player": "SPC",
+      "game": "Bubble Bobble II",
+      "game_id": "72478",
+      "score": 221820,
+      "date": "2026-12-13 19:19:05",
+      "rank": 1,
+      "medal": "gold"
+    },
+    {
+      "id": "396910",
+      "player": "SPC",
+      "game": "Blue Shark",
+      "game_id": "50220",
+      "score": 11100,
+      "date": "2026-12-13 19:06:35",
+      "rank": 1,
+      "medal": "gold"
+    },
+    {
+      "id": "396908",
+      "player": "SPC",
+      "game": "Black Tiger",
+      "game_id": "50219",
+      "score": 7800,
+      "date": "2026-12-13 18:55:52",
+      "rank": 2,
+      "medal": "silver"
+    },
+    {
+      "id": "396902",
+      "player": "SPC",
+      "game": "Berzerk",
+      "game_id": "50020",
+      "score": 2510,
+      "date": "2026-12-13 18:50:34",
+      "rank": 2,
+      "medal": "silver"
+    },
+    {
+      "id": "396899",
+      "player": "SPC",
+      "game": "Bad Dudes Vs. Dragon Ninja",
+      "game_id": "112664",
+      "score": 152700,
+      "date": "2026-12-13 18:37:53",
+      "rank": 1,
+      "medal": "gold"
+    },
     {
       "id": "396891",
       "player": "SPC",
@@ -950,56 +1000,6 @@
       "date": "2026-11-21 20:34:49",
       "rank": 1,
       "medal": "gold"
-    },
-    {
-      "id": "388874",
-      "player": "DON",
-      "game": "Guzzler",
-      "game_id": "113422",
-      "score": 14020,
-      "date": "2026-11-21 20:30:13",
-      "rank": 1,
-      "medal": "gold"
-    },
-    {
-      "id": "388870",
-      "player": "DON",
-      "game": "Ms. Pac-Man",
-      "game_id": "101598",
-      "score": 20620,
-      "date": "2026-11-21 20:22:15",
-      "rank": 2,
-      "medal": "silver"
-    },
-    {
-      "id": "388782",
-      "player": "SPC",
-      "game": "Bubble Bobble",
-      "game_id": "50022",
-      "score": 180760,
-      "date": "2026-11-21 19:22:59",
-      "rank": 2,
-      "medal": "silver"
-    },
-    {
-      "id": "388766",
-      "player": "VJG",
-      "game": "Kung fu master",
-      "game_id": "101603",
-      "score": 31930,
-      "date": "2026-11-21 19:09:13",
-      "rank": 1,
-      "medal": "gold"
-    },
-    {
-      "id": "388749",
-      "player": "VJG",
-      "game": "KID NIKI",
-      "game_id": "50261",
-      "score": 26400,
-      "date": "2026-11-21 18:54:29",
-      "rank": 2,
-      "medal": "silver"
     }
   ]
 }

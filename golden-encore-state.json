@@ -902,16 +902,16 @@
       ]
     },
     "72478": {
-      "score": 216760,
+      "score": 221820,
       "holders": [
-        "DON"
+        "SPC"
       ],
       "game": "Bubble Bobble II",
       "winning_scores": [
         {
-          "player": "DON",
-          "score": 216760,
-          "score_id": "148656",
+          "player": "SPC",
+          "score": 221820,
+          "score_id": "396914",
           "game": "Bubble Bobble II"
         }
       ]
@@ -1142,16 +1142,16 @@
       ]
     },
     "112664": {
-      "score": 88500,
+      "score": 152700,
       "holders": [
-        "POD"
+        "SPC"
       ],
       "game": "Bad Dudes Vs. Dragon Ninja",
       "winning_scores": [
         {
-          "player": "POD",
-          "score": 88500,
-          "score_id": "381766",
+          "player": "SPC",
+          "score": 152700,
+          "score_id": "396899",
           "game": "Bad Dudes Vs. Dragon Ninja"
         }
       ]
@@ -3167,16 +3167,16 @@
       ]
     },
     "50220": {
-      "score": 10100,
+      "score": 11100,
       "holders": [
-        "DON"
+        "SPC"
       ],
       "game": "Blue Shark",
       "winning_scores": [
         {
-          "player": "DON",
-          "score": 10100,
-          "score_id": "74406",
+          "player": "SPC",
+          "score": 11100,
+          "score_id": "396910",
           "game": "Blue Shark"
         }
       ]

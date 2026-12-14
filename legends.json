@@ -1,30 +1,30 @@
 {
-  "updated_at": "2026-12-14T03:46:12.337817+00:00",
+  "updated_at": "2026-12-14T05:01:11.572929+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
     {
       "player": "DON",
-      "points": 22202,
+      "points": 22182,
       "games": 229,
-      "gold": 167,
-      "silver": 47,
+      "gold": 165,
+      "silver": 49,
       "bronze": 13
     },
     {
       "player": "VJG",
-      "points": 8391,
+      "points": 8376,
       "games": 92,
       "gold": 23,
-      "silver": 48,
-      "bronze": 11
+      "silver": 45,
+      "bronze": 14
     },
     {
       "player": "SPC",
-      "points": 7412,
-      "games": 78,
-      "gold": 45,
-      "silver": 22,
+      "points": 7892,
+      "games": 83,
+      "gold": 48,
+      "silver": 24,
       "bronze": 9
     },
     {
@@ -53,10 +53,10 @@
     },
     {
       "player": "POD",
-      "points": 2411,
+      "points": 2401,
       "games": 27,
-      "gold": 8,
-      "silver": 4,
+      "gold": 7,
+      "silver": 5,
       "bronze": 4
     },
     {
@@ -93,11 +93,11 @@
     },
     {
       "player": "BOB",
-      "points": 671,
+      "points": 670,
       "games": 8,
       "gold": 0,
       "silver": 0,
-      "bronze": 2
+      "bronze": 1
     },
     {
       "player": "MAB",
@@ -342,12 +342,12 @@
       "rank": 1
     },
     {
-      "player": "POD",
+      "player": "SPC",
       "game": "Bad Dudes Vs. Dragon Ninja",
       "game_id": "112664",
-      "score": 88500,
-      "date": "2026-11-07 18:11:35",
-      "score_id": "381766",
+      "score": 152700,
+      "date": "2026-12-13 18:37:53",
+      "score_id": "396899",
       "rank": 1
     },
     {
@@ -450,12 +450,12 @@
       "rank": 1
     },
     {
-      "player": "DON",
+      "player": "SPC",
       "game": "Blue Shark",
       "game_id": "50220",
-      "score": 10100,
-      "date": "2024-03-18 15:09:55",
-      "score_id": "74406",
+      "score": 11100,
+      "date": "2026-12-13 19:06:35",
+      "score_id": "396910",
       "rank": 1
     },
     {
@@ -486,12 +486,12 @@
       "rank": 1
     },
     {
-      "player": "DON",
+      "player": "SPC",
       "game": "Bubble Bobble II",
       "game_id": "72478",
-      "score": 216760,
-      "date": "2025-02-20 22:06:17",
-      "score_id": "148656",
+      "score": 221820,
+      "date": "2026-12-13 19:19:05",
+      "score_id": "396914",
       "rank": 1
     },
     {
@@ -2997,12 +2997,12 @@
     },
     {
       "kind": "champion",
-      "player": "POD",
+      "player": "SPC",
       "game": "Bad Dudes Vs. Dragon Ninja",
       "game_id": "112664",
-      "score": 88500,
-      "date": "2026-11-07 18:11:35",
-      "score_id": "381766",
+      "score": 152700,
+      "date": "2026-12-13 18:37:53",
+      "score_id": "396899",
       "rank": 1
     },
     {
@@ -3117,12 +3117,12 @@
     },
     {
       "kind": "champion",
-      "player": "DON",
+      "player": "SPC",
       "game": "Blue Shark",
       "game_id": "50220",
-      "score": 10100,
-      "date": "2024-03-18 15:09:55",
-      "score_id": "74406",
+      "score": 11100,
+      "date": "2026-12-13 19:06:35",
+      "score_id": "396910",
       "rank": 1
     },
     {
@@ -3157,12 +3157,12 @@
     },
     {
       "kind": "champion",
-      "player": "DON",
+      "player": "SPC",
       "game": "Bubble Bobble II",
       "game_id": "72478",
-      "score": 216760,
-      "date": "2025-02-20 22:06:17",
-      "score_id": "148656",
+      "score": 221820,
+      "date": "2026-12-13 19:19:05",
+      "score_id": "396914",
       "rank": 1
     },
     {
@@ -5678,6 +5678,51 @@
     {
       "kind": "recent",
       "player": "SPC",
+      "game": "Bubble Bobble II",
+      "game_id": "72478",
+      "score": 221820,
+      "date": "2026-12-13 19:19:05",
+      "score_id": "396914"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "Blue Shark",
+      "game_id": "50220",
+      "score": 11100,
+      "date": "2026-12-13 19:06:35",
+      "score_id": "396910"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "Black Tiger",
+      "game_id": "50219",
+      "score": 7800,
+      "date": "2026-12-13 18:55:52",
+      "score_id": "396908"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "Berzerk",
+      "game_id": "50020",
+      "score": 2510,
+      "date": "2026-12-13 18:50:34",
+      "score_id": "396902"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "Bad Dudes Vs. Dragon Ninja",
+      "game_id": "112664",
+      "score": 152700,
+      "date": "2026-12-13 18:37:53",
+      "score_id": "396899"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
       "game": "Arkanoid",
       "game_id": "50015",
       "score": 18860,
@@ -5737,51 +5782,6 @@
       "score": 66600,
       "date": "2026-12-13 14:32:23",
       "score_id": "396787"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "Time Pilot 84",
-      "game_id": "50006",
-      "score": 33500,
-      "date": "2026-12-12 18:56:06",
-      "score_id": "396417"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "Tac/Scan",
-      "game_id": "50252",
-      "score": 26700,
-      "date": "2026-12-12 18:48:46",
-      "score_id": "396412"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "Strider",
-      "game_id": "73962",
-      "score": 10560,
-      "date": "2026-12-12 18:37:51",
-      "score_id": "396403"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "Ms. Pac-Man",
-      "game_id": "101598",
-      "score": 20890,
-      "date": "2026-12-12 18:25:06",
-      "score_id": "396395"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "PAC-MAN",
-      "game_id": "49994",
-      "score": 17570,
-      "date": "2026-12-12 16:46:00",
-      "score_id": "396353"
     }
   ],
   "total_games": 287,
