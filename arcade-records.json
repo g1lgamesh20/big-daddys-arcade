@@ -1,6 +1,50 @@
 {
-  "updated_at": "2026-12-14T00:10:09.160019+00:00",
+  "updated_at": "2026-12-14T01:16:12.171950+00:00",
   "records": [
+    {
+      "id": "396889",
+      "player": "SPC",
+      "game": "Anteater",
+      "game_id": "71989",
+      "score": 5090,
+      "date": "2026-12-13 18:01:14",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "396886",
+      "player": "SPC",
+      "game": "Amidar",
+      "game_id": "50014",
+      "score": 11600,
+      "date": "2026-12-13 17:57:02",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "396878",
+      "player": "SPC",
+      "game": "A.P.B.",
+      "game_id": "50215",
+      "score": 4010,
+      "date": "2026-12-13 17:46:52",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "396874",
+      "player": "SPC",
+      "game": "Altered Beast",
+      "game_id": "62267",
+      "score": 72900,
+      "date": "2026-12-13 17:34:03",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
     {
       "id": "396787",
       "player": "SPC",

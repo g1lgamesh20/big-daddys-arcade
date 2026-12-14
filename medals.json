@@ -1,6 +1,56 @@
 {
-  "updated_at": "2026-12-14T00:10:09.160019+00:00",
+  "updated_at": "2026-12-14T01:16:12.171950+00:00",
   "alerts": [
+    {
+      "id": "396891",
+      "player": "SPC",
+      "game": "Arabian",
+      "game_id": "50216",
+      "score": 21300,
+      "date": "2026-12-13 18:12:23",
+      "rank": 2,
+      "medal": "silver"
+    },
+    {
+      "id": "396889",
+      "player": "SPC",
+      "game": "Anteater",
+      "game_id": "71989",
+      "score": 5090,
+      "date": "2026-12-13 18:01:14",
+      "rank": 1,
+      "medal": "gold"
+    },
+    {
+      "id": "396886",
+      "player": "SPC",
+      "game": "Amidar",
+      "game_id": "50014",
+      "score": 11600,
+      "date": "2026-12-13 17:57:02",
+      "rank": 1,
+      "medal": "gold"
+    },
+    {
+      "id": "396878",
+      "player": "SPC",
+      "game": "A.P.B.",
+      "game_id": "50215",
+      "score": 4010,
+      "date": "2026-12-13 17:46:52",
+      "rank": 1,
+      "medal": "gold"
+    },
+    {
+      "id": "396874",
+      "player": "SPC",
+      "game": "Altered Beast",
+      "game_id": "62267",
+      "score": 72900,
+      "date": "2026-12-13 17:34:03",
+      "rank": 1,
+      "medal": "gold"
+    },
     {
       "id": "396787",
       "player": "SPC",
@@ -948,56 +998,6 @@
       "game_id": "50261",
       "score": 26400,
       "date": "2026-11-21 18:54:29",
-      "rank": 2,
-      "medal": "silver"
-    },
-    {
-      "id": "388744",
-      "player": "VJG",
-      "game": "Karate Champ",
-      "game_id": "50259",
-      "score": 1900,
-      "date": "2026-11-21 18:44:42",
-      "rank": 2,
-      "medal": "silver"
-    },
-    {
-      "id": "388730",
-      "player": "VJG",
-      "game": "Kangaroo",
-      "game_id": "50000",
-      "score": 6500,
-      "date": "2026-11-21 18:34:34",
-      "rank": 2,
-      "medal": "silver"
-    },
-    {
-      "id": "388717",
-      "player": "VJG",
-      "game": "Jungle King",
-      "game_id": "49996",
-      "score": 6500,
-      "date": "2026-11-21 18:22:07",
-      "rank": 2,
-      "medal": "silver"
-    },
-    {
-      "id": "388693",
-      "player": "DON",
-      "game": "Contra (Arcade)",
-      "game_id": "84699",
-      "score": 76800,
-      "date": "2026-11-21 17:12:19",
-      "rank": 1,
-      "medal": "gold"
-    },
-    {
-      "id": "388678",
-      "player": "VJG",
-      "game": "Joust II",
-      "game_id": "50258",
-      "score": 13750,
-      "date": "2026-11-21 16:41:22",
       "rank": 2,
       "medal": "silver"
     }

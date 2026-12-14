@@ -1,30 +1,30 @@
 {
-  "updated_at": "2026-12-14T00:10:09.160019+00:00",
+  "updated_at": "2026-12-14T01:16:12.171950+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
     {
       "player": "DON",
-      "points": 22242,
+      "points": 22202,
       "games": 229,
-      "gold": 171,
-      "silver": 43,
+      "gold": 167,
+      "silver": 47,
       "bronze": 13
     },
     {
       "player": "VJG",
-      "points": 8412,
+      "points": 8391,
       "games": 92,
       "gold": 23,
-      "silver": 52,
-      "bronze": 7
+      "silver": 48,
+      "bronze": 11
     },
     {
       "player": "SPC",
-      "points": 6838,
-      "games": 72,
-      "gold": 41,
-      "silver": 21,
+      "points": 7412,
+      "games": 78,
+      "gold": 45,
+      "silver": 22,
       "bronze": 9
     },
     {
@@ -53,7 +53,7 @@
     },
     {
       "player": "POD",
-      "points": 2413,
+      "points": 2411,
       "games": 27,
       "gold": 8,
       "silver": 4,
@@ -93,11 +93,11 @@
     },
     {
       "player": "BOB",
-      "points": 672,
+      "points": 671,
       "games": 8,
       "gold": 0,
       "silver": 0,
-      "bronze": 3
+      "bronze": 2
     },
     {
       "player": "MAB",
@@ -153,12 +153,12 @@
       "rank": 1
     },
     {
-      "player": "DON",
+      "player": "SPC",
       "game": "A.P.B.",
       "game_id": "50215",
-      "score": 1357,
-      "date": "2025-04-04 23:16:12",
-      "score_id": "171686",
+      "score": 4010,
+      "date": "2026-12-13 17:46:52",
+      "score_id": "396878",
       "rank": 1
     },
     {
@@ -225,21 +225,21 @@
       "rank": 1
     },
     {
-      "player": "DON",
+      "player": "SPC",
       "game": "Altered Beast",
       "game_id": "62267",
-      "score": 70800,
-      "date": "2025-02-20 00:19:55",
-      "score_id": "148369",
+      "score": 72900,
+      "date": "2026-12-13 17:34:03",
+      "score_id": "396874",
       "rank": 1
     },
     {
-      "player": "DON",
+      "player": "SPC",
       "game": "Amidar",
       "game_id": "50014",
-      "score": 9820,
-      "date": "2024-01-19 21:27:50",
-      "score_id": "74162",
+      "score": 11600,
+      "date": "2026-12-13 17:57:02",
+      "score_id": "396886",
       "rank": 1
     },
     {
@@ -252,12 +252,12 @@
       "rank": 1
     },
     {
-      "player": "DON",
+      "player": "SPC",
       "game": "Anteater",
       "game_id": "71989",
-      "score": 4010,
-      "date": "2025-02-13 12:58:40",
-      "score_id": "146550",
+      "score": 5090,
+      "date": "2026-12-13 18:01:14",
+      "score_id": "396889",
       "rank": 1
     },
     {
@@ -2787,12 +2787,12 @@
     },
     {
       "kind": "champion",
-      "player": "DON",
+      "player": "SPC",
       "game": "A.P.B.",
       "game_id": "50215",
-      "score": 1357,
-      "date": "2025-04-04 23:16:12",
-      "score_id": "171686",
+      "score": 4010,
+      "date": "2026-12-13 17:46:52",
+      "score_id": "396878",
       "rank": 1
     },
     {
@@ -2867,22 +2867,22 @@
     },
     {
       "kind": "champion",
-      "player": "DON",
+      "player": "SPC",
       "game": "Altered Beast",
       "game_id": "62267",
-      "score": 70800,
-      "date": "2025-02-20 00:19:55",
-      "score_id": "148369",
+      "score": 72900,
+      "date": "2026-12-13 17:34:03",
+      "score_id": "396874",
       "rank": 1
     },
     {
       "kind": "champion",
-      "player": "DON",
+      "player": "SPC",
       "game": "Amidar",
       "game_id": "50014",
-      "score": 9820,
-      "date": "2024-01-19 21:27:50",
-      "score_id": "74162",
+      "score": 11600,
+      "date": "2026-12-13 17:57:02",
+      "score_id": "396886",
       "rank": 1
     },
     {
@@ -2897,12 +2897,12 @@
     },
     {
       "kind": "champion",
-      "player": "DON",
+      "player": "SPC",
       "game": "Anteater",
       "game_id": "71989",
-      "score": 4010,
-      "date": "2025-02-13 12:58:40",
-      "score_id": "146550",
+      "score": 5090,
+      "date": "2026-12-13 18:01:14",
+      "score_id": "396889",
       "rank": 1
     },
     {
@@ -5678,6 +5678,60 @@
     {
       "kind": "recent",
       "player": "SPC",
+      "game": "Arkanoid",
+      "game_id": "50015",
+      "score": 18860,
+      "date": "2026-12-13 18:29:32",
+      "score_id": "396896"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "Arabian",
+      "game_id": "50216",
+      "score": 21300,
+      "date": "2026-12-13 18:12:23",
+      "score_id": "396891"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "Anteater",
+      "game_id": "71989",
+      "score": 5090,
+      "date": "2026-12-13 18:01:14",
+      "score_id": "396889"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "Amidar",
+      "game_id": "50014",
+      "score": 11600,
+      "date": "2026-12-13 17:57:02",
+      "score_id": "396886"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "A.P.B.",
+      "game_id": "50215",
+      "score": 4010,
+      "date": "2026-12-13 17:46:52",
+      "score_id": "396878"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "Altered Beast",
+      "game_id": "62267",
+      "score": 72900,
+      "date": "2026-12-13 17:34:03",
+      "score_id": "396874"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
       "game": "Elevator Action Returns",
       "game_id": "50036",
       "score": 66600,
@@ -5728,60 +5782,6 @@
       "score": 17570,
       "date": "2026-12-12 16:46:00",
       "score_id": "396353"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "Frogger",
-      "game_id": "49992",
-      "score": 7330,
-      "date": "2026-12-12 16:38:09",
-      "score_id": "396349"
-    },
-    {
-      "kind": "recent",
-      "player": "VJG",
-      "game": "Bomb jack",
-      "game_id": "50221",
-      "score": 11380,
-      "date": "2026-12-12 08:54:06",
-      "score_id": "396030"
-    },
-    {
-      "kind": "recent",
-      "player": "DON",
-      "game": "Castlevania",
-      "game_id": "50391",
-      "score": 26410,
-      "date": "2026-12-10 22:59:39",
-      "score_id": "395387"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "Castlevania",
-      "game_id": "50391",
-      "score": 34500,
-      "date": "2026-12-10 22:53:01",
-      "score_id": "395385"
-    },
-    {
-      "kind": "recent",
-      "player": "RDG",
-      "game": "Castlevania",
-      "game_id": "50391",
-      "score": 23780,
-      "date": "2026-12-10 22:44:40",
-      "score_id": "395381"
-    },
-    {
-      "kind": "recent",
-      "player": "DAY",
-      "game": "Castlevania",
-      "game_id": "50391",
-      "score": 19910,
-      "date": "2026-12-10 22:35:33",
-      "score_id": "395378"
     }
   ],
   "total_games": 287,

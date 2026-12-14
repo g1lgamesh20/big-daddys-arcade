@@ -3302,6 +3302,20 @@
       "observed_gold_at": "2026-12-13T06:01:14.757016+00:00",
       "verified_at": "2026-12-13T06:01:15.229040+00:00",
       "verification_method": "approved_first_gold_after_prospective_empty_game_observation"
+    },
+    {
+      "id": "secret_arcade_hopper:SPC",
+      "event_key": "secret:396896",
+      "type": "secret_arcade_hopper",
+      "name": "ARCADE HOPPER",
+      "player": "SPC",
+      "date": "2026-12-13",
+      "game": "Arkanoid",
+      "game_id": "50015",
+      "score_id": "396896",
+      "original_submitted_at_et": "2026-12-13T19:29:32-05:00",
+      "verified_at": "2026-12-14T01:16:13.174351+00:00",
+      "verification_method": "postfix_approved_iscored_original_submission_time"
     }
   ],
   "verified_plays": [
