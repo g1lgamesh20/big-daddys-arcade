@@ -16,6 +16,11 @@ const mapping=gallery.slice(gallery.indexOf('  const uniqueAwards='),gallery.ind
 const one={window:ctx.window,awards:[],entries:ctx.entries};
 vm.createContext(one);vm.runInContext(mapping+'globalThis.unlocked=unlocked;',one);
 for(const a of ledger){if(a.type==='gotm_champion')continue;one.awards=[a];assert(ctx.entries.some(e=>one.unlocked(a.player,e)),a.id);}
+const pong=ctx.entries.find(e=>e.id==='secret_pong_perfection');
+assert(pong && pong.status==='live' && pong.category==='special');
+one.awards=[];assert(!one.unlocked('DON',pong));
+one.awards=[{id:'secret_pong_perfection:DON',type:'secret_pong_perfection',player:'DON',date:'2026-12-15'}];
+assert(one.unlocked('DON',pong));assert(!one.unlocked('FO',pong));
 const base={player:'TEST',date:'2026-12-01',event_month:'2026-12'};
 const champion={...base,id:'champ',type:'gotm_champion',game:'Test'};
 const gold={...base,id:'gold',type:'gotm_podium_1',game:'Test'};
