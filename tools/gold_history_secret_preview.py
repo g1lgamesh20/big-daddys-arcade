@@ -6,6 +6,7 @@ removed from Gold, then later rejoined Gold via a new strictly higher score.
 A 24-hour observation is a candidate only, not proof of exact possession time.
 """
 import json
+from score_rules import valid_transition, compatible, numeric
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -32,7 +33,7 @@ def preview(history, now):
             if not isinstance(e.get(field), list):
                 raise ValueError('Malformed holder list')
         parsed(e['observed_at'])
-        events_by_game[str(e['game_id'])].append(e)
+        if valid_transition(e): events_by_game[str(e['game_id'])].append(e)
     comebacks = []
     for gid, events in events_by_game.items():
         events.sort(key=lambda e:(parsed(e['observed_at']),e['id']))
@@ -56,6 +57,7 @@ def preview(history, now):
     for gid, entry in history['holders_by_game'].items():
         if not isinstance(entry, dict) or not isinstance(entry.get('holders'), list):
             raise ValueError('Invalid Gold holder snapshot')
+        if not numeric(gid) or not compatible(gid,entry): continue
         events = sorted(events_by_game.get(gid, []),
                         key=lambda e:(parsed(e['observed_at']),e['id']))
         for player in entry['holders']:
