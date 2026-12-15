@@ -120,6 +120,7 @@
     "holiday_milestone:25": "epic",
     "arcade_olympics_milestone:5": "epic",
     "secret_high_five": "epic",
+    "secret_pong_perfection": "epic",
     "secret_photo_finish": "epic",
     "secret_arcade_hopper": "epic",
     "thursday_champion": "legendary",
@@ -380,9 +381,10 @@
     ['arcade_hopper','🕹️','ARCADE HOPPER',"Can't pick a favorite!"],
     ['just_in_time','⏰','JUST IN TIME','Talk about cutting it close!']
   ];
+  secretWave2.push(['pong_perfection','🏓','PONG PERFECTION','Not a single point got past you!']);
   secretWave2.push(['props_machine','🙌','PROPS MACHINE!','Three cheers in one day!']);
   for(const [id,emoji,name,description] of secretWave2){
-    const activated=['high_five','night_owl','arcade_hopper','back_from_the_dead','king_for_a_day','double_trouble','photo_finish','treasure_hunter','just_in_time','props_machine'].includes(id);
+    const activated=['high_five','night_owl','arcade_hopper','back_from_the_dead','king_for_a_day','double_trouble','photo_finish','treasure_hunter','just_in_time','props_machine','pong_perfection'].includes(id);
     add('secret_'+id,'special',emoji,name,description,'secret_'+id,0,
       activated?'live':'planned',
       activated?(id==='props_machine'?'Server-recorded social achievement; unlocks automatically when earned.':'Verified approved-score achievement; unlocks automatically when earned.'):
@@ -421,6 +423,7 @@
     secret_fatality_dealt:'Win a verified played Duel with a positive score at least five times your rival’s positive score.',
     secret_fatality_received:'Lose a verified played Duel in which your rival scores at least five times your positive score.',
     secret_frogger_management:'Challenge FO to a Duel on Frogger. FO earns this by submitting a verified qualifying score in a Frogger Duel.',
+    secret_pong_perfection:'Win a verified game of Pong 15–0.',
     secret_high_five:'Submit approved scores on five different games in one Eastern day.',
     secret_night_owl:'Submit an approved score between midnight and 3:00 AM Eastern.',
     secret_back_from_the_dead:'Regain a #1 record you previously held and lost.',
