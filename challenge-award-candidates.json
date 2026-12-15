@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "warning": "Pending evidence only: not verified trophies. Timestamps assumed Eastern; iScored approval status unconfirmed.",
-  "updated_at": "2026-12-14T10:15:25.149719+00:00",
+  "updated_at": "2026-12-15T07:59:56.230962+00:00",
   "unparseable_feed_dates": 0,
   "candidates": [
     {
@@ -706,6 +706,21 @@
       "submitted_at_assumed_et": "2026-12-13T15:32:23-05:00",
       "first_seen_at": "2026-12-14T10:15:25.149719+00:00",
       "last_seen_at": "2026-12-14T10:15:25.149719+00:00",
+      "verification": "pending_iscored_approval_and_timezone_review",
+      "awarded": false
+    },
+    {
+      "key": "daily:2026-12-14:50031:SPC",
+      "kind": "daily",
+      "date": "2026-12-14",
+      "game_id": "50031",
+      "game": "Do Run Run!",
+      "player": "SPC",
+      "best_score": 71340,
+      "score_id": "397056",
+      "submitted_at_assumed_et": "2026-12-14T19:25:15-05:00",
+      "first_seen_at": "2026-12-15T07:59:56.230962+00:00",
+      "last_seen_at": "2026-12-15T07:59:56.230962+00:00",
       "verification": "pending_iscored_approval_and_timezone_review",
       "awarded": false
     }
