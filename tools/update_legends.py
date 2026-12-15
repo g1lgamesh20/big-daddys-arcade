@@ -5,6 +5,7 @@ PAPA calculation is an approximation pending verification of iScored tie/rank ru
 """
 import json
 import hashlib
+from score_rules import numeric, quality, better, annotate
 import os
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
@@ -39,11 +40,11 @@ def build(raw):
         if not player or not game or game_id is None or isinstance(score, bool): continue
         try: score = int(score)
         except (ValueError, TypeError): continue
-        if score < 0: continue
-        record = {'player':player, 'game':game, 'game_id':str(game_id), 'score':score, 'date':date, 'score_id':str(row.get('id') or '')}
+        if score < 0 or not numeric(game_id): continue
+        record = annotate({'player':player, 'game':game, 'game_id':str(game_id), 'score':score, 'date':date, 'score_id':str(row.get('id') or '')})
         valid.append(record)
         key = (str(game_id), player)
-        if key not in by_game or score > by_game[key]['score']:
+        if key not in by_game or better(game_id, score, by_game[key]['score']):
             by_game[key] = record
     games = {}
     for row in by_game.values(): games.setdefault(row['game_id'], []).append(row)
@@ -51,7 +52,7 @@ def build(raw):
     per_player = {}
     for group in games.values():
         # Competition ranking: ties share rank; next rank skips positions.
-        group.sort(key=lambda x:(-x['score'],x['player']))
+        group.sort(key=lambda x:(-quality(x['game_id'], x['score']),x['player']))
         last_score = None
         rank = 0
         for i, row in enumerate(group):
@@ -62,7 +63,7 @@ def build(raw):
     # Current medal positions across all games (not lifetime medal alerts).
     podium_counts = {player: {'gold': 0, 'silver': 0, 'bronze': 0} for player in per_player}
     for group in games.values():
-        group.sort(key=lambda x: (-x['score'], x['player']))
+        group.sort(key=lambda x: (-quality(x['game_id'], x['score']), x['player']))
         prior_score = None
         rank = 0
         for i, row in enumerate(group):
@@ -79,7 +80,7 @@ def build(raw):
     champions.sort(key=lambda x:(x['game'].casefold(),x['player']))
     return {'updated_at':datetime.now(timezone.utc).isoformat(),
             'source':'iScored public read API',
-            'scoring_note':'PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.',
+            'scoring_note':'PAPA-style estimate: top 1000 games per player; numeric per-game scoring directions; competition ties. Win-loss games require separate verified results.',
             'standings':standings,
             'champions':champions,
             'entries': [{'kind':'champion',**row} for row in champions] + [{'kind':'recent',**row} for row in recent],
@@ -183,16 +184,16 @@ def main():
         sid = row.get('id')
         try: score = int(row.get('score'))
         except (TypeError, ValueError): continue
-        if not name or not game or game_id is None or sid is None or score < 0: continue
+        if not name or not game or game_id is None or sid is None or score < 0 or not numeric(game_id): continue
         key = (str(game_id), name)
-        candidate = {'id':str(sid),'player':name,'game':game,'game_id':str(game_id),'score':score,'date':str(row.get('date') or '')}
-        if key not in groups or score > groups[key]['score'] or (score == groups[key]['score'] and candidate['date'] > groups[key]['date']):
+        candidate = annotate({'id':str(sid),'player':name,'game':game,'game_id':str(game_id),'score':score,'date':str(row.get('date') or '')})
+        if key not in groups or better(game_id, score, groups[key]['score']) or (score == groups[key]['score'] and candidate['date'] > groups[key]['date']):
             groups[key] = candidate
     per_game = {}
     for entry in groups.values(): per_game.setdefault(entry['game_id'], []).append(entry)
     podium = []
     for entries in per_game.values():
-        entries.sort(key=lambda x:(-x['score'], x['player']))
+        entries.sort(key=lambda x:(-quality(x['game_id'], x['score']), x['player']))
         prev = None
         rank = 0
         for i, entry in enumerate(entries):
