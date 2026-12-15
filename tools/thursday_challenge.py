@@ -5,6 +5,7 @@ iScored's offset-free score dates are Central, confirmed by the developer.
 Older dates may have been rewritten on approval before the provider's bug fix.
 """
 import json, os, hashlib
+from score_rules import numeric, quality, better, annotate
 from datetime import datetime, date, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -83,7 +84,7 @@ def build(now=None,rows=None):
     end=start+timedelta(days=1)
     competitors={}; unparseable=0
     for r in rows:
-        if not isinstance(r,dict) or str(r.get('game'))!=gid:continue
+        if not isinstance(r,dict) or str(r.get('game'))!=gid or not numeric(gid):continue
         t=parse_time(r.get('date'))
         if t is None:
             unparseable+=1;continue
@@ -93,12 +94,12 @@ def build(now=None,rows=None):
         try:score=int(r.get('score'))
         except (ValueError,TypeError):continue
         if score<0:continue
-        if player not in competitors or score>competitors[player]['score']:
-            competitors[player]={'player':player,'score':score,'submitted_at':t.isoformat()}
-    standings=sorted(competitors.values(),key=lambda r:(-r['score'],r['submitted_at'],r['player']))
+        if player not in competitors or better(gid,score,competitors[player]['score']):
+            competitors[player]=annotate({'player':player,'score':score,'submitted_at':t.isoformat(),'game_id':gid})
+    standings=sorted(competitors.values(),key=lambda r:(-quality(gid,r['score']),r['submitted_at'],r['player']))
     complete=now.astimezone(NY)>=end
     # If dates cannot be interpreted, do not declare a definitive champion.
-    confirmed=complete and unparseable==0
+    confirmed=complete and unparseable==0 and numeric(gid)
     winner=standings[0] if confirmed and standings else None
     result={'week':key,'game_id':gid,'game':selection['game'],'thursday_date':key,
             'cutoff':'Thursday 11:59 PM America/New_York',
