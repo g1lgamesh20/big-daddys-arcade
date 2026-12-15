@@ -41,6 +41,8 @@ jobs:
         run: node tools/test_marquee_update.js
       - name: Test bulk iScored logo metadata import safeguards
         run: python tools/test_import_game_logos.py
+      - name: Verify Pong ranking and perfect-match achievements (offline)
+        run: python tools/pong_perfection.py --self-test
       - name: Test medal detection
         run: python tools/test_medals.py
       - name: Verify Golden Encore score-improvement safeguards
@@ -178,6 +180,10 @@ jobs:
         env:
           STAGE4_AWARDS_ENABLED: '1'
         run: python tools/secret_activate.py
+      - name: Verify approved Pong match standings and lifetime perfection awards
+        if: ${{ github.ref == 'refs/heads/main' && steps.secret_journal.outcome == 'success' }}
+        continue-on-error: true
+        run: python tools/pong_perfection.py
       - name: Award Thanksgiving-approved submissions from original submit time (no notifications)
         if: ${{ github.ref == 'refs/heads/main' && steps.secret_journal.outcome == 'success' }}
         env:
@@ -229,6 +235,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add daily-champion-history.json monthly-game-catalog.json legends.json medals.json medal-state.json arcade-records.json daily-champion.json medal-notification-state.json golden-encore-state.json gold-holder-history.json treasure-hunter-state.json verified-challenge-awards.json
+          if [ -f pong-standings.json ]; then git add pong-standings.json; fi
           if [ -f daily-champion-baselines.json ]; then git add daily-champion-baselines.json; fi
           if [ -f refresh-health.json ]; then git add refresh-health.json; fi
           # Only commit the journal when its complete validation and preview succeeded.
