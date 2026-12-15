@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """DOUBLE TROUBLE: two verified new Gold takeovers on distinct games in one ET day."""
 import json
+from score_rules import valid_transition, better
 from collections import defaultdict
 from datetime import timezone
 from zoneinfo import ZoneInfo
@@ -16,7 +17,8 @@ def preview(journal,history):
         if event['type']!='takeover':continue
         gid=str(event['game_id'])
         if str(event.get('game','')).strip().casefold()=='test game':continue
-        if event['new_score']<=event['previous_score']:raise ValueError('Invalid takeover')
+        if not valid_transition(event):continue
+        if not better(event['game_id'],event['new_score'],event['previous_score']):raise ValueError('Invalid takeover')
         observed=timestamp(event['observed_at'])
         for sid in event['new_score_ids']:
             sid=str(sid);row=approved.get(sid)
