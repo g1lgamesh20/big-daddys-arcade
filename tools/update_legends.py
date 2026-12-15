@@ -10,6 +10,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from urllib.request import Request, urlopen
+from score_rules import better, rank_key, numeric, public_fields, require_known
 
 URL = os.environ.get('ISCORED_READ_URL', 'https://www.iScored.info/api/G1LGAMESH/getAllScores')
 OUTPUT = Path(__file__).resolve().parents[1] / 'legends.json'
@@ -39,11 +40,11 @@ def build(raw):
         if not player or not game or game_id is None or isinstance(score, bool): continue
         try: score = int(score)
         except (ValueError, TypeError): continue
-        if score < 0: continue
-        record = {'player':player, 'game':game, 'game_id':str(game_id), 'score':score, 'date':date, 'score_id':str(row.get('id') or '')}
+        if score < 0 or not numeric(game_id): continue
+        record = {'player':player, 'game':game, 'game_id':str(game_id), 'score':score, 'date':date, 'score_id':str(row.get('id') or ''), **public_fields(game_id, score)}
         valid.append(record)
         key = (str(game_id), player)
-        if key not in by_game or score > by_game[key]['score']:
+        if key not in by_game or better(game_id, score, by_game[key]['score']):
             by_game[key] = record
     games = {}
     for row in by_game.values(): games.setdefault(row['game_id'], []).append(row)
@@ -51,7 +52,7 @@ def build(raw):
     per_player = {}
     for group in games.values():
         # Competition ranking: ties share rank; next rank skips positions.
-        group.sort(key=lambda x:(-x['score'],x['player']))
+        group.sort(key=lambda x:(rank_key(x['game_id'],x['score']),x['player']))
         last_score = None
         rank = 0
         for i, row in enumerate(group):
@@ -62,7 +63,7 @@ def build(raw):
     # Current medal positions across all games (not lifetime medal alerts).
     podium_counts = {player: {'gold': 0, 'silver': 0, 'bronze': 0} for player in per_player}
     for group in games.values():
-        group.sort(key=lambda x: (-x['score'], x['player']))
+        group.sort(key=lambda x: (rank_key(x['game_id'],x['score']), x['player']))
         prior_score = None
         rank = 0
         for i, row in enumerate(group):
@@ -155,10 +156,47 @@ def update_daily_champion(champions, updated_at):
     },ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 
 
+def build_podium(rows):
+    groups = {}
+    for row in rows:
+        if not isinstance(row, dict): continue
+        name = str(row.get('name') or '').strip().upper()[:48]
+        game = str(row.get('gameName') or '').strip()[:100]
+        game_id = row.get('game')
+        sid = row.get('id')
+        try: score = int(row.get('score'))
+        except (TypeError, ValueError): continue
+        if not name or not game or game_id is None or sid is None or score < 0 or isinstance(row.get('score'),bool) or not numeric(game_id): continue
+        key = (str(game_id), name)
+        candidate = {'id':str(sid),'player':name,'game':game,'game_id':str(game_id),'score':score,'date':str(row.get('date') or ''), **public_fields(game_id, score)}
+        if key not in groups or better(game_id, score, groups[key]['score']) or (score == groups[key]['score'] and candidate['date'] > groups[key]['date']):
+            groups[key] = candidate
+    per_game = {}
+    for entry in groups.values(): per_game.setdefault(entry['game_id'], []).append(entry)
+    podium = []
+    for entries in per_game.values():
+        entries.sort(key=lambda x:(rank_key(x['game_id'],x['score']), x['player']))
+        prev = None
+        rank = 0
+        for i, entry in enumerate(entries):
+            if entry['score'] != prev: rank = i+1
+            prev = entry['score']
+            if rank <= 3: podium.append({**entry,'rank':rank,'medal':('gold','silver','bronze')[rank-1]})
+    return podium
+
+
 def main():
     req = Request(URL,headers={'User-Agent':'BigDaddysArcadeLegends/1.7','Accept':'application/json'})
     from iscored_fetch_retry import read_scores
     raw = read_scores(req, opener=urlopen)
+    try:
+        require_known(raw['scores'])
+    except ValueError:
+        from sync_iscored_game_scoring import sync
+        from score_rules import catalog
+        sync()
+        catalog.cache_clear()
+        require_known(raw['scores'])
     # Reuse this successfully fetched snapshot for the evidence journal in the
     # same Actions job. Store only in runner temp, never in the public repository.
     snapshot = os.environ.get('ARCADE_APPROVED_SCORE_SNAPSHOT')
@@ -174,31 +212,7 @@ def main():
     if not result['entries']: raise RuntimeError('No valid scores; preserving previous scoreboard')
     # Rank each player's single best score per game, not all their submissions.
     # Bootstrap without notifications; only newly observed score IDs can alert.
-    groups = {}
-    for row in raw['scores']:
-        if not isinstance(row, dict): continue
-        name = str(row.get('name') or '').strip().upper()[:48]
-        game = str(row.get('gameName') or '').strip()[:100]
-        game_id = row.get('game')
-        sid = row.get('id')
-        try: score = int(row.get('score'))
-        except (TypeError, ValueError): continue
-        if not name or not game or game_id is None or sid is None or score < 0: continue
-        key = (str(game_id), name)
-        candidate = {'id':str(sid),'player':name,'game':game,'game_id':str(game_id),'score':score,'date':str(row.get('date') or '')}
-        if key not in groups or score > groups[key]['score'] or (score == groups[key]['score'] and candidate['date'] > groups[key]['date']):
-            groups[key] = candidate
-    per_game = {}
-    for entry in groups.values(): per_game.setdefault(entry['game_id'], []).append(entry)
-    podium = []
-    for entries in per_game.values():
-        entries.sort(key=lambda x:(-x['score'], x['player']))
-        prev = None
-        rank = 0
-        for i, entry in enumerate(entries):
-            if entry['score'] != prev: rank = i+1
-            prev = entry['score']
-            if rank <= 3: podium.append({**entry,'rank':rank,'medal':('gold','silver','bronze')[rank-1]})
+    podium = build_podium(raw['scores'])
     all_ids = {str(row.get('id')) for row in raw['scores'] if isinstance(row,dict) and row.get('id') is not None}
     if STATE.exists():
         state = json.loads(STATE.read_text(encoding='utf-8'))

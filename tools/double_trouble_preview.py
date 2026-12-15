@@ -6,6 +6,7 @@ from datetime import timezone
 from zoneinfo import ZoneInfo
 from back_from_the_dead_preview import preview as validate_comeback_evidence
 from gold_holder_history import HISTORY
+from score_rules import valid_baseline, better
 from personal_best_preview import JOURNAL,timestamp,CUTOFF
 ET=ZoneInfo('America/New_York')
 def preview(journal,history):
@@ -15,8 +16,9 @@ def preview(journal,history):
     for event in history['transitions']:
         if event['type']!='takeover':continue
         gid=str(event['game_id'])
+        if not valid_baseline(gid,event):continue
         if str(event.get('game','')).strip().casefold()=='test game':continue
-        if event['new_score']<=event['previous_score']:raise ValueError('Invalid takeover')
+        if not better(gid,event['new_score'],event['previous_score']):raise ValueError('Invalid takeover')
         observed=timestamp(event['observed_at'])
         for sid in event['new_score_ids']:
             sid=str(sid);row=approved.get(sid)

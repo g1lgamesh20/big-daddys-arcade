@@ -19,6 +19,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from generous_approval_credits import scheduled
+from score_rules import rank_key, better, numeric, valid_baseline, ascending, signature
 from iscored_timestamp import parse_iscored_time
 from submission_time_participation import CUTOVER, load
 from unified_milestone_awards import awards_due
@@ -41,6 +42,7 @@ def window(day):
 
 def eligible_rows(rows, kind, day, gid, now):
     start,end,_ = window(day)
+    if not numeric(gid):return [],0
     best = {}
     malformed = 0
     for row in rows:
@@ -60,7 +62,7 @@ def eligible_rows(rows, kind, day, gid, now):
         if score<0:continue
         item={'player':player,'score':score,'score_id':sid,'submitted_at_et':ts.isoformat()}
         previous=best.get(player)
-        if previous is None or (score,-ts.timestamp(),sid)>(previous['score'],-datetime.fromisoformat(previous['submitted_at_et']).timestamp(),previous['score_id']):
+        if previous is None or (-rank_key(gid,score),-ts.timestamp(),sid)>(-rank_key(gid,previous['score']),-datetime.fromisoformat(previous['submitted_at_et']).timestamp(),previous['score_id']):
             best[player]=item
     return list(best.values()),malformed
 
@@ -90,7 +92,9 @@ def finalize(rows, daily_archive, daily_live, thursday_state, baselines, ledger,
             report['events_waiting_for_9am']+=1
             continue
         gid=str(ev.get('game_id') or '')
-        if not gid:continue
+        if not gid or not numeric(gid):continue
+        # Do not retroactively mint victories based on a previously reversed rule.
+        if ascending(gid) and day < '2026-12-16':continue
         report['evaluated_events']+=1
         candidates,bad=eligible_rows(rows,kind,day,gid,now)
         if bad:
@@ -104,6 +108,7 @@ def finalize(rows, daily_archive, daily_live, thursday_state, baselines, ledger,
             baseline=lock.get('starting_champion_score')
             observed=lock.get('observed_at')
             if (str(lock.get('game_id'))!=gid or type(baseline) is not int or baseline<0
+                or not valid_baseline(gid,lock)
                 or lock.get('evidence')!='pre_start_approved_iscored_score_snapshot'):
                 report['events_missing_baseline']+=1
                 continue
@@ -113,7 +118,7 @@ def finalize(rows, daily_archive, daily_live, thursday_state, baselines, ledger,
                 report['events_missing_baseline']+=1
                 continue
             for c in sorted(candidates,key=lambda x:(x['player'],x['score_id'])):
-                if c['score']<=baseline:continue
+                if not better(gid,c['score'],baseline):continue
                 if any(str(a.get('player') or '').upper()==c['player'] for a in champions):continue
                 award_id=f"daily_champion:{day}:{c['player']}"
                 if any(a.get('id')==award_id for a in updated['awards']):continue
@@ -128,7 +133,7 @@ def finalize(rows, daily_archive, daily_live, thursday_state, baselines, ledger,
                        'starting_champion_observed_at':observed,
                        'starting_champion_evidence':lock['evidence'],
                        'gold_level':True,
-                       'win_rule':'strictly_greater_than_locked_starting_champion_score'}
+                       'win_rule':'strictly_lower_than_locked_starting_champion_score' if ascending(gid) else 'strictly_greater_than_locked_starting_champion_score'}
                 if enabled:
                     updated['awards'].append(award)
                     champions.append(award)
@@ -136,7 +141,7 @@ def finalize(rows, daily_archive, daily_live, thursday_state, baselines, ledger,
         else:
             # One single Thursday Champion, as currently defined. Detect but
             # never silently overwrite an older winner if a late score appears.
-            winner=sorted(candidates,key=lambda c:(-c['score'],c['submitted_at_et'],c['player']))[0] if candidates else None
+            winner=sorted(candidates,key=lambda c:(rank_key(gid,c['score']),c['submitted_at_et'],c['player']))[0] if candidates else None
             if champions:
                 report['existing_champion_events']+=1
                 if winner and not any(str(a.get('player') or '').upper()==winner['player']

@@ -9,6 +9,7 @@ import json
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
+from score_rules import better, numeric, ascending
 
 ROOT = Path(__file__).resolve().parents[1]
 JOURNAL = ROOT / 'secret-score-evidence.json'
@@ -42,6 +43,7 @@ def preview(journal):
         observed = timestamp(row['first_observed_at'])
         if submitted < CUTOFF or submitted > observed:
             raise ValueError('Unsafe evidence timestamps')
+        if not numeric(game):continue
         groups[(player, game)].append((submitted, str(sid), score, row.get('gameName', '')))
     improvements = []
     for (player, game), records in sorted(groups.items()):
@@ -50,12 +52,12 @@ def preview(journal):
         best_id = None
         best_time = None
         for submitted, sid, score, game_name in records:
-            if best is not None and submitted > best_time and score > best:
+            if best is not None and submitted > best_time and better(game,score,best) and (not ascending(game) or submitted >= datetime.fromisoformat('2026-12-16T00:00:00-05:00')):
                 improvements.append({'player': player, 'game_id': game,
                     'game': game_name, 'previous_best': best, 'new_best': score,
                     'previous_score_id': best_id, 'improved_score_id': sid,
                     'submitted_at': submitted.isoformat()})
-            if best is None or score > best:
+            if best is None or better(game,score,best):
                 best, best_id, best_time = score, sid, submitted
     by_player = defaultdict(list)
     for item in improvements:

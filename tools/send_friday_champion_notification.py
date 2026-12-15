@@ -4,6 +4,7 @@ import json,os,uuid
 from datetime import datetime,timedelta,timezone
 from pathlib import Path
 from thursday_calendar import frozen_thursday
+from score_rules import score_phrase
 from urllib.request import Request,urlopen
 from zoneinfo import ZoneInfo
 ROOT=Path(__file__).resolve().parents[1]
@@ -47,7 +48,7 @@ def run(now=None,sender=None,fight_loader=None):
         if not player or not game:return 'incomplete'
         score=int(winner['score'])
         title='🏆 THURSDAY NIGHT CHAMPION!'
-        body=f'{player} conquered {game} with {score:,} points! Think you can take the crown next Thursday? 👾'
+        body=f'{player} conquered {game} with {score_phrase(data.get("game_id"), score)}! Think you can take the crown next Thursday? 👾'
     key=os.environ.get('ONESIGNAL_REST_API_KEY')
     if not key and sender is None:raise RuntimeError('Missing ONESIGNAL_REST_API_KEY')
     payload={'app_id':os.environ.get('ONESIGNAL_APP_ID','6aca5b1a-5845-489a-a739-4d979d7f7cb4'),

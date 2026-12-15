@@ -5,6 +5,7 @@ from datetime import datetime,timedelta,time
 from zoneinfo import ZoneInfo
 from personal_best_preview import JOURNAL,CUTOFF,timestamp
 from generous_approval_credits import BASELINES
+from score_rules import valid_baseline, better
 from pathlib import Path
 from personal_best_preview import ROOT
 HISTORY=ROOT/'daily-champion-history.json'
@@ -30,7 +31,7 @@ def preview(journal,history,baselines):
         entry=days.get(day);baseline=baselines.get(day)
         if not entry or not baseline or gid!=entry['game_id'] or gid!=baseline.get('game_id'):continue
         locked=baseline.get('starting_champion_score')
-        if type(locked)!=int or locked<0 or score<=locked:continue
+        if type(locked)!=int or locked<0 or not valid_baseline(gid,baseline) or not better(gid,score,locked):continue
         start=datetime.combine(local.date(),time.min,tzinfo=ET)
         observed_baseline=timestamp(baseline['observed_at'])
         if observed_baseline>=start:continue

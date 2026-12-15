@@ -18,6 +18,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 from thursday_challenge import parse_time, fetch as fetch_scores
 from thursday_calendar import frozen_thursday
+from score_rules import best_score, numeric
 from verify_challenge_award import ROOT, OUT, read
 
 NY=ZoneInfo('America/New_York')
@@ -102,10 +103,11 @@ def build(rows, pending, winners, ledger, now, enabled=False):
             blocked.append(day+':conflicting_record')
             continue
         best=lookup.get((day,gid),[])
+        if not numeric(gid):continue
         if not best:
             blocked.append(day+':no_live_feed_score')
             continue
-        maximum=max(x['score'] for x in best)
+        maximum=best_score(gid,(x['score'] for x in best))
         leaders={x['player'] for x in best if x['score']==maximum}
         if len(leaders)!=1:
             blocked.append(day+':tie_requires_rule_review')
