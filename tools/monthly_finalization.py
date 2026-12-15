@@ -8,6 +8,7 @@ post-cutoff candidate snapshot and record its actual capture time and hash.
 Previously finalized results never change. No sealed game is opened.
 """
 import json
+from score_rules import signature
 import hashlib
 from datetime import datetime, timezone
 from pathlib import Path
@@ -65,6 +66,9 @@ def finalize(rows, archive, ledger, final, now, enabled=False, snapshot=None):
     target=published.get('benchmark')
     if not gid or not game or type(record) is not int or record<0 or type(target) is not int or target!=(record*3+3)//4:
         report['status']='missing_valid_locked_public_benchmark'
+        return ledger,final,report,False
+    if signature(gid)!='points:descending':
+        report['status']='nonstandard_monthly_benchmark_requires_policy'
         return ledger,final,report,False
     start,end=boundaries(month)
     cutoff=end.replace(day=2,hour=9)
