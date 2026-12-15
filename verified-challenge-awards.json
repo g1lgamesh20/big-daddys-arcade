@@ -3992,6 +3992,20 @@
       "trophy_issued": false,
       "original_submitted_at_et": "2026-12-13T15:32:23-05:00",
       "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
+    },
+    {
+      "kind": "daily",
+      "date": "2026-12-14",
+      "player": "SPC",
+      "game_id": "50031",
+      "game": "Do Run Run!",
+      "score": 71340,
+      "score_id": "397056",
+      "event_key": "daily:2026-12-14:50031:SPC",
+      "verified_at": "2026-12-14T23:31:10.875686-05:00",
+      "trophy_issued": false,
+      "original_submitted_at_et": "2026-12-14T19:25:15-05:00",
+      "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
     }
   ]
 }
