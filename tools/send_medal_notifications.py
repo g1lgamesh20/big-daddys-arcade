@@ -5,6 +5,7 @@ First run deliberately baselines the existing medal feed without sending it.
 Never print the OneSignal REST API key. Store it only in GitHub Actions secrets.
 """
 import json
+from score_rules import rule, display
 import os
 import sys
 import uuid
@@ -41,13 +42,15 @@ def make_payload(a):
     player = str(a['player']).strip()[:48]
     game = str(a['game']).strip()[:100]
     score = int(a['score'])
+    gid = a.get('game_id')
+    score_text = display(gid,score) + ('' if rule(gid)['score_type']=='time' else ' points')
     # Stable idempotency key for retries (OneSignal's deduplication window is finite).
     key = str(uuid.uuid5(uuid.NAMESPACE_URL, f'big-daddys-arcade:medal:{a["id"]}'))
     return {
         'app_id': APP_ID,
         'included_segments': ['All'],
         'headings': {'en': f'{emoji} NEW {medal} MEDAL!'},
-        'contents': {'en': f'{player} earned {rank}{"st" if rank == 1 else "nd" if rank == 2 else "rd"} place in {game} with {score:,} points!'},
+        'contents': {'en': f'{player} earned {rank}{"st" if rank == 1 else "nd" if rank == 2 else "rd"} place in {game} with {score_text}!'},
         'url': ARCADE_URL+'#medals?score='+str(a['id']),
         'idempotency_key': key,
         'data': {'medal_score_id': str(a['id']), 'medal': a['medal']},
