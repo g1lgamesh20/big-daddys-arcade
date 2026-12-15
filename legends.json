@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T03:50:21.717367+00:00",
+  "updated_at": "2026-12-15T05:01:25.055193+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
@@ -13,9 +13,9 @@
     },
     {
       "player": "VJG",
-      "points": 9571,
-      "games": 104,
-      "gold": 35,
+      "points": 9471,
+      "games": 103,
+      "gold": 34,
       "silver": 44,
       "bronze": 15
     },
@@ -2724,15 +2724,6 @@
       "score": 11020,
       "date": "2024-01-21 21:56:20",
       "score_id": "74446",
-      "rank": 1
-    },
-    {
-      "player": "VJG",
-      "game": "Virtua Fighter 3",
-      "game_id": "73294",
-      "score": 2,
-      "date": "2026-12-14 20:58:37",
-      "score_id": "397088",
       "rank": 1
     },
     {
@@ -5756,16 +5747,6 @@
     {
       "kind": "champion",
       "player": "VJG",
-      "game": "Virtua Fighter 3",
-      "game_id": "73294",
-      "score": 2,
-      "date": "2026-12-14 20:58:37",
-      "score_id": "397088",
-      "rank": 1
-    },
-    {
-      "kind": "champion",
-      "player": "VJG",
       "game": "VIRTUA RACING",
       "game_id": "50255",
       "score": 168460,
@@ -5924,15 +5905,6 @@
     {
       "kind": "recent",
       "player": "VJG",
-      "game": "Virtua Fighter 3",
-      "game_id": "73294",
-      "score": 2,
-      "date": "2026-12-14 20:58:37",
-      "score_id": "397088"
-    },
-    {
-      "kind": "recent",
-      "player": "VJG",
       "game": "hyper sports",
       "game_id": "50256",
       "score": 14500,
@@ -6010,8 +5982,17 @@
       "score": 1049300,
       "date": "2026-12-14 18:32:05",
       "score_id": "397060"
+    },
+    {
+      "kind": "recent",
+      "player": "VJG",
+      "game": "Marvel vs. Capcom - Arcade",
+      "game_id": "73279",
+      "score": 100301,
+      "date": "2026-12-14 18:31:10",
+      "score_id": "397059"
     }
   ],
-  "total_games": 299,
+  "total_games": 298,
   "total_players": 15
 }
