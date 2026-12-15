@@ -3338,6 +3338,26 @@
       "verification_method": "postfix_approved_iscored_original_submission_time"
     },
     {
+      "id": "daily_champion:2026-12-14:SPC",
+      "event_key": "daily:2026-12-14:50031:SPC",
+      "type": "daily_champion",
+      "name": "Daily Champion",
+      "date": "2026-12-14",
+      "player": "SPC",
+      "game_id": "50031",
+      "game": "Do Run Run!",
+      "score": 71340,
+      "score_id": "397056",
+      "verified_at": "2026-12-15T09:17:03.642621-05:00",
+      "original_submitted_at_et": "2026-12-14T19:25:15-05:00",
+      "verification_method": "iscored_postfix_submission_time_and_locked_prestart_baseline",
+      "starting_champion_score": 46450,
+      "starting_champion_observed_at": "2026-12-14T03:46:31.477005+00:00",
+      "starting_champion_evidence": "pre_start_approved_iscored_score_snapshot",
+      "gold_level": true,
+      "win_rule": "strictly_greater_than_locked_starting_champion_score"
+    },
+    {
       "id": "secret_treasure_hunter:VJG",
       "type": "secret_treasure_hunter",
       "name": "TREASURE HUNTER",
