@@ -43,6 +43,8 @@ jobs:
         run: python tools/test_import_game_logos.py
       - name: Verify Pong ranking and perfect-match achievements (offline)
         run: python tools/pong_perfection.py --self-test
+      - name: Validate numeric scoring direction and quiet migration
+        run: python tools/test_score_rules.py
       - name: Test medal detection
         run: python tools/test_medals.py
       - name: Verify Golden Encore score-improvement safeguards
