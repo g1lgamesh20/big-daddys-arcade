@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Read-only BACK FROM THE DEAD evidence. No awards, writes or notifications."""
 import json
+from score_rules import valid_transition, better
 from collections import defaultdict
 from datetime import datetime,timezone
 from gold_holder_history import HISTORY
@@ -28,8 +29,9 @@ def preview(journal,history):
         seen.add(event['id'])
         for key in ('previous_holders','new_holders','gained_holders','lost_holders','new_score_ids'):
             if not isinstance(event.get(key),list):raise ValueError('Malformed holder/score list')
+        if not valid_transition(event): continue
         before,after=event.get('previous_score'),event.get('new_score')
-        if type(before)!=int or type(after)!=int or before<0 or after<before or (event['type']=='takeover' and after<=before):
+        if type(before)!=int or type(after)!=int or before<0 or better(event['game_id'],before,after) or (event['type']=='takeover' and not better(event['game_id'],after,before)):
             raise ValueError('Invalid Gold transition scores')
         observed=timestamp(event['observed_at'])
         by_game[str(event['game_id'])].append((observed,event))
