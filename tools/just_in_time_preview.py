@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """JUST IN TIME: verified Daily Challenge winning score in final five ET minutes."""
 import json
+from score_rules import numeric, compatible, better
 from datetime import datetime,timedelta,time
 from zoneinfo import ZoneInfo
 from personal_best_preview import JOURNAL,CUTOFF,timestamp
@@ -30,7 +31,7 @@ def preview(journal,history,baselines):
         entry=days.get(day);baseline=baselines.get(day)
         if not entry or not baseline or gid!=entry['game_id'] or gid!=baseline.get('game_id'):continue
         locked=baseline.get('starting_champion_score')
-        if type(locked)!=int or locked<0 or score<=locked:continue
+        if not numeric(gid) or not compatible(gid,baseline) or type(locked)!=int or locked<0 or not better(gid,score,locked):continue
         start=datetime.combine(local.date(),time.min,tzinfo=ET)
         observed_baseline=timestamp(baseline['observed_at'])
         if observed_baseline>=start:continue
