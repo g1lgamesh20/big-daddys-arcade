@@ -26,11 +26,6 @@
       "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
       "confirmed_empty_at": "2026-11-30T01:31:10.143200+00:00"
     },
-    "109043": {
-      "game": "Out Run 2",
-      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
-      "confirmed_empty_at": "2026-11-30T01:31:10.143200+00:00"
-    },
     "109052": {
       "game": "Freedom Force",
       "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
@@ -66,38 +61,8 @@
       "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
       "confirmed_empty_at": "2026-11-30T01:31:10.143200+00:00"
     },
-    "50250": {
-      "game": "Pole Position II",
-      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
-      "confirmed_empty_at": "2026-11-30T01:31:10.143200+00:00"
-    },
-    "50255": {
-      "game": "VIRTUA RACING",
-      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
-      "confirmed_empty_at": "2026-11-30T01:31:10.143200+00:00"
-    },
-    "50256": {
-      "game": "hyper sports",
-      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
-      "confirmed_empty_at": "2026-11-30T01:31:10.143200+00:00"
-    },
-    "50318": {
-      "game": "Dragon's Lair 2",
-      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
-      "confirmed_empty_at": "2026-11-30T01:31:10.143200+00:00"
-    },
-    "50319": {
-      "game": "Space Ace",
-      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
-      "confirmed_empty_at": "2026-11-30T01:31:10.143200+00:00"
-    },
     "50331": {
       "game": "up n down",
-      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
-      "confirmed_empty_at": "2026-11-30T01:31:10.143200+00:00"
-    },
-    "50355": {
-      "game": "Shuffleshot",
       "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
       "confirmed_empty_at": "2026-11-30T01:31:10.143200+00:00"
     },
@@ -146,21 +111,6 @@
       "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
       "confirmed_empty_at": "2026-11-30T01:31:10.143200+00:00"
     },
-    "73279": {
-      "game": "Marvel vs. Capcom - Arcade",
-      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
-      "confirmed_empty_at": "2026-11-30T01:31:10.143200+00:00"
-    },
-    "73280": {
-      "game": "Marvel Vs Capcom 2",
-      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
-      "confirmed_empty_at": "2026-11-30T01:31:10.143200+00:00"
-    },
-    "73282": {
-      "game": "Marvel Super Heroes vs. Street Fighter",
-      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
-      "confirmed_empty_at": "2026-11-30T01:31:10.143200+00:00"
-    },
     "73287": {
       "game": "Street Fighter V: CE",
       "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
@@ -168,16 +118,6 @@
     },
     "73291": {
       "game": "Ultimate Mortal Kombat 3",
-      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
-      "confirmed_empty_at": "2026-11-30T01:31:10.143200+00:00"
-    },
-    "73294": {
-      "game": "Virtua Fighter 3",
-      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
-      "confirmed_empty_at": "2026-11-30T01:31:10.143200+00:00"
-    },
-    "73296": {
-      "game": "Samurai Shodown II",
       "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
       "confirmed_empty_at": "2026-11-30T01:31:10.143200+00:00"
     },
@@ -313,6 +253,222 @@
       ],
       "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
       "observed_gold_at": "2026-12-13T06:01:14.757016+00:00"
+    },
+    {
+      "game_id": "109043",
+      "game": "Out Run 2",
+      "score": 668444,
+      "holders": [
+        "VJG"
+      ],
+      "winning_scores": [
+        {
+          "player": "VJG",
+          "score": 668444,
+          "score_id": "397061",
+          "game": "Out Run 2"
+        }
+      ],
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
+      "observed_gold_at": "2026-12-15T03:50:21.732096+00:00"
+    },
+    {
+      "game_id": "50250",
+      "game": "Pole Position II",
+      "score": 9620,
+      "holders": [
+        "VJG"
+      ],
+      "winning_scores": [
+        {
+          "player": "VJG",
+          "score": 9620,
+          "score_id": "397094",
+          "game": "Pole Position II"
+        }
+      ],
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
+      "observed_gold_at": "2026-12-15T03:50:21.732096+00:00"
+    },
+    {
+      "game_id": "50255",
+      "game": "VIRTUA RACING",
+      "score": 168460,
+      "holders": [
+        "VJG"
+      ],
+      "winning_scores": [
+        {
+          "player": "VJG",
+          "score": 168460,
+          "score_id": "397103",
+          "game": "VIRTUA RACING"
+        }
+      ],
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
+      "observed_gold_at": "2026-12-15T03:50:21.732096+00:00"
+    },
+    {
+      "game_id": "50256",
+      "game": "hyper sports",
+      "score": 14500,
+      "holders": [
+        "VJG"
+      ],
+      "winning_scores": [
+        {
+          "player": "VJG",
+          "score": 14500,
+          "score_id": "397085",
+          "game": "hyper sports"
+        }
+      ],
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
+      "observed_gold_at": "2026-12-15T03:50:21.732096+00:00"
+    },
+    {
+      "game_id": "50318",
+      "game": "Dragon's Lair 2",
+      "score": 18000,
+      "holders": [
+        "VJG"
+      ],
+      "winning_scores": [
+        {
+          "player": "VJG",
+          "score": 18000,
+          "score_id": "397081",
+          "game": "Dragon's Lair 2"
+        }
+      ],
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
+      "observed_gold_at": "2026-12-15T03:50:21.732096+00:00"
+    },
+    {
+      "game_id": "50319",
+      "game": "Space Ace",
+      "score": 6030,
+      "holders": [
+        "VJG"
+      ],
+      "winning_scores": [
+        {
+          "player": "VJG",
+          "score": 6030,
+          "score_id": "397083",
+          "game": "Space Ace"
+        }
+      ],
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
+      "observed_gold_at": "2026-12-15T03:50:21.732096+00:00"
+    },
+    {
+      "game_id": "50355",
+      "game": "Shuffleshot",
+      "score": 66,
+      "holders": [
+        "VJG"
+      ],
+      "winning_scores": [
+        {
+          "player": "VJG",
+          "score": 66,
+          "score_id": "397072",
+          "game": "Shuffleshot"
+        }
+      ],
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
+      "observed_gold_at": "2026-12-15T03:50:21.732096+00:00"
+    },
+    {
+      "game_id": "73279",
+      "game": "Marvel vs. Capcom - Arcade",
+      "score": 100301,
+      "holders": [
+        "VJG"
+      ],
+      "winning_scores": [
+        {
+          "player": "VJG",
+          "score": 100301,
+          "score_id": "397059",
+          "game": "Marvel vs. Capcom - Arcade"
+        }
+      ],
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
+      "observed_gold_at": "2026-12-15T03:50:21.732096+00:00"
+    },
+    {
+      "game_id": "73280",
+      "game": "Marvel Vs Capcom 2",
+      "score": 1049300,
+      "holders": [
+        "VJG"
+      ],
+      "winning_scores": [
+        {
+          "player": "VJG",
+          "score": 1049300,
+          "score_id": "397060",
+          "game": "Marvel Vs Capcom 2"
+        }
+      ],
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
+      "observed_gold_at": "2026-12-15T03:50:21.732096+00:00"
+    },
+    {
+      "game_id": "73282",
+      "game": "Marvel Super Heroes vs. Street Fighter",
+      "score": 100801,
+      "holders": [
+        "VJG"
+      ],
+      "winning_scores": [
+        {
+          "player": "VJG",
+          "score": 100801,
+          "score_id": "397058",
+          "game": "Marvel Super Heroes vs. Street Fighter"
+        }
+      ],
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
+      "observed_gold_at": "2026-12-15T03:50:21.732096+00:00"
+    },
+    {
+      "game_id": "73294",
+      "game": "Virtua Fighter 3",
+      "score": 2,
+      "holders": [
+        "VJG"
+      ],
+      "winning_scores": [
+        {
+          "player": "VJG",
+          "score": 2,
+          "score_id": "397088",
+          "game": "Virtua Fighter 3"
+        }
+      ],
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
+      "observed_gold_at": "2026-12-15T03:50:21.732096+00:00"
+    },
+    {
+      "game_id": "73296",
+      "game": "Samurai Shodown II",
+      "score": 16740,
+      "holders": [
+        "VJG"
+      ],
+      "winning_scores": [
+        {
+          "player": "VJG",
+          "score": 16740,
+          "score_id": "397066",
+          "game": "Samurai Shodown II"
+        }
+      ],
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
+      "observed_gold_at": "2026-12-15T03:50:21.732096+00:00"
     }
   ],
   "seen_scored_games": [
@@ -339,6 +495,7 @@
     "106681",
     "106682",
     "106684",
+    "109043",
     "112566",
     "112664",
     "112913",
@@ -479,10 +636,13 @@
     "50247",
     "50248",
     "50249",
+    "50250",
     "50251",
     "50252",
     "50253",
     "50254",
+    "50255",
+    "50256",
     "50257",
     "50258",
     "50259",
@@ -498,6 +658,8 @@
     "50315",
     "50316",
     "50317",
+    "50318",
+    "50319",
     "50320",
     "50321",
     "50322",
@@ -522,6 +684,7 @@
     "50350",
     "50353",
     "50354",
+    "50355",
     "50391",
     "50406",
     "50434",
@@ -563,14 +726,19 @@
     "73127",
     "73168",
     "73212",
+    "73279",
+    "73280",
     "73281",
+    "73282",
     "73284",
     "73285",
     "73286",
     "73288",
     "73289",
     "73290",
+    "73294",
     "73295",
+    "73296",
     "73335",
     "73894",
     "73962",

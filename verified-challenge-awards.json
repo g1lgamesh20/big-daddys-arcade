@@ -3336,6 +3336,21 @@
       "original_submitted_at_et": "2026-12-13T19:29:32-05:00",
       "verified_at": "2026-12-14T01:16:13.174351+00:00",
       "verification_method": "postfix_approved_iscored_original_submission_time"
+    },
+    {
+      "id": "secret_treasure_hunter:VJG",
+      "type": "secret_treasure_hunter",
+      "name": "TREASURE HUNTER",
+      "player": "VJG",
+      "date": "2026-12-14",
+      "game": "Marvel Super Heroes vs. Street Fighter",
+      "game_id": "73282",
+      "score_id": "397058",
+      "score": 100801,
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
+      "observed_gold_at": "2026-12-15T03:50:21.732096+00:00",
+      "verified_at": "2026-12-15T03:50:22.273956+00:00",
+      "verification_method": "approved_first_gold_after_prospective_empty_game_observation"
     }
   ],
   "verified_plays": [

@@ -1757,16 +1757,16 @@
       ]
     },
     "50031": {
-      "score": 46450,
+      "score": 71340,
       "holders": [
-        "DON"
+        "SPC"
       ],
       "game": "Do Run Run!",
       "winning_scores": [
         {
-          "player": "DON",
-          "score": 46450,
-          "score_id": "74185",
+          "player": "SPC",
+          "score": 71340,
+          "score_id": "397056",
           "game": "Do Run Run!"
         }
       ]
@@ -2747,16 +2747,16 @@
       ]
     },
     "50232": {
-      "score": 17191,
+      "score": 19183,
       "holders": [
-        "KAK"
+        "SPC"
       ],
       "game": "Mr. Do's Wild Ride!",
       "winning_scores": [
         {
-          "player": "KAK",
-          "score": 17191,
-          "score_id": "74428",
+          "player": "SPC",
+          "score": 19183,
+          "score_id": "397071",
           "game": "Mr. Do's Wild Ride!"
         }
       ]
@@ -2867,16 +2867,16 @@
       ]
     },
     "50231": {
-      "score": 14900,
+      "score": 15620,
       "holders": [
-        "DON"
+        "SPC"
       ],
       "game": "Mr. Do's Castle",
       "winning_scores": [
         {
-          "player": "DON",
-          "score": 14900,
-          "score_id": "74425",
+          "player": "SPC",
+          "score": 15620,
+          "score_id": "397069",
           "game": "Mr. Do's Castle"
         }
       ]
@@ -4338,6 +4338,186 @@
           "score": 33500,
           "score_id": "396417",
           "game": "Time Pilot 84"
+        }
+      ]
+    },
+    "109043": {
+      "score": 668444,
+      "holders": [
+        "VJG"
+      ],
+      "game": "Out Run 2",
+      "winning_scores": [
+        {
+          "player": "VJG",
+          "score": 668444,
+          "score_id": "397061",
+          "game": "Out Run 2"
+        }
+      ]
+    },
+    "50250": {
+      "score": 9620,
+      "holders": [
+        "VJG"
+      ],
+      "game": "Pole Position II",
+      "winning_scores": [
+        {
+          "player": "VJG",
+          "score": 9620,
+          "score_id": "397094",
+          "game": "Pole Position II"
+        }
+      ]
+    },
+    "50255": {
+      "score": 168460,
+      "holders": [
+        "VJG"
+      ],
+      "game": "VIRTUA RACING",
+      "winning_scores": [
+        {
+          "player": "VJG",
+          "score": 168460,
+          "score_id": "397103",
+          "game": "VIRTUA RACING"
+        }
+      ]
+    },
+    "50256": {
+      "score": 14500,
+      "holders": [
+        "VJG"
+      ],
+      "game": "hyper sports",
+      "winning_scores": [
+        {
+          "player": "VJG",
+          "score": 14500,
+          "score_id": "397085",
+          "game": "hyper sports"
+        }
+      ]
+    },
+    "50318": {
+      "score": 18000,
+      "holders": [
+        "VJG"
+      ],
+      "game": "Dragon's Lair 2",
+      "winning_scores": [
+        {
+          "player": "VJG",
+          "score": 18000,
+          "score_id": "397081",
+          "game": "Dragon's Lair 2"
+        }
+      ]
+    },
+    "50319": {
+      "score": 6030,
+      "holders": [
+        "VJG"
+      ],
+      "game": "Space Ace",
+      "winning_scores": [
+        {
+          "player": "VJG",
+          "score": 6030,
+          "score_id": "397083",
+          "game": "Space Ace"
+        }
+      ]
+    },
+    "50355": {
+      "score": 66,
+      "holders": [
+        "VJG"
+      ],
+      "game": "Shuffleshot",
+      "winning_scores": [
+        {
+          "player": "VJG",
+          "score": 66,
+          "score_id": "397072",
+          "game": "Shuffleshot"
+        }
+      ]
+    },
+    "73279": {
+      "score": 100301,
+      "holders": [
+        "VJG"
+      ],
+      "game": "Marvel vs. Capcom - Arcade",
+      "winning_scores": [
+        {
+          "player": "VJG",
+          "score": 100301,
+          "score_id": "397059",
+          "game": "Marvel vs. Capcom - Arcade"
+        }
+      ]
+    },
+    "73280": {
+      "score": 1049300,
+      "holders": [
+        "VJG"
+      ],
+      "game": "Marvel Vs Capcom 2",
+      "winning_scores": [
+        {
+          "player": "VJG",
+          "score": 1049300,
+          "score_id": "397060",
+          "game": "Marvel Vs Capcom 2"
+        }
+      ]
+    },
+    "73282": {
+      "score": 100801,
+      "holders": [
+        "VJG"
+      ],
+      "game": "Marvel Super Heroes vs. Street Fighter",
+      "winning_scores": [
+        {
+          "player": "VJG",
+          "score": 100801,
+          "score_id": "397058",
+          "game": "Marvel Super Heroes vs. Street Fighter"
+        }
+      ]
+    },
+    "73294": {
+      "score": 2,
+      "holders": [
+        "VJG"
+      ],
+      "game": "Virtua Fighter 3",
+      "winning_scores": [
+        {
+          "player": "VJG",
+          "score": 2,
+          "score_id": "397088",
+          "game": "Virtua Fighter 3"
+        }
+      ]
+    },
+    "73296": {
+      "score": 16740,
+      "holders": [
+        "VJG"
+      ],
+      "game": "Samurai Shodown II",
+      "winning_scores": [
+        {
+          "player": "VJG",
+          "score": 16740,
+          "score_id": "397066",
+          "game": "Samurai Shodown II"
         }
       ]
     }

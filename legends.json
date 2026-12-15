@@ -1,30 +1,30 @@
 {
-  "updated_at": "2026-12-15T02:46:15.088605+00:00",
+  "updated_at": "2026-12-15T03:50:21.717367+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
     {
       "player": "DON",
-      "points": 22182,
+      "points": 22162,
       "games": 229,
-      "gold": 165,
-      "silver": 49,
+      "gold": 163,
+      "silver": 51,
       "bronze": 13
     },
     {
       "player": "VJG",
-      "points": 8376,
-      "games": 92,
-      "gold": 23,
-      "silver": 45,
-      "bronze": 14
+      "points": 9571,
+      "games": 104,
+      "gold": 35,
+      "silver": 44,
+      "bronze": 15
     },
     {
       "player": "SPC",
-      "points": 7892,
-      "games": 83,
-      "gold": 48,
-      "silver": 24,
+      "points": 8012,
+      "games": 84,
+      "gold": 51,
+      "silver": 22,
       "bronze": 9
     },
     {
@@ -37,10 +37,10 @@
     },
     {
       "player": "KAK",
-      "points": 2864,
+      "points": 2854,
       "games": 32,
-      "gold": 7,
-      "silver": 12,
+      "gold": 6,
+      "silver": 13,
       "bronze": 4
     },
     {
@@ -783,12 +783,12 @@
       "rank": 1
     },
     {
-      "player": "DON",
+      "player": "SPC",
       "game": "Do Run Run!",
       "game_id": "50031",
-      "score": 46450,
-      "date": "2024-01-19 21:40:32",
-      "score_id": "74185",
+      "score": 71340,
+      "date": "2026-12-14 18:25:15",
+      "score_id": "397056",
       "rank": 1
     },
     {
@@ -852,6 +852,15 @@
       "score": 3600,
       "date": "2025-02-27 15:35:42",
       "score_id": "151688",
+      "rank": 1
+    },
+    {
+      "player": "VJG",
+      "game": "Dragon's Lair 2",
+      "game_id": "50318",
+      "score": 18000,
+      "date": "2026-12-14 20:29:14",
+      "score_id": "397081",
       "rank": 1
     },
     {
@@ -1260,6 +1269,15 @@
       "rank": 1
     },
     {
+      "player": "VJG",
+      "game": "hyper sports",
+      "game_id": "50256",
+      "score": 14500,
+      "date": "2026-12-14 20:46:13",
+      "score_id": "397085",
+      "rank": 1
+    },
+    {
       "player": "DON",
       "game": "I, ROBOT",
       "game_id": "50257",
@@ -1593,6 +1611,33 @@
       "rank": 1
     },
     {
+      "player": "VJG",
+      "game": "Marvel Super Heroes vs. Street Fighter",
+      "game_id": "73282",
+      "score": 100801,
+      "date": "2026-12-14 18:29:54",
+      "score_id": "397058",
+      "rank": 1
+    },
+    {
+      "player": "VJG",
+      "game": "Marvel Vs Capcom 2",
+      "game_id": "73280",
+      "score": 1049300,
+      "date": "2026-12-14 18:32:05",
+      "score_id": "397060",
+      "rank": 1
+    },
+    {
+      "player": "VJG",
+      "game": "Marvel vs. Capcom - Arcade",
+      "game_id": "73279",
+      "score": 100301,
+      "date": "2026-12-14 18:31:10",
+      "score_id": "397059",
+      "rank": 1
+    },
+    {
       "player": "DON",
       "game": "Medieval Madness",
       "game_id": "58357",
@@ -1710,21 +1755,21 @@
       "rank": 1
     },
     {
-      "player": "DON",
+      "player": "SPC",
       "game": "Mr. Do's Castle",
       "game_id": "50231",
-      "score": 14900,
-      "date": "2024-01-21 17:58:58",
-      "score_id": "74425",
+      "score": 15620,
+      "date": "2026-12-14 19:05:44",
+      "score_id": "397069",
       "rank": 1
     },
     {
-      "player": "KAK",
+      "player": "SPC",
       "game": "Mr. Do's Wild Ride!",
       "game_id": "50232",
-      "score": 17191,
-      "date": "2024-01-21 18:00:08",
-      "score_id": "74428",
+      "score": 19183,
+      "date": "2026-12-14 19:15:09",
+      "score_id": "397071",
       "rank": 1
     },
     {
@@ -1788,6 +1833,15 @@
       "score": 59100,
       "date": "2025-03-07 00:56:33",
       "score_id": "154002",
+      "rank": 1
+    },
+    {
+      "player": "VJG",
+      "game": "Out Run 2",
+      "game_id": "109043",
+      "score": 668444,
+      "date": "2026-12-14 18:33:27",
+      "score_id": "397061",
       "rank": 1
     },
     {
@@ -1896,6 +1950,15 @@
       "score": 29540,
       "date": "2026-11-07 17:43:06",
       "score_id": "380945",
+      "rank": 1
+    },
+    {
+      "player": "VJG",
+      "game": "Pole Position II",
+      "game_id": "50250",
+      "score": 9620,
+      "date": "2026-12-14 21:07:37",
+      "score_id": "397094",
       "rank": 1
     },
     {
@@ -2061,6 +2124,15 @@
       "rank": 1
     },
     {
+      "player": "VJG",
+      "game": "Samurai Shodown II",
+      "game_id": "73296",
+      "score": 16740,
+      "date": "2026-12-14 18:57:12",
+      "score_id": "397066",
+      "rank": 1
+    },
+    {
       "player": "DON",
       "game": "Sea Of Thieves",
       "game_id": "86393",
@@ -2103,6 +2175,15 @@
       "score": 49750,
       "date": "2025-03-13 19:22:38",
       "score_id": "158507",
+      "rank": 1
+    },
+    {
+      "player": "VJG",
+      "game": "Shuffleshot",
+      "game_id": "50355",
+      "score": 66,
+      "date": "2026-12-14 19:15:25",
+      "score_id": "397072",
       "rank": 1
     },
     {
@@ -2175,6 +2256,15 @@
       "score": 23559790,
       "date": "2026-11-26 20:08:01",
       "score_id": "390480",
+      "rank": 1
+    },
+    {
+      "player": "VJG",
+      "game": "Space Ace",
+      "game_id": "50319",
+      "score": 6030,
+      "date": "2026-12-14 20:39:53",
+      "score_id": "397083",
       "rank": 1
     },
     {
@@ -2634,6 +2724,24 @@
       "score": 11020,
       "date": "2024-01-21 21:56:20",
       "score_id": "74446",
+      "rank": 1
+    },
+    {
+      "player": "VJG",
+      "game": "Virtua Fighter 3",
+      "game_id": "73294",
+      "score": 2,
+      "date": "2026-12-14 20:58:37",
+      "score_id": "397088",
+      "rank": 1
+    },
+    {
+      "player": "VJG",
+      "game": "VIRTUA RACING",
+      "game_id": "50255",
+      "score": 168460,
+      "date": "2026-12-14 21:23:49",
+      "score_id": "397103",
       "rank": 1
     },
     {
@@ -3487,12 +3595,12 @@
     },
     {
       "kind": "champion",
-      "player": "DON",
+      "player": "SPC",
       "game": "Do Run Run!",
       "game_id": "50031",
-      "score": 46450,
-      "date": "2024-01-19 21:40:32",
-      "score_id": "74185",
+      "score": 71340,
+      "date": "2026-12-14 18:25:15",
+      "score_id": "397056",
       "rank": 1
     },
     {
@@ -3563,6 +3671,16 @@
       "score": 3600,
       "date": "2025-02-27 15:35:42",
       "score_id": "151688",
+      "rank": 1
+    },
+    {
+      "kind": "champion",
+      "player": "VJG",
+      "game": "Dragon's Lair 2",
+      "game_id": "50318",
+      "score": 18000,
+      "date": "2026-12-14 20:29:14",
+      "score_id": "397081",
       "rank": 1
     },
     {
@@ -4017,6 +4135,16 @@
     },
     {
       "kind": "champion",
+      "player": "VJG",
+      "game": "hyper sports",
+      "game_id": "50256",
+      "score": 14500,
+      "date": "2026-12-14 20:46:13",
+      "score_id": "397085",
+      "rank": 1
+    },
+    {
+      "kind": "champion",
       "player": "DON",
       "game": "I, ROBOT",
       "game_id": "50257",
@@ -4387,6 +4515,36 @@
     },
     {
       "kind": "champion",
+      "player": "VJG",
+      "game": "Marvel Super Heroes vs. Street Fighter",
+      "game_id": "73282",
+      "score": 100801,
+      "date": "2026-12-14 18:29:54",
+      "score_id": "397058",
+      "rank": 1
+    },
+    {
+      "kind": "champion",
+      "player": "VJG",
+      "game": "Marvel Vs Capcom 2",
+      "game_id": "73280",
+      "score": 1049300,
+      "date": "2026-12-14 18:32:05",
+      "score_id": "397060",
+      "rank": 1
+    },
+    {
+      "kind": "champion",
+      "player": "VJG",
+      "game": "Marvel vs. Capcom - Arcade",
+      "game_id": "73279",
+      "score": 100301,
+      "date": "2026-12-14 18:31:10",
+      "score_id": "397059",
+      "rank": 1
+    },
+    {
+      "kind": "champion",
       "player": "DON",
       "game": "Medieval Madness",
       "game_id": "58357",
@@ -4517,22 +4675,22 @@
     },
     {
       "kind": "champion",
-      "player": "DON",
+      "player": "SPC",
       "game": "Mr. Do's Castle",
       "game_id": "50231",
-      "score": 14900,
-      "date": "2024-01-21 17:58:58",
-      "score_id": "74425",
+      "score": 15620,
+      "date": "2026-12-14 19:05:44",
+      "score_id": "397069",
       "rank": 1
     },
     {
       "kind": "champion",
-      "player": "KAK",
+      "player": "SPC",
       "game": "Mr. Do's Wild Ride!",
       "game_id": "50232",
-      "score": 17191,
-      "date": "2024-01-21 18:00:08",
-      "score_id": "74428",
+      "score": 19183,
+      "date": "2026-12-14 19:15:09",
+      "score_id": "397071",
       "rank": 1
     },
     {
@@ -4603,6 +4761,16 @@
       "score": 59100,
       "date": "2025-03-07 00:56:33",
       "score_id": "154002",
+      "rank": 1
+    },
+    {
+      "kind": "champion",
+      "player": "VJG",
+      "game": "Out Run 2",
+      "game_id": "109043",
+      "score": 668444,
+      "date": "2026-12-14 18:33:27",
+      "score_id": "397061",
       "rank": 1
     },
     {
@@ -4723,6 +4891,16 @@
       "score": 29540,
       "date": "2026-11-07 17:43:06",
       "score_id": "380945",
+      "rank": 1
+    },
+    {
+      "kind": "champion",
+      "player": "VJG",
+      "game": "Pole Position II",
+      "game_id": "50250",
+      "score": 9620,
+      "date": "2026-12-14 21:07:37",
+      "score_id": "397094",
       "rank": 1
     },
     {
@@ -4907,6 +5085,16 @@
     },
     {
       "kind": "champion",
+      "player": "VJG",
+      "game": "Samurai Shodown II",
+      "game_id": "73296",
+      "score": 16740,
+      "date": "2026-12-14 18:57:12",
+      "score_id": "397066",
+      "rank": 1
+    },
+    {
+      "kind": "champion",
       "player": "DON",
       "game": "Sea Of Thieves",
       "game_id": "86393",
@@ -4953,6 +5141,16 @@
       "score": 49750,
       "date": "2025-03-13 19:22:38",
       "score_id": "158507",
+      "rank": 1
+    },
+    {
+      "kind": "champion",
+      "player": "VJG",
+      "game": "Shuffleshot",
+      "game_id": "50355",
+      "score": 66,
+      "date": "2026-12-14 19:15:25",
+      "score_id": "397072",
       "rank": 1
     },
     {
@@ -5033,6 +5231,16 @@
       "score": 23559790,
       "date": "2026-11-26 20:08:01",
       "score_id": "390480",
+      "rank": 1
+    },
+    {
+      "kind": "champion",
+      "player": "VJG",
+      "game": "Space Ace",
+      "game_id": "50319",
+      "score": 6030,
+      "date": "2026-12-14 20:39:53",
+      "score_id": "397083",
       "rank": 1
     },
     {
@@ -5547,6 +5755,26 @@
     },
     {
       "kind": "champion",
+      "player": "VJG",
+      "game": "Virtua Fighter 3",
+      "game_id": "73294",
+      "score": 2,
+      "date": "2026-12-14 20:58:37",
+      "score_id": "397088",
+      "rank": 1
+    },
+    {
+      "kind": "champion",
+      "player": "VJG",
+      "game": "VIRTUA RACING",
+      "game_id": "50255",
+      "score": 168460,
+      "date": "2026-12-14 21:23:49",
+      "score_id": "397103",
+      "rank": 1
+    },
+    {
+      "kind": "champion",
       "player": "DON",
       "game": "VS. Excitebike",
       "game_id": "50175",
@@ -5677,113 +5905,113 @@
     },
     {
       "kind": "recent",
-      "player": "SPC",
-      "game": "Bubble Bobble II",
-      "game_id": "72478",
-      "score": 221820,
-      "date": "2026-12-13 19:19:05",
-      "score_id": "396914"
+      "player": "VJG",
+      "game": "VIRTUA RACING",
+      "game_id": "50255",
+      "score": 168460,
+      "date": "2026-12-14 21:23:49",
+      "score_id": "397103"
+    },
+    {
+      "kind": "recent",
+      "player": "VJG",
+      "game": "Pole Position II",
+      "game_id": "50250",
+      "score": 9620,
+      "date": "2026-12-14 21:07:37",
+      "score_id": "397094"
+    },
+    {
+      "kind": "recent",
+      "player": "VJG",
+      "game": "Virtua Fighter 3",
+      "game_id": "73294",
+      "score": 2,
+      "date": "2026-12-14 20:58:37",
+      "score_id": "397088"
+    },
+    {
+      "kind": "recent",
+      "player": "VJG",
+      "game": "hyper sports",
+      "game_id": "50256",
+      "score": 14500,
+      "date": "2026-12-14 20:46:13",
+      "score_id": "397085"
+    },
+    {
+      "kind": "recent",
+      "player": "VJG",
+      "game": "Space Ace",
+      "game_id": "50319",
+      "score": 6030,
+      "date": "2026-12-14 20:39:53",
+      "score_id": "397083"
+    },
+    {
+      "kind": "recent",
+      "player": "VJG",
+      "game": "Dragon's Lair 2",
+      "game_id": "50318",
+      "score": 18000,
+      "date": "2026-12-14 20:29:14",
+      "score_id": "397081"
+    },
+    {
+      "kind": "recent",
+      "player": "VJG",
+      "game": "Shuffleshot",
+      "game_id": "50355",
+      "score": 66,
+      "date": "2026-12-14 19:15:25",
+      "score_id": "397072"
     },
     {
       "kind": "recent",
       "player": "SPC",
-      "game": "Blue Shark",
-      "game_id": "50220",
-      "score": 11100,
-      "date": "2026-12-13 19:06:35",
-      "score_id": "396910"
+      "game": "Mr. Do's Wild Ride!",
+      "game_id": "50232",
+      "score": 19183,
+      "date": "2026-12-14 19:15:09",
+      "score_id": "397071"
     },
     {
       "kind": "recent",
       "player": "SPC",
-      "game": "Black Tiger",
-      "game_id": "50219",
-      "score": 7800,
-      "date": "2026-12-13 18:55:52",
-      "score_id": "396908"
+      "game": "Mr. Do's Castle",
+      "game_id": "50231",
+      "score": 15620,
+      "date": "2026-12-14 19:05:44",
+      "score_id": "397069"
     },
     {
       "kind": "recent",
-      "player": "SPC",
-      "game": "Berzerk",
-      "game_id": "50020",
-      "score": 2510,
-      "date": "2026-12-13 18:50:34",
-      "score_id": "396902"
+      "player": "VJG",
+      "game": "Samurai Shodown II",
+      "game_id": "73296",
+      "score": 16740,
+      "date": "2026-12-14 18:57:12",
+      "score_id": "397066"
     },
     {
       "kind": "recent",
-      "player": "SPC",
-      "game": "Bad Dudes Vs. Dragon Ninja",
-      "game_id": "112664",
-      "score": 152700,
-      "date": "2026-12-13 18:37:53",
-      "score_id": "396899"
+      "player": "VJG",
+      "game": "Out Run 2",
+      "game_id": "109043",
+      "score": 668444,
+      "date": "2026-12-14 18:33:27",
+      "score_id": "397061"
     },
     {
       "kind": "recent",
-      "player": "SPC",
-      "game": "Arkanoid",
-      "game_id": "50015",
-      "score": 18860,
-      "date": "2026-12-13 18:29:32",
-      "score_id": "396896"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "Arabian",
-      "game_id": "50216",
-      "score": 21300,
-      "date": "2026-12-13 18:12:23",
-      "score_id": "396891"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "Anteater",
-      "game_id": "71989",
-      "score": 5090,
-      "date": "2026-12-13 18:01:14",
-      "score_id": "396889"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "Amidar",
-      "game_id": "50014",
-      "score": 11600,
-      "date": "2026-12-13 17:57:02",
-      "score_id": "396886"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "A.P.B.",
-      "game_id": "50215",
-      "score": 4010,
-      "date": "2026-12-13 17:46:52",
-      "score_id": "396878"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "Altered Beast",
-      "game_id": "62267",
-      "score": 72900,
-      "date": "2026-12-13 17:34:03",
-      "score_id": "396874"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "Elevator Action Returns",
-      "game_id": "50036",
-      "score": 66600,
-      "date": "2026-12-13 14:32:23",
-      "score_id": "396787"
+      "player": "VJG",
+      "game": "Marvel Vs Capcom 2",
+      "game_id": "73280",
+      "score": 1049300,
+      "date": "2026-12-14 18:32:05",
+      "score_id": "397060"
     }
   ],
-  "total_games": 287,
+  "total_games": 299,
   "total_players": 15
 }

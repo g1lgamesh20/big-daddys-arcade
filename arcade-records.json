@@ -1,6 +1,171 @@
 {
-  "updated_at": "2026-12-15T02:46:15.088605+00:00",
+  "updated_at": "2026-12-15T03:50:21.717367+00:00",
   "records": [
+    {
+      "id": "397103",
+      "player": "VJG",
+      "game": "VIRTUA RACING",
+      "game_id": "50255",
+      "score": 168460,
+      "date": "2026-12-14 21:23:49",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "397094",
+      "player": "VJG",
+      "game": "Pole Position II",
+      "game_id": "50250",
+      "score": 9620,
+      "date": "2026-12-14 21:07:37",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "397088",
+      "player": "VJG",
+      "game": "Virtua Fighter 3",
+      "game_id": "73294",
+      "score": 2,
+      "date": "2026-12-14 20:58:37",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "397085",
+      "player": "VJG",
+      "game": "hyper sports",
+      "game_id": "50256",
+      "score": 14500,
+      "date": "2026-12-14 20:46:13",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "397083",
+      "player": "VJG",
+      "game": "Space Ace",
+      "game_id": "50319",
+      "score": 6030,
+      "date": "2026-12-14 20:39:53",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "397081",
+      "player": "VJG",
+      "game": "Dragon's Lair 2",
+      "game_id": "50318",
+      "score": 18000,
+      "date": "2026-12-14 20:29:14",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "397072",
+      "player": "VJG",
+      "game": "Shuffleshot",
+      "game_id": "50355",
+      "score": 66,
+      "date": "2026-12-14 19:15:25",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "397071",
+      "player": "SPC",
+      "game": "Mr. Do's Wild Ride!",
+      "game_id": "50232",
+      "score": 19183,
+      "date": "2026-12-14 19:15:09",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "397069",
+      "player": "SPC",
+      "game": "Mr. Do's Castle",
+      "game_id": "50231",
+      "score": 15620,
+      "date": "2026-12-14 19:05:44",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "397066",
+      "player": "VJG",
+      "game": "Samurai Shodown II",
+      "game_id": "73296",
+      "score": 16740,
+      "date": "2026-12-14 18:57:12",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "397061",
+      "player": "VJG",
+      "game": "Out Run 2",
+      "game_id": "109043",
+      "score": 668444,
+      "date": "2026-12-14 18:33:27",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "397060",
+      "player": "VJG",
+      "game": "Marvel Vs Capcom 2",
+      "game_id": "73280",
+      "score": 1049300,
+      "date": "2026-12-14 18:32:05",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "397059",
+      "player": "VJG",
+      "game": "Marvel vs. Capcom - Arcade",
+      "game_id": "73279",
+      "score": 100301,
+      "date": "2026-12-14 18:31:10",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "397058",
+      "player": "VJG",
+      "game": "Marvel Super Heroes vs. Street Fighter",
+      "game_id": "73282",
+      "score": 100801,
+      "date": "2026-12-14 18:29:54",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "397056",
+      "player": "SPC",
+      "game": "Do Run Run!",
+      "game_id": "50031",
+      "score": 71340,
+      "date": "2026-12-14 18:25:15",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
     {
       "id": "396914",
       "player": "SPC",
