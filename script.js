@@ -1,3 +1,11 @@
+// Numeric score presentation; raw scores are unchanged for verification.
+window.arcadeFormatScore = (entry, withUnits=false) => {
+  const score=Number(entry?.score);
+  const time=entry?.score_type==='time'||String(entry?.scoring_rule||'').startsWith('time:');
+  const formatTime=value=>`${Math.floor(value/60000)}:${String(Math.floor(value/1000)%60).padStart(2,'0')}.${String(value%1000).padStart(3,'0')}`;
+  const displayed=entry?.display_score || (time && Number.isSafeInteger(score) && score>=0 ? formatTime(score) : score.toLocaleString('en-US'));
+  return displayed+(withUnits&&!time?' POINTS':'');
+};
 // A legacy monthly champion row is retained for win statistics, but Monthly Gold
 // represents the same collectible trophy. Keep historical rows intact.
 window.arcadeCountableAwards=function(rows){
@@ -550,7 +558,7 @@ document.addEventListener('keydown',e=>{if(leadersDialog.hidden||!document.query
     if(!records.length){const p=document.createElement('p');p.className='legend-detail';p.textContent='AWAITING FIRST VERIFIED RECORD SYNC';recordPanel.append(p);recordControls.hidden=true;return;}
     recordControls.hidden=records.length<2;
     const r=records[recordPosition];
-    const fields=[['legend-kind',r.record_type==='baseline_champion'?'CURRENT #1 • HISTORY STARTED':'NEW #1 ARCADE RECORD'],['legend-headline',String(r.player).toUpperCase()],['legend-detail',String(r.game).toUpperCase()],['legend-score',Number(r.score).toLocaleString('en-US')]];
+    const fields=[['legend-kind',r.record_type==='baseline_champion'?'CURRENT #1 • HISTORY STARTED':'NEW #1 ARCADE RECORD'],['legend-headline',String(r.player).toUpperCase()],['legend-detail',String(r.game).toUpperCase()],['legend-score',window.arcadeFormatScore(r)]];
     fields.forEach(([cls,value])=>{const p=document.createElement('p');p.className=cls;p.textContent=value;recordPanel.append(p);});
     recordCounter.textContent=`${recordPosition+1} / ${records.length}`;
   }
@@ -596,7 +604,7 @@ document.addEventListener('keydown',e=>{if(leadersDialog.hidden||!document.query
     if(!day){const msg=document.createElement('p');msg.className='legend-detail';msg.textContent='AWAITING TODAY\'S VERIFIED CHALLENGE SYNC';target.append(msg);return;}
     const champions=allChampions.length?allChampions:entries.filter(e=>e.kind==='champion');
     const matching=champions.filter(c=>String(c.game_id)===day.game_id);
-    const chosen=matching.sort((a,b)=>Number(b.score)-Number(a.score))[0];
+    const chosen=matching[0];
     const game=chosen?.game||day.game||'FEATURED GAME';
     // Reuse iScored's own per-game logo, just like Game of the Month.
     // Current Daily selection is already public; never request tomorrow's
@@ -604,13 +612,13 @@ document.addEventListener('keydown',e=>{if(leadersDialog.hidden||!document.query
     if(window.arcadeShowGameMarquee)
       window.arcadeShowGameMarquee(target,day.game_id,game);
     const elements=[['p','arcade-showcase-kicker','CURRENT CHAMPION'],['p','legend-detail',String(game).toUpperCase()]];
-    if(chosen){elements.push(['p','legend-headline',String(chosen.player).toUpperCase()],['p','legend-score',Number(chosen.score).toLocaleString('en-US')]);}
+    if(chosen){elements.push(['p','legend-headline',String(chosen.player).toUpperCase()],['p','legend-score',window.arcadeFormatScore(chosen)]);}
     else elements.push(['p','legend-headline','AWAITING CURRENT VERIFIED SCORE']);
     // The live iScored leader can change during the challenge, but Daily
     // Gold eligibility is measured against the PRE-START recorded champion.
     const locked=dailyGoldBaselines[day.date];
     if(locked&&String(locked.game_id)===day.game_id&&Number.isSafeInteger(locked.starting_champion_score)){
-      elements.push(['p','legend-detail','🥇 DAILY GOLD TARGET (LOCKED BEFORE START): '+Number(locked.starting_champion_score).toLocaleString('en-US')]);
+      elements.push(['p','legend-detail','🥇 DAILY GOLD TARGET (LOCKED BEFORE START): '+window.arcadeFormatScore({...locked,score:locked.starting_champion_score})]);
       elements.push(['p','arcade-showcase-kicker','BEAT THE LOCKED TARGET FOR DAILY GOLD!']);
     }else{
       elements.push(['p','arcade-showcase-kicker','TAKE THE CHALLENGE • VERIFIED PARTICIPATION COUNTS']);
@@ -619,7 +627,7 @@ document.addEventListener('keydown',e=>{if(leadersDialog.hidden||!document.query
   }
   refreshChampionSchedule();setInterval(refreshChampionSchedule,10*60*1000);
 
- function show(){if(!entries.length)return;const e=entries[position];panel.replaceChildren();const label=document.createElement('p');label.className='legend-kind';label.textContent=e.kind==='recent'?'RECENT SCORE':'GAME CHAMPION';const h=document.createElement('p');h.className='legend-headline';h.textContent=String(e.player).toUpperCase();const g=document.createElement('p');g.className='legend-detail';g.textContent=String(e.game).toUpperCase();const sc=document.createElement('p');sc.className='legend-score';sc.textContent=Number(e.score).toLocaleString('en-US');panel.append(label,h,g,sc);counter.textContent=`${position+1} / ${entries.length}`;}
+ function show(){if(!entries.length)return;const e=entries[position];panel.replaceChildren();const label=document.createElement('p');label.className='legend-kind';label.textContent=e.kind==='recent'?'RECENT SCORE':'GAME CHAMPION';const h=document.createElement('p');h.className='legend-headline';h.textContent=String(e.player).toUpperCase();const g=document.createElement('p');g.className='legend-detail';g.textContent=String(e.game).toUpperCase();const sc=document.createElement('p');sc.className='legend-score';sc.textContent=window.arcadeFormatScore(e);panel.append(label,h,g,sc);counter.textContent=`${position+1} / ${entries.length}`;}
  function move(delta){position=(position+delta+entries.length)%entries.length;show()}
  document.querySelector('#legend-prev').addEventListener('click',()=>{lastManualLegendBrowse=Date.now();lastManualSwitch=Date.now();move(-1);});document.querySelector('#legend-next').addEventListener('click',()=>{lastManualLegendBrowse=Date.now();lastManualSwitch=Date.now();move(1);});
  async function refresh(){try{const response=await fetch('./legends.json?refresh='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('Unavailable');const data=await response.json();const next=Array.isArray(data.entries)?data.entries.filter(e=>e&&typeof e.player==='string'&&typeof e.game==='string'&&Number.isFinite(Number(e.score))):[];if(!next.length){source.textContent='AWAITING FIRST LIVE SCORE SYNC — SEE iSCORED FOR RECORDS';return}entries=next;allChampions=Array.isArray(data.champions)?data.champions.filter(c=>c&&typeof c.game_id==='string'&&typeof c.player==='string'&&Number.isFinite(Number(c.score))):[];position=Math.min(position,entries.length-1);controls.hidden=entries.length<2;updatedAt=data.updated_at;updateChampion();source.textContent=updatedAt?'SCORES SYNCED '+new Date(updatedAt).toLocaleString():'VERIFIED iSCORED SCORE FEED';show();const rankings=document.querySelector('#papa-standings');if(rankings){rankings.replaceChildren();const allStandings=Array.isArray(data.standings)?data.standings.filter(r=>r&&typeof r.player==='string'&&Number.isFinite(Number(r.points))):[];const standings=allStandings.slice(0,5);window.arcadeSetPlayers?.(allStandings);leadersAll.replaceChildren();allStandings.forEach((r,i)=>{const row=document.createElement('div');row.className='leaders-full-row';const name=document.createElement('button');name.type='button';name.className='player-name-link';name.textContent=`${i+1}. ${r.player.toUpperCase()}`;name.addEventListener('click',()=>{closeLeaders();window.arcadeOpenPlayer?.(r.player);});const pts=document.createElement('span');pts.textContent=`${Number(r.points).toLocaleString('en-US')} PTS`;row.append(name,pts);leadersAll.append(row)});standings.forEach((r,i)=>{const line=document.createElement('div');line.className='papa-row';line.innerHTML='';const playerLink=document.createElement('button');playerLink.type='button';playerLink.className='player-name-link';playerLink.textContent=`${i+1}. ${String(r.player).toUpperCase()}`;playerLink.addEventListener('click',()=>window.arcadeOpenPlayer?.(r.player));line.append(playerLink,document.createTextNode(` — ${Number(r.points).toLocaleString()} PTS`));rankings.append(line)});document.querySelector('#papa-section').hidden=!standings.length;leadersOpen.disabled=!standings.length;}}
@@ -650,7 +658,7 @@ document.addEventListener('keydown',e=>{if(leadersDialog.hidden||!document.query
     const label=document.createElement('div');label.className='medal-label';label.textContent=a.medal.toUpperCase()+' • '+a.rank+(a.rank===1?'ST':a.rank===2?'ND':'RD')+' PLACE';
     const player=document.createElement('div');player.className='medal-player';player.textContent=a.player.toUpperCase();
     const game=document.createElement('div');game.className='medal-game';game.textContent=a.game;
-    const score=document.createElement('div');score.className='medal-score';score.textContent=Number(a.score).toLocaleString('en-US')+' POINTS';
+    const score=document.createElement('div');score.className='medal-score';score.textContent=window.arcadeFormatScore(a,true);
     body.append(label,player,game,score);card.append(icon,body);arcadeAttachReactions(card,a);arcadeAttachTrashTalk(card,a);feed.append(card);
    });
    if(target&&/^[0-9]+$/.test(target)){
@@ -791,7 +799,7 @@ function arcadeSetChoice(choice) {
 async function arcadeOpenSocial(scoreId,achievement,trigger,showAll) {
   const dialog=arcadeBuildSocialDialog();arcadeSocialLastFocus=trigger;
   arcadeSocialCurrent={scoreId,achievement};arcadeSocialToken='';arcadeSocialWidgetId=null;
-  dialog.querySelector('#arcade-social-heading').textContent=achievement.player.toUpperCase()+' • '+achievement.game+' • '+Number(achievement.score).toLocaleString('en-US');
+  dialog.querySelector('#arcade-social-heading').textContent=achievement.player.toUpperCase()+' • '+achievement.game+' • '+window.arcadeFormatScore(achievement);
   const choices=dialog.querySelector('#arcade-social-choices');choices.replaceChildren();
   ARCADE_CHOICES.forEach(([id,emoji,label])=>{
     const b=document.createElement('button');b.type='button';b.className='arcade-social-choice';b.dataset.choice=id;
