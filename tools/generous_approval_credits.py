@@ -9,6 +9,7 @@ not proof of original play time. This can credit late/early submissions.
 Never silently rewrite existing awards, alter score medals, or send pushes.
 """
 import json
+from score_rules import numeric, quality, better, signature, compatible
 import os
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -66,6 +67,10 @@ def scheduled(daily_archive,daily_live,thursday_state,monthly_public,baselines=N
                      if type(entry.get('starting_champion_score')) is int
                      else locked.get('starting_champion_score') if locked.get('game_id')==gid
                      else previous.get('starting_champion_score'))
+            if not numeric(gid):
+                baseline=None
+            elif signature(gid)!='points:descending':
+                baseline=locked.get('starting_champion_score') if locked.get('game_id')==gid and compatible(gid,locked) else None
             events[('daily',day)]={'game_id':gid,'game':str(entry.get('game') or previous.get('game') or ''),
                 'starting_champion_score':baseline,
                 'starting_champion_observed_at':locked.get('observed_at') if locked.get('game_id')==gid else previous.get('starting_champion_observed_at'),
@@ -163,6 +168,7 @@ def capture_daily_baselines(rows,archive,live,previous,now):
         begin=datetime.strptime(day,'%Y-%m-%d').replace(tzinfo=NY)
         if not now.astimezone(NY)<begin:continue
         gid=event['game_id']
+        if not numeric(gid):continue
         eligible=[]
         for row in rows:
             if not isinstance(row,dict) or str(row.get('game') or '')!=gid:continue
@@ -176,7 +182,8 @@ def capture_daily_baselines(rows,archive,live,previous,now):
         existing=out.get(day)
         if existing and existing.get('game_id')!=gid:
             raise ValueError('Daily baseline game changed: '+day)
-        out[day]={'game_id':gid,'starting_champion_score':max(eligible),
+        out[day]={'game_id':gid,'starting_champion_score':max(eligible,key=lambda s:quality(gid,s)),
+                  'scoring_rule':signature(gid),
                   'observed_at':now.isoformat(),
                   'evidence':'pre_start_approved_iscored_score_snapshot'}
     return out
@@ -199,7 +206,7 @@ def candidates(rows,events,now):
         gid=str(row.get('game') or '')
         sid=str(row.get('id') or '').strip()
         player=str(row.get('name') or '').strip().upper()[:48]
-        if not gid or not sid or not player:continue
+        if not gid or not sid or not player or not numeric(gid):continue
         raw=row.get('score')
         if isinstance(raw,bool):continue
         try:score=int(raw)
@@ -218,7 +225,7 @@ def candidates(rows,events,now):
                       'game':event['game'],'score':score,'score_id':sid,
                       'approved_at_policy_et':when.isoformat()}
                 previous=by_event.get(key)
-                if previous is None or (score,-when.timestamp(),sid)>(previous['score'],-datetime.fromisoformat(previous['approved_at_policy_et']).timestamp(),previous['score_id']):
+                if previous is None or (quality(gid,score),-when.timestamp(),sid)>(quality(gid,previous['score']),-datetime.fromisoformat(previous['approved_at_policy_et']).timestamp(),previous['score_id']):
                     by_event[key]=item
     return by_event,invalid
 
@@ -286,10 +293,10 @@ def process(rows,daily_archive,daily_live,thursday_state,monthly_public,ledger,n
         if kind=='daily':
             baseline=ev.get('starting_champion_score')
             if type(baseline) is not int or baseline<0:continue
-            leaders=[c for c in attendees if c['score']>baseline]
+            leaders=[c for c in attendees if better(ev['game_id'],c['score'],baseline)]
         else:
             # A weekly/monthly Champion is the highest qualifying score.
-            max_score=max(c['score'] for c in attendees)
+            max_score=max((c['score'] for c in attendees),key=lambda s:quality(ev['game_id'],s))
             leaders=[c for c in attendees if c['score']==max_score]
         for c in leaders:
             # The permanent ledger is the authority: a later sync must never
@@ -312,7 +319,7 @@ def process(rows,daily_archive,daily_live,thursday_state,monthly_public,ledger,n
                 if ev.get('starting_champion_evidence'):
                     award['starting_champion_evidence']=ev['starting_champion_evidence']
                 award['gold_level']=True
-                award['win_rule']='strictly_greater_than_locked_starting_champion_score'
+                award['win_rule']='strictly_better_than_locked_starting_champion_score' if signature(ev['game_id'])!='points:descending' else 'strictly_greater_than_locked_starting_champion_score'
             if kind=='monthly':award['event_month']=day[:7]
             updated['awards'].append(award)
             newly_awarded.append({'player':c['player'],'kind':kind,'date':day,'score':c['score']})
