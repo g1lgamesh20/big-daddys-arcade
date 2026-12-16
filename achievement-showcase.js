@@ -79,6 +79,7 @@
     "olympic_redemption": "epic",
     "olympic_founding": "legacy",
     "legacy_road_trip_2026": "legacy",
+    "legacy_christmas_fellowship_2026":"legacy",
     "legacy_fight_club_2026":"legacy",
     "fight_club_second_wind":"common",
     "fight_club_participation":"common",
@@ -254,6 +255,7 @@
   add("fight_club_victory_5",'fight_club',"🥈","King of the Underground","Win 5 Fight Club events, individually or as a team.","fight_club_victory_5");
   add("fight_club_victory_10",'fight_club',"🥇","Fight Club Dominator","Win 10 Fight Club events, individually or as a team.","fight_club_victory_10");
   add("fight_club_victory_25",'divine',"💎","The Final Boss","Win 25 Fight Club events, individually or as a team.","fight_club_victory_25");
+  add('legacy_christmas_fellowship_2026','legacy','🎄','Christmas Fellowship 2026','“Gay happy meetings” — Attend Big Daddy’s Arcade Christmas Fellowship on December 17, 2026, celebrating another year of gaming, friendship and fellowship. No competition required.','legacy_christmas_fellowship_2026',0,'live','One-time operator-confirmed attendance.');
   add('legacy_fight_club_2026','legacy','🧼','The Original Eight-Bit Brawlers','You were there when Fight Club first opened.','legacy_fight_club_2026',0,'live','Historical exclusive: attend the official December 17, 2026 debut.');
   add('never_give_up','special','💪','NEVER GIVE UP!',
       'Make five distinct verified unsuccessful score submissions on the same game, then take Gold (#1) with a new verified score.',
