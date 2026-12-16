@@ -59,8 +59,22 @@ Deno.serve(async req=>{
   if(feed.week!==current||feed.status!=="frozen"||feed.event!=="fight_club")return reply(409,{ok:false,reason:"fight-club-not-open"});
   const {data:existing,error:readError}=await db.from("arcade_fight_club_events").select("record,revision").eq("week",current).maybeSingle();
   if(readError)throw Error("database");
+  // One-time fellowship attendance is separate from official competition participation.
+  if(input.action==="christmas_attendance"){
+   if(current!=="2026-12-17")return reply(409,{ok:false,reason:"fellowship-not-open"});
+   if(input.revision!==(existing?.revision??0))return reply(409,{ok:false,reason:"refresh-required"});
+   const players=input.players;
+   if(!Array.isArray(players)||players.length>50||players.some(p=>typeof p!=="string"||!/^[A-Z0-9 ]{1,24}$/.test(p))||new Set(players).size!==players.length)return reply(400,{ok:false,reason:"invalid-roster"});
+   const legends=await load("legends.json"),allowed=new Set(legends.standings.map((x:any)=>String(x.player).trim().toUpperCase()));
+   if(players.some(p=>!allowed.has(p)))return reply(400,{ok:false,reason:"unknown-player"});
+   const record={...(existing?.record||{status:"attendance_only",order:[],participants:[],games:[]}),christmas_fellowship_attendees:players};
+   const query=existing?db.from("arcade_fight_club_events").update({record,revision:existing.revision+1,updated_at:new Date().toISOString()}).eq("week",current).eq("revision",existing.revision):db.from("arcade_fight_club_events").insert({week:current,record});
+   const {data,error}=await query.select("week,record,revision").maybeSingle();
+   return error||!data?reply(409,{ok:false,reason:"refresh-required"}):reply(200,{ok:true,event:data});
+  }
   if(input.action==="begin"){
-   if(existing)return reply(409,{ok:false,reason:"attendance-already-locked"});
+   if(existing&&existing.record.status!=="attendance_only")return reply(409,{ok:false,reason:"attendance-already-locked"});
+   if(existing&&input.revision!==existing.revision)return reply(409,{ok:false,reason:"refresh-required"});
    const players=input.players;
    if(!Array.isArray(players)||players.length<2||players.length>15||players.some(p=>typeof p!=="string"||!/^[A-Z0-9 ]{1,24}$/.test(p))||new Set(players).size!==players.length)return reply(400,{ok:false,reason:"invalid-roster"});
    const [legends,pools]=await Promise.all([load("legends.json"),load("fight-club-game-pools.json")]);
@@ -79,7 +93,9 @@ Deno.serve(async req=>{
    const record:any={attendance:n,event_id:event,event_name:labels[event],participants:players,order,teams,boss,games:shuffle(pool).slice(0,event==="relay"?size:1),status:"open"};
    if(event==="boss_raid"){record.boss_hp=Math.max(1,n-4);record.shared_lives=3;}
    if(event==="mortal_kombat")record.bracket=Array.from({length:n/2},(_,i)=>order.slice(i*2,i*2+2));
-   const {data,error}=await db.from("arcade_fight_club_events").insert({week:current,record}).select("week,record,revision").single();
+   if(existing)record.christmas_fellowship_attendees=existing.record.christmas_fellowship_attendees||[];
+   const query=existing?db.from("arcade_fight_club_events").update({record,revision:existing.revision+1,updated_at:new Date().toISOString()}).eq("week",current).eq("revision",existing.revision):db.from("arcade_fight_club_events").insert({week:current,record});
+   const {data,error}=await query.select("week,record,revision").maybeSingle();
    return error?reply(409,{ok:false,reason:"attendance-already-locked"}):reply(200,{ok:true,event:data});
   }
   if(["replay","bonus_finish","bonus_correct","end_night"].includes(input.action)){
@@ -115,7 +131,7 @@ Deno.serve(async req=>{
   }
   if(input.action==="finish"||input.action==="correct"){
    if(!existing||input.revision!==existing.revision)return reply(409,{ok:false,reason:"refresh-required"});
-   const record=existing.record,choices=options(record);
+   const record=existing.record;if(record.status==="attendance_only")return reply(409,{ok:false,reason:"attendance-not-locked"});const choices=options(record);
    if(typeof input.winner!=="string"||!Object.hasOwn(choices,input.winner))return reply(400,{ok:false,reason:"invalid-winner"});
    if(input.action==="finish"&&record.status==="completed")return reply(409,{ok:false,reason:"already-completed"});
    if(input.action==="correct"&&record.status!=="completed")return reply(409,{ok:false,reason:"not-completed"});
