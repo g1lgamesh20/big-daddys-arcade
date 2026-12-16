@@ -4,9 +4,11 @@
  window.arcadeFightClubAchievementCatalog=catalog;
  window.arcadeDeriveFightClubAwards=events=>{
   const awards=[],seen=new Set(),stats=new Map(),weeks=new Set();
-  function award(type,name,player,date){const id=type+':'+player;if(seen.has(id))return;seen.add(id);awards.push({id,type,name,player,date,verification_method:'operator_confirmed_fight_club'});}
+  function award(type,name,player,date,method='operator_confirmed_fight_club'){const id=type+':'+player;if(seen.has(id))return;seen.add(id);awards.push({id,type,name,player,date,verification_method:method});}
   for(const row of [...events].sort((a,b)=>String(a.week).localeCompare(String(b.week)))){
-   const date=row.week,event=row.record;if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||weeks.has(date)||event?.status!=='completed'||!Array.isArray(event.participants)||!Array.isArray(event.winners))continue;
+   const date=row.week,event=row.record;
+   if(date==='2026-12-17'&&Array.isArray(event?.christmas_fellowship_attendees))for(const p of event.christmas_fellowship_attendees)if(typeof p==='string'&&p.trim())award('legacy_christmas_fellowship_2026','Christmas Fellowship 2026',p,date,'operator_confirmed_fellowship_attendance');
+   if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||weeks.has(date)||event?.status!=='completed'||!Array.isArray(event.participants)||!Array.isArray(event.winners))continue;
    weeks.add(date);
    const openingPlayers=new Set(event.participants.filter(p=>typeof p==='string'&&p.trim())),winners=new Set(event.winners.filter(p=>openingPlayers.has(p))),players=new Set(openingPlayers),bonusPlayers=new Set();
    for(const round of event.bonus_rounds||[])if(round?.status==='completed'&&Array.isArray(round.participants))for(const p of round.participants)if(typeof p==='string'&&p.trim()){players.add(p);bonusPlayers.add(p);}
