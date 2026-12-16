@@ -57,8 +57,8 @@ def build(now=None,rows=None):
         weeks[key]={'status':'frozen','event':'fight_club','game_id':None,'game':None}
         result={'week':key,'thursday_date':key,'status':'frozen','event':'fight_club','game_id':None,'game':None,'winner':None,'standings':[],'eligible_scores':0,'updated_at':now.isoformat(),'fight_club':record}
         state['weeks']={k:v for k,v in sorted(weeks.items())[-20:]}
-        OUT.write_text(json.dumps(result,indent=2)+'\\n')
-        STATE.write_text(json.dumps(state,indent=2)+'\\n')
+        OUT.write_text(json.dumps(result,indent=2)+'\n')
+        STATE.write_text(json.dumps(state,indent=2)+'\n')
         return result
     rows=rows if rows is not None else fetch()
     games={}
