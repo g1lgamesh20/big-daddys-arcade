@@ -80,6 +80,7 @@
     "olympic_founding": "legacy",
     "legacy_road_trip_2026": "legacy",
     "legacy_fight_club_2026":"legacy",
+    "fight_club_second_wind":"common",
     "fight_club_participation":"common",
     "fight_club_participation_5":"common",
     "fight_club_participation_10":"uncommon",
@@ -237,6 +238,7 @@
       'Earn '+threshold+' verified score improvement'+(threshold===1?'':'s')+' on your own previous approved scores. Only post-November 20, 2026 evidence counts.',
       'personal_best_milestone',threshold,'live',
       'Each improvement must be a new approved score strictly higher than your earlier recorded best for that game.');
+  add("fight_club_second_wind",'fight_club',"🥊","Second Wind","“I didn’t hear no bell!” Participate in your first completed Fight Club bonus round.","fight_club_second_wind");
   add("fight_club_participation",'fight_club',"🥊","Fight Club Initiate","Participate in 1 completed Fight Club event.","fight_club_participation");
   add("fight_club_participation_5",'fight_club',"👊","Bare Knuckle Brawler","Participate in 5 completed Fight Club events.","fight_club_participation_5");
   add("fight_club_participation_10",'fight_club',"🥉","Underground Warrior","Participate in 10 completed Fight Club events.","fight_club_participation_10");
