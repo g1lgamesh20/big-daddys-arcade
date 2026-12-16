@@ -1,12 +1,7 @@
 {
-  "updated_at": "2026-12-16T03:55:09.707720+00:00",
+  "updated_at": "2026-12-16T05:16:14.681938+00:00",
   "timezone": "America/New_York",
   "days": [
-    {
-      "date": "2026-12-14",
-      "game_id": "50031",
-      "game": "Do Run Run!"
-    },
     {
       "date": "2026-12-15",
       "game_id": "50064",
@@ -16,6 +11,11 @@
       "date": "2026-12-16",
       "game_id": "50240",
       "game": "NIBBLER"
+    },
+    {
+      "date": "2026-12-17",
+      "game_id": "50320",
+      "game": "Q*berts Cubes"
     }
   ]
 }
