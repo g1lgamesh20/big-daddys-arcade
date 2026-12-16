@@ -6,3 +6,9 @@ assert(has('DON','fight_club_participation_50'));assert(has('DON','fight_club_st
 const short=window.arcadeDeriveFightClubAwards(rows.slice(0,4));assert(!short.some(a=>a.player==='SPC'&&a.type==='fight_club_streak_3'));assert.equal(awards.length,new Set(awards.map(a=>a.id)).size);
 assert(!window.arcadeDeriveFightClubAwards([{...rows[0],record:{...rows[0].record,status:'open'}}]).length);
 console.log('Fight Club milestone, streak, correction, debut and dedup tests passed');
+
+const replayRows=[{week:'2026-12-17',record:{status:'completed',participants:['DON','SPC'],winners:['DON'],bonus_rounds:[{status:'completed',participants:['SPC','FO'],winners:['FO']},{status:'completed',participants:['SPC','FO'],winners:['SPC']},{status:'open',participants:['DON','MAB']}]}},{week:'2027-03-18',record:{status:'completed',participants:['SPC','FO'],winners:['SPC'],bonus_rounds:[{status:'completed',participants:['SPC','FO'],winners:['FO']}]}}];
+const replayAwards=window.arcadeDeriveFightClubAwards(replayRows);
+assert.deepEqual(replayAwards.filter(a=>a.type==='fight_club_second_wind').map(a=>[a.player,a.date]).sort(),[['FO','2026-12-17'],['SPC','2026-12-17']]);
+assert(!replayAwards.some(a=>a.player==='FO'&&a.type==='fight_club_victory'));assert(!replayAwards.some(a=>a.player==='MAB'));assert(!replayAwards.some(a=>a.type==='fight_club_participation_5'));
+console.log('Second Wind: first completed bonus round only, no duplicate or bonus victory');
