@@ -8,7 +8,8 @@
   for(const row of [...events].sort((a,b)=>String(a.week).localeCompare(String(b.week)))){
    const date=row.week,event=row.record;if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||weeks.has(date)||event?.status!=='completed'||!Array.isArray(event.participants)||!Array.isArray(event.winners))continue;
    weeks.add(date);
-   const players=new Set(event.participants.filter(p=>typeof p==='string'&&p.trim())),winners=new Set(event.winners.filter(p=>players.has(p)));
+   const openingPlayers=new Set(event.participants.filter(p=>typeof p==='string'&&p.trim())),winners=new Set(event.winners.filter(p=>openingPlayers.has(p))),players=new Set(openingPlayers);
+   for(const round of event.bonus_rounds||[])if(round?.status==='completed'&&Array.isArray(round.participants))for(const p of round.participants)if(typeof p==='string'&&p.trim())players.add(p);
    for(const [p,s] of stats)if(!players.has(p))s.streak=0;
    for(const player of players){
     const s=stats.get(player)||{participation:0,streak:0,victory:0};stats.set(player,s);
