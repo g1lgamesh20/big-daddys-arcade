@@ -14,6 +14,26 @@ function options(r:any):Record<string,string[]>{
  if(r.event_id==="boss_raid")return {boss:[r.boss],challengers:r.order.filter((p:string)=>p!==r.boss)};
  return Object.fromEntries(r.participants.map((p:string)=>[p,[p]]));
 }
+// Bonus eligibility follows the existing format constraints; the official draw is unchanged.
+function eligible(n:number){
+ if(!Number.isInteger(n)||n<2||n>15)return [];
+ return Object.keys(labels).filter(e=>e==="king"||(e==="boss_battle"&&n>=3)||(e==="boss_raid"&&n>=5)||(e==="mortal_kombat"&&[2,4,8].includes(n))||(e==="three_lives"&&[6,9].includes(n))||(e==="tag_team"&&n>=4&&n%2===0)||(e==="relay"&&n>=4&&(n%2===0||n%3===0)));
+}
+function bonusRound(players:string[],event:string,pools:any,previous:any){
+ const n=players.length,order=shuffle(players),size=event==="three_lives"||(event==="relay"&&n%3===0)?3:2;
+ const teams=[];let boss=null;
+ if(["three_lives","relay","tag_team"].includes(event)){if(n%size)throw Error("uneven teams");for(let i=0;i<n;i+=size)teams.push({id:"team"+(i/size+1),players:order.slice(i,i+size)});}
+ if(event==="boss_battle"||event==="boss_raid")boss=order[0];
+ const old=new Set((previous.games||[]).map((g:any)=>String(g.id)));
+ const pool=pools.pools[event],count=event==="relay"?size:1;
+ if(!Array.isArray(pool)||pool.length<count)throw Error("empty pool");
+ const fresh=pool.filter((g:any)=>!old.has(String(g.id)));
+ const games=shuffle(fresh).concat(shuffle(pool.filter((g:any)=>old.has(String(g.id))))).slice(0,count);
+ const record:any={attendance:n,event_id:event,event_name:labels[event],participants:players,order,teams,boss,games,status:"open"};
+ if(event==="boss_raid"){record.boss_hp=Math.max(1,n-4);record.shared_lives=3;}
+ if(event==="mortal_kombat")record.bracket=Array.from({length:n/2},(_,i)=>order.slice(i*2,i*2+2));
+ return record;
+}
 Deno.serve(async req=>{
  if(req.method==="OPTIONS")return new Response(null,{status:204,headers});
  const url=Deno.env.get("SUPABASE_URL"),key=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"),operator=Deno.env.get("PLAYER_PASS_OPERATOR_USER_ID");
@@ -61,6 +81,37 @@ Deno.serve(async req=>{
    if(event==="mortal_kombat")record.bracket=Array.from({length:n/2},(_,i)=>order.slice(i*2,i*2+2));
    const {data,error}=await db.from("arcade_fight_club_events").insert({week:current,record}).select("week,record,revision").single();
    return error?reply(409,{ok:false,reason:"attendance-already-locked"}):reply(200,{ok:true,event:data});
+  }
+  if(["replay","bonus_finish","bonus_correct","end_night"].includes(input.action)){
+   if(!existing||input.revision!==existing.revision)return reply(409,{ok:false,reason:"refresh-required"});
+   const record=existing.record,rounds=[...(record.bonus_rounds||[])],last=rounds.at(-1)||record;
+   if(record.status!=="completed")return reply(409,{ok:false,reason:"official-event-not-completed"});
+   if(record.replay_closed&&input.action!=="bonus_correct")return reply(409,{ok:false,reason:"night-ended"});
+   let updated={...record};
+   if(input.action==="replay"){
+    if(last.status!=="completed")return reply(409,{ok:false,reason:"finish-current-round"});
+    const players=input.players;
+    if(!Array.isArray(players)||players.length<2||players.length>15||players.some(p=>typeof p!=="string"||!/^[A-Z0-9 ]{1,24}$/.test(p))||new Set(players).size!==players.length)return reply(400,{ok:false,reason:"invalid-roster"});
+    const choices=eligible(players.length);
+    const event=input.mode==="same"?last.event_id:input.mode==="choose"?input.event_id:input.mode==="random"?choices[rand(choices.length)]:null;
+    if(!event||!choices.includes(event))return reply(400,{ok:false,reason:"event-ineligible"});
+    const [legends,pools]=await Promise.all([load("legends.json"),load("fight-club-game-pools.json")]);
+    const allowed=new Set(legends.standings.map((x:any)=>String(x.player).trim().toUpperCase()));
+    if(players.some(p=>!allowed.has(p)))return reply(400,{ok:false,reason:"unknown-player"});
+    rounds.push(bonusRound(players,event,pools,last));
+   }else if(input.action==="end_night"){
+    if(last.status!=="completed")return reply(409,{ok:false,reason:"finish-current-round"});
+    updated.replay_closed=true;
+   }else{
+    if(!rounds.length)return reply(409,{ok:false,reason:"no-bonus-round"});
+    const choices=options(last);
+    if(typeof input.winner!=="string"||!Object.hasOwn(choices,input.winner))return reply(400,{ok:false,reason:"invalid-winner"});
+    if((input.action==="bonus_correct")!==(last.status==="completed"))return reply(409,{ok:false,reason:"wrong-round-status"});
+    rounds[rounds.length-1]={...last,status:"completed",winner:input.winner,winners:choices[input.winner]};
+   }
+   updated.bonus_rounds=rounds;
+   const {data,error}=await db.from("arcade_fight_club_events").update({record:updated,revision:existing.revision+1,updated_at:new Date().toISOString()}).eq("week",current).eq("revision",existing.revision).select("week,record,revision").maybeSingle();
+   return error||!data?reply(409,{ok:false,reason:"refresh-required"}):reply(200,{ok:true,event:data});
   }
   if(input.action==="finish"||input.action==="correct"){
    if(!existing||input.revision!==existing.revision)return reply(409,{ok:false,reason:"refresh-required"});
