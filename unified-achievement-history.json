@@ -1126,6 +1126,20 @@
       "unverified_candidates": [],
       "verified_participant_count": 0,
       "verified_champion_count": 0
+    },
+    {
+      "event_key": "daily:2026-12-17",
+      "kind": "daily",
+      "date": "2026-12-17",
+      "game_id": "50320",
+      "game": "Q*berts Cubes",
+      "schedule_source": "daily-champion-history.json",
+      "participants": [],
+      "champions": [],
+      "verified_results": [],
+      "unverified_candidates": [],
+      "verified_participant_count": 0,
+      "verified_champion_count": 0
     }
   ],
   "players": {
