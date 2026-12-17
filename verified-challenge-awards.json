@@ -3410,6 +3410,38 @@
       "original_submitted_at_et": "2026-12-15T22:01:26-05:00",
       "verified_at": "2026-12-17T13:42:57.874611+00:00",
       "verification_method": "postcutover_approved_iscored_personal_best_evidence"
+    },
+    {
+      "id": "daily_champion:2026-12-16:SPC",
+      "event_key": "daily:2026-12-16:50240:SPC",
+      "type": "daily_champion",
+      "name": "Daily Champion",
+      "date": "2026-12-16",
+      "player": "SPC",
+      "game_id": "50240",
+      "game": "NIBBLER",
+      "score": 27090,
+      "score_id": "397364",
+      "verified_at": "2026-12-17T10:16:57.150152-05:00",
+      "original_submitted_at_et": "2026-12-16T20:47:41-05:00",
+      "verification_method": "iscored_postfix_submission_time_and_locked_prestart_baseline",
+      "starting_champion_score": 17580,
+      "starting_champion_observed_at": "2026-12-16T03:58:10.592431+00:00",
+      "starting_champion_evidence": "pre_start_approved_iscored_score_snapshot",
+      "gold_level": true,
+      "win_rule": "strictly_greater_than_locked_starting_champion_score"
+    },
+    {
+      "id": "daily_champion_mastery:SPC:5",
+      "event_key": "daily_champion_mastery:SPC:5",
+      "type": "daily_champion_mastery",
+      "name": "Champion Slayer",
+      "date": "2026-12-16",
+      "player": "SPC",
+      "game": "Beat the Champion",
+      "milestone": 5,
+      "verified_at": "2026-12-17T10:16:57.150152-05:00",
+      "verification_method": "permanent_verified_daily_champion_award_history"
     }
   ],
   "verified_plays": [
