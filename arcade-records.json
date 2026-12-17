@@ -1,6 +1,17 @@
 {
-  "updated_at": "2026-12-17T13:01:21.470428+00:00",
+  "updated_at": "2026-12-17T13:42:57.030077+00:00",
   "records": [
+    {
+      "id": "397364",
+      "player": "SPC",
+      "game": "NIBBLER",
+      "game_id": "50240",
+      "score": 27090,
+      "date": "2026-12-16 19:47:41",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
     {
       "id": "397103",
       "player": "VJG",

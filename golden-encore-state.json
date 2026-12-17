@@ -3002,7 +3002,7 @@
       ]
     },
     "50240": {
-      "score": 17580,
+      "score": 27090,
       "holders": [
         "SPC"
       ],
@@ -3010,8 +3010,8 @@
       "winning_scores": [
         {
           "player": "SPC",
-          "score": 17580,
-          "score_id": "393183",
+          "score": 27090,
+          "score_id": "397364",
           "game": "NIBBLER"
         }
       ]
@@ -4532,6 +4532,16 @@
       "previous_gold_score": 12740,
       "improved_gold_score": 17580,
       "recorded_at": "2026-12-04T05:16:13.260224+00:00"
+    },
+    {
+      "id": "gold_improvement:397364",
+      "player": "SPC",
+      "game": "NIBBLER",
+      "game_id": "50240",
+      "score_id": "397364",
+      "previous_gold_score": 17580,
+      "improved_gold_score": 27090,
+      "recorded_at": "2026-12-17T13:42:57.045938+00:00"
     }
   ],
   "missing_games": [

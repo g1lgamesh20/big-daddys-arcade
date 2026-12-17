@@ -1,31 +1,31 @@
 {
-  "updated_at": "2026-12-17T13:01:21.470428+00:00",
+  "updated_at": "2026-12-17T13:42:57.030077+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
     {
       "player": "DON",
-      "points": 22162,
+      "points": 22161,
       "games": 229,
       "gold": 163,
       "silver": 51,
-      "bronze": 13
+      "bronze": 12
     },
     {
       "player": "VJG",
-      "points": 9471,
+      "points": 9472,
       "games": 103,
       "gold": 34,
       "silver": 44,
-      "bronze": 15
+      "bronze": 16
     },
     {
       "player": "SPC",
-      "points": 8012,
-      "games": 84,
+      "points": 8097,
+      "games": 85,
       "gold": 51,
       "silver": 22,
-      "bronze": 9
+      "bronze": 10
     },
     {
       "player": "DAY",
@@ -1803,9 +1803,9 @@
       "player": "SPC",
       "game": "NIBBLER",
       "game_id": "50240",
-      "score": 17580,
-      "date": "2026-12-03 22:18:48",
-      "score_id": "393183",
+      "score": 27090,
+      "date": "2026-12-16 19:47:41",
+      "score_id": "397364",
       "rank": 1
     },
     {
@@ -4719,9 +4719,9 @@
       "player": "SPC",
       "game": "NIBBLER",
       "game_id": "50240",
-      "score": 17580,
-      "date": "2026-12-03 22:18:48",
-      "score_id": "393183",
+      "score": 27090,
+      "date": "2026-12-16 19:47:41",
+      "score_id": "397364",
       "rank": 1
     },
     {
@@ -5886,6 +5886,33 @@
     },
     {
       "kind": "recent",
+      "player": "SPC",
+      "game": "NIBBLER",
+      "game_id": "50240",
+      "score": 27090,
+      "date": "2026-12-16 19:47:41",
+      "score_id": "397364"
+    },
+    {
+      "kind": "recent",
+      "player": "VJG",
+      "game": "Ms. Pac-Man",
+      "game_id": "101598",
+      "score": 21000,
+      "date": "2026-12-15 21:01:26",
+      "score_id": "397229"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "Mario Bros.",
+      "game_id": "50064",
+      "score": 31550,
+      "date": "2026-12-15 20:20:30",
+      "score_id": "397223"
+    },
+    {
+      "kind": "recent",
       "player": "VJG",
       "game": "VIRTUA RACING",
       "game_id": "50255",
@@ -5964,33 +5991,6 @@
       "score": 16740,
       "date": "2026-12-14 18:57:12",
       "score_id": "397066"
-    },
-    {
-      "kind": "recent",
-      "player": "VJG",
-      "game": "Out Run 2",
-      "game_id": "109043",
-      "score": 668444,
-      "date": "2026-12-14 18:33:27",
-      "score_id": "397061"
-    },
-    {
-      "kind": "recent",
-      "player": "VJG",
-      "game": "Marvel Vs Capcom 2",
-      "game_id": "73280",
-      "score": 1049300,
-      "date": "2026-12-14 18:32:05",
-      "score_id": "397060"
-    },
-    {
-      "kind": "recent",
-      "player": "VJG",
-      "game": "Marvel vs. Capcom - Arcade",
-      "game_id": "73279",
-      "score": 100301,
-      "date": "2026-12-14 18:31:10",
-      "score_id": "397059"
     }
   ],
   "total_games": 298,

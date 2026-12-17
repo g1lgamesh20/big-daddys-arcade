@@ -3371,6 +3371,20 @@
       "observed_gold_at": "2026-12-15T03:50:21.732096+00:00",
       "verified_at": "2026-12-15T03:50:22.273956+00:00",
       "verification_method": "approved_first_gold_after_prospective_empty_game_observation"
+    },
+    {
+      "id": "personal_best_milestone:VJG:10",
+      "event_key": "personal_best:397229",
+      "type": "personal_best_milestone",
+      "name": "Personal Best! x10",
+      "player": "VJG",
+      "date": "2026-12-15",
+      "game": "Personal Best Challenge",
+      "milestone": 10,
+      "score_id": "397229",
+      "original_submitted_at_et": "2026-12-15T22:01:26-05:00",
+      "verified_at": "2026-12-17T13:42:57.874611+00:00",
+      "verification_method": "postcutover_approved_iscored_personal_best_evidence"
     }
   ],
   "verified_plays": [

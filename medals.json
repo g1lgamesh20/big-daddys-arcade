@@ -1,6 +1,36 @@
 {
-  "updated_at": "2026-12-17T13:01:21.470428+00:00",
+  "updated_at": "2026-12-17T13:42:57.030077+00:00",
   "alerts": [
+    {
+      "id": "397364",
+      "player": "SPC",
+      "game": "NIBBLER",
+      "game_id": "50240",
+      "score": 27090,
+      "date": "2026-12-16 19:47:41",
+      "rank": 1,
+      "medal": "gold"
+    },
+    {
+      "id": "397229",
+      "player": "VJG",
+      "game": "Ms. Pac-Man",
+      "game_id": "101598",
+      "score": 21000,
+      "date": "2026-12-15 21:01:26",
+      "rank": 2,
+      "medal": "silver"
+    },
+    {
+      "id": "397223",
+      "player": "SPC",
+      "game": "Mario Bros.",
+      "game_id": "50064",
+      "score": 31550,
+      "date": "2026-12-15 20:20:30",
+      "rank": 2,
+      "medal": "silver"
+    },
     {
       "id": "397103",
       "player": "VJG",
@@ -970,36 +1000,6 @@
       "date": "2026-11-25 14:49:23",
       "rank": 1,
       "medal": "gold"
-    },
-    {
-      "id": "389641",
-      "player": "VJG",
-      "game": "Angler Dangler",
-      "game_id": "50217",
-      "score": 1900,
-      "date": "2026-11-24 20:44:51",
-      "rank": 2,
-      "medal": "silver"
-    },
-    {
-      "id": "389603",
-      "player": "VJG",
-      "game": "1943",
-      "game_id": "50011",
-      "score": 29500,
-      "date": "2026-11-24 20:18:14",
-      "rank": 3,
-      "medal": "bronze"
-    },
-    {
-      "id": "389595",
-      "player": "VJG",
-      "game": "1942",
-      "game_id": "50010",
-      "score": 35000,
-      "date": "2026-11-24 20:10:49",
-      "rank": 2,
-      "medal": "silver"
     }
   ]
 }
