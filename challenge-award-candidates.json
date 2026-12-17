@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "warning": "Pending evidence only: not verified trophies. Timestamps assumed Eastern; iScored approval status unconfirmed.",
-  "updated_at": "2026-12-16T15:39:52.273649+00:00",
+  "updated_at": "2026-12-17T13:49:53.391333+00:00",
   "unparseable_feed_dates": 0,
   "candidates": [
     {
@@ -721,6 +721,36 @@
       "submitted_at_assumed_et": "2026-12-14T19:25:15-05:00",
       "first_seen_at": "2026-12-15T07:59:56.230962+00:00",
       "last_seen_at": "2026-12-15T07:59:56.230962+00:00",
+      "verification": "pending_iscored_approval_and_timezone_review",
+      "awarded": false
+    },
+    {
+      "key": "daily:2026-12-15:50064:SPC",
+      "kind": "daily",
+      "date": "2026-12-15",
+      "game_id": "50064",
+      "game": "Mario Bros.",
+      "player": "SPC",
+      "best_score": 31550,
+      "score_id": "397223",
+      "submitted_at_assumed_et": "2026-12-15T21:20:30-05:00",
+      "first_seen_at": "2026-12-17T13:49:53.391333+00:00",
+      "last_seen_at": "2026-12-17T13:49:53.391333+00:00",
+      "verification": "pending_iscored_approval_and_timezone_review",
+      "awarded": false
+    },
+    {
+      "key": "daily:2026-12-16:50240:SPC",
+      "kind": "daily",
+      "date": "2026-12-16",
+      "game_id": "50240",
+      "game": "NIBBLER",
+      "player": "SPC",
+      "best_score": 27090,
+      "score_id": "397364",
+      "submitted_at_assumed_et": "2026-12-16T20:47:41-05:00",
+      "first_seen_at": "2026-12-17T13:49:53.391333+00:00",
+      "last_seen_at": "2026-12-17T13:49:53.391333+00:00",
       "verification": "pending_iscored_approval_and_timezone_review",
       "awarded": false
     }
