@@ -3373,6 +3373,31 @@
       "verification_method": "approved_first_gold_after_prospective_empty_game_observation"
     },
     {
+      "id": "daily_participation:SPC:5",
+      "event_key": "daily_participation:SPC:5",
+      "type": "daily_participation_milestone",
+      "name": "Getting Started",
+      "date": "2026-12-15",
+      "player": "SPC",
+      "game": "Beat the Champion",
+      "milestone": 5,
+      "verified_daily_days": 6,
+      "verified_at": "2026-12-17T08:50:51.293852-05:00",
+      "verification_method": "operator_verified_daily_play_ledger"
+    },
+    {
+      "id": "daily_streak:SPC:3",
+      "event_key": "daily_streak:SPC:3",
+      "type": "daily_streak",
+      "name": "Three-Day Streak",
+      "date": "2026-12-15",
+      "player": "SPC",
+      "game": "Beat the Champion",
+      "milestone": 3,
+      "verified_at": "2026-12-17T08:50:51.293852-05:00",
+      "verification_method": "permanent_verified_event_history"
+    },
+    {
       "id": "personal_best_milestone:VJG:10",
       "event_key": "personal_best:397229",
       "type": "personal_best_milestone",
@@ -4039,6 +4064,34 @@
       "verified_at": "2026-12-14T23:31:10.875686-05:00",
       "trophy_issued": false,
       "original_submitted_at_et": "2026-12-14T19:25:15-05:00",
+      "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
+    },
+    {
+      "kind": "daily",
+      "date": "2026-12-15",
+      "player": "SPC",
+      "game_id": "50064",
+      "game": "Mario Bros.",
+      "score": 31550,
+      "score_id": "397223",
+      "event_key": "daily:2026-12-15:50064:SPC",
+      "verified_at": "2026-12-17T08:50:51.293852-05:00",
+      "trophy_issued": false,
+      "original_submitted_at_et": "2026-12-15T21:20:30-05:00",
+      "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
+    },
+    {
+      "kind": "daily",
+      "date": "2026-12-16",
+      "player": "SPC",
+      "game_id": "50240",
+      "game": "NIBBLER",
+      "score": 27090,
+      "score_id": "397364",
+      "event_key": "daily:2026-12-16:50240:SPC",
+      "verified_at": "2026-12-17T08:50:51.293852-05:00",
+      "trophy_issued": false,
+      "original_submitted_at_et": "2026-12-16T20:47:41-05:00",
       "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
     }
   ]

@@ -1106,11 +1106,22 @@
       "game_id": "50064",
       "game": "Mario Bros.",
       "schedule_source": "daily-champion-history.json",
-      "participants": [],
+      "participants": [
+        "SPC"
+      ],
       "champions": [],
-      "verified_results": [],
+      "verified_results": [
+        {
+          "player": "SPC",
+          "role": "participant",
+          "score": 31550,
+          "score_id": "397223",
+          "verified": true,
+          "evidence_source": "verified-challenge-awards.json:verified_plays"
+        }
+      ],
       "unverified_candidates": [],
-      "verified_participant_count": 0,
+      "verified_participant_count": 1,
       "verified_champion_count": 0
     },
     {
@@ -1120,11 +1131,22 @@
       "game_id": "50240",
       "game": "NIBBLER",
       "schedule_source": "daily-champion-history.json",
-      "participants": [],
+      "participants": [
+        "SPC"
+      ],
       "champions": [],
-      "verified_results": [],
+      "verified_results": [
+        {
+          "player": "SPC",
+          "role": "participant",
+          "score": 27090,
+          "score_id": "397364",
+          "verified": true,
+          "evidence_source": "verified-challenge-awards.json:verified_plays"
+        }
+      ],
       "unverified_candidates": [],
-      "verified_participant_count": 0,
+      "verified_participant_count": 1,
       "verified_champion_count": 0
     },
     {
@@ -1264,7 +1286,7 @@
     },
     "SPC": {
       "participation": {
-        "daily": 4,
+        "daily": 6,
         "thursday": 3,
         "monthly": 0
       },
@@ -1274,7 +1296,7 @@
         "monthly": 0
       },
       "longest_verified_streaks": {
-        "daily": 2,
+        "daily": 4,
         "thursday": 2,
         "monthly": 0
       }
