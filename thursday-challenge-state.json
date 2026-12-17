@@ -23,7 +23,18 @@
     "2026-12-10": {
       "game_id": "50391",
       "game": "Castlevania"
+    },
+    "2026-12-17": {
+      "status": "frozen",
+      "event": "fight_club",
+      "game_id": null,
+      "game": null
     }
   },
-  "fight_club_history": {}
+  "fight_club_history": {
+    "2026-12-17": {
+      "attendance": null,
+      "event_id": null
+    }
+  }
 }
