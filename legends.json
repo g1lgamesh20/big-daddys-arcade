@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T01:00:16.120910+00:00",
+  "updated_at": "2026-12-18T01:47:27.804252+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
@@ -13,18 +13,18 @@
     },
     {
       "player": "VJG",
-      "points": 9472,
+      "points": 9467,
       "games": 103,
       "gold": 34,
-      "silver": 44,
-      "bronze": 16
+      "silver": 43,
+      "bronze": 17
     },
     {
       "player": "SPC",
-      "points": 8097,
-      "games": 85,
+      "points": 8187,
+      "games": 86,
       "gold": 51,
-      "silver": 22,
+      "silver": 23,
       "bronze": 10
     },
     {
@@ -5887,6 +5887,15 @@
     {
       "kind": "recent",
       "player": "SPC",
+      "game": "Q*berts Cubes",
+      "game_id": "50320",
+      "score": 36770,
+      "date": "2026-12-17 18:58:43",
+      "score_id": "397590"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
       "game": "NIBBLER",
       "game_id": "50240",
       "score": 27090,
@@ -5982,15 +5991,6 @@
       "score": 15620,
       "date": "2026-12-14 19:05:44",
       "score_id": "397069"
-    },
-    {
-      "kind": "recent",
-      "player": "VJG",
-      "game": "Samurai Shodown II",
-      "game_id": "73296",
-      "score": 16740,
-      "date": "2026-12-14 18:57:12",
-      "score_id": "397066"
     }
   ],
   "total_games": 298,
