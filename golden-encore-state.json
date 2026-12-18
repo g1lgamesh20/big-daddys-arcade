@@ -1922,16 +1922,16 @@
       ]
     },
     "71993": {
-      "score": 37950,
+      "score": 102650,
       "holders": [
-        "DON"
+        "FO"
       ],
       "game": "Black Hole",
       "winning_scores": [
         {
-          "player": "DON",
-          "score": 37950,
-          "score_id": "239675",
+          "player": "FO",
+          "score": 102650,
+          "score_id": "397631",
           "game": "Black Hole"
         }
       ]
@@ -2822,16 +2822,16 @@
       ]
     },
     "50017": {
-      "score": 15490,
+      "score": 19520,
       "holders": [
-        "SPC"
+        "RDG"
       ],
       "game": "Asteroids",
       "winning_scores": [
         {
-          "player": "SPC",
-          "score": 15490,
-          "score_id": "380702",
+          "player": "RDG",
+          "score": 19520,
+          "score_id": "397617",
           "game": "Asteroids"
         }
       ]

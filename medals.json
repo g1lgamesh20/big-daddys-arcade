@@ -1,6 +1,46 @@
 {
-  "updated_at": "2026-12-18T06:36:34.945018+00:00",
+  "updated_at": "2026-12-18T08:01:15.706733+00:00",
   "alerts": [
+    {
+      "id": "397659",
+      "player": "KAK",
+      "game": "World Class Bowling",
+      "game_id": "50354",
+      "score": 168,
+      "date": "2026-12-17 21:30:51",
+      "rank": 3,
+      "medal": "bronze"
+    },
+    {
+      "id": "397631",
+      "player": "FO",
+      "game": "Black Hole",
+      "game_id": "71993",
+      "score": 102650,
+      "date": "2026-12-17 20:25:46",
+      "rank": 1,
+      "medal": "gold"
+    },
+    {
+      "id": "397622",
+      "player": "KAK",
+      "game": "Eyes",
+      "game_id": "70348",
+      "score": 22610,
+      "date": "2026-12-17 20:08:47",
+      "rank": 2,
+      "medal": "silver"
+    },
+    {
+      "id": "397617",
+      "player": "RDG",
+      "game": "Asteroids",
+      "game_id": "50017",
+      "score": 19520,
+      "date": "2026-12-17 20:00:18",
+      "rank": 1,
+      "medal": "gold"
+    },
     {
       "id": "397635",
       "player": "FO",
@@ -960,46 +1000,6 @@
       "date": "2026-11-25 21:42:16",
       "rank": 1,
       "medal": "gold"
-    },
-    {
-      "id": "390049",
-      "player": "VJG",
-      "game": "Transformers: More Than Meets the Eye (2026)",
-      "game_id": "113817",
-      "score": 25515480,
-      "date": "2026-11-25 21:40:20",
-      "rank": 1,
-      "medal": "gold"
-    },
-    {
-      "id": "390046",
-      "player": "VJG",
-      "game": "Cactus Canyon",
-      "game_id": "113816",
-      "score": 3707950,
-      "date": "2026-11-25 21:37:48",
-      "rank": 1,
-      "medal": "gold"
-    },
-    {
-      "id": "390043",
-      "player": "VJG",
-      "game": "JAWS (LE) (Stern 2024)",
-      "game_id": "113819",
-      "score": 14091630,
-      "date": "2026-11-25 21:36:13",
-      "rank": 1,
-      "medal": "gold"
-    },
-    {
-      "id": "389998",
-      "player": "VJG",
-      "game": "Tron",
-      "game_id": "50057",
-      "score": 2807,
-      "date": "2026-11-25 20:29:24",
-      "rank": 3,
-      "medal": "bronze"
     }
   ]
 }

@@ -1,60 +1,60 @@
 {
-  "updated_at": "2026-12-18T06:36:34.945018+00:00",
+  "updated_at": "2026-12-18T08:01:15.706733+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
     {
       "player": "DON",
-      "points": 22160,
+      "points": 22145,
       "games": 229,
-      "gold": 163,
+      "gold": 162,
       "silver": 51,
-      "bronze": 11
+      "bronze": 12
     },
     {
       "player": "VJG",
-      "points": 9467,
+      "points": 9462,
       "games": 103,
       "gold": 34,
-      "silver": 43,
-      "bronze": 17
+      "silver": 42,
+      "bronze": 18
     },
     {
       "player": "SPC",
-      "points": 8186,
+      "points": 8176,
       "games": 86,
-      "gold": 51,
-      "silver": 23,
+      "gold": 50,
+      "silver": 24,
       "bronze": 10
     },
     {
       "player": "DAY",
-      "points": 3528,
-      "games": 39,
+      "points": 3611,
+      "games": 40,
       "gold": 15,
       "silver": 4,
       "bronze": 5
     },
     {
       "player": "KAK",
-      "points": 2849,
-      "games": 32,
+      "points": 3024,
+      "games": 34,
       "gold": 6,
-      "silver": 12,
-      "bronze": 5
+      "silver": 13,
+      "bronze": 6
     },
     {
       "player": "RDG",
-      "points": 2685,
-      "games": 30,
-      "gold": 9,
+      "points": 2785,
+      "games": 31,
+      "gold": 10,
       "silver": 4,
       "bronze": 7
     },
     {
       "player": "POD",
-      "points": 2401,
-      "games": 27,
+      "points": 2485,
+      "games": 28,
       "gold": 7,
       "silver": 5,
       "bronze": 4
@@ -69,9 +69,9 @@
     },
     {
       "player": "FO",
-      "points": 1797,
-      "games": 20,
-      "gold": 6,
+      "points": 1981,
+      "games": 22,
+      "gold": 7,
       "silver": 3,
       "bronze": 5
     },
@@ -85,8 +85,8 @@
     },
     {
       "player": "BGR",
-      "points": 780,
-      "games": 9,
+      "points": 864,
+      "games": 10,
       "gold": 1,
       "silver": 3,
       "bronze": 0
@@ -288,12 +288,12 @@
       "rank": 1
     },
     {
-      "player": "SPC",
+      "player": "RDG",
       "game": "Asteroids",
       "game_id": "50017",
-      "score": 15490,
-      "date": "2026-11-05 19:46:29",
-      "score_id": "380702",
+      "score": 19520,
+      "date": "2026-12-17 20:00:18",
+      "score_id": "397617",
       "rank": 1
     },
     {
@@ -414,12 +414,12 @@
       "rank": 1
     },
     {
-      "player": "DON",
+      "player": "FO",
       "game": "Black Hole",
       "game_id": "71993",
-      "score": 37950,
-      "date": "2025-11-30 17:05:04",
-      "score_id": "239675",
+      "score": 102650,
+      "date": "2026-12-17 20:25:46",
+      "score_id": "397631",
       "rank": 1
     },
     {
@@ -3063,12 +3063,12 @@
     },
     {
       "kind": "champion",
-      "player": "SPC",
+      "player": "RDG",
       "game": "Asteroids",
       "game_id": "50017",
-      "score": 15490,
-      "date": "2026-11-05 19:46:29",
-      "score_id": "380702",
+      "score": 19520,
+      "date": "2026-12-17 20:00:18",
+      "score_id": "397617",
       "rank": 1
     },
     {
@@ -3203,12 +3203,12 @@
     },
     {
       "kind": "champion",
-      "player": "DON",
+      "player": "FO",
       "game": "Black Hole",
       "game_id": "71993",
-      "score": 37950,
-      "date": "2025-11-30 17:05:04",
-      "score_id": "239675",
+      "score": 102650,
+      "date": "2026-12-17 20:25:46",
+      "score_id": "397631",
       "rank": 1
     },
     {
@@ -5943,6 +5943,24 @@
     },
     {
       "kind": "recent",
+      "player": "POD",
+      "game": "World Class Bowling",
+      "game_id": "50354",
+      "score": 151,
+      "date": "2026-12-17 21:33:50",
+      "score_id": "397661"
+    },
+    {
+      "kind": "recent",
+      "player": "KAK",
+      "game": "World Class Bowling",
+      "game_id": "50354",
+      "score": 168,
+      "date": "2026-12-17 21:30:51",
+      "score_id": "397659"
+    },
+    {
+      "kind": "recent",
       "player": "FO",
       "game": "Joust",
       "game_id": "50051",
@@ -6024,30 +6042,12 @@
     },
     {
       "kind": "recent",
-      "player": "DON",
-      "game": "Eyes",
-      "game_id": "70348",
-      "score": 35960,
-      "date": "2026-12-17 20:15:49",
-      "score_id": "397626"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "Q*berts Cubes",
-      "game_id": "50320",
-      "score": 36770,
-      "date": "2026-12-17 18:58:43",
-      "score_id": "397590"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "NIBBLER",
-      "game_id": "50240",
-      "score": 27090,
-      "date": "2026-12-16 19:47:41",
-      "score_id": "397364"
+      "player": "FO",
+      "game": "Black Hole",
+      "game_id": "71993",
+      "score": 102650,
+      "date": "2026-12-17 20:25:46",
+      "score_id": "397631"
     }
   ],
   "total_games": 301,

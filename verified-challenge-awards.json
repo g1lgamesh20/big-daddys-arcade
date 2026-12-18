@@ -3442,6 +3442,20 @@
       "milestone": 5,
       "verified_at": "2026-12-17T10:16:57.150152-05:00",
       "verification_method": "permanent_verified_daily_champion_award_history"
+    },
+    {
+      "id": "secret_high_five:FO",
+      "event_key": "secret:397635",
+      "type": "secret_high_five",
+      "name": "HIGH FIVE!",
+      "player": "FO",
+      "date": "2026-12-17",
+      "game": "Joust",
+      "game_id": "50051",
+      "score_id": "397635",
+      "original_submitted_at_et": "2026-12-17T21:51:09-05:00",
+      "verified_at": "2026-12-18T08:01:16.993420+00:00",
+      "verification_method": "postfix_approved_iscored_original_submission_time"
     }
   ],
   "verified_plays": [

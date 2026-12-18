@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T06:36:34.945018+00:00",
+  "updated_at": "2026-12-18T08:01:15.706733+00:00",
   "records": [
     {
       "id": "397634",
@@ -30,6 +30,28 @@
       "game_id": "115018",
       "score": 52622720,
       "date": "2026-12-17 20:47:51",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "397631",
+      "player": "FO",
+      "game": "Black Hole",
+      "game_id": "71993",
+      "score": 102650,
+      "date": "2026-12-17 20:25:46",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "397617",
+      "player": "RDG",
+      "game": "Asteroids",
+      "game_id": "50017",
+      "score": 19520,
+      "date": "2026-12-17 20:00:18",
       "rank": 1,
       "medal": "gold",
       "record_type": "new_first_place"
