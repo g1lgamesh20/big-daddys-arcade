@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T01:47:27.804252+00:00",
+  "updated_at": "2026-12-18T02:43:33.619962+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
@@ -5886,6 +5886,15 @@
     },
     {
       "kind": "recent",
+      "player": "DON",
+      "game": "Eyes",
+      "game_id": "70348",
+      "score": 35960,
+      "date": "2026-12-17 20:15:49",
+      "score_id": "397626"
+    },
+    {
+      "kind": "recent",
       "player": "SPC",
       "game": "Q*berts Cubes",
       "game_id": "50320",
@@ -5982,15 +5991,6 @@
       "score": 19183,
       "date": "2026-12-14 19:15:09",
       "score_id": "397071"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "Mr. Do's Castle",
-      "game_id": "50231",
-      "score": 15620,
-      "date": "2026-12-14 19:05:44",
-      "score_id": "397069"
     }
   ],
   "total_games": 298,
