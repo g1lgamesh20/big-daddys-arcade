@@ -1,12 +1,7 @@
 {
-  "updated_at": "2026-12-18T04:01:18.589711+00:00",
+  "updated_at": "2026-12-18T05:31:14.272401+00:00",
   "timezone": "America/New_York",
   "days": [
-    {
-      "date": "2026-12-16",
-      "game_id": "50240",
-      "game": "NIBBLER"
-    },
     {
       "date": "2026-12-17",
       "game_id": "50320",
@@ -16,6 +11,11 @@
       "date": "2026-12-18",
       "game_id": "50237",
       "game": "Major Havoc"
+    },
+    {
+      "date": "2026-12-19",
+      "game_id": "73894",
+      "game": "Guilty Gear XX Accent Core Plus"
     }
   ]
 }
