@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-18T02:43:33.619962+00:00",
+  "updated_at": "2026-12-18T04:01:18.589711+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
     {
       "player": "DON",
-      "points": 22161,
+      "points": 22160,
       "games": 229,
       "gold": 163,
       "silver": 51,
-      "bronze": 12
+      "bronze": 11
     },
     {
       "player": "VJG",
@@ -21,7 +21,7 @@
     },
     {
       "player": "SPC",
-      "points": 8187,
+      "points": 8186,
       "games": 86,
       "gold": 51,
       "silver": 23,
@@ -29,23 +29,23 @@
     },
     {
       "player": "DAY",
-      "points": 3450,
-      "games": 38,
+      "points": 3528,
+      "games": 39,
       "gold": 15,
       "silver": 4,
       "bronze": 5
     },
     {
       "player": "KAK",
-      "points": 2854,
+      "points": 2849,
       "games": 32,
       "gold": 6,
-      "silver": 13,
-      "bronze": 4
+      "silver": 12,
+      "bronze": 5
     },
     {
       "player": "RDG",
-      "points": 2687,
+      "points": 2685,
       "games": 30,
       "gold": 9,
       "silver": 4,
@@ -69,10 +69,10 @@
     },
     {
       "player": "FO",
-      "points": 1407,
-      "games": 16,
-      "gold": 3,
-      "silver": 2,
+      "points": 1797,
+      "games": 20,
+      "gold": 6,
+      "silver": 3,
       "bronze": 5
     },
     {
@@ -85,15 +85,15 @@
     },
     {
       "player": "BGR",
-      "points": 699,
-      "games": 8,
+      "points": 780,
+      "games": 9,
       "gold": 1,
       "silver": 3,
       "bronze": 0
     },
     {
       "player": "BOB",
-      "points": 670,
+      "points": 669,
       "games": 8,
       "gold": 0,
       "silver": 0,
@@ -537,6 +537,15 @@
       "score": 3707950,
       "date": "2026-11-25 21:37:48",
       "score_id": "390046",
+      "rank": 1
+    },
+    {
+      "player": "FO",
+      "game": "Cactus Jack's",
+      "game_id": "115016",
+      "score": 1905630,
+      "date": "2026-12-17 20:50:20",
+      "score_id": "397634",
       "rank": 1
     },
     {
@@ -2061,6 +2070,15 @@
       "rank": 1
     },
     {
+      "player": "FO",
+      "game": "Rescue 911 (Gottlieb 1994)",
+      "game_id": "115017",
+      "score": 136965260,
+      "date": "2026-12-17 20:48:58",
+      "score_id": "397633",
+      "rank": 1
+    },
+    {
       "player": "DON",
       "game": "Return of the Jedi",
       "game_id": "50003",
@@ -2742,6 +2760,15 @@
       "score": 51130,
       "date": "2024-01-21 00:29:48",
       "score_id": "74347",
+      "rank": 1
+    },
+    {
+      "player": "FO",
+      "game": "Wipe Out",
+      "game_id": "115018",
+      "score": 52622720,
+      "date": "2026-12-17 20:47:51",
+      "score_id": "397632",
       "rank": 1
     },
     {
@@ -3316,6 +3343,16 @@
     },
     {
       "kind": "champion",
+      "player": "FO",
+      "game": "Cactus Jack's",
+      "game_id": "115016",
+      "score": 1905630,
+      "date": "2026-12-17 20:50:20",
+      "score_id": "397634",
+      "rank": 1
+    },
+    {
+      "kind": "champion",
       "player": "DON",
       "game": "Cameltry",
       "game_id": "72179",
@@ -5006,6 +5043,16 @@
     },
     {
       "kind": "champion",
+      "player": "FO",
+      "game": "Rescue 911 (Gottlieb 1994)",
+      "game_id": "115017",
+      "score": 136965260,
+      "date": "2026-12-17 20:48:58",
+      "score_id": "397633",
+      "rank": 1
+    },
+    {
+      "kind": "champion",
       "player": "DON",
       "game": "Return of the Jedi",
       "game_id": "50003",
@@ -5766,6 +5813,16 @@
     },
     {
       "kind": "champion",
+      "player": "FO",
+      "game": "Wipe Out",
+      "game_id": "115018",
+      "score": 52622720,
+      "date": "2026-12-17 20:47:51",
+      "score_id": "397632",
+      "rank": 1
+    },
+    {
+      "kind": "champion",
       "player": "DON",
       "game": "Wizard of Wor",
       "game_id": "50059",
@@ -5886,6 +5943,87 @@
     },
     {
       "kind": "recent",
+      "player": "FO",
+      "game": "Joust",
+      "game_id": "50051",
+      "score": 25550,
+      "date": "2026-12-17 21:15:23",
+      "score_id": "397650"
+    },
+    {
+      "kind": "recent",
+      "player": "BGR",
+      "game": "Joust",
+      "game_id": "50051",
+      "score": 16750,
+      "date": "2026-12-17 21:14:53",
+      "score_id": "397649"
+    },
+    {
+      "kind": "recent",
+      "player": "POD",
+      "game": "freeway",
+      "game_id": "50343",
+      "score": 24,
+      "date": "2026-12-17 20:59:48",
+      "score_id": "397640"
+    },
+    {
+      "kind": "recent",
+      "player": "DAY",
+      "game": "freeway",
+      "game_id": "50343",
+      "score": 23,
+      "date": "2026-12-17 20:58:01",
+      "score_id": "397638"
+    },
+    {
+      "kind": "recent",
+      "player": "KAK",
+      "game": "Joust",
+      "game_id": "50051",
+      "score": 18750,
+      "date": "2026-12-17 20:51:35",
+      "score_id": "397636"
+    },
+    {
+      "kind": "recent",
+      "player": "FO",
+      "game": "Joust",
+      "game_id": "50051",
+      "score": 27800,
+      "date": "2026-12-17 20:51:09",
+      "score_id": "397635"
+    },
+    {
+      "kind": "recent",
+      "player": "FO",
+      "game": "Cactus Jack's",
+      "game_id": "115016",
+      "score": 1905630,
+      "date": "2026-12-17 20:50:20",
+      "score_id": "397634"
+    },
+    {
+      "kind": "recent",
+      "player": "FO",
+      "game": "Rescue 911 (Gottlieb 1994)",
+      "game_id": "115017",
+      "score": 136965260,
+      "date": "2026-12-17 20:48:58",
+      "score_id": "397633"
+    },
+    {
+      "kind": "recent",
+      "player": "FO",
+      "game": "Wipe Out",
+      "game_id": "115018",
+      "score": 52622720,
+      "date": "2026-12-17 20:47:51",
+      "score_id": "397632"
+    },
+    {
+      "kind": "recent",
       "player": "DON",
       "game": "Eyes",
       "game_id": "70348",
@@ -5910,89 +6048,8 @@
       "score": 27090,
       "date": "2026-12-16 19:47:41",
       "score_id": "397364"
-    },
-    {
-      "kind": "recent",
-      "player": "VJG",
-      "game": "Ms. Pac-Man",
-      "game_id": "101598",
-      "score": 21000,
-      "date": "2026-12-15 21:01:26",
-      "score_id": "397229"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "Mario Bros.",
-      "game_id": "50064",
-      "score": 31550,
-      "date": "2026-12-15 20:20:30",
-      "score_id": "397223"
-    },
-    {
-      "kind": "recent",
-      "player": "VJG",
-      "game": "VIRTUA RACING",
-      "game_id": "50255",
-      "score": 168460,
-      "date": "2026-12-14 21:23:49",
-      "score_id": "397103"
-    },
-    {
-      "kind": "recent",
-      "player": "VJG",
-      "game": "Pole Position II",
-      "game_id": "50250",
-      "score": 9620,
-      "date": "2026-12-14 21:07:37",
-      "score_id": "397094"
-    },
-    {
-      "kind": "recent",
-      "player": "VJG",
-      "game": "hyper sports",
-      "game_id": "50256",
-      "score": 14500,
-      "date": "2026-12-14 20:46:13",
-      "score_id": "397085"
-    },
-    {
-      "kind": "recent",
-      "player": "VJG",
-      "game": "Space Ace",
-      "game_id": "50319",
-      "score": 6030,
-      "date": "2026-12-14 20:39:53",
-      "score_id": "397083"
-    },
-    {
-      "kind": "recent",
-      "player": "VJG",
-      "game": "Dragon's Lair 2",
-      "game_id": "50318",
-      "score": 18000,
-      "date": "2026-12-14 20:29:14",
-      "score_id": "397081"
-    },
-    {
-      "kind": "recent",
-      "player": "VJG",
-      "game": "Shuffleshot",
-      "game_id": "50355",
-      "score": 66,
-      "date": "2026-12-14 19:15:25",
-      "score_id": "397072"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "Mr. Do's Wild Ride!",
-      "game_id": "50232",
-      "score": 19183,
-      "date": "2026-12-14 19:15:09",
-      "score_id": "397071"
     }
   ],
-  "total_games": 298,
+  "total_games": 301,
   "total_players": 15
 }

@@ -4520,6 +4520,51 @@
           "game": "Samurai Shodown II"
         }
       ]
+    },
+    "115016": {
+      "score": 1905630,
+      "holders": [
+        "FO"
+      ],
+      "game": "Cactus Jack's",
+      "winning_scores": [
+        {
+          "player": "FO",
+          "score": 1905630,
+          "score_id": "397634",
+          "game": "Cactus Jack's"
+        }
+      ]
+    },
+    "115017": {
+      "score": 136965260,
+      "holders": [
+        "FO"
+      ],
+      "game": "Rescue 911 (Gottlieb 1994)",
+      "winning_scores": [
+        {
+          "player": "FO",
+          "score": 136965260,
+          "score_id": "397633",
+          "game": "Rescue 911 (Gottlieb 1994)"
+        }
+      ]
+    },
+    "115018": {
+      "score": 52622720,
+      "holders": [
+        "FO"
+      ],
+      "game": "Wipe Out",
+      "winning_scores": [
+        {
+          "player": "FO",
+          "score": 52622720,
+          "score_id": "397632",
+          "game": "Wipe Out"
+        }
+      ]
     }
   },
   "improvements": [

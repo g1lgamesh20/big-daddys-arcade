@@ -1,6 +1,46 @@
 {
-  "updated_at": "2026-12-18T02:43:33.619962+00:00",
+  "updated_at": "2026-12-18T04:01:18.589711+00:00",
   "alerts": [
+    {
+      "id": "397635",
+      "player": "FO",
+      "game": "Joust",
+      "game_id": "50051",
+      "score": 27800,
+      "date": "2026-12-17 20:51:09",
+      "rank": 2,
+      "medal": "silver"
+    },
+    {
+      "id": "397634",
+      "player": "FO",
+      "game": "Cactus Jack's",
+      "game_id": "115016",
+      "score": 1905630,
+      "date": "2026-12-17 20:50:20",
+      "rank": 1,
+      "medal": "gold"
+    },
+    {
+      "id": "397633",
+      "player": "FO",
+      "game": "Rescue 911 (Gottlieb 1994)",
+      "game_id": "115017",
+      "score": 136965260,
+      "date": "2026-12-17 20:48:58",
+      "rank": 1,
+      "medal": "gold"
+    },
+    {
+      "id": "397632",
+      "player": "FO",
+      "game": "Wipe Out",
+      "game_id": "115018",
+      "score": 52622720,
+      "date": "2026-12-17 20:47:51",
+      "rank": 1,
+      "medal": "gold"
+    },
     {
       "id": "397590",
       "player": "SPC",
@@ -960,46 +1000,6 @@
       "date": "2026-11-25 20:29:24",
       "rank": 3,
       "medal": "bronze"
-    },
-    {
-      "id": "389972",
-      "player": "KAK",
-      "game": "CIRCUS CHARLIE",
-      "game_id": "70346",
-      "score": 34240,
-      "date": "2026-11-25 18:55:00",
-      "rank": 1,
-      "medal": "gold"
-    },
-    {
-      "id": "389965",
-      "player": "SPC",
-      "game": "Tron",
-      "game_id": "50057",
-      "score": 18076,
-      "date": "2026-11-25 18:38:57",
-      "rank": 1,
-      "medal": "gold"
-    },
-    {
-      "id": "389960",
-      "player": "SPC",
-      "game": "Bubble Bobble",
-      "game_id": "50022",
-      "score": 330330,
-      "date": "2026-11-25 18:28:44",
-      "rank": 2,
-      "medal": "silver"
-    },
-    {
-      "id": "389955",
-      "player": "SPC",
-      "game": "Street Fighter II Championship Edition",
-      "game_id": "73284",
-      "score": 63300,
-      "date": "2026-11-25 18:22:31",
-      "rank": 2,
-      "medal": "silver"
     }
   ]
 }

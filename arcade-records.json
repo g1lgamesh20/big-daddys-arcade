@@ -1,6 +1,39 @@
 {
-  "updated_at": "2026-12-18T02:43:33.619962+00:00",
+  "updated_at": "2026-12-18T04:01:18.589711+00:00",
   "records": [
+    {
+      "id": "397634",
+      "player": "FO",
+      "game": "Cactus Jack's",
+      "game_id": "115016",
+      "score": 1905630,
+      "date": "2026-12-17 20:50:20",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "397633",
+      "player": "FO",
+      "game": "Rescue 911 (Gottlieb 1994)",
+      "game_id": "115017",
+      "score": 136965260,
+      "date": "2026-12-17 20:48:58",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "397632",
+      "player": "FO",
+      "game": "Wipe Out",
+      "game_id": "115018",
+      "score": 52622720,
+      "date": "2026-12-17 20:47:51",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
     {
       "id": "397364",
       "player": "SPC",
