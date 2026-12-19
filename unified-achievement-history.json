@@ -1198,6 +1198,20 @@
       "unverified_candidates": [],
       "verified_participant_count": 0,
       "verified_champion_count": 0
+    },
+    {
+      "event_key": "daily:2026-12-19",
+      "kind": "daily",
+      "date": "2026-12-19",
+      "game_id": "73894",
+      "game": "Guilty Gear XX Accent Core Plus",
+      "schedule_source": "daily-champion-history.json",
+      "participants": [],
+      "champions": [],
+      "verified_results": [],
+      "unverified_candidates": [],
+      "verified_participant_count": 0,
+      "verified_champion_count": 0
     }
   ],
   "players": {
