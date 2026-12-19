@@ -1892,16 +1892,16 @@
       ]
     },
     "50237": {
-      "score": 38400,
+      "score": 40000,
       "holders": [
-        "DON"
+        "SPC"
       ],
       "game": "Major Havoc",
       "winning_scores": [
         {
-          "player": "DON",
-          "score": 38400,
-          "score_id": "76222",
+          "player": "SPC",
+          "score": 40000,
+          "score_id": "397986",
           "game": "Major Havoc"
         }
       ]

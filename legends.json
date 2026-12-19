@@ -1,29 +1,29 @@
 {
-  "updated_at": "2026-12-19T13:31:17.304039+00:00",
+  "updated_at": "2026-12-19T14:44:51.602537+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
     {
       "player": "DON",
-      "points": 22145,
+      "points": 22135,
       "games": 229,
-      "gold": 162,
-      "silver": 51,
+      "gold": 161,
+      "silver": 52,
       "bronze": 12
     },
     {
       "player": "VJG",
-      "points": 9462,
+      "points": 9457,
       "games": 103,
       "gold": 34,
-      "silver": 42,
-      "bronze": 18
+      "silver": 41,
+      "bronze": 19
     },
     {
       "player": "SPC",
-      "points": 8176,
-      "games": 86,
-      "gold": 50,
+      "points": 8276,
+      "games": 87,
+      "gold": 51,
       "silver": 24,
       "bronze": 10
     },
@@ -1548,12 +1548,12 @@
       "rank": 1
     },
     {
-      "player": "DON",
+      "player": "SPC",
       "game": "Major Havoc",
       "game_id": "50237",
-      "score": 38400,
-      "date": "2024-02-25 15:58:56",
-      "score_id": "76222",
+      "score": 40000,
+      "date": "2026-12-18 21:13:58",
+      "score_id": "397986",
       "rank": 1
     },
     {
@@ -4463,12 +4463,12 @@
     },
     {
       "kind": "champion",
-      "player": "DON",
+      "player": "SPC",
       "game": "Major Havoc",
       "game_id": "50237",
-      "score": 38400,
-      "date": "2024-02-25 15:58:56",
-      "score_id": "76222",
+      "score": 40000,
+      "date": "2026-12-18 21:13:58",
+      "score_id": "397986",
       "rank": 1
     },
     {
@@ -5943,6 +5943,15 @@
     },
     {
       "kind": "recent",
+      "player": "SPC",
+      "game": "Major Havoc",
+      "game_id": "50237",
+      "score": 40000,
+      "date": "2026-12-18 21:13:58",
+      "score_id": "397986"
+    },
+    {
+      "kind": "recent",
       "player": "POD",
       "game": "World Class Bowling",
       "game_id": "50354",
@@ -6039,15 +6048,6 @@
       "score": 52622720,
       "date": "2026-12-17 20:47:51",
       "score_id": "397632"
-    },
-    {
-      "kind": "recent",
-      "player": "FO",
-      "game": "Black Hole",
-      "game_id": "71993",
-      "score": 102650,
-      "date": "2026-12-17 20:25:46",
-      "score_id": "397631"
     }
   ],
   "total_games": 301,

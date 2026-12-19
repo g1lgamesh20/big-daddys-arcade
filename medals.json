@@ -1,6 +1,16 @@
 {
-  "updated_at": "2026-12-19T13:31:17.304039+00:00",
+  "updated_at": "2026-12-19T14:44:51.602537+00:00",
   "alerts": [
+    {
+      "id": "397986",
+      "player": "SPC",
+      "game": "Major Havoc",
+      "game_id": "50237",
+      "score": 40000,
+      "date": "2026-12-18 21:13:58",
+      "rank": 1,
+      "medal": "gold"
+    },
     {
       "id": "397659",
       "player": "KAK",
@@ -990,16 +1000,6 @@
       "date": "2026-11-25 21:54:38",
       "rank": 2,
       "medal": "silver"
-    },
-    {
-      "id": "390050",
-      "player": "VJG",
-      "game": "Super Off-Road",
-      "game_id": "113815",
-      "score": 630000,
-      "date": "2026-11-25 21:42:16",
-      "rank": 1,
-      "medal": "gold"
     }
   ]
 }

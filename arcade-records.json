@@ -1,6 +1,17 @@
 {
-  "updated_at": "2026-12-19T13:31:17.304039+00:00",
+  "updated_at": "2026-12-19T14:44:51.602537+00:00",
   "records": [
+    {
+      "id": "397986",
+      "player": "SPC",
+      "game": "Major Havoc",
+      "game_id": "50237",
+      "score": 40000,
+      "date": "2026-12-18 21:13:58",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
     {
       "id": "397634",
       "player": "FO",
