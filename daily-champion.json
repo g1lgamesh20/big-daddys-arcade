@@ -1,12 +1,7 @@
 {
-  "updated_at": "2026-12-19T04:01:19.329730+00:00",
+  "updated_at": "2026-12-19T05:14:57.319676+00:00",
   "timezone": "America/New_York",
   "days": [
-    {
-      "date": "2026-12-17",
-      "game_id": "50320",
-      "game": "Q*berts Cubes"
-    },
     {
       "date": "2026-12-18",
       "game_id": "50237",
@@ -16,6 +11,11 @@
       "date": "2026-12-19",
       "game_id": "73894",
       "game": "Guilty Gear XX Accent Core Plus"
+    },
+    {
+      "date": "2026-12-20",
+      "game_id": "73290",
+      "game": "mortal kombat 2"
     }
   ]
 }
