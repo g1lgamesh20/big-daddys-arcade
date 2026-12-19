@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T22:02:15.204745+00:00",
+  "updated_at": "2026-12-19T23:11:37.409780+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
@@ -21,19 +21,19 @@
     },
     {
       "player": "SPC",
-      "points": 8276,
-      "games": 87,
+      "points": 8361,
+      "games": 88,
       "gold": 51,
       "silver": 24,
-      "bronze": 10
+      "bronze": 11
     },
     {
       "player": "DAY",
-      "points": 3611,
+      "points": 3610,
       "games": 40,
       "gold": 15,
       "silver": 4,
-      "bronze": 5
+      "bronze": 4
     },
     {
       "player": "KAK",
@@ -5944,6 +5944,15 @@
     {
       "kind": "recent",
       "player": "SPC",
+      "game": "Donkey Kong",
+      "game_id": "50032",
+      "score": 13700,
+      "date": "2026-12-19 17:05:20",
+      "score_id": "398268"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
       "game": "Major Havoc",
       "game_id": "50237",
       "score": 40000,
@@ -6039,15 +6048,6 @@
       "score": 136965260,
       "date": "2026-12-17 20:48:58",
       "score_id": "397633"
-    },
-    {
-      "kind": "recent",
-      "player": "FO",
-      "game": "Wipe Out",
-      "game_id": "115018",
-      "score": 52622720,
-      "date": "2026-12-17 20:47:51",
-      "score_id": "397632"
     }
   ],
   "total_games": 301,

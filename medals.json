@@ -1,6 +1,16 @@
 {
-  "updated_at": "2026-12-19T22:02:15.204745+00:00",
+  "updated_at": "2026-12-19T23:11:37.409780+00:00",
   "alerts": [
+    {
+      "id": "398268",
+      "player": "SPC",
+      "game": "Donkey Kong",
+      "game_id": "50032",
+      "score": 13700,
+      "date": "2026-12-19 17:05:20",
+      "rank": 3,
+      "medal": "bronze"
+    },
     {
       "id": "397986",
       "player": "SPC",
@@ -988,16 +998,6 @@
       "game_id": "113827",
       "score": 12053520,
       "date": "2026-11-25 23:10:43",
-      "rank": 2,
-      "medal": "silver"
-    },
-    {
-      "id": "390059",
-      "player": "VJG",
-      "game": "Toobin'",
-      "game_id": "71977",
-      "score": 5613,
-      "date": "2026-11-25 21:54:38",
       "rank": 2,
       "medal": "silver"
     }
