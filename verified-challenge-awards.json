@@ -3456,6 +3456,26 @@
       "original_submitted_at_et": "2026-12-17T21:51:09-05:00",
       "verified_at": "2026-12-18T08:01:16.993420+00:00",
       "verification_method": "postfix_approved_iscored_original_submission_time"
+    },
+    {
+      "id": "daily_champion:2026-12-18:SPC",
+      "event_key": "daily:2026-12-18:50237:SPC",
+      "type": "daily_champion",
+      "name": "Daily Champion",
+      "date": "2026-12-18",
+      "player": "SPC",
+      "game_id": "50237",
+      "game": "Major Havoc",
+      "score": 40000,
+      "score_id": "397986",
+      "verified_at": "2026-12-19T10:57:30.438430-05:00",
+      "original_submitted_at_et": "2026-12-18T22:13:58-05:00",
+      "verification_method": "iscored_postfix_submission_time_and_locked_prestart_baseline",
+      "starting_champion_score": 38400,
+      "starting_champion_observed_at": "2026-12-18T04:01:18.617794+00:00",
+      "starting_champion_evidence": "pre_start_approved_iscored_score_snapshot",
+      "gold_level": true,
+      "win_rule": "strictly_greater_than_locked_starting_champion_score"
     }
   ],
   "verified_plays": [
@@ -4152,6 +4172,20 @@
       "verified_at": "2026-12-17T21:01:13.315212-05:00",
       "trophy_issued": false,
       "original_submitted_at_et": "2026-12-17T19:58:43-05:00",
+      "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
+    },
+    {
+      "kind": "daily",
+      "date": "2026-12-18",
+      "player": "SPC",
+      "game_id": "50237",
+      "game": "Major Havoc",
+      "score": 40000,
+      "score_id": "397986",
+      "event_key": "daily:2026-12-18:50237:SPC",
+      "verified_at": "2026-12-19T10:57:29.794365-05:00",
+      "trophy_issued": false,
+      "original_submitted_at_et": "2026-12-18T22:13:58-05:00",
       "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
     }
   ]

@@ -1192,12 +1192,34 @@
       "game_id": "50237",
       "game": "Major Havoc",
       "schedule_source": "daily-champion-history.json",
-      "participants": [],
-      "champions": [],
-      "verified_results": [],
+      "participants": [
+        "SPC"
+      ],
+      "champions": [
+        "SPC"
+      ],
+      "verified_results": [
+        {
+          "player": "SPC",
+          "role": "champion",
+          "score": 40000,
+          "score_id": "397986",
+          "verified": true,
+          "award_id": "daily_champion:2026-12-18:SPC",
+          "evidence_source": "verified-challenge-awards.json:awards"
+        },
+        {
+          "player": "SPC",
+          "role": "participant",
+          "score": 40000,
+          "score_id": "397986",
+          "verified": true,
+          "evidence_source": "verified-challenge-awards.json:verified_plays"
+        }
+      ],
       "unverified_candidates": [],
-      "verified_participant_count": 0,
-      "verified_champion_count": 0
+      "verified_participant_count": 1,
+      "verified_champion_count": 1
     },
     {
       "event_key": "daily:2026-12-19",
@@ -1336,17 +1358,17 @@
     },
     "SPC": {
       "participation": {
-        "daily": 7,
+        "daily": 8,
         "thursday": 3,
         "monthly": 0
       },
       "championships": {
-        "daily": 5,
+        "daily": 6,
         "thursday": 2,
         "monthly": 0
       },
       "longest_verified_streaks": {
-        "daily": 5,
+        "daily": 6,
         "thursday": 2,
         "monthly": 0
       }
