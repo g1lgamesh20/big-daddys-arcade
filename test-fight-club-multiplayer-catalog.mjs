@@ -68,3 +68,7 @@ for(const name of ['Gauntlet II','Rampage World Tour','Mercs','Gain Ground','Gol
 for(const name of ['Pig Out','WWF WrestleFest','Power Stone 2','Crash Bash','Barricade'])
  assert(![3,4,6,8,9,12].some(n=>eligibleProfiles(c,n).some(x=>x.game.name===name)),name);
 assert([3,4,6,8,9,12].every(n=>eligibleProfiles(c,n,{productionOnly:true}).length===0));
+// DON: no operator-imposed time limits. Native game timers and match units stay.
+for(const g of c.games)for(const p of g.profiles){
+ assert(!/\b(?:three|3|five|5)[ -]minute|cutoff|time limit/i.test(p.rule),g.name+': '+p.id);
+}

@@ -71,7 +71,7 @@
       "platform": "Arcade",
       "status": "keep",
       "source_format": "8,9 (review)",
-      "notes": "Proposed short score-based games. Verify separate scores shown and lock settings before physical release.",
+      "notes": "Score-based games. Verify separate scores shown and lock identical settings before physical release.",
       "profiles": [
         {
           "id": "co_op-2",
@@ -90,7 +90,7 @@
           "team_size": 2,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Same starting state and default lives; one attempt per player. Finish after elimination of both players or after the same predeclared short cutoff. No continues or deliberate score farming. Sum both individual scores for team total; teammates help one another.",
+          "rule": "Same starting state and default lives; one attempt per player. Finish when both players are eliminated or the game is completed. No continues or deliberate score farming. Sum both individual scores for team total; teammates help one another.",
           "qualification": {
             "4": "Compare equal attempts by combined/shared team score.",
             "6": "Compare equal attempts by combined/shared team score.",
@@ -120,7 +120,7 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Same starting state and default lives; one attempt per player. Finish after elimination of both players or after the same predeclared short cutoff. No continues or deliberate score farming. Highest individual score wins; normal interference allowed.",
+          "rule": "Same starting state and default lives; one attempt per player. Finish when both players are eliminated or the game is completed. No continues or deliberate score farming. Highest individual score wins; normal interference allowed.",
           "qualification": {
             "2": "Compare equal attempts by individual score; tied leaders replay equally.",
             "4": "Compare equal attempts by individual score; tied leaders replay equally.",
@@ -654,7 +654,7 @@
           "team_size": null,
           "theme": null,
           "hardware": "pong_table",
-          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "rule": "Game-native match winner; use identical native match settings, replay ties.",
           "qualification": {
             "2": "Single match.",
             "3": "Three-player round robin (one-on-one).",
@@ -1000,7 +1000,7 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "One credit each, same starting city and difficulty. Highest individual score wins; normal interference allowed. Stop at elimination or common predeclared cutoff; no continues. Replay tied leaders.",
+          "rule": "One credit each, same starting city and difficulty. Highest individual score wins; normal interference allowed. Play until elimination or game completion; no continues. Replay tied leaders.",
           "qualification": {
             "3": "Compare equal attempts by individual score; tied leaders replay equally.",
             "6": "Compare equal attempts by individual score; tied leaders replay equally.",
@@ -1035,7 +1035,7 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Use race finish order or game-native round result as appropriate. Define the short match before play.",
+          "rule": "Use race finish order or game-native round result as appropriate. Agree on the native match or race before play.",
           "qualification": {
             "3": "Single three-player final.",
             "9": "Three heats of three; heat winners advance to three-player final."
@@ -1055,7 +1055,7 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Use race finish order or game-native round result as appropriate. Define the short match before play.",
+          "rule": "Use race finish order or game-native round result as appropriate. Agree on the native match or race before play.",
           "qualification": {
             "6": "Two three-player heats. Proposed final between heat winners only if a fair two-human mode is verified; otherwise define an alternate equal-opportunity qualification."
           },
@@ -1196,7 +1196,7 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Use the original Battle Royale, identical native match settings. Rank by rounds won; tied advancing positions replay a short equal-round tiebreak among tied players. Final winner is native match winner.",
+          "rule": "Use the original Battle Royale, identical native match settings. Rank by rounds won; tied advancing positions replay an equal-round native tiebreak among tied players. Final winner is native match winner.",
           "qualification": {
             "4": "Single four-player final.",
             "8": "Two heats of four; top two from each advance to final."
@@ -1447,7 +1447,7 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Use race finish order or game-native round result as appropriate. Define the short match before play.",
+          "rule": "Use race finish order or game-native round result as appropriate. Agree on the native match or race before play.",
           "qualification": {
             "3": "Single three-player final.",
             "9": "Three heats of three; heat winners advance to three-player final."
@@ -1467,7 +1467,7 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Use race finish order or game-native round result as appropriate. Define the short match before play.",
+          "rule": "Use race finish order or game-native round result as appropriate. Agree on the native match or race before play.",
           "qualification": {
             "6": "Two three-player heats. Proposed final between heat winners only if a fair two-human mode is verified; otherwise define an alternate equal-opportunity qualification."
           },
@@ -1498,7 +1498,7 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Use race finish order or game-native round result as appropriate. Define the short match before play.",
+          "rule": "Use race finish order or game-native round result as appropriate. Agree on the native match or race before play.",
           "qualification": {
             "3": "Single three-player final.",
             "9": "Three heats of three; heat winners advance to three-player final."
@@ -1518,7 +1518,7 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Use race finish order or game-native round result as appropriate. Define the short match before play.",
+          "rule": "Use race finish order or game-native round result as appropriate. Agree on the native match or race before play.",
           "qualification": {
             "6": "Two three-player heats. Proposed final between heat winners only if a fair two-human mode is verified; otherwise define an alternate equal-opportunity qualification."
           },
@@ -1549,7 +1549,7 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Use race finish order or game-native round result as appropriate. Define the short match before play.",
+          "rule": "Use race finish order or game-native round result as appropriate. Agree on the native match or race before play.",
           "qualification": {
             "3": "Single three-player final.",
             "9": "Three heats of three; heat winners advance to three-player final."
@@ -1569,7 +1569,7 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Use race finish order or game-native round result as appropriate. Define the short match before play.",
+          "rule": "Use race finish order or game-native round result as appropriate. Agree on the native match or race before play.",
           "qualification": {
             "6": "Two three-player heats. Proposed final between heat winners only if a fair two-human mode is verified; otherwise define an alternate equal-opportunity qualification."
           },
@@ -1603,7 +1603,7 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "One credit each. Highest comparable individual score wins; normal interference allowed.",
+          "rule": "One credit each, same starting state. Highest final individual score wins; normal interference allowed. No continues; replay tied leaders.",
           "qualification": {
             "3": "Compare equal attempts by individual score; tied leaders replay equally.",
             "6": "Compare equal attempts by individual score; tied leaders replay equally.",
@@ -1742,12 +1742,12 @@
           "team_size": 2,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "rule": "Game-native match winner; use identical native match settings, replay ties.",
           "qualification": {
             "4": "One two-on-two match.",
             "6": "Three teams round robin.",
             "8": "Four-team knockout.",
-            "12": "Two groups of three teams; group winners final if short format."
+            "12": "Two groups of three teams; group winners final using the agreed native match."
           },
           "readiness": "dry_run",
           "production_enabled": false
@@ -1880,12 +1880,12 @@
           "team_size": 2,
           "theme": null,
           "hardware": "pong_table",
-          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "rule": "Game-native match winner; use identical native match settings, replay ties.",
           "qualification": {
             "4": "One two-on-two match.",
             "6": "Three teams round robin.",
             "8": "Four-team knockout.",
-            "12": "Two groups of three teams; group winners final if short format."
+            "12": "Two groups of three teams; group winners final using the agreed native match."
           },
           "readiness": "dry_run",
           "production_enabled": false
@@ -2039,7 +2039,7 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "rule": "Use a native competitive arena match, identical arena and settings. Rank human players by native placement; replay ties that affect advancement.",
           "qualification": {
             "4": "Single four-player final.",
             "8": "Two heats of four; top two from each advance to final."
@@ -2060,7 +2060,7 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Use native match winner or race finish; verify three-player mode.",
+          "rule": "Use a native competitive arena match, identical arena and settings. Rank human players by native placement; replay ties that affect advancement.",
           "qualification": {
             "3": "Single three-player final.",
             "9": "Three heats of three; heat winners advance to three-player final."
@@ -2080,7 +2080,7 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "rule": "Use a native competitive arena match, identical arena and settings. Rank human players by native placement; replay ties that affect advancement.",
           "qualification": {
             "12": "Three four-player heats. Proposed three-player final of heat winners only if the game supports a fair three-human mode; otherwise review a short equal-opportunity qualification."
           },
@@ -2099,7 +2099,7 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Use native match winner or race finish; verify three-player mode.",
+          "rule": "Use a native competitive arena match, identical arena and settings. Rank human players by native placement; replay ties that affect advancement.",
           "qualification": {
             "6": "Two three-player heats. Proposed final between heat winners only if a fair two-human mode is verified; otherwise define an alternate equal-opportunity qualification."
           },
@@ -2130,7 +2130,7 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "rule": "Use a native four-player free-for-all match, same stage and settings. Rank by native placement or reverse elimination; replay tied qualifying places.",
           "qualification": {
             "4": "Single four-player final.",
             "8": "Two heats of four; top two from each advance to final."
@@ -2150,7 +2150,7 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "rule": "Use a native four-player free-for-all match, same stage and settings. Rank by native placement or reverse elimination; replay tied qualifying places.",
           "qualification": {
             "12": "Three four-player heats. Proposed three-player final of heat winners only if the game supports a fair three-human mode; otherwise review a short equal-opportunity qualification."
           },
@@ -2181,7 +2181,7 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "rule": "Choose one native four-player competitive minigame, identical settings for each heat. Rank by native result or score; replay tied qualifying places.",
           "qualification": {
             "4": "Single four-player final.",
             "8": "Two heats of four; top two from each advance to final."
@@ -2201,7 +2201,7 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "rule": "Choose one native four-player competitive minigame, identical settings for each heat. Rank by native result or score; replay tied qualifying places.",
           "qualification": {
             "12": "Three four-player heats. Proposed three-player final of heat winners only if the game supports a fair three-human mode; otherwise review a short equal-opportunity qualification."
           },
@@ -2232,7 +2232,7 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "rule": "Use native four-player battle mode, identical start and settings. Rank by native final score or match result; replay tied qualifying places.",
           "qualification": {
             "4": "Single four-player final.",
             "8": "Two heats of four; top two from each advance to final."
@@ -2252,7 +2252,7 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "rule": "Use native four-player battle mode, identical start and settings. Rank by native final score or match result; replay tied qualifying places.",
           "qualification": {
             "12": "Three four-player heats. Proposed three-player final of heat winners only if the game supports a fair three-human mode; otherwise review a short equal-opportunity qualification."
           },
@@ -2476,7 +2476,7 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "rule": "Use native local four-player race mode, same track and fresh start with identical settings. Rank human finish positions; replay ties.",
           "qualification": {
             "4": "Single four-player final.",
             "8": "Two heats of four; top two from each advance to final."
@@ -2496,7 +2496,7 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "rule": "Use native local four-player race mode, same track and fresh start with identical settings. Rank human finish positions; replay ties.",
           "qualification": {
             "12": "Three four-player heats. Proposed three-player final of heat winners only if the game supports a fair three-human mode; otherwise review a short equal-opportunity qualification."
           },
@@ -2629,7 +2629,7 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "rule": "Use the native Royal Rumble mode only if four humans can compete independently. Rank by last human standing and reverse elimination; replay tied qualifying places.",
           "qualification": {
             "4": "Single four-player final.",
             "8": "Two heats of four; top two from each advance to final."
@@ -2649,7 +2649,7 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "rule": "Use the native Royal Rumble mode only if four humans can compete independently. Rank by last human standing and reverse elimination; replay tied qualifying places.",
           "qualification": {
             "12": "Three four-player heats. Proposed three-player final of heat winners only if the game supports a fair three-human mode; otherwise review a short equal-opportunity qualification."
           },
@@ -2680,7 +2680,7 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "rule": "Use the verified four-human competitive set. Rank by native score or reverse elimination as applicable to that set; no uneven CPU qualification.",
           "qualification": {
             "4": "Single four-player final.",
             "8": "Two heats of four; top two from each advance to final."
@@ -2700,7 +2700,7 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "rule": "Use the verified four-human competitive set. Rank by native score or reverse elimination as applicable to that set; no uneven CPU qualification.",
           "qualification": {
             "12": "Three four-player heats. Proposed three-player final of heat winners only if the game supports a fair three-human mode; otherwise review a short equal-opportunity qualification."
           },
@@ -2764,7 +2764,7 @@
           "team_size": null,
           "theme": "Monster Bash",
           "hardware": "cabinet",
-          "rule": "Team George vs Lizzie vs Ralph. One credit each, same starting city and settings; sum each character team\u2019s score from equal heats. Stop at elimination or a common operator-declared cutoff before play; no continues.",
+          "rule": "Team George vs Lizzie vs Ralph. One credit each, same starting city and settings; sum each character team\u2019s score from equal heats. Play until elimination or game completion; no continues.",
           "qualification": {
             "6": "Equal character teams, one representative per team per heat.",
             "9": "Equal character teams, one representative per team per heat.",
@@ -2789,7 +2789,7 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "One credit each, same starting city and difficulty. Highest individual score wins; normal interference allowed. Stop at elimination or common predeclared cutoff; no continues. Replay tied leaders.",
+          "rule": "One credit each, same starting city and difficulty. Highest individual score wins; normal interference allowed. Play until elimination or game completion; no continues. Replay tied leaders.",
           "qualification": {
             "3": "Compare equal attempts by individual score; tied leaders replay equally.",
             "6": "Compare equal attempts by individual score; tied leaders replay equally.",
@@ -2809,7 +2809,7 @@
       "platform": "Arcade",
       "status": "keep",
       "source_format": "11 (3/4)",
-      "notes": "Provisional short party format; exact player-count ROM, timing, and visible score/progression need cabinet check.",
+      "notes": "Full one-credit party attempt. Exact player-count ROM and visible score/progression need cabinet check.",
       "profiles": [
         {
           "id": "themed_battles-3-sword-sorcery",
@@ -2825,7 +2825,7 @@
           "team_size": 3,
           "theme": "Sword & Sorcery",
           "hardware": "cabinet",
-          "rule": "Each party starts at the same level with the same character roster, one credit each and no continues. Proposed short round: three minutes or elimination, whichever comes first. Most stages cleared wins; if tied, compare combined score where displayed, otherwise replay on identical settings.",
+          "rule": "Each party starts at the same level with the same character roster, one credit each and no continues. Play until the party is eliminated or completes the game. Most stages cleared wins; if tied, compare combined score where displayed, otherwise replay on identical settings.",
           "qualification": {
             "6": "Equal full parties, each taking an identical attempt.",
             "9": "Equal full parties, each taking an identical attempt.",
@@ -2847,7 +2847,7 @@
           "team_size": 4,
           "theme": "Sword & Sorcery",
           "hardware": "cabinet",
-          "rule": "Each party starts at the same level with the same character roster, one credit each and no continues. Proposed short round: three minutes or elimination, whichever comes first. Most stages cleared wins; if tied, compare combined score where displayed, otherwise replay on identical settings.",
+          "rule": "Each party starts at the same level with the same character roster, one credit each and no continues. Play until the party is eliminated or completes the game. Most stages cleared wins; if tied, compare combined score where displayed, otherwise replay on identical settings.",
           "qualification": {
             "8": "Equal full parties, each taking an identical attempt.",
             "12": "Equal full parties, each taking an identical attempt."
@@ -2864,7 +2864,7 @@
       "platform": "Arcade",
       "status": "keep",
       "source_format": "8,11 (3)",
-      "notes": "Provisional short party format; exact player-count ROM, timing, and visible score/progression need cabinet check.",
+      "notes": "Full one-credit party attempt. Exact player-count ROM and visible score/progression need cabinet check.",
       "profiles": [
         {
           "id": "themed_battles-3-commando-assault",
@@ -2880,7 +2880,7 @@
           "team_size": 3,
           "theme": "Commando Assault",
           "hardware": "cabinet",
-          "rule": "Each party starts at the same level with the same character roster, one credit each and no continues. Proposed short round: three minutes or elimination, whichever comes first. Most stages cleared wins; if tied, compare combined score where displayed, otherwise replay on identical settings.",
+          "rule": "Each party starts at the same level with the same character roster, one credit each and no continues. Play until the party is eliminated or completes the game. Most stages cleared wins; if tied, compare combined score where displayed, otherwise replay on identical settings.",
           "qualification": {
             "6": "Equal full parties, each taking an identical attempt.",
             "9": "Equal full parties, each taking an identical attempt.",
@@ -2898,7 +2898,7 @@
       "platform": "Arcade",
       "status": "keep",
       "source_format": "8,11 (3)",
-      "notes": "Provisional short party format; exact player-count ROM, timing, and visible score/progression need cabinet check.",
+      "notes": "Full one-credit party attempt. Exact player-count ROM and visible score/progression need cabinet check.",
       "profiles": [
         {
           "id": "themed_battles-3-tactical-warfare",
@@ -2914,7 +2914,7 @@
           "team_size": 3,
           "theme": "Tactical Warfare",
           "hardware": "cabinet",
-          "rule": "Each party starts at the same level with the same character roster, one credit each and no continues. Proposed short round: three minutes or elimination, whichever comes first. Most stages cleared wins; if tied, compare combined score where displayed, otherwise replay on identical settings.",
+          "rule": "Each party starts at the same level with the same character roster, one credit each and no continues. Play until the party is eliminated or completes the game. Most stages cleared wins; if tied, compare combined score where displayed, otherwise replay on identical settings.",
           "qualification": {
             "6": "Equal full parties, each taking an identical attempt.",
             "9": "Equal full parties, each taking an identical attempt.",
@@ -3092,7 +3092,7 @@
           "team_size": 2,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Use the four-player arcade team mode. Play one quarter with identical settings; highest points wins. If tied, play an equally short extra period or a fresh one-quarter match.",
+          "rule": "Use the four-player arcade team mode. Play one quarter with identical settings; highest points wins. If tied, play a native extra period or a fresh one-quarter match.",
           "qualification": {
             "4": "One two-on-two match.",
             "6": "Three teams play each other once; most match wins, with tied leaders replaying a short tiebreak round under identical settings.",
@@ -3126,7 +3126,7 @@
           "team_size": 2,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Use four human players, two on each team, with the appropriate multitap enabled. Verify the seats and select evenly matched teams. Play one 5-minute in-game period with identical settings; most goals wins. Replay ties with the same settings.",
+          "rule": "Use four human players, two on each team, with the appropriate multitap enabled. Verify the seats and select evenly matched teams. Play one native period with identical default settings; most goals wins. Replay ties with the same settings.",
           "qualification": {
             "4": "One two-on-two match.",
             "6": "Three teams play each other once. Most match wins; tied leaders play another equal short tiebreak round.",
@@ -3160,7 +3160,7 @@
           "team_size": 2,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Use four-player two-on-two mode. Play one period with identical settings; highest goals wins. Replay ties with the same short period.",
+          "rule": "Use four-player two-on-two mode. Play one period with identical settings; highest goals wins. Replay ties with the same native period.",
           "qualification": {
             "4": "One two-on-two match.",
             "6": "Three teams play each other once; most match wins, with tied leaders replaying a short tiebreak round under identical settings.",
@@ -3380,7 +3380,7 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Opposing teams; use one preselected short native period; higher team score wins. Replay tied matches.",
+          "rule": "Opposing teams; use one native period; higher team score wins. Replay tied matches.",
           "qualification": {
             "2": "Single match.",
             "3": "Three-player round robin (one-on-one). Rank by match wins; tied advancing players replay tied matches on the same settings.",
@@ -3590,7 +3590,7 @@
       "platform": "NES \u2014 Game B",
       "status": "keep",
       "source_format": "8,9 (2)",
-      "notes": "Proposed short score-based games. Verify separate scores shown and lock settings before physical release.",
+      "notes": "Score-based games. Verify separate scores shown and lock identical settings before physical release.",
       "profiles": [
         {
           "id": "co_op-2",
@@ -3609,7 +3609,7 @@
           "team_size": 2,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Same starting state and default lives; one attempt per player. Finish after elimination of both players or after the same predeclared short cutoff. No continues or deliberate score farming. Sum both individual scores for team total; teammates help one another.",
+          "rule": "Same starting state and default lives; one attempt per player. Finish when both players are eliminated or the game is completed. No continues or deliberate score farming. Sum both individual scores for team total; teammates help one another.",
           "qualification": {
             "4": "Compare equal attempts by combined/shared team score.",
             "6": "Compare equal attempts by combined/shared team score.",
@@ -3639,7 +3639,7 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Same starting state and default lives; one attempt per player. Finish after elimination of both players or after the same predeclared short cutoff. No continues or deliberate score farming. Highest individual score wins; normal interference allowed.",
+          "rule": "Same starting state and default lives; one attempt per player. Finish when both players are eliminated or the game is completed. No continues or deliberate score farming. Highest individual score wins; normal interference allowed.",
           "qualification": {
             "2": "Compare equal attempts by individual score; tied leaders replay equally.",
             "4": "Compare equal attempts by individual score; tied leaders replay equally.",
@@ -3769,7 +3769,7 @@
       "platform": "Arcade (1987)",
       "status": "keep",
       "source_format": "8,9",
-      "notes": "DON requested both modes. Verify cabinet version and score display; short attempt rather than a full playthrough. One credit per person. No score farming or continues.",
+      "notes": "DON requested both modes. Verify cabinet version and score display. One credit per person. No score farming or continues.",
       "profiles": [
         {
           "id": "co_op-2",
@@ -3788,7 +3788,7 @@
           "team_size": 2,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "One credit each. Work together; combine the two individual scores. Stop after 3 minutes or when both players are eliminated, whichever comes first. Use identical start and settings; no continues, intentional teammate point farming or stalling.",
+          "rule": "One credit each. Work together; combine the two individual scores. Play until both players are eliminated or the game is completed. Use identical start and settings; no continues, intentional teammate point farming or stalling.",
           "qualification": {
             "4": "Compare combined team scores from equal attempts; tied leaders replay.",
             "6": "Compare combined team scores from equal attempts; tied leaders replay.",
@@ -3818,7 +3818,7 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "One credit each. Highest individual score wins; normal interference is allowed, but no deliberate point farming or stalling. Stop after 3 minutes or when both players are eliminated, whichever comes first. Record each player\u2019s score at elimination or the cutoff. No continues.",
+          "rule": "One credit each. Highest individual score wins; normal interference is allowed, but no deliberate point farming or stalling. Play until both players are eliminated or the game is completed. Record each player\u2019s final score at elimination or game completion. No continues.",
           "qualification": {
             "2": "Compare individual scores from equal attempts; tied leaders replay equally.",
             "4": "Compare individual scores from equal attempts; tied leaders replay equally.",
