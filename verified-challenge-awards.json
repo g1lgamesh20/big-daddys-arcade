@@ -4187,6 +4187,20 @@
       "trophy_issued": false,
       "original_submitted_at_et": "2026-12-18T22:13:58-05:00",
       "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
+    },
+    {
+      "kind": "daily",
+      "date": "2026-12-20",
+      "player": "SPC",
+      "game_id": "73290",
+      "game": "mortal kombat 2",
+      "score": 3,
+      "score_id": "398824",
+      "event_key": "daily:2026-12-20:73290:SPC",
+      "verified_at": "2026-12-20T18:57:59.107004-05:00",
+      "trophy_issued": false,
+      "original_submitted_at_et": "2026-12-20T17:57:23-05:00",
+      "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
     }
   ]
 }
