@@ -1,12 +1,7 @@
 {
-  "updated_at": "2026-12-20T04:01:19.940647+00:00",
+  "updated_at": "2026-12-20T05:16:15.547029+00:00",
   "timezone": "America/New_York",
   "days": [
-    {
-      "date": "2026-12-18",
-      "game_id": "50237",
-      "game": "Major Havoc"
-    },
     {
       "date": "2026-12-19",
       "game_id": "73894",
@@ -16,6 +11,11 @@
       "date": "2026-12-20",
       "game_id": "73290",
       "game": "mortal kombat 2"
+    },
+    {
+      "date": "2026-12-21",
+      "game_id": "101601",
+      "game": "Food Fight"
     }
   ]
 }
