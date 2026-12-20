@@ -3013,9 +3013,9 @@
       "name": "NBA Jam / Tournament Edition",
       "iscored_id": null,
       "platform": "Arcade",
-      "status": "review",
+      "status": "keep",
       "source_format": "10 (2v2)",
-      "notes": "Short settings.",
+      "notes": "Short settings. Confirm all four seats and identical quarter settings. Physical cabinet verification pending; avoid long full matches.",
       "profiles": [
         {
           "id": "head_to_head-4",
@@ -3025,21 +3025,19 @@
           "attendance": [
             4,
             6,
-            8,
-            12
+            8
           ],
           "outcome": "team",
           "team_size": 2,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "rule": "Use the four-player arcade team mode. Play one quarter with identical settings; highest points wins. If tied, play an equally short extra period or a fresh one-quarter match.",
           "qualification": {
             "4": "One two-on-two match.",
-            "6": "Three teams round robin.",
-            "8": "Four-team knockout.",
-            "12": "Two groups of three teams; group winners final if short format."
+            "6": "Three teams play each other once; most match wins, with tied leaders replaying a short tiebreak round under identical settings.",
+            "8": "Four teams: two opening matches, winners meet in final."
           },
-          "readiness": "review",
+          "readiness": "dry_run",
           "production_enabled": false
         }
       ]
@@ -3049,9 +3047,9 @@
       "name": "NHL '94",
       "iscored_id": null,
       "platform": "Genesis/SNES",
-      "status": "review",
+      "status": "keep",
       "source_format": "10 (2v2)",
-      "notes": "Multitap and duration.",
+      "notes": "Multitap and duration. Retained for 2v2; verify the four-player adapter emulation and match duration before enabling.",
       "profiles": [
         {
           "id": "head_to_head-4",
@@ -3085,9 +3083,9 @@
       "name": "NHL Open Ice",
       "iscored_id": null,
       "platform": "Arcade",
-      "status": "review",
+      "status": "keep",
       "source_format": "10 (2v2)",
-      "notes": "Short settings.",
+      "notes": "Short settings. Confirm all four seats and identical period settings. Physical cabinet verification pending; avoid long full matches.",
       "profiles": [
         {
           "id": "head_to_head-4",
@@ -3097,21 +3095,19 @@
           "attendance": [
             4,
             6,
-            8,
-            12
+            8
           ],
           "outcome": "team",
           "team_size": 2,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "rule": "Use four-player two-on-two mode. Play one period with identical settings; highest goals wins. Replay ties with the same short period.",
           "qualification": {
             "4": "One two-on-two match.",
-            "6": "Three teams round robin.",
-            "8": "Four-team knockout.",
-            "12": "Two groups of three teams; group winners final if short format."
+            "6": "Three teams play each other once; most match wins, with tied leaders replaying a short tiebreak round under identical settings.",
+            "8": "Four teams: two opening matches, winners meet in final."
           },
-          "readiness": "review",
+          "readiness": "dry_run",
           "production_enabled": false
         }
       ]
@@ -3121,9 +3117,9 @@
       "name": "Hit the Ice",
       "iscored_id": null,
       "platform": "Arcade",
-      "status": "review",
+      "status": "keep",
       "source_format": "10 (2v2)",
-      "notes": "4P set.",
+      "notes": "4P set. Japanese two-player set excluded. Physical cabinet verification pending; avoid long full matches.",
       "profiles": [
         {
           "id": "head_to_head-4",
@@ -3133,21 +3129,19 @@
           "attendance": [
             4,
             6,
-            8,
-            12
+            8
           ],
           "outcome": "team",
           "team_size": 2,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "rule": "Use the US four-player arcade version, 4-player cabinet option. Play one period; highest goals wins. Replay ties under identical settings.",
           "qualification": {
             "4": "One two-on-two match.",
-            "6": "Three teams round robin.",
-            "8": "Four-team knockout.",
-            "12": "Two groups of three teams; group winners final if short format."
+            "6": "Three teams play each other once; most match wins, with tied leaders replaying a short tiebreak round under identical settings.",
+            "8": "Four teams: two opening matches, winners meet in final."
           },
-          "readiness": "review",
+          "readiness": "dry_run",
           "production_enabled": false
         }
       ]
@@ -3157,9 +3151,9 @@
       "name": "Saturday Night Slam Masters",
       "iscored_id": null,
       "platform": "Arcade",
-      "status": "review",
+      "status": "keep",
       "source_format": "10 (2v2)",
-      "notes": "Tag-team battle mode.",
+      "notes": "Tag-team battle mode. Use four-player team mode, not single match. Physical cabinet verification pending; avoid long full matches.",
       "profiles": [
         {
           "id": "head_to_head-4",
@@ -3169,21 +3163,19 @@
           "attendance": [
             4,
             6,
-            8,
-            12
+            8
           ],
           "outcome": "team",
           "team_size": 2,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "rule": "Select four-human Team Battle Royal (tag-team). First team to win one native match advances. Repeat draws using the same settings.",
           "qualification": {
             "4": "One two-on-two match.",
-            "6": "Three teams round robin.",
-            "8": "Four-team knockout.",
-            "12": "Two groups of three teams; group winners final if short format."
+            "6": "Three teams play each other once; most match wins, with tied leaders replaying a short tiebreak round under identical settings.",
+            "8": "Four teams: two opening matches, winners meet in final."
           },
-          "readiness": "review",
+          "readiness": "dry_run",
           "production_enabled": false
         }
       ]
@@ -3193,9 +3185,9 @@
       "name": "The Main Event",
       "iscored_id": null,
       "platform": "Arcade 4P ver. Y",
-      "status": "review",
+      "status": "keep",
       "source_format": "10 (2v2)",
-      "notes": "Tag format.",
+      "notes": "Tag format. Verify all four controls in tag match. Physical cabinet verification pending; avoid long full matches.",
       "profiles": [
         {
           "id": "head_to_head-4",
@@ -3205,21 +3197,19 @@
           "attendance": [
             4,
             6,
-            8,
-            12
+            8
           ],
           "outcome": "team",
           "team_size": 2,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "rule": "Use four-player version Y, human team vs human team. Play one fall; winning team advances. Repeat draws under identical settings.",
           "qualification": {
             "4": "One two-on-two match.",
-            "6": "Three teams round robin.",
-            "8": "Four-team knockout.",
-            "12": "Two groups of three teams; group winners final if short format."
+            "6": "Three teams play each other once; most match wins, with tied leaders replaying a short tiebreak round under identical settings.",
+            "8": "Four teams: two opening matches, winners meet in final."
           },
-          "readiness": "review",
+          "readiness": "dry_run",
           "production_enabled": false
         }
       ]
@@ -3229,9 +3219,9 @@
       "name": "General Chaos",
       "iscored_id": null,
       "platform": "Genesis",
-      "status": "review",
+      "status": "keep",
       "source_format": "10 (2v2)",
-      "notes": "Four-way play.",
+      "notes": "Four-way play. Retained for 2v2; verify the four-player adapter emulation and match duration before enabling.",
       "profiles": [
         {
           "id": "head_to_head-4",
@@ -3265,9 +3255,9 @@
       "name": "Looney Tunes B-Ball",
       "iscored_id": null,
       "platform": "SNES",
-      "status": "review",
+      "status": "keep",
       "source_format": "10 (2v2)",
-      "notes": "Duration.",
+      "notes": "Duration. Retained for 2v2; verify the four-player adapter emulation and match duration before enabling.",
       "profiles": [
         {
           "id": "head_to_head-4",
@@ -3679,6 +3669,77 @@
       "source_format": "HOLD",
       "notes": "Analog-essential; not part of automatic pool.",
       "profiles": []
+    },
+    {
+      "id": "double-dragon-1987-arcade",
+      "name": "Double Dragon",
+      "iscored_id": null,
+      "platform": "Arcade (1987)",
+      "status": "keep",
+      "source_format": "8,9",
+      "notes": "DON requested both modes. Verify cabinet version and score display; short attempt rather than a full playthrough. One credit per person. No score farming or continues.",
+      "profiles": [
+        {
+          "id": "co_op-2",
+          "format": "co_op",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "outcome": "team",
+          "team_size": 2,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "One credit each. Work together; combine the two individual scores. Stop after 3 minutes or when both players are eliminated, whichever comes first. Use identical start and settings; no continues, intentional teammate point farming or stalling.",
+          "qualification": {
+            "4": "Compare combined team scores from equal attempts; tied leaders replay.",
+            "6": "Compare combined team scores from equal attempts; tied leaders replay.",
+            "8": "Compare combined team scores from equal attempts; tied leaders replay.",
+            "10": "Compare combined team scores from equal attempts; tied leaders replay.",
+            "12": "Compare combined team scores from equal attempts; tied leaders replay.",
+            "14": "Compare combined team scores from equal attempts; tied leaders replay."
+          },
+          "readiness": "dry_run",
+          "production_enabled": false
+        },
+        {
+          "id": "frenemies-2",
+          "format": "frenemies",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "One credit each. Highest individual score wins; normal interference is allowed, but no deliberate point farming or stalling. Stop after 3 minutes or when both players are eliminated, whichever comes first. Record each player’s score at elimination or the cutoff. No continues.",
+          "qualification": {
+            "2": "Compare individual scores from equal attempts; tied leaders replay equally.",
+            "4": "Compare individual scores from equal attempts; tied leaders replay equally.",
+            "6": "Compare individual scores from equal attempts; tied leaders replay equally.",
+            "8": "Compare individual scores from equal attempts; tied leaders replay equally.",
+            "10": "Compare individual scores from equal attempts; tied leaders replay equally.",
+            "12": "Compare individual scores from equal attempts; tied leaders replay equally.",
+            "14": "Compare individual scores from equal attempts; tied leaders replay equally."
+          },
+          "readiness": "dry_run",
+          "production_enabled": false
+        }
+      ]
     }
   ]
 }

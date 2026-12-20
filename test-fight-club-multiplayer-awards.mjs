@@ -43,7 +43,7 @@ for(let n=2;n<=15;n++)for(const item of enabledMultiplayerPool(released,n)){
  formats.add(item.profile.format);cases++;
 }
 assert.equal(formats.size,5);assert(feedFixture);
-assert.equal(released.games.length,126);
+assert.equal(released.games.length,127);
 console.log('PASS awards: '+cases+' enabled profile/attendance combinations across five formats, open/completed, correction, bonus-only attendance, dedupe and milestones');
 
 // Verify actual page feed functions in isolation, rather than replacing their filtering logic.

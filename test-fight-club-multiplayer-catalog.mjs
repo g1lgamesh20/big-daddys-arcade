@@ -19,6 +19,15 @@ for(let n=2;n<=15;n++){
 assert(competitiveVariants(c,3).three_way.some(x=>x.game.name==='Rampart'));
 assert(competitiveVariants(c,4).four_way.some(x=>x.game.name==='Warlords'));
 assert(competitiveVariants(c,4).two_on_two.some(x=>x.game.name==='Pong Doubles'));
+for(const format of ['co_op','frenemies'])assert(eligibleProfiles(c,4).some(x=>x.game.name==='Double Dragon'&&x.profile.format===format));
+for(const name of ['Stone Ball','Pong Doubles','NBA Jam / Tournament Edition','NHL Open Ice','Hit the Ice','Saturday Night Slam Masters','The Main Event']){
+ assert(competitiveVariants(c,4).two_on_two.some(x=>x.game.name===name),name);
+ assert(!eligibleProfiles(c,3).some(x=>x.game.name===name&&x.profile.outcome==='team'));
+}
+for(const name of ["NHL '94",'General Chaos','Looney Tunes B-Ball']){
+ assert(competitiveVariants(c,4,{includeReview:true}).two_on_two.some(x=>x.game.name===name),name);
+ assert(!competitiveVariants(c,4).two_on_two.some(x=>x.game.name===name),name);
+}
 assert(!competitiveVariants(c,6).four_way.length);
 assert(!competitiveVariants(c,9).two_on_two.length);
 assert(!eligibleProfiles(c,4,{hardware:['cabinet']}).some(x=>x.profile.hardware==='pong_table'));
