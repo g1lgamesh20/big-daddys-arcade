@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "warning": "Pending evidence only: not verified trophies. Timestamps assumed Eastern; iScored approval status unconfirmed.",
-  "updated_at": "2026-12-19T12:48:22.124790+00:00",
+  "updated_at": "2026-12-20T05:42:19.068533+00:00",
   "unparseable_feed_dates": 0,
   "candidates": [
     {
@@ -766,6 +766,21 @@
       "submitted_at_assumed_et": "2026-12-17T19:58:43-05:00",
       "first_seen_at": "2026-12-18T05:57:00.408376+00:00",
       "last_seen_at": "2026-12-18T05:57:00.408376+00:00",
+      "verification": "pending_iscored_approval_and_timezone_review",
+      "awarded": false
+    },
+    {
+      "key": "daily:2026-12-18:50237:SPC",
+      "kind": "daily",
+      "date": "2026-12-18",
+      "game_id": "50237",
+      "game": "Major Havoc",
+      "player": "SPC",
+      "best_score": 40000,
+      "score_id": "397986",
+      "submitted_at_assumed_et": "2026-12-18T22:13:58-05:00",
+      "first_seen_at": "2026-12-20T05:42:19.068533+00:00",
+      "last_seen_at": "2026-12-20T05:42:19.068533+00:00",
       "verification": "pending_iscored_approval_and_timezone_review",
       "awarded": false
     }
