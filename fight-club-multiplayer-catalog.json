@@ -3049,7 +3049,7 @@
       "platform": "Genesis/SNES",
       "status": "keep",
       "source_format": "10 (2v2)",
-      "notes": "Multitap and duration. Retained for 2v2; verify the four-player adapter emulation and match duration before enabling.",
+      "notes": "DON approved addition to 2v2. Four-player adapter mapping and short match settings require physical cabinet check before live selection.",
       "profiles": [
         {
           "id": "head_to_head-4",
@@ -3059,21 +3059,19 @@
           "attendance": [
             4,
             6,
-            8,
-            12
+            8
           ],
           "outcome": "team",
           "team_size": 2,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "rule": "Use four human players, two on each team, with the appropriate multitap enabled. Verify the seats and select evenly matched teams. Play one 5-minute in-game period with identical settings; most goals wins. Replay ties with the same settings.",
           "qualification": {
             "4": "One two-on-two match.",
-            "6": "Three teams round robin.",
-            "8": "Four-team knockout.",
-            "12": "Two groups of three teams; group winners final if short format."
+            "6": "Three teams play each other once. Most match wins; tied leaders play another equal short tiebreak round.",
+            "8": "Four teams: two opening matches, winners meet in final."
           },
-          "readiness": "review",
+          "readiness": "dry_run",
           "production_enabled": false
         }
       ]
@@ -3221,7 +3219,7 @@
       "platform": "Genesis",
       "status": "keep",
       "source_format": "10 (2v2)",
-      "notes": "Four-way play. Retained for 2v2; verify the four-player adapter emulation and match duration before enabling.",
+      "notes": "DON approved addition to 2v2. Four-player adapter mapping and short match settings require physical cabinet check before live selection.",
       "profiles": [
         {
           "id": "head_to_head-4",
@@ -3231,21 +3229,19 @@
           "attendance": [
             4,
             6,
-            8,
-            12
+            8
           ],
           "outcome": "team",
           "team_size": 2,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "rule": "Use four-player mode with the Genesis four-player adapter emulated. Two human players per team. Start a fresh identical battle; the team that wins the first native battle advances. Do not play the full campaign. Replay draws in the same battle settings.",
           "qualification": {
             "4": "One two-on-two match.",
-            "6": "Three teams round robin.",
-            "8": "Four-team knockout.",
-            "12": "Two groups of three teams; group winners final if short format."
+            "6": "Three teams play each other once. Most match wins; tied leaders play another equal short tiebreak round.",
+            "8": "Four teams: two opening matches, winners meet in final."
           },
-          "readiness": "review",
+          "readiness": "dry_run",
           "production_enabled": false
         }
       ]
@@ -3255,36 +3251,10 @@
       "name": "Looney Tunes B-Ball",
       "iscored_id": null,
       "platform": "SNES",
-      "status": "keep",
+      "status": "removed",
       "source_format": "10 (2v2)",
-      "notes": "Duration. Retained for 2v2; verify the four-player adapter emulation and match duration before enabling.",
-      "profiles": [
-        {
-          "id": "head_to_head-4",
-          "format": "head_to_head",
-          "heat_size": 4,
-          "simultaneous_players": 4,
-          "attendance": [
-            4,
-            6,
-            8,
-            12
-          ],
-          "outcome": "team",
-          "team_size": 2,
-          "theme": null,
-          "hardware": "cabinet",
-          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
-          "qualification": {
-            "4": "One two-on-two match.",
-            "6": "Three teams round robin.",
-            "8": "Four-team knockout.",
-            "12": "Two groups of three teams; group winners final if short format."
-          },
-          "readiness": "review",
-          "production_enabled": false
-        }
-      ]
+      "notes": "DON explicitly skipped this title on December 20. Retain only historical catalog entry.",
+      "profiles": []
     },
     {
       "id": "rock-n-roll-racing-snes-genesis",
