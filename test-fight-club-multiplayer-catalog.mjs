@@ -54,3 +54,17 @@ for(let n=2;n<=15;n++){
  }
 }
 console.log('PASS: every candidate opening assignment includes each participant exactly once.');
+
+// Expanded pool: game-specific rules, all requested Frenzy counts and exclusions.
+for(const n of [3,6,9,4,8,12]){
+ const v=competitiveVariants(c,n);
+ const b=(n%4===0?v.four_way:v.three_way).find(x=>x.game.name==='Bomberman');
+ assert(b, 'Bomberman for '+n);
+ assert.match(b.profile.rule,/CPU slots OFF/);
+ if(n===6||n===12)assert.match(b.qualification,/human final/);
+}
+for(const name of ['Gauntlet II','Rampage World Tour','Mercs','Gain Ground','Golden Axe: Revenge of Death Adder'])
+ assert(eligibleProfiles(c,12).some(x=>x.game.name===name&&x.profile.format==='themed_battles'),name);
+for(const name of ['Pig Out','WWF WrestleFest','Power Stone 2','Crash Bash','Barricade'])
+ assert(![3,4,6,8,9,12].some(n=>eligibleProfiles(c,n).some(x=>x.game.name===name)),name);
+assert([3,4,6,8,9,12].every(n=>eligibleProfiles(c,n,{productionOnly:true}).length===0));

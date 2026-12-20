@@ -68,11 +68,72 @@
       "id": "iscored-50022",
       "name": "Bubble Bobble",
       "iscored_id": "50022",
-      "platform": "survey version",
-      "status": "review",
+      "platform": "Arcade",
+      "status": "keep",
       "source_format": "8,9 (review)",
-      "notes": "Survey candidate; validate individual/shared score, exact version and duration.",
-      "profiles": []
+      "notes": "Proposed short score-based games. Verify separate scores shown and lock settings before physical release.",
+      "profiles": [
+        {
+          "id": "co_op-2",
+          "format": "co_op",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "outcome": "team",
+          "team_size": 2,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Same starting state and default lives; one attempt per player. Finish after elimination of both players or after the same predeclared short cutoff. No continues or deliberate score farming. Sum both individual scores for team total; teammates help one another.",
+          "qualification": {
+            "4": "Compare equal attempts by combined/shared team score.",
+            "6": "Compare equal attempts by combined/shared team score.",
+            "8": "Compare equal attempts by combined/shared team score.",
+            "10": "Compare equal attempts by combined/shared team score.",
+            "12": "Compare equal attempts by combined/shared team score.",
+            "14": "Compare equal attempts by combined/shared team score."
+          },
+          "readiness": "dry_run",
+          "production_enabled": false
+        },
+        {
+          "id": "frenemies-2",
+          "format": "frenemies",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Same starting state and default lives; one attempt per player. Finish after elimination of both players or after the same predeclared short cutoff. No continues or deliberate score farming. Highest individual score wins; normal interference allowed.",
+          "qualification": {
+            "2": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "4": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "6": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "8": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "10": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "12": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "14": "Compare equal attempts by individual score; tied leaders replay equally."
+          },
+          "readiness": "dry_run",
+          "production_enabled": false
+        }
+      ]
     },
     {
       "id": "iscored-72478",
@@ -128,10 +189,10 @@
       "id": "iscored-50350",
       "name": "Dr. Mario",
       "iscored_id": "50350",
-      "platform": "survey version",
-      "status": "review",
+      "platform": "NES \u2014 2P VS",
+      "status": "keep",
       "source_format": "10 (review)",
-      "notes": "Verify version/controls; winner decided by direct match.",
+      "notes": "Proposed candidate rule; verify cabinet mapping and exact short mode.",
       "profiles": [
         {
           "id": "head_to_head-2",
@@ -149,15 +210,15 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "rule": "One native VS round; both players use identical virus level and speed. First to clear all viruses wins. Replay tied matches.",
           "qualification": {
             "2": "Single match.",
-            "3": "Three-player round robin (one-on-one).",
+            "3": "Three-player round robin (one-on-one). Rank by match wins; tied advancing players replay tied matches on the same settings.",
             "4": "Two semifinals and final.",
-            "6": "Two groups of three; group winners final.",
+            "6": "Two groups of three; group winners final. Rank by match wins; tied advancing players replay tied matches on the same settings.",
             "8": "Single elimination bracket."
           },
-          "readiness": "review",
+          "readiness": "dry_run",
           "production_enabled": false
         }
       ]
@@ -176,10 +237,10 @@
       "id": "iscored-73125",
       "name": "Fishing Derby",
       "iscored_id": "73125",
-      "platform": "survey version",
-      "status": "review",
+      "platform": "Atari 2600",
+      "status": "keep",
       "source_format": "10 (review)",
-      "notes": "Atari 2600; verify scoring and controller setup.",
+      "notes": "Proposed candidate rule; verify cabinet mapping and exact short mode.",
       "profiles": [
         {
           "id": "head_to_head-2",
@@ -197,15 +258,15 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "rule": "Same two-human game variation. Native winner by fish score; finish one native round. Replay tied matches.",
           "qualification": {
             "2": "Single match.",
-            "3": "Three-player round robin (one-on-one).",
+            "3": "Three-player round robin (one-on-one). Rank by match wins; tied advancing players replay tied matches on the same settings.",
             "4": "Two semifinals and final.",
-            "6": "Two groups of three; group winners final.",
+            "6": "Two groups of three; group winners final. Rank by match wins; tied advancing players replay tied matches on the same settings.",
             "8": "Single elimination bracket."
           },
-          "readiness": "review",
+          "readiness": "dry_run",
           "production_enabled": false
         }
       ]
@@ -214,10 +275,10 @@
       "id": "iscored-50343",
       "name": "freeway",
       "iscored_id": "50343",
-      "platform": "survey version",
-      "status": "review",
+      "platform": "Atari 2600",
+      "status": "keep",
       "source_format": "10 (review)",
-      "notes": "Atari 2600; verify scoring and controller setup.",
+      "notes": "Proposed candidate rule; verify cabinet mapping and exact short mode.",
       "profiles": [
         {
           "id": "head_to_head-2",
@@ -235,15 +296,15 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "rule": "Same two-human game variation. Most crossings at native timer expiry wins. Replay tied matches.",
           "qualification": {
             "2": "Single match.",
-            "3": "Three-player round robin (one-on-one).",
+            "3": "Three-player round robin (one-on-one). Rank by match wins; tied advancing players replay tied matches on the same settings.",
             "4": "Two semifinals and final.",
-            "6": "Two groups of three; group winners final.",
+            "6": "Two groups of three; group winners final. Rank by match wins; tied advancing players replay tied matches on the same settings.",
             "8": "Single elimination bracket."
           },
-          "readiness": "review",
+          "readiness": "dry_run",
           "production_enabled": false
         }
       ]
@@ -252,10 +313,10 @@
       "id": "iscored-50932",
       "name": "Frogs and Flies",
       "iscored_id": "50932",
-      "platform": "survey version",
-      "status": "review",
+      "platform": "Atari 2600",
+      "status": "keep",
       "source_format": "10 (review)",
-      "notes": "Atari 2600; verify scoring and controller setup.",
+      "notes": "Proposed candidate rule; verify cabinet mapping and exact short mode.",
       "profiles": [
         {
           "id": "head_to_head-2",
@@ -273,15 +334,15 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "rule": "Same two-human game variation. Highest points after the native day wins. Replay tied matches.",
           "qualification": {
             "2": "Single match.",
-            "3": "Three-player round robin (one-on-one).",
+            "3": "Three-player round robin (one-on-one). Rank by match wins; tied advancing players replay tied matches on the same settings.",
             "4": "Two semifinals and final.",
-            "6": "Two groups of three; group winners final.",
+            "6": "Two groups of three; group winners final. Rank by match wins; tied advancing players replay tied matches on the same settings.",
             "8": "Single elimination bracket."
           },
-          "readiness": "review",
+          "readiness": "dry_run",
           "production_enabled": false
         }
       ]
@@ -914,7 +975,7 @@
           "team_size": null,
           "theme": "Monster Bash",
           "hardware": "cabinet",
-          "rule": "Team George vs Lizzie vs Ralph; add each character team’s scores across equal heats.",
+          "rule": "Team George vs Lizzie vs Ralph; add each character team\u2019s scores across equal heats.",
           "qualification": {
             "6": "Equal character teams, one representative per team per heat.",
             "9": "Equal character teams, one representative per team per heat.",
@@ -939,7 +1000,7 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "One credit each. Highest comparable individual score wins; normal interference allowed.",
+          "rule": "One credit each, same starting city and difficulty. Highest individual score wins; normal interference allowed. Stop at elimination or common predeclared cutoff; no continues. Replay tied leaders.",
           "qualification": {
             "3": "Compare equal attempts by individual score; tied leaders replay equally.",
             "6": "Compare equal attempts by individual score; tied leaders replay equally.",
@@ -947,7 +1008,7 @@
             "12": "Compare equal attempts by individual score; tied leaders replay equally.",
             "15": "Compare equal attempts by individual score; tied leaders replay equally."
           },
-          "readiness": "review",
+          "readiness": "dry_run",
           "production_enabled": false
         }
       ]
@@ -1117,10 +1178,10 @@
       "id": "iscored-72954",
       "name": "Pac Man Battle Royale",
       "iscored_id": "72954",
-      "platform": "survey version",
+      "platform": "Arcade (original Battle Royale)",
       "status": "keep",
       "source_format": "12 (4)",
-      "notes": "Approved 4-way; optional 3-player configuration requires verification.",
+      "notes": "Four-human mapping and round-win display to check; 12-player profile stays in review.",
       "profiles": [
         {
           "id": "multiplayer_frenzy-4",
@@ -1135,12 +1196,12 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "rule": "Use the original Battle Royale, identical native match settings. Rank by rounds won; tied advancing positions replay a short equal-round tiebreak among tied players. Final winner is native match winner.",
           "qualification": {
             "4": "Single four-player final.",
             "8": "Two heats of four; top two from each advance to final."
           },
-          "readiness": "review",
+          "readiness": "dry_run",
           "production_enabled": false
         },
         {
@@ -1524,7 +1585,7 @@
       "platform": "Arcade",
       "status": "keep",
       "source_format": "9 or 12 (3)",
-      "notes": "Verify individual score/direct victory method.",
+      "notes": "Keep; three-player mode documented. Review individual score display, interference and comparable score before promotion.",
       "profiles": [
         {
           "id": "frenemies-3",
@@ -1869,10 +1930,10 @@
       "id": "bomberman-suitable-digital-3-4p-battle-version",
       "name": "Bomberman",
       "iscored_id": null,
-      "platform": "Suitable digital 3/4P battle version",
+      "platform": "SNES \u2014 Super Bomberman Battle Mode (Multitap)",
       "status": "keep",
       "source_format": "12 (3/4)",
-      "notes": "Exact version and 3P settings verify.",
+      "notes": "Candidate exact version supports MAN/COM/OFF; RetroArch multitap and final settings still need cabinet confirmation.",
       "profiles": [
         {
           "id": "multiplayer_frenzy-4",
@@ -1887,12 +1948,12 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "rule": "Super Bomberman Battle Mode: same standard arena each heat, set CPU slots OFF. First to two round wins; rank remaining players by their round wins. Replay tied qualifying positions with a fresh round among tied humans.",
           "qualification": {
             "4": "Single four-player final.",
             "8": "Two heats of four; top two from each advance to final."
           },
-          "readiness": "review",
+          "readiness": "dry_run",
           "production_enabled": false
         },
         {
@@ -1908,12 +1969,12 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Use native match winner or race finish; verify three-player mode.",
+          "rule": "Super Bomberman Battle Mode: same standard arena each heat, set CPU slots OFF. First to two round wins; rank remaining players by their round wins. Replay tied qualifying positions with a fresh round among tied humans.",
           "qualification": {
             "3": "Single three-player final.",
             "9": "Three heats of three; heat winners advance to three-player final."
           },
-          "readiness": "review",
+          "readiness": "dry_run",
           "production_enabled": false
         },
         {
@@ -1928,11 +1989,11 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "rule": "Super Bomberman Battle Mode: same standard arena each heat, set CPU slots OFF. First to two round wins; rank remaining players by their round wins. Replay tied qualifying positions with a fresh round among tied humans.",
           "qualification": {
-            "12": "Three four-player heats. Proposed three-player final of heat winners only if the game supports a fair three-human mode; otherwise review a short equal-opportunity qualification."
+            "12": "Three four-human heats; each winner advances to a three-human final with identical settings."
           },
-          "readiness": "review",
+          "readiness": "dry_run",
           "production_enabled": false
         },
         {
@@ -1947,11 +2008,11 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Use native match winner or race finish; verify three-player mode.",
+          "rule": "Super Bomberman Battle Mode: same standard arena each heat, set CPU slots OFF. First to two round wins; rank remaining players by their round wins. Replay tied qualifying positions with a fresh round among tied humans.",
           "qualification": {
-            "6": "Two three-player heats. Proposed final between heat winners only if a fair two-human mode is verified; otherwise define an alternate equal-opportunity qualification."
+            "6": "Two three-human heats; each winner advances to a two-human final with identical settings."
           },
-          "readiness": "review",
+          "readiness": "dry_run",
           "production_enabled": false
         }
       ]
@@ -2204,10 +2265,10 @@
       "id": "gauntlet-iv-genesis-battle-mode",
       "name": "Gauntlet IV",
       "iscored_id": null,
-      "platform": "Genesis Battle Mode",
+      "platform": "Genesis \u2014 Battle Mode (four-player adapter)",
       "status": "keep",
       "source_format": "12 (4)",
-      "notes": "Competitive mode, not adventuring party.",
+      "notes": "Verify character balance, battle ranking, adapter; extended final remains review.",
       "profiles": [
         {
           "id": "multiplayer_frenzy-4",
@@ -2222,12 +2283,12 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "rule": "Battle Mode, same arena and starting resources; last human standing wins; rank reverse elimination order. Replay qualifying ties.",
           "qualification": {
             "4": "Single four-player final.",
             "8": "Two heats of four; top two from each advance to final."
           },
-          "readiness": "review",
+          "readiness": "dry_run",
           "production_enabled": false
         },
         {
@@ -2255,10 +2316,10 @@
       "id": "r-c-pro-am-ii-nes",
       "name": "R.C. Pro-Am II",
       "iscored_id": null,
-      "platform": "NES",
+      "platform": "NES (Four Score)",
       "status": "keep",
       "source_format": "12 (4)",
-      "notes": "Four Score emulation; race placement.",
+      "notes": "Four-controller mapping and clean starting state to verify.",
       "profiles": [
         {
           "id": "multiplayer_frenzy-4",
@@ -2273,12 +2334,12 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "rule": "Start from identical fresh game state each heat, same course and default vehicles, no inherited upgrades. One race; rank human finish positions. Replay tied qualification positions on the same settings.",
           "qualification": {
             "4": "Single four-player final.",
             "8": "Two heats of four; top two from each advance to final."
           },
-          "readiness": "review",
+          "readiness": "dry_run",
           "production_enabled": false
         },
         {
@@ -2306,10 +2367,10 @@
       "id": "danny-sullivan-s-indy-heat-nes",
       "name": "Danny Sullivan's Indy Heat",
       "iscored_id": null,
-      "platform": "NES",
+      "platform": "NES (Four Score)",
       "status": "keep",
       "source_format": "12 (3/4)",
-      "notes": "NES Four Score; race placement.",
+      "notes": "NES manual supports 1\u20134 humans; keep extended finals in review until CPU/vehicle fairness checked.",
       "profiles": [
         {
           "id": "multiplayer_frenzy-4",
@@ -2324,12 +2385,12 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "rule": "Start from identical fresh game state each heat, same course and default vehicles, no inherited upgrades. One race; rank human finish positions. Replay tied qualification positions on the same settings.",
           "qualification": {
             "4": "Single four-player final.",
             "8": "Two heats of four; top two from each advance to final."
           },
-          "readiness": "review",
+          "readiness": "dry_run",
           "production_enabled": false
         },
         {
@@ -2345,12 +2406,12 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Use native match winner or race finish; verify three-player mode.",
+          "rule": "Start from identical fresh game state each heat, same course and default vehicles, no inherited upgrades. One race; rank human finish positions. Replay tied qualification positions on the same settings.",
           "qualification": {
             "3": "Single three-player final.",
             "9": "Three heats of three; heat winners advance to three-player final."
           },
-          "readiness": "review",
+          "readiness": "dry_run",
           "production_enabled": false
         },
         {
@@ -2448,10 +2509,10 @@
       "id": "micro-machines-2-snes-genesis",
       "name": "Micro Machines 2",
       "iscored_id": null,
-      "platform": "SNES/Genesis",
+      "platform": "Genesis \u2014 Turbo Tournament (J-Cart)",
       "status": "keep",
       "source_format": "12 (4)",
-      "notes": "Original Micro Machines not assumed four-player.",
+      "notes": "Confirm J-Cart ports in RetroArch and native ranking; extended final remains review.",
       "profiles": [
         {
           "id": "multiplayer_frenzy-4",
@@ -2466,12 +2527,12 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "rule": "Use the same track and fresh four-human multiplayer game each heat; native race placement or elimination order ranks humans; tied qualifying positions replay.",
           "qualification": {
             "4": "Single four-player final.",
             "8": "Two heats of four; top two from each advance to final."
           },
-          "readiness": "review",
+          "readiness": "dry_run",
           "production_enabled": false
         },
         {
@@ -2499,10 +2560,10 @@
       "id": "super-tetris-3-snes",
       "name": "Super Tetris 3",
       "iscored_id": null,
-      "platform": "SNES",
+      "platform": "SNES \u2014 Familiss (Multitap)",
       "status": "keep",
       "source_format": "12 (4)",
-      "notes": "Familiss; multitap.",
+      "notes": "Mode supports 2\u20134 humans. Verify cabinet mapping; extended final remains review.",
       "profiles": [
         {
           "id": "multiplayer_frenzy-4",
@@ -2517,12 +2578,12 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "rule": "Familiss mode, identical start level and speed. Last human standing wins; rank by reverse elimination order, replay simultaneous eliminations that affect qualification.",
           "qualification": {
             "4": "Single four-player final.",
             "8": "Two heats of four; top two from each advance to final."
           },
-          "readiness": "review",
+          "readiness": "dry_run",
           "production_enabled": false
         },
         {
@@ -2553,7 +2614,7 @@
       "platform": "Arcade",
       "status": "keep",
       "source_format": "12 (4)",
-      "notes": "Royal Rumble, last human standing; handle CPU winner.",
+      "notes": "Keep; verify four-human Royal Rumble mode, CPU participation and how second-place qualification is determined.",
       "profiles": [
         {
           "id": "multiplayer_frenzy-4",
@@ -2652,10 +2713,10 @@
       "id": "gauntlet-ii-arcade",
       "name": "Gauntlet II",
       "iscored_id": null,
-      "platform": "Arcade",
+      "platform": "Arcade 4P",
       "status": "keep",
       "source_format": "8,11 (4)",
-      "notes": "Adventuring Party.",
+      "notes": "Adventuring Party; identical start and settings.",
       "profiles": [
         {
           "id": "themed_battles-4-adventuring-party",
@@ -2670,12 +2731,12 @@
           "team_size": 4,
           "theme": "Adventuring Party",
           "hardware": "cabinet",
-          "rule": "Furthest level reached; combined score tiebreak if meaningful.",
+          "rule": "Each four-person party starts at the same level with the same characters, one credit each, no continues. Furthest level reached wins; tied parties compare combined score, then replay if tied.",
           "qualification": {
             "8": "Equal full parties, each taking an identical attempt.",
             "12": "Equal full parties, each taking an identical attempt."
           },
-          "readiness": "review",
+          "readiness": "dry_run",
           "production_enabled": false
         }
       ]
@@ -2684,10 +2745,10 @@
       "id": "rampage-world-tour-arcade",
       "name": "Rampage World Tour",
       "iscored_id": null,
-      "platform": "Arcade",
+      "platform": "Arcade 3P",
       "status": "keep",
       "source_format": "11 (3)",
-      "notes": "Monster Bash.",
+      "notes": "Monster Bash; character assignments mirror Rampage.",
       "profiles": [
         {
           "id": "themed_battles-3-monster-bash",
@@ -2703,13 +2764,13 @@
           "team_size": null,
           "theme": "Monster Bash",
           "hardware": "cabinet",
-          "rule": "Team George vs Lizzie vs Ralph; add character team scores across equal heats.",
+          "rule": "Team George vs Lizzie vs Ralph. One credit each, same starting city and settings; sum each character team\u2019s score from equal heats. Stop at elimination or a common operator-declared cutoff before play; no continues.",
           "qualification": {
             "6": "Equal character teams, one representative per team per heat.",
             "9": "Equal character teams, one representative per team per heat.",
             "12": "Equal character teams, one representative per team per heat."
           },
-          "readiness": "review",
+          "readiness": "dry_run",
           "production_enabled": false
         },
         {
@@ -2728,7 +2789,7 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "One credit each. Highest comparable individual score wins; normal interference allowed.",
+          "rule": "One credit each, same starting city and difficulty. Highest individual score wins; normal interference allowed. Stop at elimination or common predeclared cutoff; no continues. Replay tied leaders.",
           "qualification": {
             "3": "Compare equal attempts by individual score; tied leaders replay equally.",
             "6": "Compare equal attempts by individual score; tied leaders replay equally.",
@@ -2736,7 +2797,7 @@
             "12": "Compare equal attempts by individual score; tied leaders replay equally.",
             "15": "Compare equal attempts by individual score; tied leaders replay equally."
           },
-          "readiness": "review",
+          "readiness": "dry_run",
           "production_enabled": false
         }
       ]
@@ -2748,7 +2809,7 @@
       "platform": "Arcade",
       "status": "keep",
       "source_format": "11 (3/4)",
-      "notes": "Not original Golden Axe; duration review.",
+      "notes": "Provisional short party format; exact player-count ROM, timing, and visible score/progression need cabinet check.",
       "profiles": [
         {
           "id": "themed_battles-3-sword-sorcery",
@@ -2764,13 +2825,13 @@
           "team_size": 3,
           "theme": "Sword & Sorcery",
           "hardware": "cabinet",
-          "rule": "Equal parties, no continues; verify fair short progression/score objective.",
+          "rule": "Each party starts at the same level with the same character roster, one credit each and no continues. Proposed short round: three minutes or elimination, whichever comes first. Most stages cleared wins; if tied, compare combined score where displayed, otherwise replay on identical settings.",
           "qualification": {
             "6": "Equal full parties, each taking an identical attempt.",
             "9": "Equal full parties, each taking an identical attempt.",
             "12": "Equal full parties, each taking an identical attempt."
           },
-          "readiness": "review",
+          "readiness": "dry_run",
           "production_enabled": false
         },
         {
@@ -2786,12 +2847,12 @@
           "team_size": 4,
           "theme": "Sword & Sorcery",
           "hardware": "cabinet",
-          "rule": "Equal parties, no continues; verify fair short progression/score objective.",
+          "rule": "Each party starts at the same level with the same character roster, one credit each and no continues. Proposed short round: three minutes or elimination, whichever comes first. Most stages cleared wins; if tied, compare combined score where displayed, otherwise replay on identical settings.",
           "qualification": {
             "8": "Equal full parties, each taking an identical attempt.",
             "12": "Equal full parties, each taking an identical attempt."
           },
-          "readiness": "review",
+          "readiness": "dry_run",
           "production_enabled": false
         }
       ]
@@ -2803,7 +2864,7 @@
       "platform": "Arcade",
       "status": "keep",
       "source_format": "8,11 (3)",
-      "notes": "Duration and scoring review.",
+      "notes": "Provisional short party format; exact player-count ROM, timing, and visible score/progression need cabinet check.",
       "profiles": [
         {
           "id": "themed_battles-3-commando-assault",
@@ -2819,13 +2880,13 @@
           "team_size": 3,
           "theme": "Commando Assault",
           "hardware": "cabinet",
-          "rule": "Equal parties, no continues; verify fair short progression/score objective.",
+          "rule": "Each party starts at the same level with the same character roster, one credit each and no continues. Proposed short round: three minutes or elimination, whichever comes first. Most stages cleared wins; if tied, compare combined score where displayed, otherwise replay on identical settings.",
           "qualification": {
             "6": "Equal full parties, each taking an identical attempt.",
             "9": "Equal full parties, each taking an identical attempt.",
             "12": "Equal full parties, each taking an identical attempt."
           },
-          "readiness": "review",
+          "readiness": "dry_run",
           "production_enabled": false
         }
       ]
@@ -2837,7 +2898,7 @@
       "platform": "Arcade",
       "status": "keep",
       "source_format": "8,11 (3)",
-      "notes": "Arcade 3P, not Genesis 2P.",
+      "notes": "Provisional short party format; exact player-count ROM, timing, and visible score/progression need cabinet check.",
       "profiles": [
         {
           "id": "themed_battles-3-tactical-warfare",
@@ -2853,13 +2914,13 @@
           "team_size": 3,
           "theme": "Tactical Warfare",
           "hardware": "cabinet",
-          "rule": "Equal parties, no continues; verify fair short progression/score objective.",
+          "rule": "Each party starts at the same level with the same character roster, one credit each and no continues. Proposed short round: three minutes or elimination, whichever comes first. Most stages cleared wins; if tied, compare combined score where displayed, otherwise replay on identical settings.",
           "qualification": {
             "6": "Equal full parties, each taking an identical attempt.",
             "9": "Equal full parties, each taking an identical attempt.",
             "12": "Equal full parties, each taking an identical attempt."
           },
-          "readiness": "review",
+          "readiness": "dry_run",
           "production_enabled": false
         }
       ]
@@ -3260,10 +3321,10 @@
       "id": "rock-n-roll-racing-snes-genesis",
       "name": "Rock n' Roll Racing",
       "iscored_id": null,
-      "platform": "SNES/Genesis",
-      "status": "review",
+      "platform": "SNES or Genesis \u2014 2P race",
+      "status": "keep",
       "source_format": "10 (1v1)",
-      "notes": "Original two human players.",
+      "notes": "Proposed candidate rule; verify cabinet mapping and exact short mode.",
       "profiles": [
         {
           "id": "head_to_head-2",
@@ -3281,15 +3342,15 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "rule": "Same course and equivalent vehicles, fresh state, no inherited upgrades; first human across finish wins. Replay tied matches.",
           "qualification": {
             "2": "Single match.",
-            "3": "Three-player round robin (one-on-one).",
+            "3": "Three-player round robin (one-on-one). Rank by match wins; tied advancing players replay tied matches on the same settings.",
             "4": "Two semifinals and final.",
-            "6": "Two groups of three; group winners final.",
+            "6": "Two groups of three; group winners final. Rank by match wins; tied advancing players replay tied matches on the same settings.",
             "8": "Single elimination bracket."
           },
-          "readiness": "review",
+          "readiness": "dry_run",
           "production_enabled": false
         }
       ]
@@ -3298,10 +3359,10 @@
       "id": "arch-rivals-arcade",
       "name": "Arch Rivals",
       "iscored_id": null,
-      "platform": "Arcade",
-      "status": "review",
+      "platform": "Arcade \u2014 2P versus",
+      "status": "keep",
       "source_format": "10 (1v1)",
-      "notes": "Two human players.",
+      "notes": "Proposed candidate rule; verify cabinet mapping and exact short mode.",
       "profiles": [
         {
           "id": "head_to_head-2",
@@ -3319,15 +3380,15 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "rule": "Opposing teams; use one preselected short native period; higher team score wins. Replay tied matches.",
           "qualification": {
             "2": "Single match.",
-            "3": "Three-player round robin (one-on-one).",
+            "3": "Three-player round robin (one-on-one). Rank by match wins; tied advancing players replay tied matches on the same settings.",
             "4": "Two semifinals and final.",
-            "6": "Two groups of three; group winners final.",
+            "6": "Two groups of three; group winners final. Rank by match wins; tied advancing players replay tied matches on the same settings.",
             "8": "Single elimination bracket."
           },
-          "readiness": "review",
+          "readiness": "dry_run",
           "production_enabled": false
         }
       ]
@@ -3336,10 +3397,10 @@
       "id": "super-mario-kart-snes",
       "name": "Super Mario Kart",
       "iscored_id": null,
-      "platform": "SNES",
-      "status": "review",
+      "platform": "SNES \u2014 Battle Mode",
+      "status": "keep",
       "source_format": "10 (1v1)",
-      "notes": "Two human players.",
+      "notes": "Proposed candidate rule; verify cabinet mapping and exact short mode.",
       "profiles": [
         {
           "id": "head_to_head-2",
@@ -3357,15 +3418,15 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "rule": "One native Battle Mode round on the same arena; last human with balloons wins. Replay tied matches.",
           "qualification": {
             "2": "Single match.",
-            "3": "Three-player round robin (one-on-one).",
+            "3": "Three-player round robin (one-on-one). Rank by match wins; tied advancing players replay tied matches on the same settings.",
             "4": "Two semifinals and final.",
-            "6": "Two groups of three; group winners final.",
+            "6": "Two groups of three; group winners final. Rank by match wins; tied advancing players replay tied matches on the same settings.",
             "8": "Single elimination bracket."
           },
-          "readiness": "review",
+          "readiness": "dry_run",
           "production_enabled": false
         }
       ]
@@ -3375,9 +3436,9 @@
       "name": "Windjammers",
       "iscored_id": null,
       "platform": "Arcade",
-      "status": "review",
+      "status": "keep",
       "source_format": "10 (1v1)",
-      "notes": "Native versus.",
+      "notes": "Proposed candidate rule; verify cabinet mapping and exact short mode.",
       "profiles": [
         {
           "id": "head_to_head-2",
@@ -3395,15 +3456,15 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "rule": "One native match at identical settings; game-native winner. Replay tied matches.",
           "qualification": {
             "2": "Single match.",
-            "3": "Three-player round robin (one-on-one).",
+            "3": "Three-player round robin (one-on-one). Rank by match wins; tied advancing players replay tied matches on the same settings.",
             "4": "Two semifinals and final.",
-            "6": "Two groups of three; group winners final.",
+            "6": "Two groups of three; group winners final. Rank by match wins; tied advancing players replay tied matches on the same settings.",
             "8": "Single elimination bracket."
           },
-          "readiness": "review",
+          "readiness": "dry_run",
           "production_enabled": false
         }
       ]
@@ -3413,9 +3474,9 @@
       "name": "Combat",
       "iscored_id": null,
       "platform": "Atari 2600",
-      "status": "review",
+      "status": "keep",
       "source_format": "10 (1v1)",
-      "notes": "Choose short variation.",
+      "notes": "Proposed candidate rule; verify cabinet mapping and exact short mode.",
       "profiles": [
         {
           "id": "head_to_head-2",
@@ -3433,15 +3494,15 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "rule": "Use one symmetric tank variation, identical settings. Native timer and highest score decide winner. Replay tied matches.",
           "qualification": {
             "2": "Single match.",
-            "3": "Three-player round robin (one-on-one).",
+            "3": "Three-player round robin (one-on-one). Rank by match wins; tied advancing players replay tied matches on the same settings.",
             "4": "Two semifinals and final.",
-            "6": "Two groups of three; group winners final.",
+            "6": "Two groups of three; group winners final. Rank by match wins; tied advancing players replay tied matches on the same settings.",
             "8": "Single elimination bracket."
           },
-          "readiness": "review",
+          "readiness": "dry_run",
           "production_enabled": false
         }
       ]
@@ -3450,10 +3511,10 @@
       "id": "ice-hockey-nes",
       "name": "Ice Hockey",
       "iscored_id": null,
-      "platform": "NES",
-      "status": "review",
+      "platform": "NES \u2014 2P versus",
+      "status": "keep",
       "source_format": "10 (1v1)",
-      "notes": "Match duration.",
+      "notes": "Proposed candidate rule; verify cabinet mapping and exact short mode.",
       "profiles": [
         {
           "id": "head_to_head-2",
@@ -3471,15 +3532,15 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "rule": "One predetermined native period; same team composition and settings; higher score wins. Replay tied matches.",
           "qualification": {
             "2": "Single match.",
-            "3": "Three-player round robin (one-on-one).",
+            "3": "Three-player round robin (one-on-one). Rank by match wins; tied advancing players replay tied matches on the same settings.",
             "4": "Two semifinals and final.",
-            "6": "Two groups of three; group winners final.",
+            "6": "Two groups of three; group winners final. Rank by match wins; tied advancing players replay tied matches on the same settings.",
             "8": "Single elimination bracket."
           },
-          "readiness": "review",
+          "readiness": "dry_run",
           "production_enabled": false
         }
       ]
@@ -3488,10 +3549,10 @@
       "id": "super-dodge-ball-nes",
       "name": "Super Dodge Ball",
       "iscored_id": null,
-      "platform": "NES",
-      "status": "review",
+      "platform": "NES \u2014 versus",
+      "status": "keep",
       "source_format": "10 (1v1)",
-      "notes": "Exact mode.",
+      "notes": "Proposed candidate rule; verify cabinet mapping and exact short mode.",
       "profiles": [
         {
           "id": "head_to_head-2",
@@ -3509,15 +3570,15 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "rule": "One native two-human versus match; native winner. Replay tied matches.",
           "qualification": {
             "2": "Single match.",
-            "3": "Three-player round robin (one-on-one).",
+            "3": "Three-player round robin (one-on-one). Rank by match wins; tied advancing players replay tied matches on the same settings.",
             "4": "Two semifinals and final.",
-            "6": "Two groups of three; group winners final.",
+            "6": "Two groups of three; group winners final. Rank by match wins; tied advancing players replay tied matches on the same settings.",
             "8": "Single elimination bracket."
           },
-          "readiness": "review",
+          "readiness": "dry_run",
           "production_enabled": false
         }
       ]
@@ -3526,20 +3587,81 @@
       "id": "balloon-fight-nes",
       "name": "Balloon Fight",
       "iscored_id": null,
-      "platform": "NES",
-      "status": "review",
+      "platform": "NES \u2014 Game B",
+      "status": "keep",
       "source_format": "8,9 (2)",
-      "notes": "Confirm independent scores.",
-      "profiles": []
+      "notes": "Proposed short score-based games. Verify separate scores shown and lock settings before physical release.",
+      "profiles": [
+        {
+          "id": "co_op-2",
+          "format": "co_op",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "outcome": "team",
+          "team_size": 2,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Same starting state and default lives; one attempt per player. Finish after elimination of both players or after the same predeclared short cutoff. No continues or deliberate score farming. Sum both individual scores for team total; teammates help one another.",
+          "qualification": {
+            "4": "Compare equal attempts by combined/shared team score.",
+            "6": "Compare equal attempts by combined/shared team score.",
+            "8": "Compare equal attempts by combined/shared team score.",
+            "10": "Compare equal attempts by combined/shared team score.",
+            "12": "Compare equal attempts by combined/shared team score.",
+            "14": "Compare equal attempts by combined/shared team score."
+          },
+          "readiness": "dry_run",
+          "production_enabled": false
+        },
+        {
+          "id": "frenemies-2",
+          "format": "frenemies",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Same starting state and default lives; one attempt per player. Finish after elimination of both players or after the same predeclared short cutoff. No continues or deliberate score farming. Highest individual score wins; normal interference allowed.",
+          "qualification": {
+            "2": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "4": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "6": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "8": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "10": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "12": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "14": "Compare equal attempts by individual score; tied leaders replay equally."
+          },
+          "readiness": "dry_run",
+          "production_enabled": false
+        }
+      ]
     },
     {
       "id": "tetris-attack-snes",
       "name": "Tetris Attack",
       "iscored_id": null,
-      "platform": "SNES",
-      "status": "review",
+      "platform": "SNES \u2014 2P VS",
+      "status": "keep",
       "source_format": "10 (1v1)",
-      "notes": "Versus.",
+      "notes": "Proposed candidate rule; verify cabinet mapping and exact short mode.",
       "profiles": [
         {
           "id": "head_to_head-2",
@@ -3557,15 +3679,15 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "rule": "One native versus round at equivalent settings; native winner. Replay tied matches.",
           "qualification": {
             "2": "Single match.",
-            "3": "Three-player round robin (one-on-one).",
+            "3": "Three-player round robin (one-on-one). Rank by match wins; tied advancing players replay tied matches on the same settings.",
             "4": "Two semifinals and final.",
-            "6": "Two groups of three; group winners final.",
+            "6": "Two groups of three; group winners final. Rank by match wins; tied advancing players replay tied matches on the same settings.",
             "8": "Single elimination bracket."
           },
-          "readiness": "review",
+          "readiness": "dry_run",
           "production_enabled": false
         }
       ]
@@ -3696,7 +3818,7 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "One credit each. Highest individual score wins; normal interference is allowed, but no deliberate point farming or stalling. Stop after 3 minutes or when both players are eliminated, whichever comes first. Record each player’s score at elimination or the cutoff. No continues.",
+          "rule": "One credit each. Highest individual score wins; normal interference is allowed, but no deliberate point farming or stalling. Stop after 3 minutes or when both players are eliminated, whichever comes first. Record each player\u2019s score at elimination or the cutoff. No continues.",
           "qualification": {
             "2": "Compare individual scores from equal attempts; tied leaders replay equally.",
             "4": "Compare individual scores from equal attempts; tied leaders replay equally.",
