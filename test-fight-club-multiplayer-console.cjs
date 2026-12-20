@@ -101,6 +101,9 @@ const {chromium}=require('playwright');
   assert.ok(calls.some(c=>c.action==='bonus_correct'&&c.winner==='team2'));
   // Render immutable records for each new mode, including named variants and team/heat separation.
   await page.evaluate(()=>{window.test.authorized=false;window.authChange();});
+  // Supabase auth notifications schedule reauthorization asynchronously. Wait for
+  // the operator controls to actually disappear before changing public records.
+  await page.waitForFunction(()=>document.querySelectorAll('#fight-club-live button').length===0);
   for(const [r,expected] of [[coop,'Teams'],[frenemies,'Opening groups'],[frenzy,'Four-Way Frenzy'],[doubles,'2 vs. 2'],[party,'Adventuring Party']]){
    await page.evaluate(r=>{window.test.event={...window.test.event,revision:window.test.event.revision+1,record:r};window.dispatchEvent(new Event('focus'));},r);
    await page.getByText(expected,{exact:true}).waitFor();
