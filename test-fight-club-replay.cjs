@@ -18,7 +18,12 @@ global.mockClient=()=>({auth:{getUser:async token=>({data:{user:token==='op'?{id
 global.Deno={env:{get:k=>k==='PLAYER_PASS_OPERATOR_USER_ID'?'operator':'test'},serve:f=>{handler=f}};
 global.fetch=async url=>new Response(JSON.stringify(url.includes('thursday-challenge')?{week,status:'frozen',event:'fight_club'}:url.includes('legends.json')?{standings:[...players,'NOP'].map(player=>({player}))}:pools));
 const js=stripTypeScriptTypes(source,{mode:'strip'}).replace(/^import .*?;\n/,'const createClient=globalThis.mockClient;\n');
-new Function(js)();
+// The edge handler now imports the real multiplayer helper. Keep legacy
+// assertions unchanged and load the shared module rather than stubbing it.
+const multiplayer=require('./supabase/functions/fight-club-event/multiplayer-selection.mjs');
+const importPattern=/^import \{([^}]+)\} from "\.\/multiplayer-selection\.mjs";\n/m;
+const runnable=js.replace(importPattern, 'const {$1}=multiplayer;\n');
+new Function('multiplayer',runnable)(multiplayer);
 async function post(action,extra={},expected=200,token='op'){const r=await handler(new Request('https://test',{method:'POST',headers:{origin:'https://g1lgamesh20.github.io',authorization:'Bearer '+token},body:JSON.stringify({week,action,revision:row?.revision??0,...extra})}));const b=await r.json();assert.equal(r.status,expected,JSON.stringify(b));return b;}
 (async()=>{
  await post('replay',{mode:'random',players},409);

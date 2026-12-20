@@ -1464,7 +1464,7 @@ See you on the leaderboard! 🏆`;
     observer.observe(document.body,{childList:true,subtree:true});
   }
 })();
-</script><script src="monthly-challenge-display.js?v=coming-soon-20261210" defer></script><script src="achievement-showcase.js?v=fellowship-20261216" defer></script><script src="easter-egg.js?v=player-pass-identity-20261201" defer></script><script type="module" src="player-pass-preview.js?v=fight-club-20261211"></script><dialog id="legends-inbox-trophy-dialog" aria-label="Achievement details"><div class="legends-inbox-trophy-content"><form method="dialog" id="legends-inbox-trophy-close-form"><button type="submit" id="legends-inbox-trophy-close" aria-label="Close trophy details">✕</button></form><div id="legends-inbox-trophy-symbol" aria-hidden="true">🏆</div><h3 id="legends-inbox-trophy-title"></h3><p id="legends-inbox-trophy-description"></p><dl id="legends-inbox-trophy-facts"></dl></div></dialog><script id="legends-hub-stage1b-script">
+</script><script src="monthly-challenge-display.js?v=coming-soon-20261210" defer></script><script src="achievement-showcase.js?v=fellowship-20261216" defer></script><script src="easter-egg.js?v=player-pass-identity-20261201" defer></script><script type="module" src="player-pass-preview.js?v=fight-club-20261211"></script><dialog id="legends-inbox-trophy-dialog" aria-label="Achievement details"><div class="legends-inbox-trophy-content"><form method="dialog" id="legends-inbox-trophy-close-form"><button type="submit" id="legends-inbox-trophy-close" aria-label="Close trophy details">✕</button></form><div id="legends-inbox-trophy-symbol" aria-hidden="true">🏆</div><h3 id="legends-inbox-trophy-title"></h3><p id="legends-inbox-trophy-description"></p><dl id="legends-inbox-trophy-facts"></dl></div></dialog><script src="fight-club-awards.js?v=fellowship-20261216"></script><script id="legends-hub-stage1b-script">
 (function(){
 function init(){
 const hub=document.getElementById('legends-hub-entry'),feed=document.getElementById('legends-feed-tab'),inbox=document.getElementById('legends-inbox-tab'),feedPanel=document.getElementById('legends-hub-feed-panel'),inboxPanel=document.getElementById('legends-hub-inbox-panel'),news=document.getElementById('arcade-news-open'),openNews=document.getElementById('legends-open-news');
@@ -1627,10 +1627,11 @@ async function loadPersonalAwards(player){
   if(!awardsList||!medalsList)return;
   awardsList.replaceChildren();medalsList.replaceChildren();if(socialList)socialList.replaceChildren();
   try{
-    const [awardResponse,medalResponse,duelAwards]=await Promise.all([
+    const [awardResponse,medalResponse,duelAwards,fightClubAwards]=await Promise.all([
       fetch('./verified-challenge-awards.json?inbox='+Date.now(),{cache:'no-store'}),
       fetch('./medals.json?inbox='+Date.now(),{cache:'no-store'}),
-      typeof window.arcadeFetchDuelAwards==='function'?window.arcadeFetchDuelAwards():Promise.resolve([])
+      typeof window.arcadeFetchDuelAwards==='function'?window.arcadeFetchDuelAwards():Promise.resolve([]),
+      typeof window.arcadeFetchFightClubAwards==='function'?window.arcadeFetchFightClubAwards():Promise.resolve([])
     ]);
     if(!awardResponse.ok||!medalResponse.ok)throw Error('verified feeds unavailable');
     const [awardData,medalData]=await Promise.all([awardResponse.json(),medalResponse.json()]);
@@ -1638,7 +1639,7 @@ async function loadPersonalAwards(player){
     const awards=awardData?.schema_version===1&&Array.isArray(awardData.awards)?awardData.awards:[];
     const medals=Array.isArray(medalData?.alerts)?medalData.alerts:[];
     const seenAwards=new Set();
-    const orderedAwards=[...awards,...(Array.isArray(duelAwards)?duelAwards:[])].filter(a=>a&&a.type!=='gotm_champion'&&String(a.player||'').trim().toUpperCase()===player).sort((a,b)=>String(b.verified_at||b.date||'').localeCompare(String(a.verified_at||a.date||'')));
+    const orderedAwards=[...awards,...(Array.isArray(duelAwards)?duelAwards:[]),...(Array.isArray(fightClubAwards)?fightClubAwards:[])].filter(a=>a&&a.type!=='gotm_champion'&&String(a.player||'').trim().toUpperCase()===player).sort((a,b)=>String(b.verified_at||b.date||'').localeCompare(String(a.verified_at||a.date||'')));
     for(const award of orderedAwards){
       const key=String(award.id||award.event_key||'');
       if(!key||seenAwards.has(key))continue;
@@ -1901,16 +1902,17 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  async function load(){
   void loadDuels();void loadDuelAwards();void loadPrivateSecretEvents();
   try{
-   const [mr,rr,ar]=await Promise.all([
+   const [mr,rr,ar,fightClubAwards]=await Promise.all([
     fetch('./medals.json?activity='+Date.now(),{cache:'no-store'}),
     fetch('./arcade-records.json?activity='+Date.now(),{cache:'no-store'}),
-    fetch('./verified-challenge-awards.json?activity='+Date.now(),{cache:'no-store'})
+    fetch('./verified-challenge-awards.json?activity='+Date.now(),{cache:'no-store'}),
+    typeof window.arcadeFetchFightClubAwards==='function'?window.arcadeFetchFightClubAwards():Promise.resolve([])
    ]);
    if(!mr.ok||!rr.ok||!ar.ok)throw Error('activity feed unavailable');
    const [m,r,a]=await Promise.all([mr.json(),rr.json(),ar.json()]);
    const medals=Array.isArray(m.alerts)?m.alerts:[];
    const records=Array.isArray(r.records)?r.records:[];
-   const awards=a.schema_version===1&&Array.isArray(a.awards)?a.awards:[];
+   const awards=[...(a.schema_version===1&&Array.isArray(a.awards)?a.awards:[]),...(Array.isArray(fightClubAwards)?fightClubAwards:[])];
    const recordIds=new Set(records.map(x=>String(x.id||'')));
    const output=[],seen=new Set();
    for(const item of medals){
@@ -1967,4 +1969,4 @@ document.querySelectorAll('[data-duel-sound-preview]').forEach(button=>button.ad
   </div>
 </dialog>
 <script defer src="olympic-hall-of-fame.js?v=placement-average-20261208"></script>
-<script defer src="notification-target.js?v=warm-nav-20261210"></script><script defer src="notification-navigation.js?v=warm-nav-20261210"></script><script src="fight-club-awards.js?v=fellowship-20261216"></script><script src="fight-club-console.js?v=fellowship-20261216" defer></script></body></html>
+<script defer src="notification-target.js?v=warm-nav-20261210"></script><script defer src="notification-navigation.js?v=warm-nav-20261210"></script><script src="fight-club-console.js?v=multiplayer-stage4-20261220" defer></script></body></html>

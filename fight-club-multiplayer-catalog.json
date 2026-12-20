@@ -1,0 +1,3684 @@
+{
+  "schema_version": 1,
+  "state": "development_only",
+  "source": "Master blueprint revision 1; December 20 attendance-driven direction",
+  "production_enabled": false,
+  "games": [
+    {
+      "id": "iscored-50011",
+      "name": "1943",
+      "iscored_id": "50011",
+      "platform": "survey version",
+      "status": "review",
+      "source_format": "8,9 (review)",
+      "notes": "Verify exact simultaneous version.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-50013",
+      "name": "Alien Syndrome",
+      "iscored_id": "50013",
+      "platform": "survey version",
+      "status": "review",
+      "source_format": "8,9 (review)",
+      "notes": "Survey candidate; validate individual/shared score, exact version and duration.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-62267",
+      "name": "Altered Beast",
+      "iscored_id": "62267",
+      "platform": "survey version",
+      "status": "review",
+      "source_format": "8,9 (review)",
+      "notes": "Survey candidate; validate individual/shared score, exact version and duration.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-112664",
+      "name": "Bad Dudes Vs. Dragon Ninja",
+      "iscored_id": "112664",
+      "platform": "survey version",
+      "status": "review",
+      "source_format": "8,9 (review)",
+      "notes": "Survey candidate; validate individual/shared score, exact version and duration.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-112574",
+      "name": "Batman (Driving)",
+      "iscored_id": "112574",
+      "platform": "survey version",
+      "status": "hold",
+      "source_format": "HOLD",
+      "notes": "Special hardware and linked player setup unverified.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-114603",
+      "name": "Blazing Star (Neo-Geo,1998)",
+      "iscored_id": "114603",
+      "platform": "survey version",
+      "status": "review",
+      "source_format": "8,9 (review)",
+      "notes": "Survey candidate; validate individual/shared score, exact version and duration.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-50022",
+      "name": "Bubble Bobble",
+      "iscored_id": "50022",
+      "platform": "survey version",
+      "status": "review",
+      "source_format": "8,9 (review)",
+      "notes": "Survey candidate; validate individual/shared score, exact version and duration.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-72478",
+      "name": "Bubble Bobble II",
+      "iscored_id": "72478",
+      "platform": "survey version",
+      "status": "review",
+      "source_format": "8,9 (review)",
+      "notes": "Survey candidate; validate individual/shared score, exact version and duration.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-50028",
+      "name": "Contra",
+      "iscored_id": "50028",
+      "platform": "survey version",
+      "status": "review",
+      "source_format": "8,9 (review)",
+      "notes": "Survey candidate; validate individual/shared score, exact version and duration.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-84699",
+      "name": "Contra (Arcade)",
+      "iscored_id": "84699",
+      "platform": "survey version",
+      "status": "review",
+      "source_format": "8,9 (review)",
+      "notes": "Survey candidate; validate individual/shared score, exact version and duration.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-114656",
+      "name": "Daytona USA  2",
+      "iscored_id": "114656",
+      "platform": "survey version",
+      "status": "hold",
+      "source_format": "HOLD",
+      "notes": "Linked setup unverified.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-114655",
+      "name": "Daytona USA - Beginner",
+      "iscored_id": "114655",
+      "platform": "survey version",
+      "status": "hold",
+      "source_format": "HOLD",
+      "notes": "Linked setup unverified.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-50350",
+      "name": "Dr. Mario",
+      "iscored_id": "50350",
+      "platform": "survey version",
+      "status": "review",
+      "source_format": "10 (review)",
+      "notes": "Verify version/controls; winner decided by direct match.",
+      "profiles": [
+        {
+          "id": "head_to_head-2",
+          "format": "head_to_head",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            2,
+            3,
+            4,
+            6,
+            8
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "qualification": {
+            "2": "Single match.",
+            "3": "Three-player round robin (one-on-one).",
+            "4": "Two semifinals and final.",
+            "6": "Two groups of three; group winners final.",
+            "8": "Single elimination bracket."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "iscored-50036",
+      "name": "Elevator Action Returns",
+      "iscored_id": "50036",
+      "platform": "survey version",
+      "status": "review",
+      "source_format": "8,9 (review)",
+      "notes": "Survey candidate; validate individual/shared score, exact version and duration.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-73125",
+      "name": "Fishing Derby",
+      "iscored_id": "73125",
+      "platform": "survey version",
+      "status": "review",
+      "source_format": "10 (review)",
+      "notes": "Atari 2600; verify scoring and controller setup.",
+      "profiles": [
+        {
+          "id": "head_to_head-2",
+          "format": "head_to_head",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            2,
+            3,
+            4,
+            6,
+            8
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "qualification": {
+            "2": "Single match.",
+            "3": "Three-player round robin (one-on-one).",
+            "4": "Two semifinals and final.",
+            "6": "Two groups of three; group winners final.",
+            "8": "Single elimination bracket."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "iscored-50343",
+      "name": "freeway",
+      "iscored_id": "50343",
+      "platform": "survey version",
+      "status": "review",
+      "source_format": "10 (review)",
+      "notes": "Atari 2600; verify scoring and controller setup.",
+      "profiles": [
+        {
+          "id": "head_to_head-2",
+          "format": "head_to_head",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            2,
+            3,
+            4,
+            6,
+            8
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "qualification": {
+            "2": "Single match.",
+            "3": "Three-player round robin (one-on-one).",
+            "4": "Two semifinals and final.",
+            "6": "Two groups of three; group winners final.",
+            "8": "Single elimination bracket."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "iscored-50932",
+      "name": "Frogs and Flies",
+      "iscored_id": "50932",
+      "platform": "survey version",
+      "status": "review",
+      "source_format": "10 (review)",
+      "notes": "Atari 2600; verify scoring and controller setup.",
+      "profiles": [
+        {
+          "id": "head_to_head-2",
+          "format": "head_to_head",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            2,
+            3,
+            4,
+            6,
+            8
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "qualification": {
+            "2": "Single match.",
+            "3": "Three-player round robin (one-on-one).",
+            "4": "Two semifinals and final.",
+            "6": "Two groups of three; group winners final.",
+            "8": "Single elimination bracket."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "iscored-73894",
+      "name": "Guilty Gear XX Accent Core Plus",
+      "iscored_id": "73894",
+      "platform": "survey version",
+      "status": "reserve",
+      "source_format": "7 (preserve live eligibility)",
+      "notes": "Verify version/controls; winner decided by direct match.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-90287",
+      "name": "Ikari Warriors",
+      "iscored_id": "90287",
+      "platform": "survey version",
+      "status": "review",
+      "source_format": "8,9 (review)",
+      "notes": "Rotary aiming/control mapping check.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-50048",
+      "name": "Jackal",
+      "iscored_id": "50048",
+      "platform": "survey version",
+      "status": "review",
+      "source_format": "8,9 (review)",
+      "notes": "Survey candidate; validate individual/shared score, exact version and duration.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-50051",
+      "name": "Joust",
+      "iscored_id": "50051",
+      "platform": "survey version",
+      "status": "keep",
+      "source_format": "8,9",
+      "notes": "Core playtest example; interference permitted in Frenemies.",
+      "profiles": [
+        {
+          "id": "co_op-2",
+          "format": "co_op",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "outcome": "team",
+          "team_size": 2,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "One credit per player, no continues. Highest combined or shared team score wins.",
+          "qualification": {
+            "4": "Compare equal attempts by combined/shared team score.",
+            "6": "Compare equal attempts by combined/shared team score.",
+            "8": "Compare equal attempts by combined/shared team score.",
+            "10": "Compare equal attempts by combined/shared team score.",
+            "12": "Compare equal attempts by combined/shared team score.",
+            "14": "Compare equal attempts by combined/shared team score."
+          },
+          "readiness": "dry_run",
+          "production_enabled": false
+        },
+        {
+          "id": "frenemies-2",
+          "format": "frenemies",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "One credit each. Highest comparable individual score wins; normal interference allowed.",
+          "qualification": {
+            "2": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "4": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "6": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "8": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "10": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "12": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "14": "Compare equal attempts by individual score; tied leaders replay equally."
+          },
+          "readiness": "dry_run",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "iscored-50258",
+      "name": "Joust II",
+      "iscored_id": "50258",
+      "platform": "survey version",
+      "status": "review",
+      "source_format": "8,9 (review)",
+      "notes": "Verify simultaneous version.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-50259",
+      "name": "Karate Champ",
+      "iscored_id": "50259",
+      "platform": "survey version",
+      "status": "reserve",
+      "source_format": "7 (preserve live eligibility)",
+      "notes": "Verify version/controls; winner decided by direct match.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-86388",
+      "name": "Killer Instinct",
+      "iscored_id": "86388",
+      "platform": "survey version",
+      "status": "reserve",
+      "source_format": "7 (preserve live eligibility)",
+      "notes": "Verify version/controls; winner decided by direct match.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-50064",
+      "name": "Mario Bros.",
+      "iscored_id": "50064",
+      "platform": "survey version",
+      "status": "keep",
+      "source_format": "8,9",
+      "notes": "Core playtest example; interference permitted in Frenemies.",
+      "profiles": [
+        {
+          "id": "co_op-2",
+          "format": "co_op",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "outcome": "team",
+          "team_size": 2,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "One credit per player, no continues. Highest combined or shared team score wins.",
+          "qualification": {
+            "4": "Compare equal attempts by combined/shared team score.",
+            "6": "Compare equal attempts by combined/shared team score.",
+            "8": "Compare equal attempts by combined/shared team score.",
+            "10": "Compare equal attempts by combined/shared team score.",
+            "12": "Compare equal attempts by combined/shared team score.",
+            "14": "Compare equal attempts by combined/shared team score."
+          },
+          "readiness": "dry_run",
+          "production_enabled": false
+        },
+        {
+          "id": "frenemies-2",
+          "format": "frenemies",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "One credit each. Highest comparable individual score wins; normal interference allowed.",
+          "qualification": {
+            "2": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "4": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "6": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "8": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "10": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "12": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "14": "Compare equal attempts by individual score; tied leaders replay equally."
+          },
+          "readiness": "dry_run",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "iscored-73281",
+      "name": "Marvel Super Heroes",
+      "iscored_id": "73281",
+      "platform": "survey version",
+      "status": "reserve",
+      "source_format": "7 (preserve live eligibility)",
+      "notes": "Verify version/controls; winner decided by direct match.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-73282",
+      "name": "Marvel Super Heroes vs. Street Fighter",
+      "iscored_id": "73282",
+      "platform": "survey version",
+      "status": "reserve",
+      "source_format": "7 (preserve live eligibility)",
+      "notes": "Verify version/controls; winner decided by direct match.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-73280",
+      "name": "Marvel Vs Capcom 2",
+      "iscored_id": "73280",
+      "platform": "survey version",
+      "status": "reserve",
+      "source_format": "7 (preserve live eligibility)",
+      "notes": "Verify version/controls; winner decided by direct match.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-73279",
+      "name": "Marvel vs. Capcom - Arcade",
+      "iscored_id": "73279",
+      "platform": "survey version",
+      "status": "reserve",
+      "source_format": "7 (preserve live eligibility)",
+      "notes": "Verify version/controls; winner decided by direct match.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-50239",
+      "name": "Mighty Pang",
+      "iscored_id": "50239",
+      "platform": "survey version",
+      "status": "review",
+      "source_format": "8,9 (review)",
+      "notes": "Survey candidate; validate individual/shared score, exact version and duration.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-73289",
+      "name": "Mortal Kombat - Arcade",
+      "iscored_id": "73289",
+      "platform": "survey version",
+      "status": "reserve",
+      "source_format": "7 (preserve live eligibility)",
+      "notes": "Verify version/controls; winner decided by direct match.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-73290",
+      "name": "mortal kombat 2",
+      "iscored_id": "73290",
+      "platform": "survey version",
+      "status": "reserve",
+      "source_format": "7 (preserve live eligibility)",
+      "notes": "Verify version/controls; winner decided by direct match.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-109043",
+      "name": "Out Run 2",
+      "iscored_id": "109043",
+      "platform": "survey version",
+      "status": "hold",
+      "source_format": "HOLD",
+      "notes": "Linked setup unverified.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-112573",
+      "name": "Pong",
+      "iscored_id": "112573",
+      "platform": "survey version",
+      "status": "verified",
+      "source_format": "10 (1v1)",
+      "notes": "Dedicated Pong table; no extra setup.",
+      "profiles": [
+        {
+          "id": "head_to_head-2",
+          "format": "head_to_head",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            2,
+            3,
+            4,
+            6,
+            8
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "pong_table",
+          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "qualification": {
+            "2": "Single match.",
+            "3": "Three-player round robin (one-on-one).",
+            "4": "Two semifinals and final.",
+            "6": "Two groups of three; group winners final.",
+            "8": "Single elimination bracket."
+          },
+          "readiness": "dry_run",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "iscored-50322",
+      "name": "ROLLING THUNDER 2",
+      "iscored_id": "50322",
+      "platform": "survey version",
+      "status": "review",
+      "source_format": "8,9 (review)",
+      "notes": "Survey candidate; validate individual/shared score, exact version and duration.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-73296",
+      "name": "Samurai Shodown II",
+      "iscored_id": "73296",
+      "platform": "survey version",
+      "status": "reserve",
+      "source_format": "7 (preserve live eligibility)",
+      "notes": "Verify version/controls; winner decided by direct match.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-112914",
+      "name": "Smash T.V.",
+      "iscored_id": "112914",
+      "platform": "survey version",
+      "status": "review",
+      "source_format": "8,9 (review)",
+      "notes": "Survey candidate; validate individual/shared score, exact version and duration.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-73284",
+      "name": "Street Fighter II Championship Edition",
+      "iscored_id": "73284",
+      "platform": "survey version",
+      "status": "reserve",
+      "source_format": "7 (preserve live eligibility)",
+      "notes": "Verify version/controls; winner decided by direct match.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-73285",
+      "name": "Street Fighter II Hyper Fighting",
+      "iscored_id": "73285",
+      "platform": "survey version",
+      "status": "reserve",
+      "source_format": "7 (preserve live eligibility)",
+      "notes": "Verify version/controls; winner decided by direct match.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-73287",
+      "name": "Street Fighter V: CE",
+      "iscored_id": "73287",
+      "platform": "survey version",
+      "status": "reserve",
+      "source_format": "7 (preserve live eligibility)",
+      "notes": "Verify version/controls; winner decided by direct match.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-50058",
+      "name": "Super Contra",
+      "iscored_id": "50058",
+      "platform": "survey version",
+      "status": "review",
+      "source_format": "8,9 (review)",
+      "notes": "Survey candidate; validate individual/shared score, exact version and duration.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-73286",
+      "name": "Super Street Fighter 2 Turbo",
+      "iscored_id": "73286",
+      "platform": "survey version",
+      "status": "reserve",
+      "source_format": "7 (preserve live eligibility)",
+      "notes": "Verify version/controls; winner decided by direct match.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-73295",
+      "name": "Tekken 3",
+      "iscored_id": "73295",
+      "platform": "survey version",
+      "status": "reserve",
+      "source_format": "7 (preserve live eligibility)",
+      "notes": "Verify version/controls; winner decided by direct match.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-73212",
+      "name": "Terminator 2: Judgement Day",
+      "iscored_id": "73212",
+      "platform": "survey version",
+      "status": "hold",
+      "source_format": "HOLD",
+      "notes": "Light gun setup unverified.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-50253",
+      "name": "Tetris",
+      "iscored_id": "50253",
+      "platform": "survey version",
+      "status": "hold",
+      "source_format": "HOLD",
+      "notes": "Version/mode unknown.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-71977",
+      "name": "Toobin'",
+      "iscored_id": "71977",
+      "platform": "survey version",
+      "status": "review",
+      "source_format": "8,9 (review)",
+      "notes": "Verify scoring, controls and duration.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-73291",
+      "name": "Ultimate Mortal Kombat 3",
+      "iscored_id": "73291",
+      "platform": "survey version",
+      "status": "reserve",
+      "source_format": "7 (preserve live eligibility)",
+      "notes": "Verify version/controls; winner decided by direct match.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-73294",
+      "name": "Virtua Fighter 3",
+      "iscored_id": "73294",
+      "platform": "survey version",
+      "status": "reserve",
+      "source_format": "7 (preserve live eligibility)",
+      "notes": "Verify version/controls; winner decided by direct match.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-50059",
+      "name": "Wizard of Wor",
+      "iscored_id": "50059",
+      "platform": "survey version",
+      "status": "keep",
+      "source_format": "8,9",
+      "notes": "Core playtest example; use individual scores or combined team total.",
+      "profiles": [
+        {
+          "id": "co_op-2",
+          "format": "co_op",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "outcome": "team",
+          "team_size": 2,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "One credit per player, no continues. Highest combined or shared team score wins.",
+          "qualification": {
+            "4": "Compare equal attempts by combined/shared team score.",
+            "6": "Compare equal attempts by combined/shared team score.",
+            "8": "Compare equal attempts by combined/shared team score.",
+            "10": "Compare equal attempts by combined/shared team score.",
+            "12": "Compare equal attempts by combined/shared team score.",
+            "14": "Compare equal attempts by combined/shared team score."
+          },
+          "readiness": "dry_run",
+          "production_enabled": false
+        },
+        {
+          "id": "frenemies-2",
+          "format": "frenemies",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "One credit each. Highest comparable individual score wins; normal interference allowed.",
+          "qualification": {
+            "2": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "4": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "6": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "8": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "10": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "12": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "14": "Compare equal attempts by individual score; tied leaders replay equally."
+          },
+          "readiness": "dry_run",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "iscored-101607",
+      "name": "X-Men Children of the Atom",
+      "iscored_id": "101607",
+      "platform": "survey version",
+      "status": "reserve",
+      "source_format": "7 (preserve live eligibility)",
+      "notes": "Verify version/controls; winner decided by direct match.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-73288",
+      "name": "X-Men vs Street Fighter",
+      "iscored_id": "73288",
+      "platform": "survey version",
+      "status": "reserve",
+      "source_format": "7 (preserve live eligibility)",
+      "notes": "Verify version/controls; winner decided by direct match.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-62268",
+      "name": "Battletoads",
+      "iscored_id": "62268",
+      "platform": "survey version",
+      "status": "reserve",
+      "source_format": "8,9 (reserve)",
+      "notes": "Verify 3P set; long beat-em-up.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-72623",
+      "name": "Ghostbusters",
+      "iscored_id": "72623",
+      "platform": "survey version",
+      "status": "review",
+      "source_format": "8,9,11 (3)",
+      "notes": "Confirm exact arcade title The Real Ghostbusters; proposed Ghost Hunting profile.",
+      "profiles": [
+        {
+          "id": "themed_battles-3-ghost-hunting",
+          "format": "themed_battles",
+          "heat_size": 3,
+          "simultaneous_players": 3,
+          "attendance": [
+            6,
+            9,
+            12
+          ],
+          "outcome": "team",
+          "team_size": 3,
+          "theme": "Ghost Hunting",
+          "hardware": "cabinet",
+          "rule": "Equal parties, no continues; verify fair short progression/score objective.",
+          "qualification": {
+            "6": "Equal full parties, each taking an identical attempt.",
+            "9": "Equal full parties, each taking an identical attempt.",
+            "12": "Equal full parties, each taking an identical attempt."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "iscored-114096",
+      "name": "Michael Jackson's Moonwalker",
+      "iscored_id": "114096",
+      "platform": "survey version",
+      "status": "review",
+      "source_format": "8,9 (review)",
+      "notes": "Verify cabinet/ROM supports three simultaneous players.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-50165",
+      "name": "Rampage",
+      "iscored_id": "50165",
+      "platform": "survey version",
+      "status": "keep",
+      "source_format": "8,9,11 (3)",
+      "notes": "Approved Monster Bash profile.",
+      "profiles": [
+        {
+          "id": "themed_battles-3-monster-bash",
+          "format": "themed_battles",
+          "heat_size": 3,
+          "simultaneous_players": 3,
+          "attendance": [
+            6,
+            9,
+            12
+          ],
+          "outcome": "team",
+          "team_size": null,
+          "theme": "Monster Bash",
+          "hardware": "cabinet",
+          "rule": "Team George vs Lizzie vs Ralph; add each character team’s scores across equal heats.",
+          "qualification": {
+            "6": "Equal character teams, one representative per team per heat.",
+            "9": "Equal character teams, one representative per team per heat.",
+            "12": "Equal character teams, one representative per team per heat."
+          },
+          "readiness": "dry_run",
+          "production_enabled": false
+        },
+        {
+          "id": "frenemies-3",
+          "format": "frenemies",
+          "heat_size": 3,
+          "simultaneous_players": 3,
+          "attendance": [
+            3,
+            6,
+            9,
+            12,
+            15
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "One credit each. Highest comparable individual score wins; normal interference allowed.",
+          "qualification": {
+            "3": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "6": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "9": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "12": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "15": "Compare equal attempts by individual score; tied leaders replay equally."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "iscored-113815",
+      "name": "Super Off-Road",
+      "iscored_id": "113815",
+      "platform": "survey version",
+      "status": "verified",
+      "source_format": "12 (3)",
+      "notes": "Approved digital-steering exception; finish position.",
+      "profiles": [
+        {
+          "id": "multiplayer_frenzy-3",
+          "format": "multiplayer_frenzy",
+          "heat_size": 3,
+          "simultaneous_players": 3,
+          "attendance": [
+            3,
+            9
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use race finish order or game-native round result as appropriate. Define the short match before play.",
+          "qualification": {
+            "3": "Single three-player final.",
+            "9": "Three heats of three; heat winners advance to three-player final."
+          },
+          "readiness": "dry_run",
+          "production_enabled": false
+        },
+        {
+          "id": "multiplayer_frenzy-3-extended",
+          "format": "multiplayer_frenzy",
+          "heat_size": 3,
+          "simultaneous_players": 3,
+          "attendance": [
+            6
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use race finish order or game-native round result as appropriate. Define the short match before play.",
+          "qualification": {
+            "6": "Two three-player heats. Proposed final between heat winners only if a fair two-human mode is verified; otherwise define an alternate equal-opportunity qualification."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "xenophobe-survey-version",
+      "name": "Xenophobe",
+      "iscored_id": null,
+      "platform": "survey version",
+      "status": "review",
+      "source_format": "8,9,11 (3)",
+      "notes": "User-supplied 3P availability; thematic objective pending.",
+      "profiles": [
+        {
+          "id": "themed_battles-3-alien-hunters",
+          "format": "themed_battles",
+          "heat_size": 3,
+          "simultaneous_players": 3,
+          "attendance": [
+            6,
+            9,
+            12
+          ],
+          "outcome": "team",
+          "team_size": 3,
+          "theme": "Alien Hunters",
+          "hardware": "cabinet",
+          "rule": "Equal parties, no continues; verify fair short progression/score objective.",
+          "qualification": {
+            "6": "Equal full parties, each taking an identical attempt.",
+            "9": "Equal full parties, each taking an identical attempt.",
+            "12": "Equal full parties, each taking an identical attempt."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "iscored-101600",
+      "name": "Captain America and The Avengers - Arcade",
+      "iscored_id": "101600",
+      "platform": "survey version",
+      "status": "reserve",
+      "source_format": "8,9 (reserve)",
+      "notes": "4P beat-em-up; duration/score check.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-72620",
+      "name": "Gauntlet",
+      "iscored_id": "72620",
+      "platform": "survey version",
+      "status": "keep",
+      "source_format": "8,11 (4)",
+      "notes": "Approved Adventuring Party profile; 8/12 attendance.",
+      "profiles": [
+        {
+          "id": "themed_battles-4-adventuring-party",
+          "format": "themed_battles",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            8,
+            12
+          ],
+          "outcome": "team",
+          "team_size": 4,
+          "theme": "Adventuring Party",
+          "hardware": "cabinet",
+          "rule": "Furthest level reached; combined score tiebreak if meaningful.",
+          "qualification": {
+            "8": "Equal full parties, each taking an identical attempt.",
+            "12": "Equal full parties, each taking an identical attempt."
+          },
+          "readiness": "dry_run",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "iscored-50256",
+      "name": "hyper sports",
+      "iscored_id": "50256",
+      "platform": "survey version",
+      "status": "keep",
+      "source_format": "12 (4 entrants)",
+      "notes": "Approved two-at-a-time/alternating athletics exception.",
+      "profiles": [
+        {
+          "id": "multiplayer_frenzy-4",
+          "format": "multiplayer_frenzy",
+          "heat_size": 4,
+          "simultaneous_players": 2,
+          "attendance": [
+            4,
+            8,
+            12
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Highest cumulative score after equal native events and identical settings.",
+          "qualification": {
+            "4": "Equal four-entrant attempts; highest comparable cumulative score across all groups wins.",
+            "8": "Equal four-entrant attempts; highest comparable cumulative score across all groups wins.",
+            "12": "Equal four-entrant attempts; highest comparable cumulative score across all groups wins."
+          },
+          "readiness": "dry_run",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "iscored-72954",
+      "name": "Pac Man Battle Royale",
+      "iscored_id": "72954",
+      "platform": "survey version",
+      "status": "keep",
+      "source_format": "12 (4)",
+      "notes": "Approved 4-way; optional 3-player configuration requires verification.",
+      "profiles": [
+        {
+          "id": "multiplayer_frenzy-4",
+          "format": "multiplayer_frenzy",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            4,
+            8
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "qualification": {
+            "4": "Single four-player final.",
+            "8": "Two heats of four; top two from each advance to final."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        },
+        {
+          "id": "multiplayer_frenzy-4-extended",
+          "format": "multiplayer_frenzy",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            12
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "qualification": {
+            "12": "Three four-player heats. Proposed three-player final of heat winners only if the game supports a fair three-human mode; otherwise review a short equal-opportunity qualification."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "iscored-50355",
+      "name": "Shuffleshot",
+      "iscored_id": "50355",
+      "platform": "survey version",
+      "status": "hold",
+      "source_format": "HOLD",
+      "notes": "Turn-based trackball; not approved athletics exception.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-101611",
+      "name": "Simpsons Bowling",
+      "iscored_id": "101611",
+      "platform": "survey version",
+      "status": "hold",
+      "source_format": "HOLD",
+      "notes": "Turn-based trackball; not approved athletics exception.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-49998",
+      "name": "Track & Field",
+      "iscored_id": "49998",
+      "platform": "survey version",
+      "status": "keep",
+      "source_format": "12 (4 entrants)",
+      "notes": "Approved two-at-a-time/alternating athletics exception.",
+      "profiles": [
+        {
+          "id": "multiplayer_frenzy-4",
+          "format": "multiplayer_frenzy",
+          "heat_size": 4,
+          "simultaneous_players": 2,
+          "attendance": [
+            4,
+            8,
+            12
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Highest cumulative score after equal native events and identical settings.",
+          "qualification": {
+            "4": "Equal four-entrant attempts; highest comparable cumulative score across all groups wins.",
+            "8": "Equal four-entrant attempts; highest comparable cumulative score across all groups wins.",
+            "12": "Equal four-entrant attempts; highest comparable cumulative score across all groups wins."
+          },
+          "readiness": "dry_run",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "iscored-50354",
+      "name": "World Class Bowling",
+      "iscored_id": "50354",
+      "platform": "survey version",
+      "status": "hold",
+      "source_format": "HOLD",
+      "notes": "Turn-based trackball; not approved athletics exception.",
+      "profiles": []
+    },
+    {
+      "id": "iscored-72621",
+      "name": "X-Men - Arcade",
+      "iscored_id": "72621",
+      "platform": "survey version",
+      "status": "reserve",
+      "source_format": "8,9 (reserve)",
+      "notes": "4P version; duration/score check.",
+      "profiles": []
+    },
+    {
+      "id": "teenage-mutant-ninja-turtles-arcade-survey-version",
+      "name": "Teenage Mutant Ninja Turtles (Arcade)",
+      "iscored_id": null,
+      "platform": "survey version",
+      "status": "reserve",
+      "source_format": "8,9 (reserve)",
+      "notes": "4P version; duration/score check.",
+      "profiles": []
+    },
+    {
+      "id": "teenage-mutant-ninja-turtles-ii-turtles-in-time-arcade-survey-version",
+      "name": "Teenage Mutant Ninja Turtles II: Turtles in Time (Arcade)",
+      "iscored_id": null,
+      "platform": "survey version",
+      "status": "reserve",
+      "source_format": "8,9 (reserve)",
+      "notes": "4P version; duration/score check.",
+      "profiles": []
+    },
+    {
+      "id": "checkmate-arcade",
+      "name": "Checkmate",
+      "iscored_id": null,
+      "platform": "Arcade",
+      "status": "verified",
+      "source_format": "12 (4); 3 review",
+      "notes": "Four regular players; 3 human/CPU variant review.",
+      "profiles": [
+        {
+          "id": "multiplayer_frenzy-4",
+          "format": "multiplayer_frenzy",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            4,
+            8
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use game-native match victory or last human standing; identify placement before qualifying.",
+          "qualification": {
+            "4": "Single four-player final.",
+            "8": "Two heats of four; top two from each advance to final."
+          },
+          "readiness": "dry_run",
+          "production_enabled": false
+        },
+        {
+          "id": "multiplayer_frenzy-4-extended",
+          "format": "multiplayer_frenzy",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            12
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use game-native match victory or last human standing; identify placement before qualifying.",
+          "qualification": {
+            "12": "Three four-player heats. Proposed three-player final of heat winners only if the game supports a fair three-human mode; otherwise review a short equal-opportunity qualification."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "micro-mages-nes",
+      "name": "Micro Mages",
+      "iscored_id": null,
+      "platform": "NES",
+      "status": "verified",
+      "source_format": "8,9 (4)",
+      "notes": "Independent scores; exact 3-player mode optional review.",
+      "profiles": [
+        {
+          "id": "co_op-4",
+          "format": "co_op",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            8,
+            12
+          ],
+          "outcome": "team",
+          "team_size": 4,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "One credit per player, no continues. Highest combined or shared team score wins.",
+          "qualification": {
+            "8": "Compare equal attempts by combined/shared team score.",
+            "12": "Compare equal attempts by combined/shared team score."
+          },
+          "readiness": "dry_run",
+          "production_enabled": false
+        },
+        {
+          "id": "frenemies-4",
+          "format": "frenemies",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            4,
+            8,
+            12
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "One credit each. Highest comparable individual score wins; normal interference allowed.",
+          "qualification": {
+            "4": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "8": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "12": "Compare equal attempts by individual score; tied leaders replay equally."
+          },
+          "readiness": "dry_run",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "rampart-arcade-joystick-rom",
+      "name": "Rampart",
+      "iscored_id": null,
+      "platform": "Arcade joystick ROM",
+      "status": "verified",
+      "source_format": "12 (3)",
+      "notes": "Don tested 3P joystick ROM; use exact available set.",
+      "profiles": [
+        {
+          "id": "multiplayer_frenzy-3",
+          "format": "multiplayer_frenzy",
+          "heat_size": 3,
+          "simultaneous_players": 3,
+          "attendance": [
+            3,
+            9
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use race finish order or game-native round result as appropriate. Define the short match before play.",
+          "qualification": {
+            "3": "Single three-player final.",
+            "9": "Three heats of three; heat winners advance to three-player final."
+          },
+          "readiness": "dry_run",
+          "production_enabled": false
+        },
+        {
+          "id": "multiplayer_frenzy-3-extended",
+          "format": "multiplayer_frenzy",
+          "heat_size": 3,
+          "simultaneous_players": 3,
+          "attendance": [
+            6
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use race finish order or game-native round result as appropriate. Define the short match before play.",
+          "qualification": {
+            "6": "Two three-player heats. Proposed final between heat winners only if a fair two-human mode is verified; otherwise define an alternate equal-opportunity qualification."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "bishi-bashi-series-arcade",
+      "name": "Bishi Bashi series",
+      "iscored_id": null,
+      "platform": "Arcade",
+      "status": "verified",
+      "source_format": "12 (3)",
+      "notes": "Choose tested versions and native short minigames.",
+      "profiles": [
+        {
+          "id": "multiplayer_frenzy-3",
+          "format": "multiplayer_frenzy",
+          "heat_size": 3,
+          "simultaneous_players": 3,
+          "attendance": [
+            3,
+            9
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use race finish order or game-native round result as appropriate. Define the short match before play.",
+          "qualification": {
+            "3": "Single three-player final.",
+            "9": "Three heats of three; heat winners advance to three-player final."
+          },
+          "readiness": "dry_run",
+          "production_enabled": false
+        },
+        {
+          "id": "multiplayer_frenzy-3-extended",
+          "format": "multiplayer_frenzy",
+          "heat_size": 3,
+          "simultaneous_players": 3,
+          "attendance": [
+            6
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use race finish order or game-native round result as appropriate. Define the short match before play.",
+          "qualification": {
+            "6": "Two three-player heats. Proposed final between heat winners only if a fair two-human mode is verified; otherwise define an alternate equal-opportunity qualification."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "super-sprint-arcade",
+      "name": "Super Sprint",
+      "iscored_id": null,
+      "platform": "Arcade",
+      "status": "verified",
+      "source_format": "12 (3)",
+      "notes": "Approved joystick steering exception.",
+      "profiles": [
+        {
+          "id": "multiplayer_frenzy-3",
+          "format": "multiplayer_frenzy",
+          "heat_size": 3,
+          "simultaneous_players": 3,
+          "attendance": [
+            3,
+            9
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use race finish order or game-native round result as appropriate. Define the short match before play.",
+          "qualification": {
+            "3": "Single three-player final.",
+            "9": "Three heats of three; heat winners advance to three-player final."
+          },
+          "readiness": "dry_run",
+          "production_enabled": false
+        },
+        {
+          "id": "multiplayer_frenzy-3-extended",
+          "format": "multiplayer_frenzy",
+          "heat_size": 3,
+          "simultaneous_players": 3,
+          "attendance": [
+            6
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use race finish order or game-native round result as appropriate. Define the short match before play.",
+          "qualification": {
+            "6": "Two three-player heats. Proposed final between heat winners only if a fair two-human mode is verified; otherwise define an alternate equal-opportunity qualification."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "pig-out-arcade",
+      "name": "Pig Out",
+      "iscored_id": null,
+      "platform": "Arcade",
+      "status": "keep",
+      "source_format": "9 or 12 (3)",
+      "notes": "Verify individual score/direct victory method.",
+      "profiles": [
+        {
+          "id": "frenemies-3",
+          "format": "frenemies",
+          "heat_size": 3,
+          "simultaneous_players": 3,
+          "attendance": [
+            3,
+            6,
+            9,
+            12,
+            15
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "One credit each. Highest comparable individual score wins; normal interference allowed.",
+          "qualification": {
+            "3": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "6": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "9": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "12": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "15": "Compare equal attempts by individual score; tied leaders replay equally."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "exvania-arcade",
+      "name": "Exvania",
+      "iscored_id": null,
+      "platform": "Arcade",
+      "status": "keep",
+      "source_format": "12 (4)",
+      "notes": "Playtest Keep.",
+      "profiles": [
+        {
+          "id": "multiplayer_frenzy-4",
+          "format": "multiplayer_frenzy",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            4,
+            8
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use game-native match victory or last human standing; identify placement before qualifying.",
+          "qualification": {
+            "4": "Single four-player final.",
+            "8": "Two heats of four; top two from each advance to final."
+          },
+          "readiness": "dry_run",
+          "production_enabled": false
+        },
+        {
+          "id": "multiplayer_frenzy-4-extended",
+          "format": "multiplayer_frenzy",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            12
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use game-native match victory or last human standing; identify placement before qualifying.",
+          "qualification": {
+            "12": "Three four-player heats. Proposed three-player final of heat winners only if the game supports a fair three-human mode; otherwise review a short equal-opportunity qualification."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "eliminator-arcade-4p",
+      "name": "Eliminator",
+      "iscored_id": null,
+      "platform": "Arcade 4P",
+      "status": "keep",
+      "source_format": "12 (4)",
+      "notes": "Use tested 4P version.",
+      "profiles": [
+        {
+          "id": "multiplayer_frenzy-4",
+          "format": "multiplayer_frenzy",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            4,
+            8
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use game-native match victory or last human standing; identify placement before qualifying.",
+          "qualification": {
+            "4": "Single four-player final.",
+            "8": "Two heats of four; top two from each advance to final."
+          },
+          "readiness": "dry_run",
+          "production_enabled": false
+        },
+        {
+          "id": "multiplayer_frenzy-4-extended",
+          "format": "multiplayer_frenzy",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            12
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use game-native match victory or last human standing; identify placement before qualifying.",
+          "qualification": {
+            "12": "Three four-player heats. Proposed three-player final of heat winners only if the game supports a fair three-human mode; otherwise review a short equal-opportunity qualification."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "stone-ball-arcade-4p",
+      "name": "Stone Ball",
+      "iscored_id": null,
+      "platform": "Arcade 4P",
+      "status": "keep",
+      "source_format": "10 (2v2)",
+      "notes": "Playtest Keep.",
+      "profiles": [
+        {
+          "id": "head_to_head-4",
+          "format": "head_to_head",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            4,
+            6,
+            8,
+            12
+          ],
+          "outcome": "team",
+          "team_size": 2,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "qualification": {
+            "4": "One two-on-two match.",
+            "6": "Three teams round robin.",
+            "8": "Four-team knockout.",
+            "12": "Two groups of three teams; group winners final if short format."
+          },
+          "readiness": "dry_run",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "warlords-arcade1up-pong-table",
+      "name": "Warlords",
+      "iscored_id": null,
+      "platform": "Arcade1Up Pong table",
+      "status": "verified",
+      "source_format": "12 (4)",
+      "notes": "Dedicated table.",
+      "profiles": [
+        {
+          "id": "multiplayer_frenzy-4",
+          "format": "multiplayer_frenzy",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            4,
+            8
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "pong_table",
+          "rule": "Use game-native match victory or last human standing; identify placement before qualifying.",
+          "qualification": {
+            "4": "Single four-player final.",
+            "8": "Two heats of four; top two from each advance to final."
+          },
+          "readiness": "dry_run",
+          "production_enabled": false
+        },
+        {
+          "id": "multiplayer_frenzy-4-extended",
+          "format": "multiplayer_frenzy",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            12
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "pong_table",
+          "rule": "Use game-native match victory or last human standing; identify placement before qualifying.",
+          "qualification": {
+            "12": "Three four-player heats. Proposed three-player final of heat winners only if the game supports a fair three-human mode; otherwise review a short equal-opportunity qualification."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "quad-pong-arcade1up-pong-table",
+      "name": "Quad Pong",
+      "iscored_id": null,
+      "platform": "Arcade1Up Pong table",
+      "status": "verified",
+      "source_format": "12 (4)",
+      "notes": "Dedicated table.",
+      "profiles": [
+        {
+          "id": "multiplayer_frenzy-4",
+          "format": "multiplayer_frenzy",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            4,
+            8
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "pong_table",
+          "rule": "Use game-native match victory or last human standing; identify placement before qualifying.",
+          "qualification": {
+            "4": "Single four-player final.",
+            "8": "Two heats of four; top two from each advance to final."
+          },
+          "readiness": "dry_run",
+          "production_enabled": false
+        },
+        {
+          "id": "multiplayer_frenzy-4-extended",
+          "format": "multiplayer_frenzy",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            12
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "pong_table",
+          "rule": "Use game-native match victory or last human standing; identify placement before qualifying.",
+          "qualification": {
+            "12": "Three four-player heats. Proposed three-player final of heat winners only if the game supports a fair three-human mode; otherwise review a short equal-opportunity qualification."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "pong-doubles-arcade1up-pong-table",
+      "name": "Pong Doubles",
+      "iscored_id": null,
+      "platform": "Arcade1Up Pong table",
+      "status": "verified",
+      "source_format": "10 (2v2)",
+      "notes": "Dedicated table; separate mode of Pong.",
+      "profiles": [
+        {
+          "id": "head_to_head-4",
+          "format": "head_to_head",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            4,
+            6,
+            8,
+            12
+          ],
+          "outcome": "team",
+          "team_size": 2,
+          "theme": null,
+          "hardware": "pong_table",
+          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "qualification": {
+            "4": "One two-on-two match.",
+            "6": "Three teams round robin.",
+            "8": "Four-team knockout.",
+            "12": "Two groups of three teams; group winners final if short format."
+          },
+          "readiness": "dry_run",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "88-games-arcade",
+      "name": "'88 Games",
+      "iscored_id": null,
+      "platform": "Arcade",
+      "status": "keep",
+      "source_format": "12 (4 entrants)",
+      "notes": "Athletics exception.",
+      "profiles": [
+        {
+          "id": "multiplayer_frenzy-4",
+          "format": "multiplayer_frenzy",
+          "heat_size": 4,
+          "simultaneous_players": 2,
+          "attendance": [
+            4,
+            8,
+            12
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Highest cumulative score after equal native events and identical settings.",
+          "qualification": {
+            "4": "Equal four-entrant attempts; highest comparable cumulative score across all groups wins.",
+            "8": "Equal four-entrant attempts; highest comparable cumulative score across all groups wins.",
+            "12": "Equal four-entrant attempts; highest comparable cumulative score across all groups wins."
+          },
+          "readiness": "dry_run",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "bomberman-suitable-digital-3-4p-battle-version",
+      "name": "Bomberman",
+      "iscored_id": null,
+      "platform": "Suitable digital 3/4P battle version",
+      "status": "keep",
+      "source_format": "12 (3/4)",
+      "notes": "Exact version and 3P settings verify.",
+      "profiles": [
+        {
+          "id": "multiplayer_frenzy-4",
+          "format": "multiplayer_frenzy",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            4,
+            8
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "qualification": {
+            "4": "Single four-player final.",
+            "8": "Two heats of four; top two from each advance to final."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        },
+        {
+          "id": "multiplayer_frenzy-3",
+          "format": "multiplayer_frenzy",
+          "heat_size": 3,
+          "simultaneous_players": 3,
+          "attendance": [
+            3,
+            9
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use native match winner or race finish; verify three-player mode.",
+          "qualification": {
+            "3": "Single three-player final.",
+            "9": "Three heats of three; heat winners advance to three-player final."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        },
+        {
+          "id": "multiplayer_frenzy-4-extended",
+          "format": "multiplayer_frenzy",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            12
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "qualification": {
+            "12": "Three four-player heats. Proposed three-player final of heat winners only if the game supports a fair three-human mode; otherwise review a short equal-opportunity qualification."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        },
+        {
+          "id": "multiplayer_frenzy-3-extended",
+          "format": "multiplayer_frenzy",
+          "heat_size": 3,
+          "simultaneous_players": 3,
+          "attendance": [
+            6
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use native match winner or race finish; verify three-player mode.",
+          "qualification": {
+            "6": "Two three-player heats. Proposed final between heat winners only if a fair two-human mode is verified; otherwise define an alternate equal-opportunity qualification."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "poy-poy-ps1",
+      "name": "Poy Poy",
+      "iscored_id": null,
+      "platform": "PS1",
+      "status": "keep",
+      "source_format": "12 (3/4)",
+      "notes": "Exact configured multitap and short match.",
+      "profiles": [
+        {
+          "id": "multiplayer_frenzy-4",
+          "format": "multiplayer_frenzy",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            4,
+            8
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "qualification": {
+            "4": "Single four-player final.",
+            "8": "Two heats of four; top two from each advance to final."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        },
+        {
+          "id": "multiplayer_frenzy-3",
+          "format": "multiplayer_frenzy",
+          "heat_size": 3,
+          "simultaneous_players": 3,
+          "attendance": [
+            3,
+            9
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use native match winner or race finish; verify three-player mode.",
+          "qualification": {
+            "3": "Single three-player final.",
+            "9": "Three heats of three; heat winners advance to three-player final."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        },
+        {
+          "id": "multiplayer_frenzy-4-extended",
+          "format": "multiplayer_frenzy",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            12
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "qualification": {
+            "12": "Three four-player heats. Proposed three-player final of heat winners only if the game supports a fair three-human mode; otherwise review a short equal-opportunity qualification."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        },
+        {
+          "id": "multiplayer_frenzy-3-extended",
+          "format": "multiplayer_frenzy",
+          "heat_size": 3,
+          "simultaneous_players": 3,
+          "attendance": [
+            6
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use native match winner or race finish; verify three-player mode.",
+          "qualification": {
+            "6": "Two three-player heats. Proposed final between heat winners only if a fair two-human mode is verified; otherwise define an alternate equal-opportunity qualification."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "power-stone-2-dreamcast",
+      "name": "Power Stone 2",
+      "iscored_id": null,
+      "platform": "Dreamcast",
+      "status": "keep",
+      "source_format": "12 (4)",
+      "notes": "Digital controls/other counts verify.",
+      "profiles": [
+        {
+          "id": "multiplayer_frenzy-4",
+          "format": "multiplayer_frenzy",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            4,
+            8
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "qualification": {
+            "4": "Single four-player final.",
+            "8": "Two heats of four; top two from each advance to final."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        },
+        {
+          "id": "multiplayer_frenzy-4-extended",
+          "format": "multiplayer_frenzy",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            12
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "qualification": {
+            "12": "Three four-player heats. Proposed three-player final of heat winners only if the game supports a fair three-human mode; otherwise review a short equal-opportunity qualification."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "crash-bash-ps1",
+      "name": "Crash Bash",
+      "iscored_id": null,
+      "platform": "PS1",
+      "status": "keep",
+      "source_format": "12 (4)",
+      "notes": "Choose short competitive minigames; no full party campaign.",
+      "profiles": [
+        {
+          "id": "multiplayer_frenzy-4",
+          "format": "multiplayer_frenzy",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            4,
+            8
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "qualification": {
+            "4": "Single four-player final.",
+            "8": "Two heats of four; top two from each advance to final."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        },
+        {
+          "id": "multiplayer_frenzy-4-extended",
+          "format": "multiplayer_frenzy",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            12
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "qualification": {
+            "12": "Three four-player heats. Proposed three-player final of heat winners only if the game supports a fair three-human mode; otherwise review a short equal-opportunity qualification."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "chuchu-rocket-dreamcast",
+      "name": "ChuChu Rocket!",
+      "iscored_id": null,
+      "platform": "Dreamcast",
+      "status": "keep",
+      "source_format": "12 (4)",
+      "notes": "Short battle mode; 3P setting review.",
+      "profiles": [
+        {
+          "id": "multiplayer_frenzy-4",
+          "format": "multiplayer_frenzy",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            4,
+            8
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "qualification": {
+            "4": "Single four-player final.",
+            "8": "Two heats of four; top two from each advance to final."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        },
+        {
+          "id": "multiplayer_frenzy-4-extended",
+          "format": "multiplayer_frenzy",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            12
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "qualification": {
+            "12": "Three four-player heats. Proposed three-player final of heat winners only if the game supports a fair three-human mode; otherwise review a short equal-opportunity qualification."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "gauntlet-iv-genesis-battle-mode",
+      "name": "Gauntlet IV",
+      "iscored_id": null,
+      "platform": "Genesis Battle Mode",
+      "status": "keep",
+      "source_format": "12 (4)",
+      "notes": "Competitive mode, not adventuring party.",
+      "profiles": [
+        {
+          "id": "multiplayer_frenzy-4",
+          "format": "multiplayer_frenzy",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            4,
+            8
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "qualification": {
+            "4": "Single four-player final.",
+            "8": "Two heats of four; top two from each advance to final."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        },
+        {
+          "id": "multiplayer_frenzy-4-extended",
+          "format": "multiplayer_frenzy",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            12
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "qualification": {
+            "12": "Three four-player heats. Proposed three-player final of heat winners only if the game supports a fair three-human mode; otherwise review a short equal-opportunity qualification."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "r-c-pro-am-ii-nes",
+      "name": "R.C. Pro-Am II",
+      "iscored_id": null,
+      "platform": "NES",
+      "status": "keep",
+      "source_format": "12 (4)",
+      "notes": "Four Score emulation; race placement.",
+      "profiles": [
+        {
+          "id": "multiplayer_frenzy-4",
+          "format": "multiplayer_frenzy",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            4,
+            8
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "qualification": {
+            "4": "Single four-player final.",
+            "8": "Two heats of four; top two from each advance to final."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        },
+        {
+          "id": "multiplayer_frenzy-4-extended",
+          "format": "multiplayer_frenzy",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            12
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "qualification": {
+            "12": "Three four-player heats. Proposed three-player final of heat winners only if the game supports a fair three-human mode; otherwise review a short equal-opportunity qualification."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "danny-sullivan-s-indy-heat-nes",
+      "name": "Danny Sullivan's Indy Heat",
+      "iscored_id": null,
+      "platform": "NES",
+      "status": "keep",
+      "source_format": "12 (3/4)",
+      "notes": "NES Four Score; race placement.",
+      "profiles": [
+        {
+          "id": "multiplayer_frenzy-4",
+          "format": "multiplayer_frenzy",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            4,
+            8
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "qualification": {
+            "4": "Single four-player final.",
+            "8": "Two heats of four; top two from each advance to final."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        },
+        {
+          "id": "multiplayer_frenzy-3",
+          "format": "multiplayer_frenzy",
+          "heat_size": 3,
+          "simultaneous_players": 3,
+          "attendance": [
+            3,
+            9
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use native match winner or race finish; verify three-player mode.",
+          "qualification": {
+            "3": "Single three-player final.",
+            "9": "Three heats of three; heat winners advance to three-player final."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        },
+        {
+          "id": "multiplayer_frenzy-4-extended",
+          "format": "multiplayer_frenzy",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            12
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "qualification": {
+            "12": "Three four-player heats. Proposed three-player final of heat winners only if the game supports a fair three-human mode; otherwise review a short equal-opportunity qualification."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        },
+        {
+          "id": "multiplayer_frenzy-3-extended",
+          "format": "multiplayer_frenzy",
+          "heat_size": 3,
+          "simultaneous_players": 3,
+          "attendance": [
+            6
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use native match winner or race finish; verify three-player mode.",
+          "qualification": {
+            "6": "Two three-player heats. Proposed final between heat winners only if a fair two-human mode is verified; otherwise define an alternate equal-opportunity qualification."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "crash-team-racing-ps1",
+      "name": "Crash Team Racing",
+      "iscored_id": null,
+      "platform": "PS1",
+      "status": "keep",
+      "source_format": "12 (4)",
+      "notes": "Race/battle mode, exact controls verify.",
+      "profiles": [
+        {
+          "id": "multiplayer_frenzy-4",
+          "format": "multiplayer_frenzy",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            4,
+            8
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "qualification": {
+            "4": "Single four-player final.",
+            "8": "Two heats of four; top two from each advance to final."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        },
+        {
+          "id": "multiplayer_frenzy-4-extended",
+          "format": "multiplayer_frenzy",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            12
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "qualification": {
+            "12": "Three four-player heats. Proposed three-player final of heat winners only if the game supports a fair three-human mode; otherwise review a short equal-opportunity qualification."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "micro-machines-2-snes-genesis",
+      "name": "Micro Machines 2",
+      "iscored_id": null,
+      "platform": "SNES/Genesis",
+      "status": "keep",
+      "source_format": "12 (4)",
+      "notes": "Original Micro Machines not assumed four-player.",
+      "profiles": [
+        {
+          "id": "multiplayer_frenzy-4",
+          "format": "multiplayer_frenzy",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            4,
+            8
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "qualification": {
+            "4": "Single four-player final.",
+            "8": "Two heats of four; top two from each advance to final."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        },
+        {
+          "id": "multiplayer_frenzy-4-extended",
+          "format": "multiplayer_frenzy",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            12
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "qualification": {
+            "12": "Three four-player heats. Proposed three-player final of heat winners only if the game supports a fair three-human mode; otherwise review a short equal-opportunity qualification."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "super-tetris-3-snes",
+      "name": "Super Tetris 3",
+      "iscored_id": null,
+      "platform": "SNES",
+      "status": "keep",
+      "source_format": "12 (4)",
+      "notes": "Familiss; multitap.",
+      "profiles": [
+        {
+          "id": "multiplayer_frenzy-4",
+          "format": "multiplayer_frenzy",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            4,
+            8
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "qualification": {
+            "4": "Single four-player final.",
+            "8": "Two heats of four; top two from each advance to final."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        },
+        {
+          "id": "multiplayer_frenzy-4-extended",
+          "format": "multiplayer_frenzy",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            12
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "qualification": {
+            "12": "Three four-player heats. Proposed three-player final of heat winners only if the game supports a fair three-human mode; otherwise review a short equal-opportunity qualification."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "wwf-wrestlefest-arcade",
+      "name": "WWF WrestleFest",
+      "iscored_id": null,
+      "platform": "Arcade",
+      "status": "keep",
+      "source_format": "12 (4)",
+      "notes": "Royal Rumble, last human standing; handle CPU winner.",
+      "profiles": [
+        {
+          "id": "multiplayer_frenzy-4",
+          "format": "multiplayer_frenzy",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            4,
+            8
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "qualification": {
+            "4": "Single four-player final.",
+            "8": "Two heats of four; top two from each advance to final."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        },
+        {
+          "id": "multiplayer_frenzy-4-extended",
+          "format": "multiplayer_frenzy",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            12
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "qualification": {
+            "12": "Three four-player heats. Proposed three-player final of heat winners only if the game supports a fair three-human mode; otherwise review a short equal-opportunity qualification."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "barricade-arcade",
+      "name": "Barricade",
+      "iscored_id": null,
+      "platform": "Arcade",
+      "status": "keep",
+      "source_format": "12 (4)",
+      "notes": "Verify working exact set and controls.",
+      "profiles": [
+        {
+          "id": "multiplayer_frenzy-4",
+          "format": "multiplayer_frenzy",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            4,
+            8
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "qualification": {
+            "4": "Single four-player final.",
+            "8": "Two heats of four; top two from each advance to final."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        },
+        {
+          "id": "multiplayer_frenzy-4-extended",
+          "format": "multiplayer_frenzy",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            12
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use game-native match winner, race finish or selected short minigame according to verified mode.",
+          "qualification": {
+            "12": "Three four-player heats. Proposed three-player final of heat winners only if the game supports a fair three-human mode; otherwise review a short equal-opportunity qualification."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "gauntlet-ii-arcade",
+      "name": "Gauntlet II",
+      "iscored_id": null,
+      "platform": "Arcade",
+      "status": "keep",
+      "source_format": "8,11 (4)",
+      "notes": "Adventuring Party.",
+      "profiles": [
+        {
+          "id": "themed_battles-4-adventuring-party",
+          "format": "themed_battles",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            8,
+            12
+          ],
+          "outcome": "team",
+          "team_size": 4,
+          "theme": "Adventuring Party",
+          "hardware": "cabinet",
+          "rule": "Furthest level reached; combined score tiebreak if meaningful.",
+          "qualification": {
+            "8": "Equal full parties, each taking an identical attempt.",
+            "12": "Equal full parties, each taking an identical attempt."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "rampage-world-tour-arcade",
+      "name": "Rampage World Tour",
+      "iscored_id": null,
+      "platform": "Arcade",
+      "status": "keep",
+      "source_format": "11 (3)",
+      "notes": "Monster Bash.",
+      "profiles": [
+        {
+          "id": "themed_battles-3-monster-bash",
+          "format": "themed_battles",
+          "heat_size": 3,
+          "simultaneous_players": 3,
+          "attendance": [
+            6,
+            9,
+            12
+          ],
+          "outcome": "team",
+          "team_size": null,
+          "theme": "Monster Bash",
+          "hardware": "cabinet",
+          "rule": "Team George vs Lizzie vs Ralph; add character team scores across equal heats.",
+          "qualification": {
+            "6": "Equal character teams, one representative per team per heat.",
+            "9": "Equal character teams, one representative per team per heat.",
+            "12": "Equal character teams, one representative per team per heat."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        },
+        {
+          "id": "frenemies-3",
+          "format": "frenemies",
+          "heat_size": 3,
+          "simultaneous_players": 3,
+          "attendance": [
+            3,
+            6,
+            9,
+            12,
+            15
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "One credit each. Highest comparable individual score wins; normal interference allowed.",
+          "qualification": {
+            "3": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "6": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "9": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "12": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "15": "Compare equal attempts by individual score; tied leaders replay equally."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "golden-axe-revenge-of-death-adder-arcade",
+      "name": "Golden Axe: Revenge of Death Adder",
+      "iscored_id": null,
+      "platform": "Arcade",
+      "status": "keep",
+      "source_format": "11 (3/4)",
+      "notes": "Not original Golden Axe; duration review.",
+      "profiles": [
+        {
+          "id": "themed_battles-3-sword-sorcery",
+          "format": "themed_battles",
+          "heat_size": 3,
+          "simultaneous_players": 3,
+          "attendance": [
+            6,
+            9,
+            12
+          ],
+          "outcome": "team",
+          "team_size": 3,
+          "theme": "Sword & Sorcery",
+          "hardware": "cabinet",
+          "rule": "Equal parties, no continues; verify fair short progression/score objective.",
+          "qualification": {
+            "6": "Equal full parties, each taking an identical attempt.",
+            "9": "Equal full parties, each taking an identical attempt.",
+            "12": "Equal full parties, each taking an identical attempt."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        },
+        {
+          "id": "themed_battles-4-sword-sorcery",
+          "format": "themed_battles",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            8,
+            12
+          ],
+          "outcome": "team",
+          "team_size": 4,
+          "theme": "Sword & Sorcery",
+          "hardware": "cabinet",
+          "rule": "Equal parties, no continues; verify fair short progression/score objective.",
+          "qualification": {
+            "8": "Equal full parties, each taking an identical attempt.",
+            "12": "Equal full parties, each taking an identical attempt."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "mercs-arcade",
+      "name": "Mercs",
+      "iscored_id": null,
+      "platform": "Arcade",
+      "status": "keep",
+      "source_format": "8,11 (3)",
+      "notes": "Duration and scoring review.",
+      "profiles": [
+        {
+          "id": "themed_battles-3-commando-assault",
+          "format": "themed_battles",
+          "heat_size": 3,
+          "simultaneous_players": 3,
+          "attendance": [
+            6,
+            9,
+            12
+          ],
+          "outcome": "team",
+          "team_size": 3,
+          "theme": "Commando Assault",
+          "hardware": "cabinet",
+          "rule": "Equal parties, no continues; verify fair short progression/score objective.",
+          "qualification": {
+            "6": "Equal full parties, each taking an identical attempt.",
+            "9": "Equal full parties, each taking an identical attempt.",
+            "12": "Equal full parties, each taking an identical attempt."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "gain-ground-arcade",
+      "name": "Gain Ground",
+      "iscored_id": null,
+      "platform": "Arcade",
+      "status": "keep",
+      "source_format": "8,11 (3)",
+      "notes": "Arcade 3P, not Genesis 2P.",
+      "profiles": [
+        {
+          "id": "themed_battles-3-tactical-warfare",
+          "format": "themed_battles",
+          "heat_size": 3,
+          "simultaneous_players": 3,
+          "attendance": [
+            6,
+            9,
+            12
+          ],
+          "outcome": "team",
+          "team_size": 3,
+          "theme": "Tactical Warfare",
+          "hardware": "cabinet",
+          "rule": "Equal parties, no continues; verify fair short progression/score objective.",
+          "qualification": {
+            "6": "Equal full parties, each taking an identical attempt.",
+            "9": "Equal full parties, each taking an identical attempt.",
+            "12": "Equal full parties, each taking an identical attempt."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "snow-bros-2-arcade",
+      "name": "Snow Bros. 2",
+      "iscored_id": null,
+      "platform": "Arcade",
+      "status": "review",
+      "source_format": "8,9,11 (4)",
+      "notes": "Proposed theme; user identified game, no separate confirmation of all modes.",
+      "profiles": [
+        {
+          "id": "themed_battles-4-elemental-warfare",
+          "format": "themed_battles",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            8,
+            12
+          ],
+          "outcome": "team",
+          "team_size": 4,
+          "theme": "Elemental Warfare",
+          "hardware": "cabinet",
+          "rule": "Equal parties, no continues; verify fair short progression/score objective.",
+          "qualification": {
+            "8": "Equal full parties, each taking an identical attempt.",
+            "12": "Equal full parties, each taking an identical attempt."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        },
+        {
+          "id": "frenemies-4",
+          "format": "frenemies",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            4,
+            8,
+            12
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "One credit each. Highest comparable individual score wins; normal interference allowed.",
+          "qualification": {
+            "4": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "8": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "12": "Compare equal attempts by individual score; tied leaders replay equally."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "quartet-arcade",
+      "name": "Quartet",
+      "iscored_id": null,
+      "platform": "Arcade",
+      "status": "review",
+      "source_format": "8,9,11 (4)",
+      "notes": "Duration, score and theme review.",
+      "profiles": [
+        {
+          "id": "themed_battles-4-space-assault",
+          "format": "themed_battles",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            8,
+            12
+          ],
+          "outcome": "team",
+          "team_size": 4,
+          "theme": "Space Assault",
+          "hardware": "cabinet",
+          "rule": "Equal parties, no continues; verify fair short progression/score objective.",
+          "qualification": {
+            "8": "Equal full parties, each taking an identical attempt.",
+            "12": "Equal full parties, each taking an identical attempt."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        },
+        {
+          "id": "frenemies-4",
+          "format": "frenemies",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            4,
+            8,
+            12
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "One credit each. Highest comparable individual score wins; normal interference allowed.",
+          "qualification": {
+            "4": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "8": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "12": "Compare equal attempts by individual score; tied leaders replay equally."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "trog-arcade",
+      "name": "Trog",
+      "iscored_id": null,
+      "platform": "Arcade",
+      "status": "review",
+      "source_format": "9,12 (4)",
+      "notes": "Score-based rivalry versus direct victory; verify.",
+      "profiles": [
+        {
+          "id": "frenemies-4",
+          "format": "frenemies",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            4,
+            8,
+            12
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "One credit each. Highest comparable individual score wins; normal interference allowed.",
+          "qualification": {
+            "4": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "8": "Compare equal attempts by individual score; tied leaders replay equally.",
+            "12": "Compare equal attempts by individual score; tied leaders replay equally."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "nba-jam-tournament-edition-arcade",
+      "name": "NBA Jam / Tournament Edition",
+      "iscored_id": null,
+      "platform": "Arcade",
+      "status": "review",
+      "source_format": "10 (2v2)",
+      "notes": "Short settings.",
+      "profiles": [
+        {
+          "id": "head_to_head-4",
+          "format": "head_to_head",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            4,
+            6,
+            8,
+            12
+          ],
+          "outcome": "team",
+          "team_size": 2,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "qualification": {
+            "4": "One two-on-two match.",
+            "6": "Three teams round robin.",
+            "8": "Four-team knockout.",
+            "12": "Two groups of three teams; group winners final if short format."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "nhl-94-genesis-snes",
+      "name": "NHL '94",
+      "iscored_id": null,
+      "platform": "Genesis/SNES",
+      "status": "review",
+      "source_format": "10 (2v2)",
+      "notes": "Multitap and duration.",
+      "profiles": [
+        {
+          "id": "head_to_head-4",
+          "format": "head_to_head",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            4,
+            6,
+            8,
+            12
+          ],
+          "outcome": "team",
+          "team_size": 2,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "qualification": {
+            "4": "One two-on-two match.",
+            "6": "Three teams round robin.",
+            "8": "Four-team knockout.",
+            "12": "Two groups of three teams; group winners final if short format."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "nhl-open-ice-arcade",
+      "name": "NHL Open Ice",
+      "iscored_id": null,
+      "platform": "Arcade",
+      "status": "review",
+      "source_format": "10 (2v2)",
+      "notes": "Short settings.",
+      "profiles": [
+        {
+          "id": "head_to_head-4",
+          "format": "head_to_head",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            4,
+            6,
+            8,
+            12
+          ],
+          "outcome": "team",
+          "team_size": 2,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "qualification": {
+            "4": "One two-on-two match.",
+            "6": "Three teams round robin.",
+            "8": "Four-team knockout.",
+            "12": "Two groups of three teams; group winners final if short format."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "hit-the-ice-arcade",
+      "name": "Hit the Ice",
+      "iscored_id": null,
+      "platform": "Arcade",
+      "status": "review",
+      "source_format": "10 (2v2)",
+      "notes": "4P set.",
+      "profiles": [
+        {
+          "id": "head_to_head-4",
+          "format": "head_to_head",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            4,
+            6,
+            8,
+            12
+          ],
+          "outcome": "team",
+          "team_size": 2,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "qualification": {
+            "4": "One two-on-two match.",
+            "6": "Three teams round robin.",
+            "8": "Four-team knockout.",
+            "12": "Two groups of three teams; group winners final if short format."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "saturday-night-slam-masters-arcade",
+      "name": "Saturday Night Slam Masters",
+      "iscored_id": null,
+      "platform": "Arcade",
+      "status": "review",
+      "source_format": "10 (2v2)",
+      "notes": "Tag-team battle mode.",
+      "profiles": [
+        {
+          "id": "head_to_head-4",
+          "format": "head_to_head",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            4,
+            6,
+            8,
+            12
+          ],
+          "outcome": "team",
+          "team_size": 2,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "qualification": {
+            "4": "One two-on-two match.",
+            "6": "Three teams round robin.",
+            "8": "Four-team knockout.",
+            "12": "Two groups of three teams; group winners final if short format."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "the-main-event-arcade-4p-ver-y",
+      "name": "The Main Event",
+      "iscored_id": null,
+      "platform": "Arcade 4P ver. Y",
+      "status": "review",
+      "source_format": "10 (2v2)",
+      "notes": "Tag format.",
+      "profiles": [
+        {
+          "id": "head_to_head-4",
+          "format": "head_to_head",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            4,
+            6,
+            8,
+            12
+          ],
+          "outcome": "team",
+          "team_size": 2,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "qualification": {
+            "4": "One two-on-two match.",
+            "6": "Three teams round robin.",
+            "8": "Four-team knockout.",
+            "12": "Two groups of three teams; group winners final if short format."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "general-chaos-genesis",
+      "name": "General Chaos",
+      "iscored_id": null,
+      "platform": "Genesis",
+      "status": "review",
+      "source_format": "10 (2v2)",
+      "notes": "Four-way play.",
+      "profiles": [
+        {
+          "id": "head_to_head-4",
+          "format": "head_to_head",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            4,
+            6,
+            8,
+            12
+          ],
+          "outcome": "team",
+          "team_size": 2,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "qualification": {
+            "4": "One two-on-two match.",
+            "6": "Three teams round robin.",
+            "8": "Four-team knockout.",
+            "12": "Two groups of three teams; group winners final if short format."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "looney-tunes-b-ball-snes",
+      "name": "Looney Tunes B-Ball",
+      "iscored_id": null,
+      "platform": "SNES",
+      "status": "review",
+      "source_format": "10 (2v2)",
+      "notes": "Duration.",
+      "profiles": [
+        {
+          "id": "head_to_head-4",
+          "format": "head_to_head",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            4,
+            6,
+            8,
+            12
+          ],
+          "outcome": "team",
+          "team_size": 2,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "qualification": {
+            "4": "One two-on-two match.",
+            "6": "Three teams round robin.",
+            "8": "Four-team knockout.",
+            "12": "Two groups of three teams; group winners final if short format."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "rock-n-roll-racing-snes-genesis",
+      "name": "Rock n' Roll Racing",
+      "iscored_id": null,
+      "platform": "SNES/Genesis",
+      "status": "review",
+      "source_format": "10 (1v1)",
+      "notes": "Original two human players.",
+      "profiles": [
+        {
+          "id": "head_to_head-2",
+          "format": "head_to_head",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            2,
+            3,
+            4,
+            6,
+            8
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "qualification": {
+            "2": "Single match.",
+            "3": "Three-player round robin (one-on-one).",
+            "4": "Two semifinals and final.",
+            "6": "Two groups of three; group winners final.",
+            "8": "Single elimination bracket."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "arch-rivals-arcade",
+      "name": "Arch Rivals",
+      "iscored_id": null,
+      "platform": "Arcade",
+      "status": "review",
+      "source_format": "10 (1v1)",
+      "notes": "Two human players.",
+      "profiles": [
+        {
+          "id": "head_to_head-2",
+          "format": "head_to_head",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            2,
+            3,
+            4,
+            6,
+            8
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "qualification": {
+            "2": "Single match.",
+            "3": "Three-player round robin (one-on-one).",
+            "4": "Two semifinals and final.",
+            "6": "Two groups of three; group winners final.",
+            "8": "Single elimination bracket."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "super-mario-kart-snes",
+      "name": "Super Mario Kart",
+      "iscored_id": null,
+      "platform": "SNES",
+      "status": "review",
+      "source_format": "10 (1v1)",
+      "notes": "Two human players.",
+      "profiles": [
+        {
+          "id": "head_to_head-2",
+          "format": "head_to_head",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            2,
+            3,
+            4,
+            6,
+            8
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "qualification": {
+            "2": "Single match.",
+            "3": "Three-player round robin (one-on-one).",
+            "4": "Two semifinals and final.",
+            "6": "Two groups of three; group winners final.",
+            "8": "Single elimination bracket."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "windjammers-arcade",
+      "name": "Windjammers",
+      "iscored_id": null,
+      "platform": "Arcade",
+      "status": "review",
+      "source_format": "10 (1v1)",
+      "notes": "Native versus.",
+      "profiles": [
+        {
+          "id": "head_to_head-2",
+          "format": "head_to_head",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            2,
+            3,
+            4,
+            6,
+            8
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "qualification": {
+            "2": "Single match.",
+            "3": "Three-player round robin (one-on-one).",
+            "4": "Two semifinals and final.",
+            "6": "Two groups of three; group winners final.",
+            "8": "Single elimination bracket."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "combat-atari-2600",
+      "name": "Combat",
+      "iscored_id": null,
+      "platform": "Atari 2600",
+      "status": "review",
+      "source_format": "10 (1v1)",
+      "notes": "Choose short variation.",
+      "profiles": [
+        {
+          "id": "head_to_head-2",
+          "format": "head_to_head",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            2,
+            3,
+            4,
+            6,
+            8
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "qualification": {
+            "2": "Single match.",
+            "3": "Three-player round robin (one-on-one).",
+            "4": "Two semifinals and final.",
+            "6": "Two groups of three; group winners final.",
+            "8": "Single elimination bracket."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "ice-hockey-nes",
+      "name": "Ice Hockey",
+      "iscored_id": null,
+      "platform": "NES",
+      "status": "review",
+      "source_format": "10 (1v1)",
+      "notes": "Match duration.",
+      "profiles": [
+        {
+          "id": "head_to_head-2",
+          "format": "head_to_head",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            2,
+            3,
+            4,
+            6,
+            8
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "qualification": {
+            "2": "Single match.",
+            "3": "Three-player round robin (one-on-one).",
+            "4": "Two semifinals and final.",
+            "6": "Two groups of three; group winners final.",
+            "8": "Single elimination bracket."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "super-dodge-ball-nes",
+      "name": "Super Dodge Ball",
+      "iscored_id": null,
+      "platform": "NES",
+      "status": "review",
+      "source_format": "10 (1v1)",
+      "notes": "Exact mode.",
+      "profiles": [
+        {
+          "id": "head_to_head-2",
+          "format": "head_to_head",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            2,
+            3,
+            4,
+            6,
+            8
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "qualification": {
+            "2": "Single match.",
+            "3": "Three-player round robin (one-on-one).",
+            "4": "Two semifinals and final.",
+            "6": "Two groups of three; group winners final.",
+            "8": "Single elimination bracket."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "balloon-fight-nes",
+      "name": "Balloon Fight",
+      "iscored_id": null,
+      "platform": "NES",
+      "status": "review",
+      "source_format": "8,9 (2)",
+      "notes": "Confirm independent scores.",
+      "profiles": []
+    },
+    {
+      "id": "tetris-attack-snes",
+      "name": "Tetris Attack",
+      "iscored_id": null,
+      "platform": "SNES",
+      "status": "review",
+      "source_format": "10 (1v1)",
+      "notes": "Versus.",
+      "profiles": [
+        {
+          "id": "head_to_head-2",
+          "format": "head_to_head",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            2,
+            3,
+            4,
+            6,
+            8
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Game-native match winner; use predetermined short settings, replay ties.",
+          "qualification": {
+            "2": "Single match.",
+            "3": "Three-player round robin (one-on-one).",
+            "4": "Two semifinals and final.",
+            "6": "Two groups of three; group winners final.",
+            "8": "Single elimination bracket."
+          },
+          "readiness": "review",
+          "production_enabled": false
+        }
+      ]
+    },
+    {
+      "id": "bubble-bobble-4-friends-pc-steam",
+      "name": "Bubble Bobble 4 Friends",
+      "iscored_id": null,
+      "platform": "PC/Steam",
+      "status": "hold",
+      "source_format": "8,9 (4)",
+      "notes": "Wishlist only; no cabinet confirmation; later candidate.",
+      "profiles": []
+    },
+    {
+      "id": "m-u-l-e-atari-8-bit",
+      "name": "M.U.L.E.",
+      "iscored_id": null,
+      "platform": "Atari 8-bit",
+      "status": "hold",
+      "source_format": "HOLD",
+      "notes": "Long strategy session; outside regular Fight Club.",
+      "profiles": []
+    },
+    {
+      "id": "car-polo-arcade",
+      "name": "Car Polo",
+      "iscored_id": null,
+      "platform": "Arcade",
+      "status": "removed",
+      "source_format": "HOLD",
+      "notes": "Wonky digital steering.",
+      "profiles": []
+    },
+    {
+      "id": "demolition-derby-arcade",
+      "name": "Demolition Derby",
+      "iscored_id": null,
+      "platform": "Arcade",
+      "status": "removed",
+      "source_format": "HOLD",
+      "notes": "Wonky digital steering.",
+      "profiles": []
+    },
+    {
+      "id": "sprint-4-arcade",
+      "name": "Sprint 4",
+      "iscored_id": null,
+      "platform": "Arcade",
+      "status": "hold",
+      "source_format": "HOLD",
+      "notes": "Steering not approved.",
+      "profiles": []
+    },
+    {
+      "id": "coors-light-bowling-golden-tee-arcade",
+      "name": "Coors Light Bowling / Golden Tee",
+      "iscored_id": null,
+      "platform": "Arcade",
+      "status": "hold",
+      "source_format": "HOLD",
+      "notes": "Turn-based specialty controls.",
+      "profiles": []
+    },
+    {
+      "id": "goldeneye-007-smash-bros-n64-mario-kart-64-diddy-kong-racing-n64",
+      "name": "GoldenEye 007 / Smash Bros N64 / Mario Kart 64 / Diddy Kong Racing",
+      "iscored_id": null,
+      "platform": "N64",
+      "status": "hold",
+      "source_format": "HOLD",
+      "notes": "Analog-essential; not part of automatic pool.",
+      "profiles": []
+    }
+  ]
+}
