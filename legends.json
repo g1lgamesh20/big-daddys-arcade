@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-20T22:31:17.554489+00:00",
+  "updated_at": "2026-12-20T23:35:04.229114+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
     {
       "player": "DON",
-      "points": 22135,
+      "points": 22125,
       "games": 229,
-      "gold": 161,
-      "silver": 52,
+      "gold": 160,
+      "silver": 53,
       "bronze": 12
     },
     {
@@ -21,9 +21,9 @@
     },
     {
       "player": "SPC",
-      "points": 8361,
-      "games": 88,
-      "gold": 51,
+      "points": 8461,
+      "games": 89,
+      "gold": 52,
       "silver": 24,
       "bronze": 11
     },
@@ -1737,12 +1737,12 @@
       "rank": 1
     },
     {
-      "player": "DON",
+      "player": "SPC",
       "game": "mortal kombat 2",
       "game_id": "73290",
-      "score": 2,
-      "date": "2026-12-02 14:03:16",
-      "score_id": "392626",
+      "score": 3,
+      "date": "2026-12-20 16:57:23",
+      "score_id": "398824",
       "rank": 1
     },
     {
@@ -4673,12 +4673,12 @@
     },
     {
       "kind": "champion",
-      "player": "DON",
+      "player": "SPC",
       "game": "mortal kombat 2",
       "game_id": "73290",
-      "score": 2,
-      "date": "2026-12-02 14:03:16",
-      "score_id": "392626",
+      "score": 3,
+      "date": "2026-12-20 16:57:23",
+      "score_id": "398824",
       "rank": 1
     },
     {
@@ -5944,6 +5944,15 @@
     {
       "kind": "recent",
       "player": "SPC",
+      "game": "mortal kombat 2",
+      "game_id": "73290",
+      "score": 3,
+      "date": "2026-12-20 16:57:23",
+      "score_id": "398824"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
       "game": "Donkey Kong",
       "game_id": "50032",
       "score": 13700,
@@ -6039,15 +6048,6 @@
       "score": 1905630,
       "date": "2026-12-17 20:50:20",
       "score_id": "397634"
-    },
-    {
-      "kind": "recent",
-      "player": "FO",
-      "game": "Rescue 911 (Gottlieb 1994)",
-      "game_id": "115017",
-      "score": 136965260,
-      "date": "2026-12-17 20:48:58",
-      "score_id": "397633"
     }
   ],
   "total_games": 301,

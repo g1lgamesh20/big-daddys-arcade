@@ -1,6 +1,17 @@
 {
-  "updated_at": "2026-12-20T22:31:17.554489+00:00",
+  "updated_at": "2026-12-20T23:35:04.229114+00:00",
   "records": [
+    {
+      "id": "398824",
+      "player": "SPC",
+      "game": "mortal kombat 2",
+      "game_id": "73290",
+      "score": 3,
+      "date": "2026-12-20 16:57:23",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
     {
       "id": "397986",
       "player": "SPC",

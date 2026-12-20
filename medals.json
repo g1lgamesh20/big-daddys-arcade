@@ -1,6 +1,16 @@
 {
-  "updated_at": "2026-12-20T22:31:17.554489+00:00",
+  "updated_at": "2026-12-20T23:35:04.229114+00:00",
   "alerts": [
+    {
+      "id": "398824",
+      "player": "SPC",
+      "game": "mortal kombat 2",
+      "game_id": "73290",
+      "score": 3,
+      "date": "2026-12-20 16:57:23",
+      "rank": 1,
+      "medal": "gold"
+    },
     {
       "id": "398268",
       "player": "SPC",
@@ -990,16 +1000,6 @@
       "date": "2026-11-25 23:14:34",
       "rank": 1,
       "medal": "gold"
-    },
-    {
-      "id": "390101",
-      "player": "POD",
-      "game": "Sonic The Hedgehog Pinball",
-      "game_id": "113827",
-      "score": 12053520,
-      "date": "2026-11-25 23:10:43",
-      "rank": 2,
-      "medal": "silver"
     }
   ]
 }

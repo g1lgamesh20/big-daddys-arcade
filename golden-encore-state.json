@@ -4207,16 +4207,16 @@
       ]
     },
     "73290": {
-      "score": 2,
+      "score": 3,
       "holders": [
-        "DON"
+        "SPC"
       ],
       "game": "mortal kombat 2",
       "winning_scores": [
         {
-          "player": "DON",
-          "score": 2,
-          "score_id": "392626",
+          "player": "SPC",
+          "score": 3,
+          "score_id": "398824",
           "game": "mortal kombat 2"
         }
       ]
