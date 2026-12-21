@@ -34,7 +34,13 @@ def run(now=None,sender=None,fight_loader=None):
         winners=', '.join(event['winners'])
         games=', '.join(g['name'] for g in event['games'])
         title='🏆 FIGHT CLUB CHAMPION!'
-        body=f'{winners} won {event["event_name"]} — {games}! 🥊'
+        # The official record (never a bonus round) is the authority.
+        label=event["event_name"]
+        multiplayer=event.get("multiplayer")
+        if isinstance(multiplayer,dict):
+            variant=multiplayer.get("theme") or multiplayer.get("variant")
+            if isinstance(variant,str) and variant.strip():label+=f" ({variant.strip()})"
+        body=f'{winners} won {label} — {games}! 🥊'
     else:
         if now.weekday()!=4:return 'outside_window'
         if frozen_thursday(week):return 'frozen'

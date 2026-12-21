@@ -1,4 +1,5 @@
 import {createClient} from "npm:@supabase/supabase-js@2";
+import {enabledMultiplayerPool,multiplayerFormats,pickMultiplayer,buildMultiplayerRecord,officialMultiplayerRoll,MULTIPLAYER_LABELS} from "./multiplayer-selection.mjs";
 const origin="https://g1lgamesh20.github.io",base=origin+"/big-daddys-arcade/";
 const headers={"Access-Control-Allow-Origin":origin,"Access-Control-Allow-Headers":"authorization,apikey,content-type,x-client-info","Access-Control-Allow-Methods":"GET,POST,OPTIONS","Content-Type":"application/json","Cache-Control":"no-store"};
 const reply=(status:number,data:object)=>new Response(JSON.stringify(data),{status,headers});
@@ -9,6 +10,12 @@ const rand=(n:number)=>Math.floor(crypto.getRandomValues(new Uint32Array(1))[0]/
 function shuffle<T>(a:T[]){a=[...a];for(let i=a.length-1;i>0;i--){const j=rand(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
 function week(){const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()).map(x=>[x.type,x.value]));const d=new Date(p.year+"-"+p.month+"-"+p.day+"T00:00:00Z");d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+3)%7);return d.toISOString().slice(0,10);}
 async function load(path:string){const r=await fetch(base+path+"?t="+Date.now(),{signal:AbortSignal.timeout(12000),cache:"no-store"});if(!r.ok)throw Error("feed unavailable");return await r.json();}
+// New profiles fail closed. Existing formats remain available even if the new catalog is unavailable.
+async function multiplayerPool(n:number,enabled:boolean){
+ if(!enabled)return [];
+ try{return enabledMultiplayerPool(await load("fight-club-multiplayer-catalog.json"),n);}
+ catch{return [];}
+}
 function options(r:any):Record<string,string[]>{
  if(r.teams?.length)return Object.fromEntries(r.teams.map((t:any)=>[t.id,t.players]));
  if(r.event_id==="boss_raid")return {boss:[r.boss],challengers:r.order.filter((p:string)=>p!==r.boss)};
@@ -72,6 +79,15 @@ Deno.serve(async req=>{
    const {data,error}=await query.select("week,record,revision").maybeSingle();
    return error||!data?reply(409,{ok:false,reason:"refresh-required"}):reply(200,{ok:true,event:data});
   }
+  if(input.action==="eligible"){
+   const n=input.attendance;
+   if(!Number.isInteger(n)||n<2||n>15)return reply(400,{ok:false,reason:"invalid-attendance"});
+   const pool=await multiplayerPool(n,Deno.env.get("FIGHT_CLUB_MM_BONUS")==="true");
+   const choices=[...eligible(n),...multiplayerFormats(pool)];
+   const record=existing?.record,last=record?.bonus_rounds?.at(-1)||record;
+   const sameAvailable=last&&choices.includes(last.event_id)&&(!Object.hasOwn(MULTIPLAYER_LABELS,last.event_id)||!!pickMultiplayer(pool,()=>0,{format:last.event_id,previous:last,requireNewGame:true}));
+   return reply(200,{ok:true,choices:choices.map(id=>({id,label:labels[id]||MULTIPLAYER_LABELS[id]})),same_available:!!sameAvailable});
+  }
   if(input.action==="begin"){
    if(existing&&existing.record.status!=="attendance_only")return reply(409,{ok:false,reason:"attendance-already-locked"});
    if(existing&&input.revision!==existing.revision)return reply(409,{ok:false,reason:"refresh-required"});
@@ -84,6 +100,17 @@ Deno.serve(async req=>{
    const {data:prior,error:priorError}=await db.from("arcade_fight_club_events").select("record").lt("week",current).order("week",{ascending:false}).limit(1);
    if(priorError)throw Error("history");
    const last=prior?.[0]?.record?.event_id;
+   const officialPercent=Deno.env.get("FIGHT_CLUB_MM_OFFICIAL_PERCENT");
+   const newPool=await multiplayerPool(n,Deno.env.get("FIGHT_CLUB_MM_OFFICIAL")==="true"&&!!officialPercent);
+   // Preserve legacy draw exactly unless a valid, explicitly configured new-format roll succeeds.
+   const newSelection=officialMultiplayerRoll(newPool,officialPercent,rand)?pickMultiplayer(newPool,rand,{previous:prior?.[0]?.record}):null;
+   if(newSelection){
+    const record:any=buildMultiplayerRecord(newSelection,players,shuffle);
+    if(existing)record.christmas_fellowship_attendees=existing.record.christmas_fellowship_attendees||[];
+    const query=existing?db.from("arcade_fight_club_events").update({record,revision:existing.revision+1,updated_at:new Date().toISOString()}).eq("week",current).eq("revision",existing.revision):db.from("arcade_fight_club_events").insert({week:current,record});
+    const {data,error}=await query.select("week,record,revision").maybeSingle();
+    return error||!data?reply(409,{ok:false,reason:"attendance-already-locked"}):reply(200,{ok:true,event:data});
+   }
    const event=rand(last===a?2:4)===0?b:a;
    const order=shuffle<string>(players),size=event==="three_lives"||(event==="relay"&&n%3===0)?3:2;
    const teams=[];let boss=null;
@@ -108,13 +135,18 @@ Deno.serve(async req=>{
     if(last.status!=="completed")return reply(409,{ok:false,reason:"finish-current-round"});
     const players=input.players;
     if(!Array.isArray(players)||players.length<2||players.length>15||players.some(p=>typeof p!=="string"||!/^[A-Z0-9 ]{1,24}$/.test(p))||new Set(players).size!==players.length)return reply(400,{ok:false,reason:"invalid-roster"});
-    const choices=eligible(players.length);
+    const newPool=await multiplayerPool(players.length,Deno.env.get("FIGHT_CLUB_MM_BONUS")==="true");
+    const choices=[...eligible(players.length),...multiplayerFormats(newPool)];
     const event=input.mode==="same"?last.event_id:input.mode==="choose"?input.event_id:input.mode==="random"?choices[rand(choices.length)]:null;
     if(!event||!choices.includes(event))return reply(400,{ok:false,reason:"event-ineligible"});
     const [legends,pools]=await Promise.all([load("legends.json"),load("fight-club-game-pools.json")]);
     const allowed=new Set(legends.standings.map((x:any)=>String(x.player).trim().toUpperCase()));
     if(players.some(p=>!allowed.has(p)))return reply(400,{ok:false,reason:"unknown-player"});
-    rounds.push(bonusRound(players,event,pools,last));
+    if(Object.hasOwn(MULTIPLAYER_LABELS,event)){
+     const selection=pickMultiplayer(newPool,rand,{format:event,previous:last,requireNewGame:input.mode==="same"});
+     if(!selection)return reply(400,{ok:false,reason:"no-eligible-new-game"});
+     rounds.push(buildMultiplayerRecord(selection,players,shuffle));
+    }else rounds.push(bonusRound(players,event,pools,last));
    }else if(input.action==="end_night"){
     if(last.status!=="completed")return reply(409,{ok:false,reason:"finish-current-round"});
     updated.replay_closed=true;

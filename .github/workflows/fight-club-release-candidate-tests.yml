@@ -1,0 +1,39 @@
+name: Fight Club Release Candidate (offline tests)
+on:
+  push:
+    branches:
+      - fight-club-multiplayer-release-candidate
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    if: github.ref == 'refs/heads/fight-club-multiplayer-release-candidate'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Catalog, backend, awards, public/operator and legacy regressions
+        run: |
+          node test-fight-club-multiplayer-catalog.mjs
+          node test-fight-club-multiplayer-selection.mjs
+          node test-fight-club-multiplayer-console-dom.cjs
+          node test-fight-club-multiplayer-awards.mjs
+          node test-fight-club-awards.cjs
+          node test-fight-club-replay.cjs
+          node test-fight-club-replay-ui.cjs
+          python -m unittest discover -s tools -p 'test_fight_club*.py'
+          node tools/test_achievement_display_audit.cjs
+          node --test tests/notification-warm-navigation.test.mjs
+      - name: Install pinned browser test dependency
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Real Chromium mobile viewport, mocked data and auth only
+        run: node test-fight-club-multiplayer-console.cjs
