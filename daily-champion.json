@@ -1,12 +1,7 @@
 {
-  "updated_at": "2026-12-21T04:01:15.653866+00:00",
+  "updated_at": "2026-12-21T05:16:14.447294+00:00",
   "timezone": "America/New_York",
   "days": [
-    {
-      "date": "2026-12-19",
-      "game_id": "73894",
-      "game": "Guilty Gear XX Accent Core Plus"
-    },
     {
       "date": "2026-12-20",
       "game_id": "73290",
@@ -16,6 +11,11 @@
       "date": "2026-12-21",
       "game_id": "101601",
       "game": "Food Fight"
+    },
+    {
+      "date": "2026-12-22",
+      "game_id": "50242",
+      "game": "New Rally-X"
     }
   ]
 }
