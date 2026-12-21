@@ -9,6 +9,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 from golden_encore import snapshot
+from score_rules import better, signature, valid_baseline
 
 ROOT = Path(__file__).resolve().parents[1]
 HISTORY = ROOT / 'gold-holder-history.json'
@@ -36,11 +37,11 @@ def evaluate(rows, previous, known_ids, now):
     observed_at = now.astimezone(timezone.utc).isoformat()
     for gid, champion in sorted(current.items()):
         old = state['holders_by_game'].get(gid)
-        new = {'score': champion['score'], 'holders': champion['holders'],
+        new = {'score': champion['score'], 'scoring_rule': signature(gid), 'holders': champion['holders'],
                'winning_scores': champion['winning_scores'],
                'game': champion['game'], 'observed_at': observed_at,
                'last_confirmed_at': observed_at}
-        if old is None:
+        if old is None or not valid_baseline(gid, old):
             state['holders_by_game'][gid] = new
             continue
         if (not isinstance(old.get('score'), int) or
@@ -52,7 +53,7 @@ def evaluate(rows, previous, known_ids, now):
         former_ids = {str(x.get('score_id')) for x in old['winning_scores']}
         if not former_ids.issubset(feed_ids):
             continue
-        if champion['score'] < old['score']:
+        if better(gid, old['score'], champion['score']):
             continue
         if champion['score'] == old['score'] and champion['holders'] == old['holders']:
             old['last_confirmed_at'] = observed_at
@@ -69,12 +70,12 @@ def evaluate(rows, previous, known_ids, now):
             # Existing holder improved their Gold; Golden Encore owns awards.
             state['holders_by_game'][gid] = new
             continue
-        event_type = 'takeover' if champion['score'] > old['score'] else 'tie_joined'
+        event_type = 'takeover' if better(gid, champion['score'], old['score']) else 'tie_joined'
         ids = sorted(str(w['score_id']) for w in new_winners)
         event_id = 'gold_transition:' + gid + ':' + ':'.join(ids)
         if event_id not in seen:
             event = {'id': event_id, 'game_id': gid, 'game': champion['game'],
-                     'type': event_type, 'previous_holders': sorted(old_holders),
+                     'type': event_type, 'scoring_rule': signature(gid), 'previous_holders': sorted(old_holders),
                      'new_holders': list(champion['holders']),
                      'gained_holders': gained, 'lost_holders': lost,
                      'previous_score': old['score'], 'new_score': champion['score'],
