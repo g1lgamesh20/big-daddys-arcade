@@ -149,11 +149,72 @@
       "id": "iscored-50028",
       "name": "Contra",
       "iscored_id": "50028",
-      "platform": "survey version",
-      "status": "review",
-      "source_format": "8,9 (review)",
-      "notes": "Survey candidate; validate individual/shared score, exact version and duration.",
-      "profiles": []
+      "platform": "NES",
+      "status": "keep",
+      "source_format": "8,9 (2)",
+      "notes": "Operator-approved addition; exact cabinet ROM, controller mapping and final scoring still need physical verification. Existing iScored title is generic; verify it corresponds to NES before mapping.",
+      "profiles": [
+        {
+          "id": "co_op-2",
+          "format": "co_op",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "outcome": "team",
+          "team_size": 2,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Same version, difficulty, starting state and lives. One attempt per player; no continues, rejoining or deliberate score farming. Finish when all players are eliminated or the game is completed. Default lives; both players start together. No borrowing a reserve life to rejoin; record scores from native end/level screens. Help teammates; sum each player's final score, or use the native shared team score. Replay tied teams.",
+          "qualification": {
+            "4": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "6": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "8": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "10": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "12": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "14": "Compare equal attempts by combined/shared team score; replay tied leaders."
+          },
+          "readiness": "dry_run",
+          "production_enabled": true
+        },
+        {
+          "id": "frenemies-2",
+          "format": "frenemies",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Same version, difficulty, starting state and lives. One attempt per player; no continues, rejoining or deliberate score farming. Finish when all players are eliminated or the game is completed. Default lives; both players start together. No borrowing a reserve life to rejoin; record scores from native end/level screens. Highest individual score wins; normal interference and competition for pickups allowed. Replay tied leaders.",
+          "qualification": {
+            "2": "Compare equal attempts by individual score; replay tied leaders.",
+            "4": "Compare equal attempts by individual score; replay tied leaders.",
+            "6": "Compare equal attempts by individual score; replay tied leaders.",
+            "8": "Compare equal attempts by individual score; replay tied leaders.",
+            "10": "Compare equal attempts by individual score; replay tied leaders.",
+            "12": "Compare equal attempts by individual score; replay tied leaders.",
+            "14": "Compare equal attempts by individual score; replay tied leaders."
+          },
+          "readiness": "dry_run",
+          "production_enabled": true
+        }
+      ]
     },
     {
       "id": "iscored-84699",
@@ -691,11 +752,72 @@
       "id": "iscored-112914",
       "name": "Smash T.V.",
       "iscored_id": "112914",
-      "platform": "survey version",
-      "status": "review",
-      "source_format": "8,9 (review)",
-      "notes": "Survey candidate; validate individual/shared score, exact version and duration.",
-      "profiles": []
+      "platform": "Arcade",
+      "status": "keep",
+      "source_format": "8,9 (2)",
+      "notes": "Operator-approved addition; exact cabinet ROM, controller mapping and final scoring still need physical verification. Twin-stick game: confirm both humans can aim independently before use.",
+      "profiles": [
+        {
+          "id": "co_op-2",
+          "format": "co_op",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "outcome": "team",
+          "team_size": 2,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Same version, difficulty, starting state and lives. One attempt per player; no continues, rejoining or deliberate score farming. Finish when all players are eliminated or the game is completed. Use two simultaneous players with two preconfigured digital joysticks per human or equivalent directional-button mapping. Help teammates; sum each player's final score, or use the native shared team score. Replay tied teams.",
+          "qualification": {
+            "4": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "6": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "8": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "10": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "12": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "14": "Compare equal attempts by combined/shared team score; replay tied leaders."
+          },
+          "readiness": "dry_run",
+          "production_enabled": true
+        },
+        {
+          "id": "frenemies-2",
+          "format": "frenemies",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Same version, difficulty, starting state and lives. One attempt per player; no continues, rejoining or deliberate score farming. Finish when all players are eliminated or the game is completed. Use two simultaneous players with two preconfigured digital joysticks per human or equivalent directional-button mapping. Highest individual score wins; normal interference and competition for pickups allowed. Replay tied leaders.",
+          "qualification": {
+            "2": "Compare equal attempts by individual score; replay tied leaders.",
+            "4": "Compare equal attempts by individual score; replay tied leaders.",
+            "6": "Compare equal attempts by individual score; replay tied leaders.",
+            "8": "Compare equal attempts by individual score; replay tied leaders.",
+            "10": "Compare equal attempts by individual score; replay tied leaders.",
+            "12": "Compare equal attempts by individual score; replay tied leaders.",
+            "14": "Compare equal attempts by individual score; replay tied leaders."
+          },
+          "readiness": "dry_run",
+          "production_enabled": true
+        }
+      ]
     },
     {
       "id": "iscored-73284",
@@ -731,11 +853,72 @@
       "id": "iscored-50058",
       "name": "Super Contra",
       "iscored_id": "50058",
-      "platform": "survey version",
-      "status": "review",
-      "source_format": "8,9 (review)",
-      "notes": "Survey candidate; validate individual/shared score, exact version and duration.",
-      "profiles": []
+      "platform": "Arcade",
+      "status": "keep",
+      "source_format": "8,9 (2)",
+      "notes": "Operator-approved addition; exact cabinet ROM, controller mapping and final scoring still need physical verification.",
+      "profiles": [
+        {
+          "id": "co_op-2",
+          "format": "co_op",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "outcome": "team",
+          "team_size": 2,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Same version, difficulty, starting state and lives. One attempt per player; no continues, rejoining or deliberate score farming. Finish when all players are eliminated or the game is completed. Use simultaneous arcade version, not Super C; record individual final scores. Help teammates; sum each player's final score, or use the native shared team score. Replay tied teams.",
+          "qualification": {
+            "4": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "6": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "8": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "10": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "12": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "14": "Compare equal attempts by combined/shared team score; replay tied leaders."
+          },
+          "readiness": "dry_run",
+          "production_enabled": true
+        },
+        {
+          "id": "frenemies-2",
+          "format": "frenemies",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Same version, difficulty, starting state and lives. One attempt per player; no continues, rejoining or deliberate score farming. Finish when all players are eliminated or the game is completed. Use simultaneous arcade version, not Super C; record individual final scores. Highest individual score wins; normal interference and competition for pickups allowed. Replay tied leaders.",
+          "qualification": {
+            "2": "Compare equal attempts by individual score; replay tied leaders.",
+            "4": "Compare equal attempts by individual score; replay tied leaders.",
+            "6": "Compare equal attempts by individual score; replay tied leaders.",
+            "8": "Compare equal attempts by individual score; replay tied leaders.",
+            "10": "Compare equal attempts by individual score; replay tied leaders.",
+            "12": "Compare equal attempts by individual score; replay tied leaders.",
+            "14": "Compare equal attempts by individual score; replay tied leaders."
+          },
+          "readiness": "dry_run",
+          "production_enabled": true
+        }
+      ]
     },
     {
       "id": "iscored-73286",
@@ -781,11 +964,72 @@
       "id": "iscored-71977",
       "name": "Toobin'",
       "iscored_id": "71977",
-      "platform": "survey version",
-      "status": "review",
-      "source_format": "8,9 (review)",
-      "notes": "Verify scoring, controls and duration.",
-      "profiles": []
+      "platform": "Arcade",
+      "status": "keep",
+      "source_format": "8,9 (2)",
+      "notes": "Operator-approved addition; exact cabinet ROM, controller mapping and final scoring still need physical verification. Confirm five-button paddling mapping before play.",
+      "profiles": [
+        {
+          "id": "co_op-2",
+          "format": "co_op",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "outcome": "team",
+          "team_size": 2,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Same version, difficulty, starting state and lives. One attempt per player; no continues, rejoining or deliberate score farming. Finish when all players are eliminated or the game is completed. Use the same river route policy and native starting class; toss cans and navigate obstacles. Help teammates; sum each player's final score, or use the native shared team score. Replay tied teams.",
+          "qualification": {
+            "4": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "6": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "8": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "10": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "12": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "14": "Compare equal attempts by combined/shared team score; replay tied leaders."
+          },
+          "readiness": "dry_run",
+          "production_enabled": true
+        },
+        {
+          "id": "frenemies-2",
+          "format": "frenemies",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Same version, difficulty, starting state and lives. One attempt per player; no continues, rejoining or deliberate score farming. Finish when all players are eliminated or the game is completed. Use the same river route policy and native starting class; toss cans and navigate obstacles. Highest individual score wins; normal interference and competition for pickups allowed. Replay tied leaders.",
+          "qualification": {
+            "2": "Compare equal attempts by individual score; replay tied leaders.",
+            "4": "Compare equal attempts by individual score; replay tied leaders.",
+            "6": "Compare equal attempts by individual score; replay tied leaders.",
+            "8": "Compare equal attempts by individual score; replay tied leaders.",
+            "10": "Compare equal attempts by individual score; replay tied leaders.",
+            "12": "Compare equal attempts by individual score; replay tied leaders.",
+            "14": "Compare equal attempts by individual score; replay tied leaders."
+          },
+          "readiness": "dry_run",
+          "production_enabled": true
+        }
+      ]
     },
     {
       "id": "iscored-73291",
@@ -985,6 +1229,31 @@
           "production_enabled": true
         },
         {
+          "id": "co_op-3",
+          "format": "co_op",
+          "heat_size": 3,
+          "simultaneous_players": 3,
+          "attendance": [
+            6,
+            9,
+            12,
+            15
+          ],
+          "outcome": "team",
+          "team_size": 3,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Same version, difficulty, starting state and lives. One attempt per player; no continues, rejoining or deliberate score farming. Finish when all players are eliminated or the game is completed. Same starting level and character roster; normal player interaction. Help teammates; sum each player's final score, or use the native shared team score. Replay tied teams.",
+          "qualification": {
+            "6": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "9": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "12": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "15": "Compare equal attempts by combined/shared team score; replay tied leaders."
+          },
+          "readiness": "dry_run",
+          "production_enabled": true
+        },
+        {
           "id": "frenemies-3",
           "format": "frenemies",
           "heat_size": 3,
@@ -1114,7 +1383,7 @@
       "iscored_id": "72620",
       "platform": "survey version",
       "status": "keep",
-      "source_format": "8,11 (4)",
+      "source_format": "8,9,11 (4)",
       "notes": "Approved Adventuring Party profile; 8/12 attendance.",
       "profiles": [
         {
@@ -1134,6 +1403,50 @@
           "qualification": {
             "8": "Equal full parties, each taking an identical attempt.",
             "12": "Equal full parties, each taking an identical attempt."
+          },
+          "readiness": "dry_run",
+          "production_enabled": true
+        },
+        {
+          "id": "co_op-4",
+          "format": "co_op",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            8,
+            12
+          ],
+          "outcome": "team",
+          "team_size": 4,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Same version, difficulty, starting state and lives. One attempt per player; no continues, rejoining or deliberate score farming. Finish when all players are eliminated or the game is completed. Same starting level and identical character roster; collect food and treasure; native friendly-fire rules apply. Help teammates; sum each player's final score, or use the native shared team score. Replay tied teams.",
+          "qualification": {
+            "8": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "12": "Compare equal attempts by combined/shared team score; replay tied leaders."
+          },
+          "readiness": "dry_run",
+          "production_enabled": true
+        },
+        {
+          "id": "frenemies-4",
+          "format": "frenemies",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            4,
+            8,
+            12
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Same version, difficulty, starting state and lives. One attempt per player; no continues, rejoining or deliberate score farming. Finish when all players are eliminated or the game is completed. Same starting level and identical character roster; collect food and treasure; native friendly-fire rules apply. Highest individual score wins; normal interference and competition for pickups allowed. Replay tied leaders.",
+          "qualification": {
+            "4": "Compare equal attempts by individual score; replay tied leaders.",
+            "8": "Compare equal attempts by individual score; replay tied leaders.",
+            "12": "Compare equal attempts by individual score; replay tied leaders."
           },
           "readiness": "dry_run",
           "production_enabled": true
@@ -1376,33 +1689,12 @@
       "iscored_id": null,
       "platform": "NES",
       "status": "verified",
-      "source_format": "8,9 (4)",
-      "notes": "Independent scores; exact 3-player mode optional review.",
+      "source_format": "12 (4)",
+      "notes": "Operator moved Micro Mages to four-way competition only. Developer documents 1–4 simultaneous players, individual score and native ghost revival.",
       "profiles": [
         {
-          "id": "co_op-4",
-          "format": "co_op",
-          "heat_size": 4,
-          "simultaneous_players": 4,
-          "attendance": [
-            8,
-            12
-          ],
-          "outcome": "team",
-          "team_size": 4,
-          "theme": null,
-          "hardware": "cabinet",
-          "rule": "One credit per player, no continues. Highest combined or shared team score wins.",
-          "qualification": {
-            "8": "Compare equal attempts by combined/shared team score.",
-            "12": "Compare equal attempts by combined/shared team score."
-          },
-          "readiness": "dry_run",
-          "production_enabled": true
-        },
-        {
-          "id": "frenemies-4",
-          "format": "frenemies",
+          "id": "multiplayer_frenzy-4",
+          "format": "multiplayer_frenzy",
           "heat_size": 4,
           "simultaneous_players": 4,
           "attendance": [
@@ -1414,11 +1706,11 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "One credit each. Highest comparable individual score wins; normal interference allowed.",
+          "rule": "Use the same NES ROM, normal mode, start from the beginning, four human players in opening heats; no passwords or game restart/continues. Native ghost play and revivals allowed. Rank by final individual score when the run ends. Replay qualifying ties; highest final score wins.",
           "qualification": {
-            "4": "Compare equal attempts by individual score; tied leaders replay equally.",
-            "8": "Compare equal attempts by individual score; tied leaders replay equally.",
-            "12": "Compare equal attempts by individual score; tied leaders replay equally."
+            "4": "Single four-player final.",
+            "8": "Two heats of four; top two from each advance to four-player final.",
+            "12": "Three four-player heats; each heat winner advances to a three-human final with identical settings."
           },
           "readiness": "dry_run",
           "production_enabled": true
@@ -1584,9 +1876,34 @@
       "iscored_id": null,
       "platform": "Arcade",
       "status": "keep",
-      "source_format": "9 or 12 (3)",
+      "source_format": "8,9 (3)",
       "notes": "Keep; three-player mode documented. Review individual score display, interference and comparable score before promotion.",
       "profiles": [
+        {
+          "id": "co_op-3",
+          "format": "co_op",
+          "heat_size": 3,
+          "simultaneous_players": 3,
+          "attendance": [
+            6,
+            9,
+            12,
+            15
+          ],
+          "outcome": "team",
+          "team_size": 3,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Same version, difficulty, starting state and lives. One attempt per player; no continues, rejoining or deliberate score farming. Finish when all players are eliminated or the game is completed. Same starting level and character roster; normal player interaction. Help teammates; sum each player's final score, or use the native shared team score. Replay tied teams.",
+          "qualification": {
+            "6": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "9": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "12": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "15": "Compare equal attempts by combined/shared team score; replay tied leaders."
+          },
+          "readiness": "dry_run",
+          "production_enabled": true
+        },
         {
           "id": "frenemies-3",
           "format": "frenemies",
@@ -2715,7 +3032,7 @@
       "iscored_id": null,
       "platform": "Arcade 4P",
       "status": "keep",
-      "source_format": "8,11 (4)",
+      "source_format": "8,9,11 (4)",
       "notes": "Adventuring Party; identical start and settings.",
       "profiles": [
         {
@@ -2738,6 +3055,50 @@
           },
           "readiness": "dry_run",
           "production_enabled": true
+        },
+        {
+          "id": "co_op-4",
+          "format": "co_op",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            8,
+            12
+          ],
+          "outcome": "team",
+          "team_size": 4,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Same version, difficulty, starting state and lives. One attempt per player; no continues, rejoining or deliberate score farming. Finish when all players are eliminated or the game is completed. Same starting level and identical character roster; collect food and treasure; native friendly-fire rules apply. Help teammates; sum each player's final score, or use the native shared team score. Replay tied teams.",
+          "qualification": {
+            "8": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "12": "Compare equal attempts by combined/shared team score; replay tied leaders."
+          },
+          "readiness": "dry_run",
+          "production_enabled": true
+        },
+        {
+          "id": "frenemies-4",
+          "format": "frenemies",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            4,
+            8,
+            12
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Same version, difficulty, starting state and lives. One attempt per player; no continues, rejoining or deliberate score farming. Finish when all players are eliminated or the game is completed. Same starting level and identical character roster; collect food and treasure; native friendly-fire rules apply. Highest individual score wins; normal interference and competition for pickups allowed. Replay tied leaders.",
+          "qualification": {
+            "4": "Compare equal attempts by individual score; replay tied leaders.",
+            "8": "Compare equal attempts by individual score; replay tied leaders.",
+            "12": "Compare equal attempts by individual score; replay tied leaders."
+          },
+          "readiness": "dry_run",
+          "production_enabled": true
         }
       ]
     },
@@ -2747,7 +3108,7 @@
       "iscored_id": null,
       "platform": "Arcade 3P",
       "status": "keep",
-      "source_format": "11 (3)",
+      "source_format": "8,9,11 (3)",
       "notes": "Monster Bash; character assignments mirror Rampage.",
       "profiles": [
         {
@@ -2769,6 +3130,31 @@
             "6": "Equal character teams, one representative per team per heat.",
             "9": "Equal character teams, one representative per team per heat.",
             "12": "Equal character teams, one representative per team per heat."
+          },
+          "readiness": "dry_run",
+          "production_enabled": true
+        },
+        {
+          "id": "co_op-3",
+          "format": "co_op",
+          "heat_size": 3,
+          "simultaneous_players": 3,
+          "attendance": [
+            6,
+            9,
+            12,
+            15
+          ],
+          "outcome": "team",
+          "team_size": 3,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Same version, difficulty, starting state and lives. One attempt per player; no continues, rejoining or deliberate score farming. Finish when all players are eliminated or the game is completed. Same starting level and character roster; normal player interaction. Help teammates; sum each player's final score, or use the native shared team score. Replay tied teams.",
+          "qualification": {
+            "6": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "9": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "12": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "15": "Compare equal attempts by combined/shared team score; replay tied leaders."
           },
           "readiness": "dry_run",
           "production_enabled": true
@@ -2929,10 +3315,10 @@
       "id": "snow-bros-2-arcade",
       "name": "Snow Bros. 2",
       "iscored_id": null,
-      "platform": "Arcade",
-      "status": "review",
+      "platform": "Arcade 4P",
+      "status": "keep",
       "source_format": "8,9,11 (4)",
-      "notes": "Proposed theme; user identified game, no separate confirmation of all modes.",
+      "notes": "Operator-approved addition; exact cabinet ROM, controller mapping and final scoring still need physical verification.",
       "profiles": [
         {
           "id": "themed_battles-4-elemental-warfare",
@@ -2956,6 +3342,27 @@
           "production_enabled": false
         },
         {
+          "id": "co_op-4",
+          "format": "co_op",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
+            8,
+            12
+          ],
+          "outcome": "team",
+          "team_size": 4,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Same version, difficulty, starting state and lives. One attempt per player; no continues, rejoining or deliberate score farming. Finish when all players are eliminated or the game is completed. Choose the same character roster and starting settings; compete for bonuses and enemy chains. Help teammates; sum each player's final score, or use the native shared team score. Replay tied teams.",
+          "qualification": {
+            "8": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "12": "Compare equal attempts by combined/shared team score; replay tied leaders."
+          },
+          "readiness": "dry_run",
+          "production_enabled": true
+        },
+        {
           "id": "frenemies-4",
           "format": "frenemies",
           "heat_size": 4,
@@ -2969,14 +3376,14 @@
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "One credit each. Highest comparable individual score wins; normal interference allowed.",
+          "rule": "Same version, difficulty, starting state and lives. One attempt per player; no continues, rejoining or deliberate score farming. Finish when all players are eliminated or the game is completed. Choose the same character roster and starting settings; compete for bonuses and enemy chains. Highest individual score wins; normal interference and competition for pickups allowed. Replay tied leaders.",
           "qualification": {
-            "4": "Compare equal attempts by individual score; tied leaders replay equally.",
-            "8": "Compare equal attempts by individual score; tied leaders replay equally.",
-            "12": "Compare equal attempts by individual score; tied leaders replay equally."
+            "4": "Compare equal attempts by individual score; replay tied leaders.",
+            "8": "Compare equal attempts by individual score; replay tied leaders.",
+            "12": "Compare equal attempts by individual score; replay tied leaders."
           },
-          "readiness": "review",
-          "production_enabled": false
+          "readiness": "dry_run",
+          "production_enabled": true
         }
       ]
     },
@@ -3040,29 +3447,46 @@
       "name": "Trog",
       "iscored_id": null,
       "platform": "Arcade",
-      "status": "review",
-      "source_format": "9,12 (4)",
-      "notes": "Score-based rivalry versus direct victory; verify.",
+      "status": "keep",
+      "source_format": "12 (4)",
+      "notes": "Operator-approved addition; exact cabinet ROM, controller mapping and final scoring still need physical verification. Use 4-player arcade set; confirm fair 3-human final before 12-player activation.",
       "profiles": [
         {
-          "id": "frenemies-4",
-          "format": "frenemies",
+          "id": "multiplayer_frenzy-4",
+          "format": "multiplayer_frenzy",
           "heat_size": 4,
           "simultaneous_players": 4,
           "attendance": [
             4,
-            8,
+            8
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Use four-player arcade set, identical difficulty and start. One credit each, no continues. Collect eggs and fight cavemen; normal player interference allowed. Rank by final individual scores; replay qualifying ties.",
+          "qualification": {
+            "4": "Single four-player final.",
+            "8": "Two heats of four; top two from each advance to four-player final."
+          },
+          "readiness": "dry_run",
+          "production_enabled": true
+        },
+        {
+          "id": "multiplayer_frenzy-4-extended",
+          "format": "multiplayer_frenzy",
+          "heat_size": 4,
+          "simultaneous_players": 4,
+          "attendance": [
             12
           ],
           "outcome": "individual",
           "team_size": null,
           "theme": null,
           "hardware": "cabinet",
-          "rule": "One credit each. Highest comparable individual score wins; normal interference allowed.",
+          "rule": "Same four-way score rules; verify fair three-human final and rank display.",
           "qualification": {
-            "4": "Compare equal attempts by individual score; tied leaders replay equally.",
-            "8": "Compare equal attempts by individual score; tied leaders replay equally.",
-            "12": "Compare equal attempts by individual score; tied leaders replay equally."
+            "12": "Three four-player heats; each heat winner advances to a three-human final with identical settings."
           },
           "readiness": "review",
           "production_enabled": false
@@ -3827,6 +4251,826 @@
             "10": "Compare individual scores from equal attempts; tied leaders replay equally.",
             "12": "Compare individual scores from equal attempts; tied leaders replay equally.",
             "14": "Compare individual scores from equal attempts; tied leaders replay equally."
+          },
+          "readiness": "dry_run",
+          "production_enabled": true
+        }
+      ]
+    },
+    {
+      "id": "the-outfoxies-arcade",
+      "name": "The Outfoxies",
+      "iscored_id": null,
+      "platform": "Arcade",
+      "status": "keep",
+      "source_format": "10 (1v1)",
+      "notes": "Operator-approved addition; exact cabinet ROM, controller mapping and final scoring still need physical verification.",
+      "profiles": [
+        {
+          "id": "head_to_head-2",
+          "format": "head_to_head",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            2,
+            3,
+            4,
+            6,
+            8
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Two human players, same native versus match settings and character selection rules. Native match winner advances; replay ties.",
+          "qualification": {
+            "2": "Single match.",
+            "3": "Three-player round robin; rank by match wins, replay qualifying ties.",
+            "4": "Two semifinals and final.",
+            "6": "Two groups of three; group winners final; replay qualifying ties.",
+            "8": "Single elimination bracket."
+          },
+          "readiness": "dry_run",
+          "production_enabled": true
+        }
+      ]
+    },
+    {
+      "id": "vs-wrecking-crew-arcade",
+      "name": "VS. Wrecking Crew",
+      "iscored_id": null,
+      "platform": "Arcade — Nintendo VS. System",
+      "status": "keep",
+      "source_format": "8,9 (2)",
+      "notes": "Operator-approved addition; exact cabinet ROM, controller mapping and final scoring still need physical verification.",
+      "profiles": [
+        {
+          "id": "co_op-2",
+          "format": "co_op",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "outcome": "team",
+          "team_size": 2,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Same version, difficulty, starting state and lives. One attempt per player; no continues, rejoining or deliberate score farming. Finish when all players are eliminated or the game is completed. Use simultaneous two-player arcade mode; standard hammer interference allowed. Help teammates; sum each player's final score, or use the native shared team score. Replay tied teams.",
+          "qualification": {
+            "4": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "6": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "8": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "10": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "12": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "14": "Compare equal attempts by combined/shared team score; replay tied leaders."
+          },
+          "readiness": "dry_run",
+          "production_enabled": true
+        },
+        {
+          "id": "frenemies-2",
+          "format": "frenemies",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Same version, difficulty, starting state and lives. One attempt per player; no continues, rejoining or deliberate score farming. Finish when all players are eliminated or the game is completed. Use simultaneous two-player arcade mode; standard hammer interference allowed. Highest individual score wins; normal interference and competition for pickups allowed. Replay tied leaders.",
+          "qualification": {
+            "2": "Compare equal attempts by individual score; replay tied leaders.",
+            "4": "Compare equal attempts by individual score; replay tied leaders.",
+            "6": "Compare equal attempts by individual score; replay tied leaders.",
+            "8": "Compare equal attempts by individual score; replay tied leaders.",
+            "10": "Compare equal attempts by individual score; replay tied leaders.",
+            "12": "Compare equal attempts by individual score; replay tied leaders.",
+            "14": "Compare equal attempts by individual score; replay tied leaders."
+          },
+          "readiness": "dry_run",
+          "production_enabled": true
+        }
+      ]
+    },
+    {
+      "id": "sky-kid-arcade",
+      "name": "Sky Kid",
+      "iscored_id": null,
+      "platform": "Arcade",
+      "status": "keep",
+      "source_format": "8,9 (2)",
+      "notes": "Operator-approved addition; exact cabinet ROM, controller mapping and final scoring still need physical verification.",
+      "profiles": [
+        {
+          "id": "co_op-2",
+          "format": "co_op",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "outcome": "team",
+          "team_size": 2,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Same version, difficulty, starting state and lives. One attempt per player; no continues, rejoining or deliberate score farming. Finish when all players are eliminated or the game is completed. Friendly fire may temporarily disable the other plane. Help teammates; sum each player's final score, or use the native shared team score. Replay tied teams.",
+          "qualification": {
+            "4": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "6": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "8": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "10": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "12": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "14": "Compare equal attempts by combined/shared team score; replay tied leaders."
+          },
+          "readiness": "dry_run",
+          "production_enabled": true
+        },
+        {
+          "id": "frenemies-2",
+          "format": "frenemies",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Same version, difficulty, starting state and lives. One attempt per player; no continues, rejoining or deliberate score farming. Finish when all players are eliminated or the game is completed. Friendly fire may temporarily disable the other plane. Highest individual score wins; normal interference and competition for pickups allowed. Replay tied leaders.",
+          "qualification": {
+            "2": "Compare equal attempts by individual score; replay tied leaders.",
+            "4": "Compare equal attempts by individual score; replay tied leaders.",
+            "6": "Compare equal attempts by individual score; replay tied leaders.",
+            "8": "Compare equal attempts by individual score; replay tied leaders.",
+            "10": "Compare equal attempts by individual score; replay tied leaders.",
+            "12": "Compare equal attempts by individual score; replay tied leaders.",
+            "14": "Compare equal attempts by individual score; replay tied leaders."
+          },
+          "readiness": "dry_run",
+          "production_enabled": true
+        }
+      ]
+    },
+    {
+      "id": "ice-climber-nes",
+      "name": "Ice Climber",
+      "iscored_id": null,
+      "platform": "NES",
+      "status": "keep",
+      "source_format": "8,9 (2)",
+      "notes": "Operator-approved addition; exact cabinet ROM, controller mapping and final scoring still need physical verification.",
+      "profiles": [
+        {
+          "id": "co_op-2",
+          "format": "co_op",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "outcome": "team",
+          "team_size": 2,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Same version, difficulty, starting state and lives. One attempt per player; no continues, rejoining or deliberate score farming. Finish when all players are eliminated or the game is completed. Same starting mountain; both players begin together; native scrolling rules apply. Help teammates; sum each player's final score, or use the native shared team score. Replay tied teams.",
+          "qualification": {
+            "4": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "6": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "8": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "10": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "12": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "14": "Compare equal attempts by combined/shared team score; replay tied leaders."
+          },
+          "readiness": "dry_run",
+          "production_enabled": true
+        },
+        {
+          "id": "frenemies-2",
+          "format": "frenemies",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Same version, difficulty, starting state and lives. One attempt per player; no continues, rejoining or deliberate score farming. Finish when all players are eliminated or the game is completed. Same starting mountain; both players begin together; native scrolling rules apply. Highest individual score wins; normal interference and competition for pickups allowed. Replay tied leaders.",
+          "qualification": {
+            "2": "Compare equal attempts by individual score; replay tied leaders.",
+            "4": "Compare equal attempts by individual score; replay tied leaders.",
+            "6": "Compare equal attempts by individual score; replay tied leaders.",
+            "8": "Compare equal attempts by individual score; replay tied leaders.",
+            "10": "Compare equal attempts by individual score; replay tied leaders.",
+            "12": "Compare equal attempts by individual score; replay tied leaders.",
+            "14": "Compare equal attempts by individual score; replay tied leaders."
+          },
+          "readiness": "dry_run",
+          "production_enabled": true
+        }
+      ]
+    },
+    {
+      "id": "centipede-atari-7800",
+      "name": "Centipede (Atari 7800)",
+      "iscored_id": null,
+      "platform": "Atari 7800",
+      "status": "keep",
+      "source_format": "8,9 (2)",
+      "notes": "Operator-approved addition; exact cabinet ROM, controller mapping and final scoring still need physical verification.",
+      "profiles": [
+        {
+          "id": "co_op-2",
+          "format": "co_op",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "outcome": "team",
+          "team_size": 2,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Same version, difficulty, starting state and lives. One attempt per player; no continues, rejoining or deliberate score farming. Finish when all players are eliminated or the game is completed. Use the Atari 7800 cartridge, not arcade. Select native Team Play and record the shared score. Replay tied teams.",
+          "qualification": {
+            "4": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "6": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "8": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "10": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "12": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "14": "Compare equal attempts by combined/shared team score; replay tied leaders."
+          },
+          "readiness": "dry_run",
+          "production_enabled": true
+        },
+        {
+          "id": "frenemies-2",
+          "format": "frenemies",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Same version, difficulty, starting state and lives. One attempt per player; no continues, rejoining or deliberate score farming. Finish when all players are eliminated or the game is completed. Use the Atari 7800 cartridge, not arcade. Select native Dual Player Competition; separate scores and shooting to stun the opponent are allowed. Replay tied leaders.",
+          "qualification": {
+            "2": "Compare equal attempts by individual score; replay tied leaders.",
+            "4": "Compare equal attempts by individual score; replay tied leaders.",
+            "6": "Compare equal attempts by individual score; replay tied leaders.",
+            "8": "Compare equal attempts by individual score; replay tied leaders.",
+            "10": "Compare equal attempts by individual score; replay tied leaders.",
+            "12": "Compare equal attempts by individual score; replay tied leaders.",
+            "14": "Compare equal attempts by individual score; replay tied leaders."
+          },
+          "readiness": "dry_run",
+          "production_enabled": true
+        }
+      ]
+    },
+    {
+      "id": "asteroids-atari-7800",
+      "name": "Asteroids (Atari 7800)",
+      "iscored_id": null,
+      "platform": "Atari 7800",
+      "status": "keep",
+      "source_format": "8,9 (2)",
+      "notes": "Operator-approved addition; exact cabinet ROM, controller mapping and final scoring still need physical verification.",
+      "profiles": [
+        {
+          "id": "co_op-2",
+          "format": "co_op",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "outcome": "team",
+          "team_size": 2,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Same version, difficulty, starting state and lives. One attempt per player; no continues, rejoining or deliberate score farming. Finish when all players are eliminated or the game is completed. Use the Atari 7800 cartridge, not arcade. Select native Team Asteroids and record the shared team score. Replay tied teams.",
+          "qualification": {
+            "4": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "6": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "8": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "10": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "12": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "14": "Compare equal attempts by combined/shared team score; replay tied leaders."
+          },
+          "readiness": "dry_run",
+          "production_enabled": true
+        },
+        {
+          "id": "frenemies-2",
+          "format": "frenemies",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Same version, difficulty, starting state and lives. One attempt per player; no continues, rejoining or deliberate score farming. Finish when all players are eliminated or the game is completed. Use the Atari 7800 cartridge, not arcade. Select Competition Asteroids; native shared reserves and friendly fire rules apply; highest individual score wins. Replay tied leaders.",
+          "qualification": {
+            "2": "Compare equal attempts by individual score; replay tied leaders.",
+            "4": "Compare equal attempts by individual score; replay tied leaders.",
+            "6": "Compare equal attempts by individual score; replay tied leaders.",
+            "8": "Compare equal attempts by individual score; replay tied leaders.",
+            "10": "Compare equal attempts by individual score; replay tied leaders.",
+            "12": "Compare equal attempts by individual score; replay tied leaders.",
+            "14": "Compare equal attempts by individual score; replay tied leaders."
+          },
+          "readiness": "dry_run",
+          "production_enabled": true
+        }
+      ]
+    },
+    {
+      "id": "space-duel-arcade",
+      "name": "Space Duel",
+      "iscored_id": null,
+      "platform": "Arcade",
+      "status": "keep",
+      "source_format": "8,9 (2)",
+      "notes": "Operator-approved addition; exact cabinet ROM, controller mapping and final scoring still need physical verification.",
+      "profiles": [
+        {
+          "id": "co_op-2",
+          "format": "co_op",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "outcome": "team",
+          "team_size": 2,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Same version, difficulty, starting state and lives. One attempt per player; no continues, rejoining or deliberate score farming. Finish when all players are eliminated or the game is completed. Use standard two-human starting settings. Select tethered team mode, record native team score. Replay tied teams.",
+          "qualification": {
+            "4": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "6": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "8": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "10": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "12": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "14": "Compare equal attempts by combined/shared team score; replay tied leaders."
+          },
+          "readiness": "dry_run",
+          "production_enabled": true
+        },
+        {
+          "id": "frenemies-2",
+          "format": "frenemies",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Same version, difficulty, starting state and lives. One attempt per player; no continues, rejoining or deliberate score farming. Finish when all players are eliminated or the game is completed. Use standard two-human starting settings. Select independent ships competitive mode; highest individual score wins. Replay tied leaders.",
+          "qualification": {
+            "2": "Compare equal attempts by individual score; replay tied leaders.",
+            "4": "Compare equal attempts by individual score; replay tied leaders.",
+            "6": "Compare equal attempts by individual score; replay tied leaders.",
+            "8": "Compare equal attempts by individual score; replay tied leaders.",
+            "10": "Compare equal attempts by individual score; replay tied leaders.",
+            "12": "Compare equal attempts by individual score; replay tied leaders.",
+            "14": "Compare equal attempts by individual score; replay tied leaders."
+          },
+          "readiness": "dry_run",
+          "production_enabled": true
+        }
+      ]
+    },
+    {
+      "id": "snow-bros-arcade",
+      "name": "Snow Bros.",
+      "iscored_id": null,
+      "platform": "Arcade",
+      "status": "keep",
+      "source_format": "8,9 (2)",
+      "notes": "Operator-approved addition; exact cabinet ROM, controller mapping and final scoring still need physical verification.",
+      "profiles": [
+        {
+          "id": "co_op-2",
+          "format": "co_op",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "outcome": "team",
+          "team_size": 2,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Same version, difficulty, starting state and lives. One attempt per player; no continues, rejoining or deliberate score farming. Finish when all players are eliminated or the game is completed. Normal snowball chains and competition for dropped bonuses. Help teammates; sum each player's final score, or use the native shared team score. Replay tied teams.",
+          "qualification": {
+            "4": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "6": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "8": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "10": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "12": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "14": "Compare equal attempts by combined/shared team score; replay tied leaders."
+          },
+          "readiness": "dry_run",
+          "production_enabled": true
+        },
+        {
+          "id": "frenemies-2",
+          "format": "frenemies",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Same version, difficulty, starting state and lives. One attempt per player; no continues, rejoining or deliberate score farming. Finish when all players are eliminated or the game is completed. Normal snowball chains and competition for dropped bonuses. Highest individual score wins; normal interference and competition for pickups allowed. Replay tied leaders.",
+          "qualification": {
+            "2": "Compare equal attempts by individual score; replay tied leaders.",
+            "4": "Compare equal attempts by individual score; replay tied leaders.",
+            "6": "Compare equal attempts by individual score; replay tied leaders.",
+            "8": "Compare equal attempts by individual score; replay tied leaders.",
+            "10": "Compare equal attempts by individual score; replay tied leaders.",
+            "12": "Compare equal attempts by individual score; replay tied leaders.",
+            "14": "Compare equal attempts by individual score; replay tied leaders."
+          },
+          "readiness": "dry_run",
+          "production_enabled": true
+        }
+      ]
+    },
+    {
+      "id": "parasol-stars-tg16",
+      "name": "Parasol Stars",
+      "iscored_id": null,
+      "platform": "TurboGrafx-16 / PC Engine",
+      "status": "keep",
+      "source_format": "8,9 (2)",
+      "notes": "Operator-approved addition; exact cabinet ROM, controller mapping and final scoring still need physical verification.",
+      "profiles": [
+        {
+          "id": "co_op-2",
+          "format": "co_op",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "outcome": "team",
+          "team_size": 2,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Same version, difficulty, starting state and lives. One attempt per player; no continues, rejoining or deliberate score farming. Finish when all players are eliminated or the game is completed. Use two simultaneous players via TurboTap emulation; capture both final scores. Help teammates; sum each player's final score, or use the native shared team score. Replay tied teams.",
+          "qualification": {
+            "4": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "6": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "8": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "10": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "12": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "14": "Compare equal attempts by combined/shared team score; replay tied leaders."
+          },
+          "readiness": "dry_run",
+          "production_enabled": true
+        },
+        {
+          "id": "frenemies-2",
+          "format": "frenemies",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Same version, difficulty, starting state and lives. One attempt per player; no continues, rejoining or deliberate score farming. Finish when all players are eliminated or the game is completed. Use two simultaneous players via TurboTap emulation; capture both final scores. Highest individual score wins; normal interference and competition for pickups allowed. Replay tied leaders.",
+          "qualification": {
+            "2": "Compare equal attempts by individual score; replay tied leaders.",
+            "4": "Compare equal attempts by individual score; replay tied leaders.",
+            "6": "Compare equal attempts by individual score; replay tied leaders.",
+            "8": "Compare equal attempts by individual score; replay tied leaders.",
+            "10": "Compare equal attempts by individual score; replay tied leaders.",
+            "12": "Compare equal attempts by individual score; replay tied leaders.",
+            "14": "Compare equal attempts by individual score; replay tied leaders."
+          },
+          "readiness": "dry_run",
+          "production_enabled": true
+        }
+      ]
+    },
+    {
+      "id": "total-carnage-arcade",
+      "name": "Total Carnage",
+      "iscored_id": null,
+      "platform": "Arcade",
+      "status": "keep",
+      "source_format": "8,9 (2)",
+      "notes": "Operator-approved addition; exact cabinet ROM, controller mapping and final scoring still need physical verification. Twin-stick game: confirm both humans can aim independently and use bomb button before use.",
+      "profiles": [
+        {
+          "id": "co_op-2",
+          "format": "co_op",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "outcome": "team",
+          "team_size": 2,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Same version, difficulty, starting state and lives. One attempt per player; no continues, rejoining or deliberate score farming. Finish when all players are eliminated or the game is completed. Use two simultaneous players with two preconfigured digital joysticks per human or equivalent directional-button mapping. Help teammates; sum each player's final score, or use the native shared team score. Replay tied teams.",
+          "qualification": {
+            "4": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "6": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "8": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "10": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "12": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "14": "Compare equal attempts by combined/shared team score; replay tied leaders."
+          },
+          "readiness": "dry_run",
+          "production_enabled": true
+        },
+        {
+          "id": "frenemies-2",
+          "format": "frenemies",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Same version, difficulty, starting state and lives. One attempt per player; no continues, rejoining or deliberate score farming. Finish when all players are eliminated or the game is completed. Use two simultaneous players with two preconfigured digital joysticks per human or equivalent directional-button mapping. Highest individual score wins; normal interference and competition for pickups allowed. Replay tied leaders.",
+          "qualification": {
+            "2": "Compare equal attempts by individual score; replay tied leaders.",
+            "4": "Compare equal attempts by individual score; replay tied leaders.",
+            "6": "Compare equal attempts by individual score; replay tied leaders.",
+            "8": "Compare equal attempts by individual score; replay tied leaders.",
+            "10": "Compare equal attempts by individual score; replay tied leaders.",
+            "12": "Compare equal attempts by individual score; replay tied leaders.",
+            "14": "Compare equal attempts by individual score; replay tied leaders."
+          },
+          "readiness": "dry_run",
+          "production_enabled": true
+        }
+      ]
+    },
+    {
+      "id": "three-stooges-arcade",
+      "name": "The Three Stooges",
+      "iscored_id": null,
+      "platform": "Arcade — Brides is Brides (1984)",
+      "status": "keep",
+      "source_format": "8,9 (3)",
+      "notes": "Operator-approved addition; exact cabinet ROM, controller mapping and final scoring still need physical verification. Arcade documentation explicitly permits team or competitive play and points for hitting other Stooges.",
+      "profiles": [
+        {
+          "id": "co_op-3",
+          "format": "co_op",
+          "heat_size": 3,
+          "simultaneous_players": 3,
+          "attendance": [
+            6,
+            9,
+            12,
+            15
+          ],
+          "outcome": "team",
+          "team_size": 3,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Same version, difficulty, starting state and lives. One attempt per player; no continues, rejoining or deliberate score farming. Finish when all players are eliminated or the game is completed. Each human plays Moe, Larry or Curly; native slapstick attacks allowed; use equal character rosters in each heat. Help teammates; sum each player's final score, or use the native shared team score. Replay tied teams.",
+          "qualification": {
+            "6": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "9": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "12": "Compare equal attempts by combined/shared team score; replay tied leaders.",
+            "15": "Compare equal attempts by combined/shared team score; replay tied leaders."
+          },
+          "readiness": "dry_run",
+          "production_enabled": true
+        },
+        {
+          "id": "frenemies-3",
+          "format": "frenemies",
+          "heat_size": 3,
+          "simultaneous_players": 3,
+          "attendance": [
+            3,
+            6,
+            9,
+            12,
+            15
+          ],
+          "outcome": "individual",
+          "team_size": null,
+          "theme": null,
+          "hardware": "cabinet",
+          "rule": "Same version, difficulty, starting state and lives. One attempt per player; no continues, rejoining or deliberate score farming. Finish when all players are eliminated or the game is completed. Each human plays Moe, Larry or Curly; native slapstick attacks allowed; use equal character rosters in each heat. Highest individual score wins; normal interference and competition for pickups allowed. Replay tied leaders.",
+          "qualification": {
+            "3": "Compare equal attempts by individual score; replay tied leaders.",
+            "6": "Compare equal attempts by individual score; replay tied leaders.",
+            "9": "Compare equal attempts by individual score; replay tied leaders.",
+            "12": "Compare equal attempts by individual score; replay tied leaders.",
+            "15": "Compare equal attempts by individual score; replay tied leaders."
+          },
+          "readiness": "dry_run",
+          "production_enabled": true
+        }
+      ]
+    },
+    {
+      "id": "golden-axe-arcade",
+      "name": "Golden Axe",
+      "iscored_id": null,
+      "platform": "Arcade — original 1989",
+      "status": "keep",
+      "source_format": "11 (2)",
+      "notes": "Operator-approved addition; exact cabinet ROM, controller mapping and final scoring still need physical verification. Use original two-player arcade set, not Revenge of Death Adder. Individual strength-rating comparability unverified.",
+      "profiles": [
+        {
+          "id": "themed_battles-2-sword-sorcery",
+          "format": "themed_battles",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "outcome": "team",
+          "team_size": 2,
+          "theme": "Sword & Sorcery",
+          "hardware": "cabinet",
+          "rule": "Two-person adventuring parties use the same character roster and starting settings. One credit each, no continues. Furthest stage cleared wins; if tied, compare combined native score where available, otherwise replay.",
+          "qualification": {
+            "4": "Compare equal parties on identical settings; replay tied leaders.",
+            "6": "Compare equal parties on identical settings; replay tied leaders.",
+            "8": "Compare equal parties on identical settings; replay tied leaders.",
+            "10": "Compare equal parties on identical settings; replay tied leaders.",
+            "12": "Compare equal parties on identical settings; replay tied leaders.",
+            "14": "Compare equal parties on identical settings; replay tied leaders."
+          },
+          "readiness": "dry_run",
+          "production_enabled": true
+        }
+      ]
+    },
+    {
+      "id": "pocky-rocky-snes",
+      "name": "Pocky & Rocky",
+      "iscored_id": null,
+      "platform": "SNES — original 1992",
+      "status": "keep",
+      "source_format": "11 (2)",
+      "notes": "Operator-approved addition; exact cabinet ROM, controller mapping and final scoring still need physical verification. Separate final score not established; use cooperative progression, not score rivalry.",
+      "profiles": [
+        {
+          "id": "themed_battles-2-spirit-hunters",
+          "format": "themed_battles",
+          "heat_size": 2,
+          "simultaneous_players": 2,
+          "attendance": [
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "outcome": "team",
+          "team_size": 2,
+          "theme": "Spirit Hunters",
+          "hardware": "cabinet",
+          "rule": "Two-person parties start the same stage and difficulty with Pocky and Rocky. Default lives; no continues or extra credits. Native life sharing allowed. Furthest stage cleared wins; tied parties replay under identical settings.",
+          "qualification": {
+            "4": "Compare equal parties on identical settings; replay tied leaders.",
+            "6": "Compare equal parties on identical settings; replay tied leaders.",
+            "8": "Compare equal parties on identical settings; replay tied leaders.",
+            "10": "Compare equal parties on identical settings; replay tied leaders.",
+            "12": "Compare equal parties on identical settings; replay tied leaders.",
+            "14": "Compare equal parties on identical settings; replay tied leaders."
           },
           "readiness": "dry_run",
           "production_enabled": true
