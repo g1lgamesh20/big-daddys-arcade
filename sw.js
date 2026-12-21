@@ -1,5 +1,5 @@
 
-const CACHE = 'hall-of-legends-v10-game-tags';
+const CACHE = 'hall-of-legends-v11-eligibility-migration';
 
 const FILES = [
   './',
