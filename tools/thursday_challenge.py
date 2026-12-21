@@ -24,6 +24,7 @@ def get_week(now):
 from iscored_timestamp import parse_iscored_time
 from thursday_calendar import olympics_thursday
 from fight_club import decide,config,reveal,begin,finish
+from score_rules import better, rank_key, numeric, public_fields
 
 # Legacy import name retained for callers; timestamps without offsets are
 # iScored server-local America/Chicago, per iScored developer confirmation.
@@ -67,7 +68,7 @@ def build(now=None,rows=None):
         gid=r.get('game'); name=str(r.get('gameName') or '').strip()
         if gid is None or not name:continue
         gid=str(gid)
-        if gid not in games:games[gid]=name[:100]
+        if numeric(gid) and gid not in games:games[gid]=name[:100]
     if not games:raise ValueError('No games available; refusing to overwrite challenge')
     # First run after Thursday starts freezes the game for the whole week.
     if key not in weeks:
@@ -79,6 +80,8 @@ def build(now=None,rows=None):
         gid,name=ordered[index]
         weeks[key]={'game_id':gid,'game':name}
     selection=weeks[key]; gid=selection['game_id']
+    if not numeric(gid):
+        raise ValueError('Existing win/loss challenge requires operator review')
     start=datetime.combine(week,datetime.min.time(),tzinfo=NY)
     end=start+timedelta(days=1)
     competitors={}; unparseable=0
@@ -92,10 +95,10 @@ def build(now=None,rows=None):
         if not player:continue
         try:score=int(r.get('score'))
         except (ValueError,TypeError):continue
-        if score<0:continue
-        if player not in competitors or score>competitors[player]['score']:
-            competitors[player]={'player':player,'score':score,'submitted_at':t.isoformat()}
-    standings=sorted(competitors.values(),key=lambda r:(-r['score'],r['submitted_at'],r['player']))
+        if score<0 or isinstance(r.get('score'),bool):continue
+        if player not in competitors or better(gid,score,competitors[player]['score']):
+            competitors[player]={'player':player,'score':score,'submitted_at':t.isoformat(),**public_fields(gid,score)}
+    standings=sorted(competitors.values(),key=lambda r:(rank_key(gid,r['score']),r['submitted_at'],r['player']))
     complete=now.astimezone(NY)>=end
     # If dates cannot be interpreted, do not declare a definitive champion.
     confirmed=complete and unparseable==0

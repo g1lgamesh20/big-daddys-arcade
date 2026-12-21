@@ -4,6 +4,7 @@ import copy,json
 from datetime import datetime,timezone,timedelta
 from pathlib import Path
 from golden_encore import snapshot
+from score_rules import numeric
 from personal_best_preview import ROOT
 STATE=ROOT/'treasure-hunter-state.json'
 CATALOG=ROOT/'monthly-game-catalog.json'
@@ -17,7 +18,7 @@ def evaluate(rows,catalog,prior,now):
     nowstr=now.astimezone(timezone.utc).isoformat()
     # Existing scored IDs are permanently ineligible for a first-ever Gold.
     # A missing score in one API response is NOT proof that a game is empty.
-    valid_games={str(gid) for gid,name in catalog['games'].items() if str(name).strip().casefold()!='test game'}
+    valid_games={str(gid) for gid,name in catalog['games'].items() if str(name).strip().casefold()!='test game' and numeric(gid)}
     state['empty_games']={gid:item for gid,item in state['empty_games'].items() if gid in valid_games and gid not in seen}
     for gid,item in list(state['empty_games'].items()):
         if gid in scored or item.get('confirmed_empty_at'):continue
@@ -29,7 +30,7 @@ def evaluate(rows,catalog,prior,now):
     # Never consider any game that had a score on initial observation.
     for gid,name in sorted(catalog['games'].items()):
         gid=str(gid)
-        if gid not in scored and gid not in seen and gid not in events and gid not in state['empty_games'] and str(name).strip().casefold()!='test game':
+        if gid in valid_games and gid not in scored and gid not in seen and gid not in events and gid not in state['empty_games'] and str(name).strip().casefold()!='test game':
             state['empty_games'][gid]={'game':str(name),'observed_empty_at':nowstr}
     if prior is not None:
         for gid,champion in sorted(current.items()):

@@ -9,6 +9,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from score_rules import better, best_score, numeric, signature, valid_baseline
 
 ROOT = Path(__file__).resolve().parents[1]
 STATE = ROOT / 'golden-encore-state.json'
@@ -34,20 +35,20 @@ def snapshot(rows):
             score = int(raw)
         except (TypeError, ValueError):
             continue
-        if score < 0:
+        if score < 0 or not numeric(game_id):
             continue
         group = per_game.setdefault(game_id, {})
         prev = group.get(player)
         candidate = {'player': player, 'score': score, 'score_id': score_id, 'game': game}
-        if prev is None or score > prev['score'] or (
+        if prev is None or better(game_id, score, prev['score']) or (
                 score == prev['score'] and score_id > prev['score_id']):
             group[player] = candidate
     champions = {}
     for game_id, group in per_game.items():
-        maximum = max(entry['score'] for entry in group.values())
+        maximum = best_score(game_id, (entry['score'] for entry in group.values()))
         winners = [entry for entry in group.values() if entry['score'] == maximum]
         champions[game_id] = {
-            'score': maximum,
+            'score': maximum, 'scoring_rule': signature(game_id),
             'holders': sorted(entry['player'] for entry in winners),
             'game': winners[0]['game'],
             'winning_scores': sorted(winners, key=lambda e: e['player']),
@@ -79,13 +80,17 @@ def evaluate(rows, old_state, known_score_ids, ledger, now):
     for game_id, winner in sorted(current.items()):
         previous = saved['gold_by_game'].get(game_id)
         recovering = game_id in missing
-        if previous and type(previous.get('score')) is int and winner['score'] < previous['score']:
+        if previous and not valid_baseline(game_id, previous):
+            saved['gold_by_game'][game_id] = winner
+            missing.discard(game_id)
+            continue  # Quiet baseline: changed scoring direction is not an improvement.
+        if previous and type(previous.get('score')) is int and better(game_id, previous['score'], winner['score']):
             # A lower Gold can reflect a deleted score or a truncated feed.
             # Preserve the trusted high-water mark. A truncated feed must not
             # lower the threshold for a later, false improvement trophy.
             missing.add(game_id)
             continue
-        if not recovering and previous and type(previous.get('score')) is int and winner['score'] > previous['score']:
+        if not recovering and previous and type(previous.get('score')) is int and better(game_id, winner['score'], previous['score']):
             old_holders = set(previous.get('holders', []))
             for entry in winner['winning_scores']:
                 player = entry['player']
