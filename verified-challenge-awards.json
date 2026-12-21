@@ -3496,6 +3496,19 @@
       "starting_champion_evidence": "pre_start_approved_iscored_score_snapshot",
       "gold_level": true,
       "win_rule": "strictly_greater_than_locked_starting_champion_score"
+    },
+    {
+      "id": "daily_participation:SPC:10",
+      "event_key": "daily_participation:SPC:10",
+      "type": "daily_participation_milestone",
+      "name": "Dedicated Challenger",
+      "date": "2026-12-21",
+      "player": "SPC",
+      "game": "Beat the Champion",
+      "milestone": 10,
+      "verified_daily_days": 10,
+      "verified_at": "2026-12-21T18:17:56.419250-05:00",
+      "verification_method": "operator_verified_daily_play_ledger"
     }
   ],
   "verified_plays": [
@@ -4220,6 +4233,20 @@
       "verified_at": "2026-12-20T18:57:59.107004-05:00",
       "trophy_issued": false,
       "original_submitted_at_et": "2026-12-20T17:57:23-05:00",
+      "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
+    },
+    {
+      "kind": "daily",
+      "date": "2026-12-21",
+      "player": "SPC",
+      "game_id": "101601",
+      "game": "Food Fight",
+      "score": 13500,
+      "score_id": "399195",
+      "event_key": "daily:2026-12-21:101601:SPC",
+      "verified_at": "2026-12-21T18:17:56.419250-05:00",
+      "trophy_issued": false,
+      "original_submitted_at_et": "2026-12-21T18:02:30-05:00",
       "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
     }
   ]

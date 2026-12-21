@@ -1278,11 +1278,22 @@
       "game_id": "101601",
       "game": "Food Fight",
       "schedule_source": "daily-champion-history.json",
-      "participants": [],
+      "participants": [
+        "SPC"
+      ],
       "champions": [],
-      "verified_results": [],
+      "verified_results": [
+        {
+          "player": "SPC",
+          "role": "participant",
+          "score": 13500,
+          "score_id": "399195",
+          "verified": true,
+          "evidence_source": "verified-challenge-awards.json:verified_plays"
+        }
+      ],
       "unverified_candidates": [],
-      "verified_participant_count": 0,
+      "verified_participant_count": 1,
       "verified_champion_count": 0
     }
   ],
@@ -1408,7 +1419,7 @@
     },
     "SPC": {
       "participation": {
-        "daily": 9,
+        "daily": 10,
         "thursday": 3,
         "monthly": 0
       },
