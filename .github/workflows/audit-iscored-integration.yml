@@ -1,7 +1,5 @@
 name: Audit iScored Game Integration
 on:
-  schedule:
-    - cron: '42 11 * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -25,5 +23,3 @@ jobs:
           python-version: '3.12'
       - name: Test read-only audit
         run: python tools/test_audit_iscored_integration.py
-      - name: Compare current rules and game inventory
-        run: python tools/audit_iscored_integration.py

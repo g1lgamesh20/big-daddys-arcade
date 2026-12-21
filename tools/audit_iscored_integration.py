@@ -4,6 +4,7 @@
 Never writes application state, generates awards, changes eligibility, or sends
 notifications. The only optional output is a GitHub Actions job summary.
 """
+import argparse
 import collections
 import json
 import os
@@ -33,7 +34,7 @@ def tags_for(row):
     return sorted(set(t.strip() for t in value))
 
 
-def audit(room, flat, catalog, prior, minimum=300):
+def audit(room, flat, catalog, prior, minimum=300, tags_available=True):
     rules = normalize(room)["games"]
     if len(rules) < minimum or len(rules) < len(prior) * .95:
         raise ValueError("Suspiciously small room inventory")
@@ -105,9 +106,9 @@ def audit(room, flat, catalog, prior, minimum=300):
         "catalog_missing_active": sorted(set(rules) - set(catalog), key=int),
         "catalog_not_in_room": sorted(set(catalog) - set(rules)),
         "score_feed_not_in_room": sorted(set(rows_by_game) - set(rules)),
-        "tagged_games": len(rules) - len(untagged),
-        "untagged_games": len(untagged),
-        "tag_counts": dict(sorted(tag_counts.items())),
+        "tagged_games": len(rules) - len(untagged) if tags_available else None,
+        "untagged_games": len(untagged) if tags_available else None,
+        "tag_counts": dict(sorted(tag_counts.items())) if tags_available else None,
         "special_scoring": special,
         "champion_mismatch_ids": changed,
     }
@@ -118,6 +119,7 @@ def report_markdown(report):
     def safe(value):
         return re.sub(r"[^a-zA-Z0-9 .(),!_'-]", " ", str(value)).replace("_", " ")
     lines = ["# iScored integration audit (read-only)", "",
+             "Source: " + safe(report.get("source", "test snapshot")), "",
              "Same approved-score snapshot compared under the legacy and expected numeric rules. "
              "No application records or awards changed.", "",
              f"- Active room games: {report['active_games']}",
@@ -125,7 +127,7 @@ def report_markdown(report):
              f"- Active games without approved numeric scores: {report['active_without_approved_numeric_scores']}",
              f"- Active games absent from event catalog: {len(report['catalog_missing_active'])}",
              f"- Catalog IDs absent from room: {len(report['catalog_not_in_room'])}",
-             f"- Games with iScored tags: {report['tagged_games']}",
+             f"- Games with iScored tags: {report['tagged_games'] if report['tagged_games'] is not None else 'not checked in snapshot mode'}",
              f"- Current champion mismatches: {len(report['champion_mismatch_ids'])}", "",
              "| Game | Scoring rule | Legacy best | Expected best | Status |",
              "|---|---|---:|---:|---|"]
@@ -141,10 +143,27 @@ def report_markdown(report):
     return "\n".join(lines)
 
 
+def room_from_rules(prior):
+    """Reconstruct only the whitelisted fields from the last validated sync."""
+    return [dict(gameID=gid, gameName=rule["name"], RoomID=1118,
+                 ScoreType=None if rule["score_type"] == "points" else rule["score_type"],
+                 SortAscending="ascending" if rule["sort_ascending"] else None)
+            for gid, rule in prior.items()]
+
+
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--snapshot", type=Path, help="Reuse an approved runner-only score snapshot and synced rules; no network")
+    args = parser.parse_args()
     prior = json.loads((ROOT / "iscored-game-scoring.json").read_text())["games"]
     catalog = json.loads((ROOT / "monthly-game-catalog.json").read_text())["games"]
-    report = audit(read_url(URL), read_url(SCORES_URL), catalog, prior)
+    if args.snapshot:
+        flat = json.loads(args.snapshot.read_text(encoding="utf-8"))
+        report = audit(room_from_rules(prior), flat, catalog, prior, tags_available=False)
+        report["source"] = "approved refresh snapshot and last synchronized game settings"
+    else:
+        report = audit(read_url(URL), read_url(SCORES_URL), catalog, prior)
+        report["source"] = "live room and approved score endpoints"
     print(json.dumps(report, ensure_ascii=True, indent=2))
     if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(summary, "a", encoding="utf-8") as out:
