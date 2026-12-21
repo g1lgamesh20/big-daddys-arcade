@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from personal_best_preview import JOURNAL, ROOT, timestamp, CUTOFF
 from gold_holder_history import HISTORY
+from score_rules import valid_baseline, better
 
 def preview(journal, history):
     if (not isinstance(journal, dict) or journal.get('schema_version') != 1
@@ -50,9 +51,10 @@ def preview(journal, history):
         if event['type'] != 'takeover':
             continue
         gid = str(event.get('game_id',''))
+        if not valid_baseline(gid,event):continue
         before, after = event.get('previous_score'), event.get('new_score')
         gained, winning_ids = event.get('gained_holders'), event.get('new_score_ids')
-        if (type(before) is not int or type(after) is not int or before < 0 or after <= before
+        if (type(before) is not int or type(after) is not int or before < 0 or after < 0 or not better(gid,after,before)
                 or not isinstance(gained,list) or not isinstance(winning_ids,list)):
             raise ValueError('Malformed takeover evidence')
         observed_at = timestamp(event['observed_at'])
@@ -76,7 +78,7 @@ def preview(journal, history):
                 failed = sorted((r for r in by_player_game[(player,gid)]
                     if previous_at is not None and r['submitted'] > previous_at
                     and r['id'] != winner['id'] and r['submitted'] < winner['submitted']
-                    and r['observed'] <= observed_at and r['score'] < before),
+                    and r['observed'] <= observed_at and better(gid,before,r['score'])),
                     key=lambda x:(x['submitted'],x['id']))
                 if len(failed) >= 5:
                     candidates.append({'id':'never_give_up:'+player,'player':player,
