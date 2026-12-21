@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only comparison of legacy scoreboard and iScored game rules.
+"""Read-only comparison of current scoreboard and iScored game rules.
 
 Never writes application state, generates awards, changes eligibility, or sends
 notifications. The only optional output is a GitHub Actions job summary.
@@ -68,7 +68,7 @@ def audit(room, flat, catalog, prior, minimum=300, tags_available=True):
             continue
         if score >= 0:
             rows_by_game[gid].append((name, score))
-    if set(rows_by_game) != set(legacy_winners):
+    if {gid for gid in rows_by_game if rules.get(gid, {}).get("score_type") != "winslosses"} != set(legacy_winners):
         raise ValueError("Audit parser does not match legacy game coverage")
     special = []
     changed = []
@@ -101,8 +101,8 @@ def audit(room, flat, catalog, prior, minimum=300, tags_available=True):
             untagged.append(str(row["gameID"]))
     return {
         "active_games": len(rules),
-        "active_with_approved_numeric_scores": len(set(rules) & set(rows_by_game)),
-        "active_without_approved_numeric_scores": len(set(rules) - set(rows_by_game)),
+        "active_with_approved_numeric_scores": len({gid for gid in rules if gid in rows_by_game and rules[gid]["score_type"] != "winslosses"}),
+        "active_without_approved_numeric_scores": len({gid for gid in rules if gid not in rows_by_game or rules[gid]["score_type"] == "winslosses"}),
         "catalog_missing_active": sorted(set(rules) - set(catalog), key=int),
         "catalog_not_in_room": sorted(set(catalog) - set(rules)),
         "score_feed_not_in_room": sorted(set(rows_by_game) - set(rules)),
@@ -120,7 +120,7 @@ def report_markdown(report):
         return re.sub(r"[^a-zA-Z0-9 .(),!_'-]", " ", str(value)).replace("_", " ")
     lines = ["# iScored integration audit (read-only)", "",
              "Source: " + safe(report.get("source", "test snapshot")), "",
-             "Same approved-score snapshot compared under the legacy and expected numeric rules. "
+             "Same approved-score snapshot compared under the current and expected numeric rules. "
              "No application records or awards changed.", "",
              f"- Active room games: {report['active_games']}",
              f"- Active games with approved numeric scores: {report['active_with_approved_numeric_scores']}",
@@ -129,10 +129,10 @@ def report_markdown(report):
              f"- Catalog IDs absent from room: {len(report['catalog_not_in_room'])}",
              f"- Games with iScored tags: {report['tagged_games'] if report['tagged_games'] is not None else 'not checked in snapshot mode'}",
              f"- Current champion mismatches: {len(report['champion_mismatch_ids'])}", "",
-             "| Game | Scoring rule | Legacy best | Expected best | Status |",
+             "| Game | Scoring rule | App best | Expected best | Status |",
              "|---|---|---:|---:|---|"]
     for item in report["special_scoring"]:
-        display = time_display if item["type"] == "time" else str
+        display = (lambda score: time_display(score)[:-1] + f" (stored {score})") if item["id"] == "50333" else (time_display if item["type"] == "time" else str)
         old = ", ".join(display(score) for score in item.get("legacy_scores", [])) or "—"
         expected = display(item["expected_score"]) if "expected_score" in item else "—"
         rule = item["type"] + (" (lower wins)" if item["lower_is_better"] else "")
