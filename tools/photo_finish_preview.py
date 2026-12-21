@@ -3,6 +3,7 @@
 import json
 from personal_best_preview import JOURNAL,CUTOFF,timestamp
 from gold_holder_history import HISTORY
+from score_rules import valid_baseline, better
 def preview(journal,history):
     if not isinstance(journal,dict) or journal.get('schema_version')!=1 or journal.get('policy')!='post_2026_11_19_approved_iscored_scores' or not isinstance(journal.get('scores'),dict):raise ValueError('Invalid approved score journal')
     if not isinstance(history,dict) or history.get('schema_version')!=1 or history.get('policy')!='observed_approved_snapshots_only' or not isinstance(history.get('holders_by_game'),dict) or not isinstance(history.get('transitions'),list):raise ValueError('Invalid Gold history')
@@ -21,7 +22,7 @@ def preview(journal,history):
         submitted=timestamp(row['date']);first=timestamp(row['first_observed_at'])
         if submitted<CUTOFF or submitted>first:raise ValueError('Invalid score timestamps')
         gold=history['holders_by_game'].get(gid)
-        if gold is None:continue
+        if gold is None or not valid_baseline(gid,gold):continue
         if not isinstance(gold,dict) or type(gold.get('score'))!=int or gold['score']<0 or not isinstance(gold.get('holders'),list) or not isinstance(gold.get('winning_scores'),list):raise ValueError('Malformed Gold baseline')
         observed=timestamp(gold['observed_at'])
         # The record must have been observed before submission, and still be the
@@ -30,7 +31,7 @@ def preview(journal,history):
         if str(gold.get('game','')).strip().casefold()=='test game':continue
         record=gold['score']
         # Integer-safe: 0 < record-score <= 1% of record.
-        if record>0 and score<record and 100*(record-score)<=record and player not in gold['holders']:
+        if record>0 and better(gid,record,score) and 100*abs(record-score)<=record and player not in gold['holders']:
             candidates.append({'player':player,'game_id':gid,'game':gold.get('game',''),'score_id':str(sid),'score':score,'gold_score':record,'gold_observed_at':observed.isoformat(),'submitted_at':submitted.isoformat()})
     earliest={}
     for x in sorted(candidates,key=lambda x:(x['submitted_at'],x['score_id'])):earliest.setdefault(x['player'],x)
