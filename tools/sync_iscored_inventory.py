@@ -23,6 +23,64 @@ SCORING = "iscored-game-scoring.json"
 INVENTORY = "marquee-game-inventory.json"
 LOGOS = "game-logo-map.json"
 STATUS = "iscored-inventory-status.json"
+TAGS = "iscored-game-tags.json"
+# More specific game types take precedence over the broad Arcade tag.
+# A console port with an explicit Arcade tag remains Arcade.
+CATEGORY_RULES = (
+    ("Pinball", {"pinball", "fx3"}),
+    ("Driving", {"driving"}),
+    ("Gun", {"gun"}),
+    ("Arcade", {"arcade"}),
+    ("Console", {"atari 2600", "nes", "snes", "gameboy", "game boy",
+                 "sega genesis", "sega dreamcast", "turbografx 16", "ps1", "ps2", "ps3",
+                 "playstation", "playstation 2", "playstation 3", "n64", "nintendo 64"}),
+    ("Other", {"other"}),
+)
+
+def normalize_tags(value):
+    """None/empty is an explicit untagged game; invalid data is not."""
+    if value is None or value == "":
+        return []
+    if isinstance(value, str):
+        value = json.loads(value)
+    if not isinstance(value, list) or len(value) > 64:
+        raise ValueError("Unexpected game tags")
+    if not all(isinstance(tag, str) and tag.strip() and len(tag) <= 100 and
+               not any(ord(c) < 32 or ord(c) == 127 for c in tag) for tag in value):
+        raise ValueError("Invalid game tag")
+    return sorted(set(tag.strip() for tag in value), key=lambda tag: (tag.casefold(), tag))
+
+def category_for(tags):
+    keys = {tag.casefold() for tag in tags}
+    return next((category for category, matches in CATEGORY_RULES if keys & matches), None)
+
+def plan_tags(raw, previous):
+    if previous is None:
+        previous = {"schema_version": 1, "games": {}}
+    if previous.get("schema_version") != 1 or not isinstance(previous.get("games"), dict):
+        raise ValueError("Invalid prior tag metadata")
+    games = {}
+    for gid, entry in previous["games"].items():
+        if not ID.fullmatch(gid) or not isinstance(entry, dict) or not isinstance(entry.get("tags"), list):
+            raise ValueError("Invalid saved tag entry")
+        tags = normalize_tags(entry["tags"])
+        games[gid] = {"tags": tags, "category": category_for(tags)}
+    unavailable = []
+    active = []
+    for row in raw:
+        gid = str(row["gameID"])
+        active.append(gid)
+        try:
+            if "tags" not in row:
+                raise ValueError("Tags missing from room response")
+            tags = normalize_tags(row["tags"])
+        except (ValueError, TypeError):
+            unavailable.append(gid)
+            continue
+        games[gid] = {"tags": tags, "category": category_for(tags)}
+    return {"schema_version": 1, "games": games, "active_ids": sorted(active, key=int),
+            "unavailable_tag_ids": sorted(unavailable, key=int)}
+
 
 def read_json(root, name):
     with (root / name).open(encoding="utf-8") as f:
@@ -41,7 +99,7 @@ def validated_maps(previous, inventory, logos):
                for k,v in previous["games"].items()):
         raise ValueError("Invalid prior scoring record")
 
-def plan(raw, previous, inventory, logos, *, minimum=300):
+def plan(raw, previous, inventory, logos, *, minimum=300, prior_tags=None):
     validated_maps(previous, inventory, logos)
     current = normalize(raw)
     games = current["games"]
@@ -88,7 +146,9 @@ def plan(raw, previous, inventory, logos, *, minimum=300):
         "added_logo_ids": ordered(set(merged_logos) - set(logos)),
         "changed_logo_ids": ordered(k for k in logos if merged_logos[k] != logos[k]),
     }
-    return {SCORING: current, INVENTORY: {"games": merged_names}, LOGOS: merged_logos, STATUS: status}, report
+    tag_data = plan_tags(raw, prior_tags)
+    return {SCORING: current, INVENTORY: {"games": merged_names}, LOGOS: merged_logos,
+            STATUS: status, TAGS: tag_data}, report
 
 def serialize(data):
     return json.dumps(data, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
@@ -97,11 +157,15 @@ def sync(root=ROOT, *, preview=False):
     request = Request(URL, headers={"User-Agent": "BigDaddysArcadeLegends/1.7", "Accept": "application/json"})
     with urlopen(request, timeout=45) as response:
         raw = json.load(response)
-    outputs, report = plan(raw, read_json(root, SCORING), read_json(root, INVENTORY), read_json(root, LOGOS))
+    outputs, report = plan(raw, read_json(root, SCORING), read_json(root, INVENTORY), read_json(root, LOGOS),
+                           prior_tags=read_json(root, TAGS) if (root / TAGS).exists() else None)
     for k,v in report.items():
         print(f"{k}: {len(v)}")
     print(json.dumps({k:v for k,v in outputs[STATUS].items() if isinstance(v,int)}, sort_keys=True))
     print(f"Missing artwork: {len(outputs[STATUS]['missing_display_logo_ids'])}; absent IDs tracked, not deleted: {len(outputs[STATUS]['absent_from_current_feed_ids'])}")
+    tags = outputs[TAGS]
+    print(f"Categorized: {sum(bool(tags['games'].get(gid, {}).get('category')) for gid in tags['active_ids'])}; "
+          f"tag data unavailable: {len(tags['unavailable_tag_ids'])}")
     if preview:
         return
     # Prepare every changed file first; only publish together in the workflow commit.
