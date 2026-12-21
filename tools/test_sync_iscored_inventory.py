@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import json
 import unittest
-from sync_iscored_inventory import plan, SCORING, INVENTORY, LOGOS, STATUS
+from sync_iscored_inventory import plan, SCORING, INVENTORY, LOGOS, STATUS, TAGS
 
 def row(gid, name, logo=None, **extra):
     return {"gameID":gid,"gameName":name,"GameLogo":logo,"RoomID":1118,"ScoreType":None,"SortAscending":None,**extra}
@@ -39,6 +39,25 @@ class SyncTest(unittest.TestCase):
             with self.subTest(feed=feed):
                 with self.assertRaises(ValueError): self.runplan(feed)
         self.assertEqual(before,json.dumps([self.old,self.inventory,self.logos]))
+    def test_tag_categorization_and_changes(self):
+        a,_=self.runplan([row(1,"Old name",tags='["Arcade","Driving","1 Credit"]'),
+                           row(2,"Absent",tags=["TurboGrafx 16","Pinball"]),
+                           row(4,"New",tags=["NES","Unknown"])])
+        self.assertEqual(a[TAGS]["games"]["1"], {"tags":["1 Credit","Arcade","Driving"],"category":"Driving"})
+        self.assertEqual(a[TAGS]["games"]["2"]["category"],"Pinball")
+        self.assertEqual(a[TAGS]["games"]["4"]["category"],"Console")
+        b,_=plan([row(1,"Old name",tags=["Arcade","Gun"]),row(2,"Absent",tags=None)],
+                 self.old,a[INVENTORY],a[LOGOS],minimum=1,prior_tags=a[TAGS])
+        self.assertEqual(b[TAGS]["games"]["1"]["category"],"Gun")
+        self.assertEqual(b[TAGS]["games"]["2"],{"tags":[],"category":None})
+        self.assertEqual(b[TAGS]["games"]["4"],a[TAGS]["games"]["4"])
+        self.assertNotIn("4",b[TAGS]["active_ids"])
+    def test_missing_or_invalid_tags_retain_last_known(self):
+        a,_=self.runplan([row(1,"Old name",tags=["Arcade"]),row(2,"Absent",tags=["NES"])])
+        b,_=plan([row(1,"Old name",tags="not JSON"),row(2,"Absent")],
+                 self.old,a[INVENTORY],a[LOGOS],minimum=1,prior_tags=a[TAGS])
+        self.assertEqual(a[TAGS]["games"],b[TAGS]["games"])
+        self.assertEqual(b[TAGS]["unavailable_tag_ids"],["1","2"])
     def test_stable_second_run_and_return(self):
         raw=[row(1,"Renamed","/images/games/game10"),row(4,"New")]
         a,_=self.runplan(raw)
