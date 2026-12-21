@@ -1,5 +1,5 @@
 import unittest
-from audit_iscored_integration import audit, report_markdown
+from audit_iscored_integration import audit, report_markdown, room_from_rules
 
 def game(gid, kind=None, direction=None, tags=None):
     return dict(gameID=gid, gameName=f"Game {gid}", RoomID=1118,
@@ -31,6 +31,12 @@ class TestAudit(unittest.TestCase):
     def test_ties_and_single_player(self):
         self.flat["scores"]=[score(1,"A",6010),score(1,"B",6010),score(4,"A",79)]
         self.assertEqual(self.run_audit()["champion_mismatch_ids"],[])
+    def test_snapshot_mode(self):
+        rules={"1":{"name":"Timer","score_type":"time","sort_ascending":True}}
+        result=audit(room_from_rules(rules), {"scores":self.flat["scores"][:2]}, {}, rules, minimum=1, tags_available=False)
+        self.assertEqual(result["champion_mismatch_ids"],["1"])
+        self.assertIsNone(result["tagged_games"])
+        self.assertIn("not checked in snapshot mode",report_markdown(result))
     def test_reject_invalid(self):
         self.room[0]["RoomID"]=9
         with self.assertRaises(ValueError):
