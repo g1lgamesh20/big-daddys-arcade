@@ -1,6 +1,26 @@
 {
-  "updated_at": "2026-12-21T22:16:17.008762+00:00",
+  "updated_at": "2026-12-21T23:18:34.181547+00:00",
   "alerts": [
+    {
+      "id": "399198",
+      "player": "SPC",
+      "game": "Gauntlet",
+      "game_id": "72620",
+      "score": 5840,
+      "date": "2026-12-21 17:08:26",
+      "rank": 1,
+      "medal": "gold"
+    },
+    {
+      "id": "399195",
+      "player": "SPC",
+      "game": "Food Fight",
+      "game_id": "101601",
+      "score": 13500,
+      "date": "2026-12-21 17:02:30",
+      "rank": 1,
+      "medal": "gold"
+    },
     {
       "id": "398824",
       "player": "SPC",
@@ -980,26 +1000,6 @@
       "date": "2026-11-26 00:10:05",
       "rank": 2,
       "medal": "silver"
-    },
-    {
-      "id": "390128",
-      "player": "POD",
-      "game": "Beetlejuice (Spooky)",
-      "game_id": "113824",
-      "score": 15616270,
-      "date": "2026-11-26 00:05:16",
-      "rank": 1,
-      "medal": "gold"
-    },
-    {
-      "id": "390105",
-      "player": "POD",
-      "game": "JAWS (LE) (Stern 2024)",
-      "game_id": "113819",
-      "score": 58976090,
-      "date": "2026-11-25 23:14:34",
-      "rank": 1,
-      "medal": "gold"
     }
   ]
 }

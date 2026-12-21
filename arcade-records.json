@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-21T22:16:17.008762+00:00",
+  "updated_at": "2026-12-21T23:18:34.181547+00:00",
   "records": [
+    {
+      "id": "399198",
+      "player": "SPC",
+      "game": "Gauntlet",
+      "game_id": "72620",
+      "score": 5840,
+      "date": "2026-12-21 17:08:26",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "399195",
+      "player": "SPC",
+      "game": "Food Fight",
+      "game_id": "101601",
+      "score": 13500,
+      "date": "2026-12-21 17:02:30",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
     {
       "id": "398824",
       "player": "SPC",

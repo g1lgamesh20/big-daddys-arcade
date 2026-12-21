@@ -1,31 +1,31 @@
 {
-  "updated_at": "2026-12-21T22:16:17.008762+00:00",
+  "updated_at": "2026-12-21T23:18:34.181547+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
     {
       "player": "DON",
-      "points": 22125,
+      "points": 22110,
       "games": 229,
-      "gold": 160,
+      "gold": 159,
       "silver": 53,
-      "bronze": 12
+      "bronze": 13
     },
     {
       "player": "VJG",
-      "points": 9457,
+      "points": 9442,
       "games": 103,
-      "gold": 34,
+      "gold": 33,
       "silver": 41,
-      "bronze": 19
+      "bronze": 20
     },
     {
       "player": "SPC",
-      "points": 8461,
-      "games": 89,
-      "gold": 52,
+      "points": 8730,
+      "games": 92,
+      "gold": 53,
       "silver": 24,
-      "bronze": 11
+      "bronze": 12
     },
     {
       "player": "DAY",
@@ -69,11 +69,11 @@
     },
     {
       "player": "FO",
-      "points": 1981,
+      "points": 1996,
       "games": 22,
-      "gold": 7,
+      "gold": 8,
       "silver": 3,
-      "bronze": 5
+      "bronze": 4
     },
     {
       "player": "SMS",
@@ -85,7 +85,7 @@
     },
     {
       "player": "BGR",
-      "points": 864,
+      "points": 863,
       "games": 10,
       "gold": 1,
       "silver": 3,
@@ -354,9 +354,11 @@
       "player": "VJG",
       "game": "Barnstorming (Atari2600)",
       "game_id": "84683",
-      "score": 57890,
-      "date": "2026-12-07 20:52:56",
-      "score_id": "394577",
+      "score": 37710,
+      "date": "2026-12-07 20:58:57",
+      "score_id": "394578",
+      "scoring_rule": "time:ascending",
+      "display_score": "0:37.710",
       "rank": 1
     },
     {
@@ -882,12 +884,14 @@
       "rank": 1
     },
     {
-      "player": "SPC",
+      "player": "FO",
       "game": "Dragster",
       "game_id": "50333",
-      "score": 6012,
-      "date": "2024-01-22 13:10:32",
-      "score_id": "74507",
+      "score": 6010,
+      "date": "2024-01-22 13:09:57",
+      "score_id": "74505",
+      "scoring_rule": "time:ascending",
+      "display_score": "0:06.01",
       "rank": 1
     },
     {
@@ -1026,12 +1030,12 @@
       "rank": 1
     },
     {
-      "player": "DON",
+      "player": "SPC",
       "game": "Food Fight",
       "game_id": "101601",
-      "score": 9700,
-      "date": "2026-06-23 21:22:09",
-      "score_id": "320679",
+      "score": 13500,
+      "date": "2026-12-21 17:02:30",
+      "score_id": "399195",
       "rank": 1
     },
     {
@@ -1089,12 +1093,12 @@
       "rank": 1
     },
     {
-      "player": "VJG",
+      "player": "SPC",
       "game": "Gauntlet",
       "game_id": "72620",
-      "score": 2700,
-      "date": "2026-11-20 18:22:19",
-      "score_id": "388280",
+      "score": 5840,
+      "date": "2026-12-21 17:08:26",
+      "score_id": "399198",
       "rank": 1
     },
     {
@@ -1149,6 +1153,8 @@
       "score": 79,
       "date": "2026-11-20 18:49:38",
       "score_id": "388296",
+      "scoring_rule": "points:ascending",
+      "display_score": "79",
       "rank": 1
     },
     {
@@ -2751,6 +2757,8 @@
       "score": 168460,
       "date": "2026-12-14 21:23:49",
       "score_id": "397103",
+      "scoring_rule": "time:ascending",
+      "display_score": "2:48.460",
       "rank": 1
     },
     {
@@ -3136,9 +3144,11 @@
       "player": "VJG",
       "game": "Barnstorming (Atari2600)",
       "game_id": "84683",
-      "score": 57890,
-      "date": "2026-12-07 20:52:56",
-      "score_id": "394577",
+      "score": 37710,
+      "date": "2026-12-07 20:58:57",
+      "score_id": "394578",
+      "scoring_rule": "time:ascending",
+      "display_score": "0:37.710",
       "rank": 1
     },
     {
@@ -3723,12 +3733,14 @@
     },
     {
       "kind": "champion",
-      "player": "SPC",
+      "player": "FO",
       "game": "Dragster",
       "game_id": "50333",
-      "score": 6012,
-      "date": "2024-01-22 13:10:32",
-      "score_id": "74507",
+      "score": 6010,
+      "date": "2024-01-22 13:09:57",
+      "score_id": "74505",
+      "scoring_rule": "time:ascending",
+      "display_score": "0:06.01",
       "rank": 1
     },
     {
@@ -3883,12 +3895,12 @@
     },
     {
       "kind": "champion",
-      "player": "DON",
+      "player": "SPC",
       "game": "Food Fight",
       "game_id": "101601",
-      "score": 9700,
-      "date": "2026-06-23 21:22:09",
-      "score_id": "320679",
+      "score": 13500,
+      "date": "2026-12-21 17:02:30",
+      "score_id": "399195",
       "rank": 1
     },
     {
@@ -3953,12 +3965,12 @@
     },
     {
       "kind": "champion",
-      "player": "VJG",
+      "player": "SPC",
       "game": "Gauntlet",
       "game_id": "72620",
-      "score": 2700,
-      "date": "2026-11-20 18:22:19",
-      "score_id": "388280",
+      "score": 5840,
+      "date": "2026-12-21 17:08:26",
+      "score_id": "399198",
       "rank": 1
     },
     {
@@ -4019,6 +4031,8 @@
       "score": 79,
       "date": "2026-11-20 18:49:38",
       "score_id": "388296",
+      "scoring_rule": "points:ascending",
+      "display_score": "79",
       "rank": 1
     },
     {
@@ -5799,6 +5813,8 @@
       "score": 168460,
       "date": "2026-12-14 21:23:49",
       "score_id": "397103",
+      "scoring_rule": "time:ascending",
+      "display_score": "2:48.460",
       "rank": 1
     },
     {
@@ -5944,6 +5960,33 @@
     {
       "kind": "recent",
       "player": "SPC",
+      "game": "Ghosts 'n Goblins",
+      "game_id": "50042",
+      "score": 22600,
+      "date": "2026-12-21 17:14:20",
+      "score_id": "399201"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "Gauntlet",
+      "game_id": "72620",
+      "score": 5840,
+      "date": "2026-12-21 17:08:26",
+      "score_id": "399198"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "Food Fight",
+      "game_id": "101601",
+      "score": 13500,
+      "date": "2026-12-21 17:02:30",
+      "score_id": "399195"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
       "game": "mortal kombat 2",
       "game_id": "73290",
       "score": 3,
@@ -6021,33 +6064,6 @@
       "score": 23,
       "date": "2026-12-17 20:58:01",
       "score_id": "397638"
-    },
-    {
-      "kind": "recent",
-      "player": "KAK",
-      "game": "Joust",
-      "game_id": "50051",
-      "score": 18750,
-      "date": "2026-12-17 20:51:35",
-      "score_id": "397636"
-    },
-    {
-      "kind": "recent",
-      "player": "FO",
-      "game": "Joust",
-      "game_id": "50051",
-      "score": 27800,
-      "date": "2026-12-17 20:51:09",
-      "score_id": "397635"
-    },
-    {
-      "kind": "recent",
-      "player": "FO",
-      "game": "Cactus Jack's",
-      "game_id": "115016",
-      "score": 1905630,
-      "date": "2026-12-17 20:50:20",
-      "score_id": "397634"
     }
   ],
   "total_games": 301,

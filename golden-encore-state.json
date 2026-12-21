@@ -3,6 +3,7 @@
   "gold_by_game": {
     "86901": {
       "score": 1335983720,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -18,6 +19,7 @@
     },
     "112923": {
       "score": 319845820,
+      "scoring_rule": "points:descending",
       "holders": [
         "DAY"
       ],
@@ -33,6 +35,7 @@
     },
     "50055": {
       "score": 203410810,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -48,6 +51,7 @@
     },
     "112919": {
       "score": 181991950,
+      "scoring_rule": "points:descending",
       "holders": [
         "DAY"
       ],
@@ -63,6 +67,7 @@
     },
     "112920": {
       "score": 64912340,
+      "scoring_rule": "points:descending",
       "holders": [
         "DAY"
       ],
@@ -78,6 +83,7 @@
     },
     "112922": {
       "score": 52477510,
+      "scoring_rule": "points:descending",
       "holders": [
         "DAY"
       ],
@@ -93,6 +99,7 @@
     },
     "58361": {
       "score": 35921970,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -108,6 +115,7 @@
     },
     "86266": {
       "score": 25150393,
+      "scoring_rule": "points:descending",
       "holders": [
         "RPS"
       ],
@@ -123,6 +131,7 @@
     },
     "86388": {
       "score": 21690720,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -138,6 +147,7 @@
     },
     "86776": {
       "score": 18795700,
+      "scoring_rule": "points:descending",
       "holders": [
         "DAY"
       ],
@@ -153,6 +163,7 @@
     },
     "86258": {
       "score": 18100629,
+      "scoring_rule": "points:descending",
       "holders": [
         "DAY"
       ],
@@ -168,6 +179,7 @@
     },
     "86751": {
       "score": 17169500,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -183,6 +195,7 @@
     },
     "86264": {
       "score": 16745250,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -198,6 +211,7 @@
     },
     "112918": {
       "score": 16170370,
+      "scoring_rule": "points:descending",
       "holders": [
         "DAY"
       ],
@@ -213,6 +227,7 @@
     },
     "86385": {
       "score": 15706010,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -228,6 +243,7 @@
     },
     "58357": {
       "score": 15560730,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -243,6 +259,7 @@
     },
     "86393": {
       "score": 15322460,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -258,6 +275,7 @@
     },
     "62265": {
       "score": 14957410,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -273,6 +291,7 @@
     },
     "106101": {
       "score": 11599217,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -288,6 +307,7 @@
     },
     "58287": {
       "score": 10980000,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -303,6 +323,7 @@
     },
     "113231": {
       "score": 10602900,
+      "scoring_rule": "points:descending",
       "holders": [
         "DAY"
       ],
@@ -318,6 +339,7 @@
     },
     "72616": {
       "score": 13889590,
+      "scoring_rule": "points:descending",
       "holders": [
         "DAY"
       ],
@@ -333,6 +355,7 @@
     },
     "86386": {
       "score": 8053250,
+      "scoring_rule": "points:descending",
       "holders": [
         "RPS"
       ],
@@ -348,6 +371,7 @@
     },
     "106140": {
       "score": 7748100,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -363,6 +387,7 @@
     },
     "106681": {
       "score": 7617236,
+      "scoring_rule": "points:descending",
       "holders": [
         "DAY"
       ],
@@ -378,6 +403,7 @@
     },
     "86746": {
       "score": 7436064,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -393,6 +419,7 @@
     },
     "86396": {
       "score": 6172910,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -408,6 +435,7 @@
     },
     "86395": {
       "score": 6129884,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -423,6 +451,7 @@
     },
     "58362": {
       "score": 5773180,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -438,6 +467,7 @@
     },
     "86265": {
       "score": 5683181,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -453,6 +483,7 @@
     },
     "86263": {
       "score": 5379202,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -468,6 +499,7 @@
     },
     "86756": {
       "score": 4831834,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -483,6 +515,7 @@
     },
     "50050": {
       "score": 4185460,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -498,6 +531,7 @@
     },
     "86260": {
       "score": 3544401,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -513,6 +547,7 @@
     },
     "50328": {
       "score": 3540140,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -528,6 +563,7 @@
     },
     "86267": {
       "score": 3539890,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -543,6 +579,7 @@
     },
     "106167": {
       "score": 3208712,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -558,6 +595,7 @@
     },
     "50101": {
       "score": 2955630,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -573,6 +611,7 @@
     },
     "106139": {
       "score": 2733340,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -588,6 +627,7 @@
     },
     "106169": {
       "score": 2377003,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -603,6 +643,7 @@
     },
     "113221": {
       "score": 2096000,
+      "scoring_rule": "points:descending",
       "holders": [
         "FO"
       ],
@@ -618,6 +659,7 @@
     },
     "106174": {
       "score": 2074192,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -633,6 +675,7 @@
     },
     "50327": {
       "score": 1812500,
+      "scoring_rule": "points:descending",
       "holders": [
         "VJG"
       ],
@@ -648,6 +691,7 @@
     },
     "106684": {
       "score": 1533000,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -663,6 +707,7 @@
     },
     "106682": {
       "score": 1509566,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -678,6 +723,7 @@
     },
     "50353": {
       "score": 1399980,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -693,6 +739,7 @@
     },
     "106171": {
       "score": 1375502,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -708,6 +755,7 @@
     },
     "86262": {
       "score": 1373758,
+      "scoring_rule": "points:descending",
       "holders": [
         "RPS"
       ],
@@ -723,6 +771,7 @@
     },
     "58359": {
       "score": 1281090,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -738,6 +787,7 @@
     },
     "70364": {
       "score": 1110750,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -753,6 +803,7 @@
     },
     "50012": {
       "score": 1057640,
+      "scoring_rule": "points:descending",
       "holders": [
         "VJG"
       ],
@@ -768,6 +819,7 @@
     },
     "113220": {
       "score": 684300,
+      "scoring_rule": "points:descending",
       "holders": [
         "FO"
       ],
@@ -783,6 +835,7 @@
     },
     "101607": {
       "score": 627000,
+      "scoring_rule": "points:descending",
       "holders": [
         "SMS"
       ],
@@ -798,6 +851,7 @@
     },
     "73894": {
       "score": 583800,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -813,6 +867,7 @@
     },
     "101612": {
       "score": 570000,
+      "scoring_rule": "points:descending",
       "holders": [
         "DAY"
       ],
@@ -828,6 +883,7 @@
     },
     "50001": {
       "score": 203520,
+      "scoring_rule": "points:descending",
       "holders": [
         "RDG"
       ],
@@ -843,6 +899,7 @@
     },
     "50022": {
       "score": 467990,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -858,6 +915,7 @@
     },
     "50346": {
       "score": 272600,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -873,6 +931,7 @@
     },
     "50239": {
       "score": 243500,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -888,6 +947,7 @@
     },
     "58286": {
       "score": 234631,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -903,6 +963,7 @@
     },
     "72478": {
       "score": 221820,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -918,6 +979,7 @@
     },
     "73288": {
       "score": 200700,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -933,6 +995,7 @@
     },
     "73284": {
       "score": 199200,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -948,6 +1011,7 @@
     },
     "73168": {
       "score": 185500,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -963,6 +1027,7 @@
     },
     "58360": {
       "score": 176170,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -978,6 +1043,7 @@
     },
     "50010": {
       "score": 155340,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -993,6 +1059,7 @@
     },
     "50348": {
       "score": 145980,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -1008,6 +1075,7 @@
     },
     "50043": {
       "score": 144000,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -1023,6 +1091,7 @@
     },
     "50005": {
       "score": 141500,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -1038,6 +1107,7 @@
     },
     "73126": {
       "score": 161470,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -1053,6 +1123,7 @@
     },
     "112914": {
       "score": 126850,
+      "scoring_rule": "points:descending",
       "holders": [
         "RDG"
       ],
@@ -1068,6 +1139,7 @@
     },
     "50058": {
       "score": 109080,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -1083,6 +1155,7 @@
     },
     "50236": {
       "score": 107000,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -1098,6 +1171,7 @@
     },
     "50046": {
       "score": 100430,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -1113,6 +1187,7 @@
     },
     "50041": {
       "score": 93340,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -1128,6 +1203,7 @@
     },
     "50169": {
       "score": 89165,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -1143,6 +1219,7 @@
     },
     "112664": {
       "score": 152700,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -1158,6 +1235,7 @@
     },
     "50164": {
       "score": 85400,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -1173,6 +1251,7 @@
     },
     "50167": {
       "score": 83075,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -1188,6 +1267,7 @@
     },
     "50261": {
       "score": 81800,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -1203,6 +1283,7 @@
     },
     "50013": {
       "score": 81000,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -1218,6 +1299,7 @@
     },
     "50223": {
       "score": 73950,
+      "scoring_rule": "points:descending",
       "holders": [
         "RDG"
       ],
@@ -1233,6 +1315,7 @@
     },
     "50177": {
       "score": 71230,
+      "scoring_rule": "points:descending",
       "holders": [
         "RDG"
       ],
@@ -1248,6 +1331,7 @@
     },
     "50406": {
       "score": 70900,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -1263,6 +1347,7 @@
     },
     "50011": {
       "score": 70800,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -1278,6 +1363,7 @@
     },
     "62267": {
       "score": 72900,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -1293,6 +1379,7 @@
     },
     "50172": {
       "score": 68870,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -1308,6 +1395,7 @@
     },
     "50165": {
       "score": 68425,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -1323,6 +1411,7 @@
     },
     "50260": {
       "score": 63720,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -1338,6 +1427,7 @@
     },
     "72179": {
       "score": 63610,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -1353,6 +1443,7 @@
     },
     "112913": {
       "score": 63450,
+      "scoring_rule": "points:descending",
       "holders": [
         "RDG"
       ],
@@ -1368,6 +1459,7 @@
     },
     "50341": {
       "score": 60734,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -1383,6 +1475,7 @@
     },
     "50313": {
       "score": 59100,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -1398,6 +1491,7 @@
     },
     "50034": {
       "score": 58100,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -1413,6 +1507,7 @@
     },
     "50168": {
       "score": 57780,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -1428,6 +1523,7 @@
     },
     "50251": {
       "score": 57350,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -1443,6 +1539,7 @@
     },
     "50242": {
       "score": 56640,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -1458,6 +1555,7 @@
     },
     "50056": {
       "score": 56575,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -1473,6 +1571,7 @@
     },
     "50230": {
       "score": 56550,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -1488,6 +1587,7 @@
     },
     "50336": {
       "score": 55863,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -1503,6 +1603,7 @@
     },
     "113225": {
       "score": 55220,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -1518,6 +1619,7 @@
     },
     "50032": {
       "score": 55000,
+      "scoring_rule": "points:descending",
       "holders": [
         "VJG"
       ],
@@ -1533,6 +1635,7 @@
     },
     "50045": {
       "score": 54900,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -1548,6 +1651,7 @@
     },
     "50036": {
       "score": 66600,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -1563,6 +1667,7 @@
     },
     "73212": {
       "score": 54550,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -1578,6 +1683,7 @@
     },
     "50003": {
       "score": 53020,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -1593,6 +1699,7 @@
     },
     "50064": {
       "score": 52720,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -1608,6 +1715,7 @@
     },
     "50042": {
       "score": 51700,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -1623,6 +1731,7 @@
     },
     "50175": {
       "score": 51130,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -1638,6 +1747,7 @@
     },
     "50315": {
       "score": 50500,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -1653,6 +1763,7 @@
     },
     "50170": {
       "score": 49750,
+      "scoring_rule": "points:descending",
       "holders": [
         "KAK"
       ],
@@ -1668,6 +1779,7 @@
     },
     "50002": {
       "score": 49510,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -1683,6 +1795,7 @@
     },
     "50930": {
       "score": 49090,
+      "scoring_rule": "points:descending",
       "holders": [
         "MAB"
       ],
@@ -1698,6 +1811,7 @@
     },
     "49995": {
       "score": 48120,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -1713,6 +1827,7 @@
     },
     "84699": {
       "score": 76800,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -1728,6 +1843,7 @@
     },
     "50029": {
       "score": 46825,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -1743,6 +1859,7 @@
     },
     "101605": {
       "score": 46740,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -1758,6 +1875,7 @@
     },
     "50031": {
       "score": 71340,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -1773,6 +1891,7 @@
     },
     "49997": {
       "score": 49400,
+      "scoring_rule": "points:descending",
       "holders": [
         "VJG"
       ],
@@ -1788,6 +1907,7 @@
     },
     "50166": {
       "score": 44470,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -1803,6 +1923,7 @@
     },
     "49991": {
       "score": 42840,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -1818,6 +1939,7 @@
     },
     "50252": {
       "score": 42700,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -1833,6 +1955,7 @@
     },
     "50221": {
       "score": 42280,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -1848,6 +1971,7 @@
     },
     "72950": {
       "score": 42070,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -1863,6 +1987,7 @@
     },
     "50320": {
       "score": 40875,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -1877,7 +2002,8 @@
       ]
     },
     "84683": {
-      "score": 57890,
+      "score": 37710,
+      "scoring_rule": "time:ascending",
       "holders": [
         "VJG"
       ],
@@ -1885,14 +2011,15 @@
       "winning_scores": [
         {
           "player": "VJG",
-          "score": 57890,
-          "score_id": "394577",
+          "score": 37710,
+          "score_id": "394578",
           "game": "Barnstorming (Atari2600)"
         }
       ]
     },
     "50237": {
       "score": 40000,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -1908,6 +2035,7 @@
     },
     "70348": {
       "score": 38040,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -1923,6 +2051,7 @@
     },
     "71993": {
       "score": 102650,
+      "scoring_rule": "points:descending",
       "holders": [
         "FO"
       ],
@@ -1938,6 +2067,7 @@
     },
     "50234": {
       "score": 37740,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -1953,6 +2083,7 @@
     },
     "50048": {
       "score": 37400,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -1968,6 +2099,7 @@
     },
     "49998": {
       "score": 36590,
+      "scoring_rule": "points:descending",
       "holders": [
         "VJG"
       ],
@@ -1983,6 +2115,7 @@
     },
     "50026": {
       "score": 36400,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -1998,6 +2131,7 @@
     },
     "50228": {
       "score": 35900,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -2013,6 +2147,7 @@
     },
     "50314": {
       "score": 35000,
+      "scoring_rule": "points:descending",
       "holders": [
         "KAK"
       ],
@@ -2028,6 +2163,7 @@
     },
     "50323": {
       "score": 34870,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -2043,6 +2179,7 @@
     },
     "50051": {
       "score": 34050,
+      "scoring_rule": "points:descending",
       "holders": [
         "VJG"
       ],
@@ -2058,6 +2195,7 @@
     },
     "50007": {
       "score": 33800,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -2073,6 +2211,7 @@
     },
     "50219": {
       "score": 33350,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -2088,6 +2227,7 @@
     },
     "70346": {
       "score": 34860,
+      "scoring_rule": "points:descending",
       "holders": [
         "VJG"
       ],
@@ -2103,6 +2243,7 @@
     },
     "50322": {
       "score": 33200,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -2118,6 +2259,7 @@
     },
     "50021": {
       "score": 37750,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -2133,6 +2275,7 @@
     },
     "50224": {
       "score": 32500,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -2148,6 +2291,7 @@
     },
     "50015": {
       "score": 31630,
+      "scoring_rule": "points:descending",
       "holders": [
         "RDG"
       ],
@@ -2163,6 +2307,7 @@
     },
     "101598": {
       "score": 30690,
+      "scoring_rule": "points:descending",
       "holders": [
         "KAK"
       ],
@@ -2178,6 +2323,7 @@
     },
     "49994": {
       "score": 30480,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -2193,6 +2339,7 @@
     },
     "50019": {
       "score": 30000,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -2208,6 +2355,7 @@
     },
     "50008": {
       "score": 29900,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -2223,6 +2371,7 @@
     },
     "50249": {
       "score": 29540,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -2238,6 +2387,7 @@
     },
     "50052": {
       "score": 42461,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -2253,6 +2403,7 @@
     },
     "50391": {
       "score": 34500,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -2268,6 +2419,7 @@
     },
     "73127": {
       "score": 28600,
+      "scoring_rule": "points:descending",
       "holders": [
         "SMS"
       ],
@@ -2283,6 +2435,7 @@
     },
     "72617": {
       "score": 27700,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -2298,6 +2451,7 @@
     },
     "50157": {
       "score": 27556,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -2313,6 +2467,7 @@
     },
     "50037": {
       "score": 27550,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -2328,6 +2483,7 @@
     },
     "101603": {
       "score": 31930,
+      "scoring_rule": "points:descending",
       "holders": [
         "VJG"
       ],
@@ -2343,6 +2499,7 @@
     },
     "49999": {
       "score": 27315,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -2358,6 +2515,7 @@
     },
     "50025": {
       "score": 27284,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -2373,6 +2531,7 @@
     },
     "52039": {
       "score": 26800,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -2388,6 +2547,7 @@
     },
     "50216": {
       "score": 26000,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -2403,6 +2563,7 @@
     },
     "50160": {
       "score": 24900,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -2418,6 +2579,7 @@
     },
     "50009": {
       "score": 24860,
+      "scoring_rule": "points:descending",
       "holders": [
         "KAK"
       ],
@@ -2433,6 +2595,7 @@
     },
     "50434": {
       "score": 23810,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -2448,6 +2611,7 @@
     },
     "50061": {
       "score": 23580,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -2463,6 +2627,7 @@
     },
     "50245": {
       "score": 23547,
+      "scoring_rule": "points:descending",
       "holders": [
         "KAK"
       ],
@@ -2478,6 +2643,7 @@
     },
     "50060": {
       "score": 23476,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -2493,6 +2659,7 @@
     },
     "50054": {
       "score": 23350,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -2508,6 +2675,7 @@
     },
     "50258": {
       "score": 23000,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -2523,6 +2691,7 @@
     },
     "75251": {
       "score": 22340,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -2538,6 +2707,7 @@
     },
     "50317": {
       "score": 21790,
+      "scoring_rule": "points:descending",
       "holders": [
         "VJG"
       ],
@@ -2553,6 +2723,7 @@
     },
     "72623": {
       "score": 40400,
+      "scoring_rule": "points:descending",
       "holders": [
         "VJG"
       ],
@@ -2568,6 +2739,7 @@
     },
     "50253": {
       "score": 19988,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -2583,6 +2755,7 @@
     },
     "50062": {
       "score": 27120,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -2598,6 +2771,7 @@
     },
     "50000": {
       "score": 19600,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -2613,6 +2787,7 @@
     },
     "50016": {
       "score": 19550,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -2628,6 +2803,7 @@
     },
     "50024": {
       "score": 19550,
+      "scoring_rule": "points:descending",
       "holders": [
         "KAK"
       ],
@@ -2643,6 +2819,7 @@
     },
     "50244": {
       "score": 19380,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -2658,6 +2835,7 @@
     },
     "50033": {
       "score": 18300,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -2673,6 +2851,7 @@
     },
     "50325": {
       "score": 18180,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -2688,6 +2867,7 @@
     },
     "70343": {
       "score": 18000,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -2703,6 +2883,7 @@
     },
     "101606": {
       "score": 17985,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -2718,6 +2899,7 @@
     },
     "101599": {
       "score": 17300,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -2733,6 +2915,7 @@
     },
     "73962": {
       "score": 17200,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -2748,6 +2931,7 @@
     },
     "50232": {
       "score": 19183,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -2763,6 +2947,7 @@
     },
     "58358": {
       "score": 16770,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -2778,6 +2963,7 @@
     },
     "50049": {
       "score": 16200,
+      "scoring_rule": "points:descending",
       "holders": [
         "SMS"
       ],
@@ -2793,6 +2979,7 @@
     },
     "49996": {
       "score": 15980,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -2808,6 +2995,7 @@
     },
     "50053": {
       "score": 15675,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -2823,6 +3011,7 @@
     },
     "50017": {
       "score": 19520,
+      "scoring_rule": "points:descending",
       "holders": [
         "RDG"
       ],
@@ -2838,6 +3027,7 @@
     },
     "50059": {
       "score": 15400,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -2853,6 +3043,7 @@
     },
     "50047": {
       "score": 15100,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -2868,6 +3059,7 @@
     },
     "50231": {
       "score": 15620,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -2883,6 +3075,7 @@
     },
     "50329": {
       "score": 17210,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -2898,6 +3091,7 @@
     },
     "50241": {
       "score": 14800,
+      "scoring_rule": "points:descending",
       "holders": [
         "SMS"
       ],
@@ -2913,6 +3107,7 @@
     },
     "50316": {
       "score": 14275,
+      "scoring_rule": "points:descending",
       "holders": [
         "SMS"
       ],
@@ -2928,6 +3123,7 @@
     },
     "101604": {
       "score": 13840,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -2943,6 +3139,7 @@
     },
     "50171": {
       "score": 13490,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -2958,6 +3155,7 @@
     },
     "50217": {
       "score": 15000,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -2973,6 +3171,7 @@
     },
     "50018": {
       "score": 13010,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -2988,6 +3187,7 @@
     },
     "50301": {
       "score": 13000,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -3003,6 +3203,7 @@
     },
     "50240": {
       "score": 27090,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -3018,6 +3219,7 @@
     },
     "50307": {
       "score": 12350,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -3033,6 +3235,7 @@
     },
     "49992": {
       "score": 12200,
+      "scoring_rule": "points:descending",
       "holders": [
         "VJG"
       ],
@@ -3048,6 +3251,7 @@
     },
     "50057": {
       "score": 18076,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -3063,6 +3267,7 @@
     },
     "50254": {
       "score": 11020,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -3078,6 +3283,7 @@
     },
     "50176": {
       "score": 10950,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -3093,6 +3299,7 @@
     },
     "101600": {
       "score": 10800,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -3108,6 +3315,7 @@
     },
     "50248": {
       "score": 10680,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -3123,6 +3331,7 @@
     },
     "73281": {
       "score": 10551,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -3138,6 +3347,7 @@
     },
     "50044": {
       "score": 10440,
+      "scoring_rule": "points:descending",
       "holders": [
         "RDG"
       ],
@@ -3153,6 +3363,7 @@
     },
     "50342": {
       "score": 11650,
+      "scoring_rule": "points:descending",
       "holders": [
         "VJG"
       ],
@@ -3168,6 +3379,7 @@
     },
     "50220": {
       "score": 11100,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -3183,6 +3395,7 @@
     },
     "50340": {
       "score": 9960,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -3198,6 +3411,7 @@
     },
     "50014": {
       "score": 11600,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -3213,6 +3427,7 @@
     },
     "50257": {
       "score": 9790,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -3227,22 +3442,24 @@
       ]
     },
     "101601": {
-      "score": 9700,
+      "score": 13500,
+      "scoring_rule": "points:descending",
       "holders": [
-        "DON"
+        "SPC"
       ],
       "game": "Food Fight",
       "winning_scores": [
         {
-          "player": "DON",
-          "score": 9700,
-          "score_id": "320679",
+          "player": "SPC",
+          "score": 13500,
+          "score_id": "399195",
           "game": "Food Fight"
         }
       ]
     },
     "84714": {
       "score": 9500,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -3258,6 +3475,7 @@
     },
     "71977": {
       "score": 8993,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -3273,6 +3491,7 @@
     },
     "50226": {
       "score": 8700,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -3288,6 +3507,7 @@
     },
     "50039": {
       "score": 8600,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -3303,6 +3523,7 @@
     },
     "50023": {
       "score": 8518,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -3318,6 +3539,7 @@
     },
     "62269": {
       "score": 8190,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -3333,6 +3555,7 @@
     },
     "50027": {
       "score": 7980,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -3348,6 +3571,7 @@
     },
     "50309": {
       "score": 7500,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON",
         "SPC"
@@ -3370,6 +3594,7 @@
     },
     "50178": {
       "score": 6760,
+      "scoring_rule": "points:descending",
       "holders": [
         "RDG"
       ],
@@ -3385,6 +3610,7 @@
     },
     "51765": {
       "score": 6740,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -3400,6 +3626,7 @@
     },
     "50326": {
       "score": 6710,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -3415,6 +3642,7 @@
     },
     "74011": {
       "score": 6200,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -3429,22 +3657,24 @@
       ]
     },
     "50333": {
-      "score": 6012,
+      "score": 6010,
+      "scoring_rule": "time:ascending",
       "holders": [
-        "SPC"
+        "FO"
       ],
       "game": "Dragster",
       "winning_scores": [
         {
-          "player": "SPC",
-          "score": 6012,
-          "score_id": "74507",
+          "player": "FO",
+          "score": 6010,
+          "score_id": "74505",
           "game": "Dragster"
         }
       ]
     },
     "101602": {
       "score": 5620,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -3460,6 +3690,7 @@
     },
     "50238": {
       "score": 5540,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -3475,6 +3706,7 @@
     },
     "72188": {
       "score": 5350,
+      "scoring_rule": "points:descending",
       "holders": [
         "SMS"
       ],
@@ -3490,6 +3722,7 @@
     },
     "50038": {
       "score": 5323,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -3505,6 +3738,7 @@
     },
     "50306": {
       "score": 4300,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -3520,6 +3754,7 @@
     },
     "50247": {
       "score": 4070,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -3535,6 +3770,7 @@
     },
     "50263": {
       "score": 4040,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -3550,6 +3786,7 @@
     },
     "71989": {
       "score": 5090,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -3565,6 +3802,7 @@
     },
     "70363": {
       "score": 3790,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -3580,6 +3818,7 @@
     },
     "50350": {
       "score": 3600,
+      "scoring_rule": "points:descending",
       "holders": [
         "DAY"
       ],
@@ -3595,6 +3834,7 @@
     },
     "50321": {
       "score": 3530,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -3610,6 +3850,7 @@
     },
     "50020": {
       "score": 3330,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -3625,6 +3866,7 @@
     },
     "50259": {
       "score": 3200,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -3640,6 +3882,7 @@
     },
     "50163": {
       "score": 2830,
+      "scoring_rule": "points:descending",
       "holders": [
         "GPS"
       ],
@@ -3655,6 +3898,7 @@
     },
     "50339": {
       "score": 2311,
+      "scoring_rule": "points:descending",
       "holders": [
         "RDG"
       ],
@@ -3669,22 +3913,24 @@
       ]
     },
     "72620": {
-      "score": 2700,
+      "score": 5840,
+      "scoring_rule": "points:descending",
       "holders": [
-        "VJG"
+        "SPC"
       ],
       "game": "Gauntlet",
       "winning_scores": [
         {
-          "player": "VJG",
-          "score": 2700,
-          "score_id": "388280",
+          "player": "SPC",
+          "score": 5840,
+          "score_id": "399198",
           "game": "Gauntlet"
         }
       ]
     },
     "86253": {
       "score": 2020,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -3700,6 +3946,7 @@
     },
     "50229": {
       "score": 1844,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -3715,6 +3962,7 @@
     },
     "70359": {
       "score": 1804,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -3730,6 +3978,7 @@
     },
     "112915": {
       "score": 1750,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -3745,6 +3994,7 @@
     },
     "74010": {
       "score": 1700,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -3760,6 +4010,7 @@
     },
     "50035": {
       "score": 1650,
+      "scoring_rule": "points:descending",
       "holders": [
         "RPS"
       ],
@@ -3775,6 +4026,7 @@
     },
     "50215": {
       "score": 4010,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -3790,6 +4042,7 @@
     },
     "50347": {
       "score": 336,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -3805,6 +4058,7 @@
     },
     "84713": {
       "score": 300,
+      "scoring_rule": "points:descending",
       "holders": [
         "SMS"
       ],
@@ -3820,6 +4074,7 @@
     },
     "112566": {
       "score": 283,
+      "scoring_rule": "points:descending",
       "holders": [
         "POD"
       ],
@@ -3835,6 +4090,7 @@
     },
     "101611": {
       "score": 265,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -3850,6 +4106,7 @@
     },
     "50354": {
       "score": 242,
+      "scoring_rule": "points:descending",
       "holders": [
         "POD"
       ],
@@ -3865,6 +4122,7 @@
     },
     "73125": {
       "score": 99,
+      "scoring_rule": "points:descending",
       "holders": [
         "BGR",
         "DON",
@@ -3908,6 +4166,7 @@
     },
     "50932": {
       "score": 72,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -3923,6 +4182,7 @@
     },
     "72621": {
       "score": 37,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -3938,6 +4198,7 @@
     },
     "50343": {
       "score": 32,
+      "scoring_rule": "points:descending",
       "holders": [
         "VJG"
       ],
@@ -3953,6 +4214,7 @@
     },
     "73295": {
       "score": 2,
+      "scoring_rule": "points:descending",
       "holders": [
         "DAY"
       ],
@@ -3968,6 +4230,7 @@
     },
     "84662": {
       "score": 692,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -3983,6 +4246,7 @@
     },
     "73335": {
       "score": 79,
+      "scoring_rule": "points:ascending",
       "holders": [
         "VJG"
       ],
@@ -3998,6 +4262,7 @@
     },
     "90287": {
       "score": 3200,
+      "scoring_rule": "points:descending",
       "holders": [
         "VJG"
       ],
@@ -4013,6 +4278,7 @@
     },
     "113422": {
       "score": 14020,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -4028,6 +4294,7 @@
     },
     "113424": {
       "score": 9770,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -4043,6 +4310,7 @@
     },
     "73289": {
       "score": 857000,
+      "scoring_rule": "points:descending",
       "holders": [
         "VJG"
       ],
@@ -4058,6 +4326,7 @@
     },
     "113815": {
       "score": 630000,
+      "scoring_rule": "points:descending",
       "holders": [
         "VJG"
       ],
@@ -4073,6 +4342,7 @@
     },
     "113816": {
       "score": 3707950,
+      "scoring_rule": "points:descending",
       "holders": [
         "VJG"
       ],
@@ -4088,6 +4358,7 @@
     },
     "113817": {
       "score": 25515480,
+      "scoring_rule": "points:descending",
       "holders": [
         "VJG"
       ],
@@ -4103,6 +4374,7 @@
     },
     "113819": {
       "score": 58976090,
+      "scoring_rule": "points:descending",
       "holders": [
         "POD"
       ],
@@ -4118,6 +4390,7 @@
     },
     "113824": {
       "score": 15616270,
+      "scoring_rule": "points:descending",
       "holders": [
         "POD"
       ],
@@ -4133,6 +4406,7 @@
     },
     "113827": {
       "score": 23559790,
+      "scoring_rule": "points:descending",
       "holders": [
         "DAY"
       ],
@@ -4148,6 +4422,7 @@
     },
     "113844": {
       "score": 25025250,
+      "scoring_rule": "points:descending",
       "holders": [
         "POD"
       ],
@@ -4163,6 +4438,7 @@
     },
     "114095": {
       "score": 7280,
+      "scoring_rule": "points:descending",
       "holders": [
         "VJG"
       ],
@@ -4178,6 +4454,7 @@
     },
     "114096": {
       "score": 28930,
+      "scoring_rule": "points:descending",
       "holders": [
         "VJG"
       ],
@@ -4193,6 +4470,7 @@
     },
     "50330": {
       "score": 21900,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -4208,6 +4486,7 @@
     },
     "73290": {
       "score": 3,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -4223,6 +4502,7 @@
     },
     "73285": {
       "score": 4400,
+      "scoring_rule": "points:descending",
       "holders": [
         "POD"
       ],
@@ -4238,6 +4518,7 @@
     },
     "73286": {
       "score": 1800,
+      "scoring_rule": "points:descending",
       "holders": [
         "POD"
       ],
@@ -4253,6 +4534,7 @@
     },
     "114354": {
       "score": 3785,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -4268,6 +4550,7 @@
     },
     "114356": {
       "score": 1850,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -4283,6 +4566,7 @@
     },
     "84685": {
       "score": 12140,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -4298,6 +4582,7 @@
     },
     "84686": {
       "score": 813,
+      "scoring_rule": "points:descending",
       "holders": [
         "DON"
       ],
@@ -4313,6 +4598,7 @@
     },
     "114533": {
       "score": 14731130,
+      "scoring_rule": "points:descending",
       "holders": [
         "DAY"
       ],
@@ -4328,6 +4614,7 @@
     },
     "50006": {
       "score": 33500,
+      "scoring_rule": "points:descending",
       "holders": [
         "SPC"
       ],
@@ -4343,6 +4630,7 @@
     },
     "109043": {
       "score": 668444,
+      "scoring_rule": "points:descending",
       "holders": [
         "VJG"
       ],
@@ -4358,6 +4646,7 @@
     },
     "50250": {
       "score": 9620,
+      "scoring_rule": "points:descending",
       "holders": [
         "VJG"
       ],
@@ -4373,6 +4662,7 @@
     },
     "50255": {
       "score": 168460,
+      "scoring_rule": "time:ascending",
       "holders": [
         "VJG"
       ],
@@ -4388,6 +4678,7 @@
     },
     "50256": {
       "score": 14500,
+      "scoring_rule": "points:descending",
       "holders": [
         "VJG"
       ],
@@ -4403,6 +4694,7 @@
     },
     "50318": {
       "score": 18000,
+      "scoring_rule": "points:descending",
       "holders": [
         "VJG"
       ],
@@ -4418,6 +4710,7 @@
     },
     "50319": {
       "score": 6030,
+      "scoring_rule": "points:descending",
       "holders": [
         "VJG"
       ],
@@ -4433,6 +4726,7 @@
     },
     "50355": {
       "score": 66,
+      "scoring_rule": "points:descending",
       "holders": [
         "VJG"
       ],
@@ -4448,6 +4742,7 @@
     },
     "73279": {
       "score": 100301,
+      "scoring_rule": "points:descending",
       "holders": [
         "VJG"
       ],
@@ -4463,6 +4758,7 @@
     },
     "73280": {
       "score": 1049300,
+      "scoring_rule": "points:descending",
       "holders": [
         "VJG"
       ],
@@ -4478,6 +4774,7 @@
     },
     "73282": {
       "score": 100801,
+      "scoring_rule": "points:descending",
       "holders": [
         "VJG"
       ],
@@ -4508,6 +4805,7 @@
     },
     "73296": {
       "score": 16740,
+      "scoring_rule": "points:descending",
       "holders": [
         "VJG"
       ],
@@ -4523,6 +4821,7 @@
     },
     "115016": {
       "score": 1905630,
+      "scoring_rule": "points:descending",
       "holders": [
         "FO"
       ],
@@ -4538,6 +4837,7 @@
     },
     "115017": {
       "score": 136965260,
+      "scoring_rule": "points:descending",
       "holders": [
         "FO"
       ],
@@ -4553,6 +4853,7 @@
     },
     "115018": {
       "score": 52622720,
+      "scoring_rule": "points:descending",
       "holders": [
         "FO"
       ],
