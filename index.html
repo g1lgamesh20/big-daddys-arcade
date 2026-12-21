@@ -901,7 +901,7 @@ See you on the leaderboard! 🏆`;
  });
 })();
 </script>
-<script src="game-marquee.js?v=verified-logo-map-20261119"></script><script src="duel-permanent-awards.js?v=fatality-20261207"></script><script src="script.js?v=medal-route-20261207"></script><script>
+<script src="game-marquee.js?v=verified-logo-map-20261119"></script><script src="duel-permanent-awards.js?v=fatality-20261207"></script><script src="script.js?v=score-rules-20261215"></script><script>
 /* Celebrate only newly published medals after an initial baseline. No score writes. */
 (() => {
  const overlay=document.getElementById('arcade-celebrate');
@@ -1093,8 +1093,8 @@ See you on the leaderboard! 🏆`;
    if(d.status==='final'){
      champ.textContent=d.winner?'🏆 THURSDAY NIGHT CHAMPION':'NO QUALIFYING SCORES THIS THURSDAY';
      if(d.winner){const name=document.createElement('span');name.className='thursday-challenge-winner';name.textContent=String(d.winner.player).toUpperCase();champ.append(name);}
-     score.textContent=d.winner?'WINNING SCORE: '+Number(d.winner.score).toLocaleString('en-US'):'';
-     note.textContent='Highest approved score submitted on Thursday wins. Ties are broken by earliest submission time.';
+     score.textContent=d.winner?'WINNING SCORE: '+window.arcadeFormatScore({...d.winner,game_id:d.game_id}):'';
+     note.textContent=(window.arcadeScoreRule({...d.winner,game_id:d.game_id}).endsWith(':ascending')?'Lowest':'Highest')+' approved score submitted on Thursday wins. Ties are broken by earliest submission time.';
    }else if(d.status==='needs_date_review'){
      champ.textContent='FINAL RESULTS PENDING DATE VERIFICATION';
      score.textContent='';
@@ -1102,7 +1102,7 @@ See you on the leaderboard! 🏆`;
    }else{
      const leader=(d.standings||[])[0];
      champ.textContent=leader?'👑 CURRENT THURSDAY LEADER: '+leader.player:'THE THURSDAY CROWN IS UP FOR GRABS!';
-     score.textContent=leader?'THURSDAY SCORE: '+Number(leader.score).toLocaleString('en-US'):'';
+     score.textContent=leader?'THURSDAY SCORE: '+window.arcadeFormatScore({...leader,game_id:d.game_id}):'';
      note.textContent='Only scores submitted on Thursday (Eastern Time) count. This challenge is separate from the all-time leaderboard. Results update as iScored approves scores.';
    }
    teaser.textContent=d.status==='final'?'THURSDAY CHAMPION CROWNED — TAP TO VIEW ▾':'TAP TO SEE THIS WEEK’S SHOWDOWN ▾';
@@ -1820,7 +1820,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     const heading=node.querySelector('.legends-inbox-item-title');
     if(heading&&!heading.querySelector('.legends-medal-icon'))decorateMedalHeading(heading);
     const match=events.find(e=>e.key===key);
-    if(match&&Number.isFinite(Number(match.score)))node.querySelector('p')?.append(document.createTextNode(' • '+fmt(match.score)+' POINTS'));
+    if(match&&Number.isFinite(Number(match.score)))node.querySelector('p')?.append(document.createTextNode(' • '+window.arcadeFormatScore(match,true)));
    }
    entries.push({node,date:source.dataset.activityDate});
   }
@@ -1921,12 +1921,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     const isRecord=level==='gold'&&recordIds.has(id);
     const key=id?('score:'+id+':'+level):JSON.stringify([item.player,item.game,item.score,level,item.date]);
     if(seen.has(key))continue;seen.add(key);
-    output.push({kind:'medals',key:id?'score:'+id+':'+level:null,medalId:id,level,game:item.game,score:item.score,date:String(item.date||''),title:(isRecord?'👑🥇 NEW ARCADE RECORD + GOLD MEDAL':({gold:'🥇',silver:'🥈',bronze:'🥉'})[level]+' '+level.toUpperCase()+' MEDAL'),detail:String(item.player).toUpperCase()+' • '+item.game+' • '+fmt(item.score)+' POINTS • '+String(item.date||'')});
+    output.push({kind:'medals',key:id?'score:'+id+':'+level:null,medalId:id,level,game:item.game,game_id:item.game_id,scoring_rule:item.scoring_rule,score:item.score,date:String(item.date||''),title:(isRecord?'👑🥇 NEW ARCADE RECORD + GOLD MEDAL':({gold:'🥇',silver:'🥈',bronze:'🥉'})[level]+' '+level.toUpperCase()+' MEDAL'),detail:String(item.player).toUpperCase()+' • '+item.game+' • '+window.arcadeFormatScore(item,true)+' • '+String(item.date||'')});
    }
    for(const item of records){
     if(!validScore(item))continue;const id=String(item.id||'');
     if(id&&seen.has('score:'+id+':gold'))continue;
-    output.push({kind:'medals',key:id?'score:'+id+':gold':null,level:'gold',game:item.game,score:item.score,date:String(item.date||''),title:'👑🥇 NEW ARCADE RECORD + GOLD MEDAL',detail:String(item.player).toUpperCase()+' • '+item.game+' • '+fmt(item.score)+' POINTS • '+String(item.date||'')});
+    output.push({kind:'medals',key:id?'score:'+id+':gold':null,level:'gold',game:item.game,game_id:item.game_id,scoring_rule:item.scoring_rule,score:item.score,date:String(item.date||''),title:'👑🥇 NEW ARCADE RECORD + GOLD MEDAL',detail:String(item.player).toUpperCase()+' • '+item.game+' • '+window.arcadeFormatScore(item,true)+' • '+String(item.date||'')});
    }
    const awardSeen=new Set();
    for(const item of awards){
