@@ -21,6 +21,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from iscored_timestamp import parse_iscored_time
+from score_rules import numeric, rank_key
 from generous_approval_credits import scheduled
 from verify_challenge_award import issue_daily_milestones
 from unified_milestone_awards import issue as issue_other_milestones
@@ -107,9 +108,9 @@ def scan(rows, daily_archive, daily_live, thursday_state, ledger, now, enabled=F
                       'score': score, 'score_id': sid,
                       'original_submitted_at_et': submitted.isoformat()}
             previous = candidates.get(key)
-            if previous is None or (score, -submitted.timestamp(), sid) > (
-                previous['score'], -datetime.fromisoformat(previous['original_submitted_at_et']).timestamp(),
-                previous['score_id']):
+            if previous is None or (numeric(gid) and (-rank_key(gid,score), -submitted.timestamp(), sid) > (
+                -rank_key(gid,previous['score']), -datetime.fromisoformat(previous['original_submitted_at_et']).timestamp(),
+                previous['score_id'])):
                 candidates[key] = record
         if not matched:
             counters['wrong_game_or_day'] += 1
