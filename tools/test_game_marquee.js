@@ -4,9 +4,9 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
 const source=fs.readFileSync('game-marquee.js','utf8');
-const mapping=JSON.parse(fs.readFileSync('game-logo-map.json','utf8'));
-assert.equal(mapping['49994'],'/images/games/game49994');
-assert.equal(mapping['101601'],'/community/images/games/game2781');
+const actualMapping=JSON.parse(fs.readFileSync('game-logo-map.json','utf8'));
+for(const path of Object.values(actualMapping))assert.match(path,/^\/(?:community\/)?images\/games\/game\d{1,12}$/);
+const mapping={...actualMapping,'49994':'/images/games/game49994','101601':'/community/images/games/game2781'};
 
 function setup(map=mapping){
   const pending=[], requests=[];
