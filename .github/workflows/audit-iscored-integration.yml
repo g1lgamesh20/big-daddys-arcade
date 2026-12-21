@@ -1,0 +1,29 @@
+name: Audit iScored Game Integration
+on:
+  schedule:
+    - cron: '42 11 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - tools/audit_iscored_integration.py
+      - tools/test_audit_iscored_integration.py
+      - .github/workflows/audit-iscored-integration.yml
+permissions:
+  contents: read
+concurrency:
+  group: audit-iscored-integration
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test read-only audit
+        run: python tools/test_audit_iscored_integration.py
+      - name: Compare current rules and game inventory
+        run: python tools/audit_iscored_integration.py
