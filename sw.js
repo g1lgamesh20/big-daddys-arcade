@@ -1,5 +1,5 @@
 
-const CACHE = 'hall-of-legends-v9-score-rules';
+const CACHE = 'hall-of-legends-v10-game-tags';
 
 const FILES = [
   './',
@@ -9,6 +9,7 @@ const FILES = [
   './game-marquee.js',
   './game-logo-map.json',
   './iscored-game-scoring.json',
+  './iscored-game-tags.json',
   './achievement-showcase.js',
   './manifest.webmanifest',
   './assets/arcade-logo.png',

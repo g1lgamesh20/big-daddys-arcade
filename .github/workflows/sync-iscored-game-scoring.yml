@@ -1,4 +1,4 @@
-name: Sync iScored Inventory and Marquees
+name: Sync iScored Inventory, Marquees and Tags
 on:
   schedule:
     - cron: '17 */4 * * *'
@@ -9,6 +9,7 @@ on:
       - tools/sync_iscored_game_scoring.py
       - tools/sync_iscored_inventory.py
       - tools/test_sync_iscored_inventory.py
+      - tools/test_game_category_ui.js
       - .github/workflows/sync-iscored-game-scoring.yml
 permissions:
   contents: write
@@ -31,13 +32,15 @@ jobs:
         run: python tools/sync_iscored_game_scoring.py --self-test
       - name: Test inventory and marquee safeguards
         run: python tools/test_sync_iscored_inventory.py
+      - name: Test tag category display and fallback
+        run: node tools/test_game_category_ui.js
       - name: Fetch and synchronize game metadata only
         run: python tools/sync_iscored_inventory.py
-      - name: Publish changed inventory, artwork paths and scoring metadata
+      - name: Publish changed inventory, artwork paths, tags and scoring metadata
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add iscored-game-scoring.json marquee-game-inventory.json game-logo-map.json iscored-inventory-status.json
+          git add iscored-game-scoring.json marquee-game-inventory.json game-logo-map.json iscored-inventory-status.json iscored-game-tags.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Refresh iScored game inventory and marquees"
           for attempt in 1 2 3; do
