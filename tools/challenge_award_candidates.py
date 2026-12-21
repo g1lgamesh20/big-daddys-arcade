@@ -11,6 +11,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 from thursday_challenge import parse_time
+from score_rules import better, numeric, signature, valid_baseline
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'challenge-award-candidates.json'
@@ -67,7 +68,7 @@ def collect(rows, eligible, now=None, existing=None):
         if not isinstance(row,dict):continue
         gid=str(row.get('game') or '')
         name=str(row.get('name') or '').strip().upper()[:48]
-        if not gid or not name:continue
+        if not gid or not name or not numeric(gid):continue
         raw_date=str(row.get('date') or '').strip()
         t=parse_time(raw_date)
         if t is None:
@@ -84,11 +85,11 @@ def collect(rows, eligible, now=None, existing=None):
             if selected is None:continue
             key=':'.join([kind,day,gid,name])
             current=by_key.get(key)
-            if current is not None and score<=current['best_score']:continue
+            if current is not None and valid_baseline(gid,current) and not better(gid,score,current['best_score']):continue
             # Do not overwrite first-seen audit evidence. Scores may improve.
             candidate={
                 'key':key,'kind':kind,'date':day,'game_id':gid,'game':selected,
-                'player':name,'best_score':score,'score_id':str(row.get('id') or ''),
+                'player':name,'scoring_rule':signature(gid),'best_score':score,'score_id':str(row.get('id') or ''),
                 'submitted_at_assumed_et':t.isoformat(),
                 'first_seen_at':current['first_seen_at'] if current else now.isoformat(),
                 'last_seen_at':now.isoformat(),
