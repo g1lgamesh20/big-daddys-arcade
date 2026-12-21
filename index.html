@@ -599,15 +599,15 @@ body:not(.arcade-deck-modal-open) .thursday-challenge{display:none!important}
 <section style="margin:12px 0;padding:12px;border:1px solid #6deeff;border-radius:10px;background:#140d25"><strong>🎮 GAME OF THE MONTH — ACTIVATION</strong><p>Pause now or enable for the next full month. GitHub operator sign-in required.</p><a href="https://github.com/g1lgamesh20/big-daddys-arcade/actions/workflows/monthly-challenge-control.yml" target="_blank" rel="noopener noreferrer">ENABLE / PAUSE GAME OF THE MONTH ↗</a></section><details id="monthly-pool-manager" style="margin:12px 0;padding:12px;border:1px solid #6deeff;border-radius:10px;background:#140d25;color:#fff">
 <summary style="cursor:pointer;color:#8cff7b;font-weight:700">🎮 MONTHLY GAME POOL — MANAGE ELIGIBILITY ▾</summary>
 <p style="font-size:12px">Check a game to exclude it from random event selection. Your existing exclusions are loaded from GitHub.</p>
-<label for="monthly-pool-search">Search game name or ID</label>
+<label for="monthly-pool-search">Search game name, tag or ID</label>
 <input id="monthly-pool-search" type="search" placeholder="Search games…" style="display:block;width:100%;padding:9px;margin:6px 0;background:#211532;color:white;border:1px solid #6deeff;border-radius:6px">
 <label for="monthly-pool-filter">Show</label>
 <select id="monthly-pool-filter" style="padding:7px;background:#211532;color:white;border:1px solid #6deeff;border-radius:6px"><option value="all">All games</option><option value="eligible">Eligible only</option><option value="excluded">Excluded only</option></select>
 <select id="monthly-pool-category" aria-label="Filter by game type" style="padding:7px;background:#211532;color:white;border:1px solid #6deeff;border-radius:6px"><option value="all">All types</option><option value="Arcade">Arcade</option><option value="Pinball">Pinball</option><option value="Console">Console</option><option value="Driving">Driving</option><option value="Gun">Gun</option><option value="Other">Other</option><option value="Uncategorized">Uncategorized</option></select>
 <p id="monthly-pool-status" role="status" aria-live="polite" style="font-size:12px">Open this section to load games.</p>
 <div id="monthly-pool-list" style="height:270px;overflow-y:auto;overflow-anchor:none;overscroll-behavior:contain;border:1px solid #61457a;border-radius:6px;padding:8px"></div>
-<p style="font-size:12px;color:#b8f9ff">Choose a category beside each game. Changes remain in this session until you copy them and run the Category Save workflow; this does not change eligibility checkboxes.</p>
-<p id="monthly-pool-category-status" role="status" aria-live="polite" style="font-size:12px">Category changes: 0 unsaved</p>
+<p style="font-size:12px;color:#b8f9ff">Categories follow iScored tags automatically. For games with no recognized tag, choose a fallback category and save it with the Category Save workflow. Eligibility checkboxes are unchanged.</p>
+<p id="monthly-pool-tags-status" role="status" style="font-size:12px;color:#a9e9d7"></p><details id="monthly-pool-inventory-only" hidden style="font-size:12px;margin:6px 0"><summary></summary><div></div></details><p id="monthly-pool-category-status" role="status" aria-live="polite" style="font-size:12px">Category changes: 0 unsaved</p>
 <button type="button" id="monthly-pool-category-copy" style="margin-top:10px;padding:10px;background:#5b3488;color:#fff;border:0;border-radius:6px">🏷️ COPY CATEGORY CHANGES FOR GITHUB</button>
 <a href="https://github.com/g1lgamesh20/big-daddys-arcade/actions/workflows/monthly-game-categories-save.yml" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin:8px;color:#8beaff">🔐 OPEN CATEGORY SAVE WORKFLOW</a>
 <button type="button" id="monthly-pool-copy" style="margin-top:10px;padding:10px;background:#246e59;color:#fff;border:0;border-radius:6px">📋 COPY EXCLUSIONS FOR GITHUB</button>
@@ -1355,7 +1355,19 @@ See you on the leaderboard! 🏆`;
     const categoryStatus=panel.querySelector('#monthly-pool-category-status');
     const categoryChoices=['Uncategorized','Arcade','Pinball','Console','Driving','Gun','Other'];
     const categoryEdits=new Map();
-    let games={},labels={},excluded=new Set(),loaded=false;
+    let games={},labels={},tagData={},activeTagIds=new Set(),unavailableTagIds=new Set(),excluded=new Set(),loaded=false;
+    const tagStatus=panel.querySelector('#monthly-pool-tags-status');
+    const inventoryOnly=panel.querySelector('#monthly-pool-inventory-only');
+    function autoCategory(id){
+      const category=tagData[id]?.category;
+      return activeTagIds.has(id)&&categoryChoices.includes(category)&&category!=='Uncategorized'?category:null;
+    }
+    function gameCategory(id){
+      return autoCategory(id)||categoryEdits.get(id)||labels[id]?.category||'Uncategorized';
+    }
+    function gameTags(id){
+      return activeTagIds.has(id)&&Array.isArray(tagData[id]?.tags)?tagData[id].tags.filter(t=>typeof t==='string'):[];
+    }
     function updateStatus(shownCount){
       const total=Object.keys(games).length;
       status.textContent=(total-excluded.size)+' eligible • '+excluded.size+' excluded • '+shownCount+' shown';
@@ -1366,8 +1378,8 @@ See you on the leaderboard! 🏆`;
       const entries=Object.entries(games).sort((a,b)=>String(labels[a[0]]?.label||a[1]).localeCompare(String(labels[b[0]]?.label||b[1]))||a[0].localeCompare(b[0]));
       const shown=entries.filter(([id,name])=>{
         const meta=labels[id]||{};
-        const match=(name+' '+(meta.label||'')+' '+id).toLocaleLowerCase().includes(query);
-        return match && (mode.value==='all'||(mode.value==='excluded')===excluded.has(id)) && (category.value==='all'||(categoryEdits.get(id)||meta.category||'Uncategorized')===category.value);
+        const match=(name+' '+(meta.label||'')+' '+id+' '+gameTags(id).join(' ')).toLocaleLowerCase().includes(query);
+        return match && (mode.value==='all'||(mode.value==='excluded')===excluded.has(id)) && (category.value==='all'||gameCategory(id)===category.value);
       });
       updateStatus(shown.length);
       const priorScroll=list.scrollTop;
@@ -1387,7 +1399,17 @@ See you on the leaderboard! 🏆`;
           updateStatus(shown.length);
         });
         const text=document.createElement('span');
-        text.textContent=meta.label||name;
+        text.style.cssText='display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere;';
+        const title=document.createElement('span');
+        title.textContent=meta.label||name;
+        text.append(title);
+        const tags=gameTags(id), mapped=autoCategory(id);
+        if(tags.length||mapped){
+          const detail=document.createElement('small');
+          detail.style.cssText='color:#b9a8cb;font-size:11px;';
+          detail.textContent=(unavailableTagIds.has(id)?'Last known tags: ':'iScored: ')+tags.join(' · ')+(mapped&&meta.category&&meta.category!==mapped?' • previous category: '+meta.category:'');
+          text.append(detail);
+        }
         const number=document.createElement('small');
         number.textContent=' #'+id;
         number.style.color='#b9a8cb';
@@ -1395,8 +1417,11 @@ See you on the leaderboard! 🏆`;
         categoryPicker.setAttribute('aria-label','Category for '+name);
         categoryPicker.style.cssText='margin-left:auto;min-width:105px;max-width:145px;padding:6px;background:#211532;color:white;border:1px solid #6deeff;border-radius:5px;font-size:12px;';
         for(const value of categoryChoices){const option=document.createElement('option');option.value=value;option.textContent=value;categoryPicker.append(option);}
-        categoryPicker.value=categoryEdits.get(id)||meta.category||'Uncategorized';
+        categoryPicker.value=gameCategory(id);
+        categoryPicker.disabled=!!mapped;
+        if(mapped)categoryPicker.title='Category follows iScored tags. Change the tags in iScored.';
         categoryPicker.addEventListener('change',()=>{
+          if(mapped)return;
           const original=meta.category||'Uncategorized';
           if(categoryPicker.value===original)categoryEdits.delete(id);
           else categoryEdits.set(id,categoryPicker.value);
@@ -1413,16 +1438,44 @@ See you on the leaderboard! 🏆`;
       if(loaded)return;
       status.textContent='Loading game pool…';
       try{
-        const [a,b,c]=await Promise.all([
+        const [a,b,c,d,e]=await Promise.all([
           fetch('monthly-game-catalog.json',{cache:'no-store'}),
           fetch('monthly-game-pool.json',{cache:'no-store'}),
-          fetch('monthly-game-labels.json',{cache:'no-store'})]);
+          fetch('monthly-game-labels.json',{cache:'no-store'}),
+          fetch('iscored-game-tags.json',{cache:'no-store'}).catch(()=>null),
+          fetch('marquee-game-inventory.json',{cache:'no-store'}).catch(()=>null)]);
         if(!a.ok||!b.ok)throw Error('Game catalog or exclusions not available');
         const catalog=await a.json(), pool=await b.json();
         if(!catalog.games||!Array.isArray(pool.excluded_game_ids))throw Error('Invalid game pool data');
         games=catalog.games;
         excluded=new Set(pool.excluded_game_ids.map(String));
         labels=c.ok?(await c.json()).labels||{}:{};
+        // Tag metadata is advisory only: failures must not block the existing editor.
+        try{
+          const data=d?.ok?await d.json():null;
+          if(data?.schema_version===1&&data.games&&Array.isArray(data.active_ids)&&Array.isArray(data.unavailable_tag_ids)){
+            tagData=data.games;
+            activeTagIds=new Set(data.active_ids.map(String));
+            unavailableTagIds=new Set(data.unavailable_tag_ids.map(String));
+            const mapped=[...activeTagIds].filter(id=>autoCategory(id)).length;
+            const gaps=[...activeTagIds].filter(id=>!Object.hasOwn(games,id));
+            tagStatus.textContent=mapped+' of '+activeTagIds.size+' room games categorized by iScored tags • '+gaps.length+' not in event catalog'+(unavailableTagIds.size?' • '+unavailableTagIds.size+' tag sources unavailable':'')+'. Edit tags in iScored; manual categories are fallback only.';
+            if(gaps.length){
+              let names={};
+              try{if(e?.ok)names=(await e.json()).games||{};}catch(_){}
+              inventoryOnly.hidden=false;
+              inventoryOnly.querySelector('summary').textContent='View '+gaps.length+' inventory-only games (not added to event pool)';
+              const list=inventoryOnly.querySelector('div');
+              list.replaceChildren();
+              gaps.sort((a,b)=>String(names[a]||a).localeCompare(String(names[b]||b)));
+              for(const id of gaps){
+                const item=document.createElement('p');
+                item.textContent=(names[id]||'#'+id)+' — '+(autoCategory(id)||'Uncategorized')+(gameTags(id).length?' · '+gameTags(id).join(' · '):'');
+                list.append(item);
+              }
+            }
+          }else tagStatus.textContent='iScored tags unavailable; showing existing manual categories.';
+        }catch(_){tagStatus.textContent='iScored tags unavailable; showing existing manual categories.';}
         loaded=true;draw();
       }catch(e){status.textContent='Unable to load game pool: '+e.message;}
     }
