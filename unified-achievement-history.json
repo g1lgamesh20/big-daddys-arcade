@@ -1245,8 +1245,19 @@
       "participants": [
         "SPC"
       ],
-      "champions": [],
+      "champions": [
+        "SPC"
+      ],
       "verified_results": [
+        {
+          "player": "SPC",
+          "role": "champion",
+          "score": 3,
+          "score_id": "398824",
+          "verified": true,
+          "award_id": "daily_champion:2026-12-20:SPC",
+          "evidence_source": "verified-challenge-awards.json:awards"
+        },
         {
           "player": "SPC",
           "role": "participant",
@@ -1258,7 +1269,7 @@
       ],
       "unverified_candidates": [],
       "verified_participant_count": 1,
-      "verified_champion_count": 0
+      "verified_champion_count": 1
     },
     {
       "event_key": "daily:2026-12-21",
@@ -1402,7 +1413,7 @@
         "monthly": 0
       },
       "championships": {
-        "daily": 6,
+        "daily": 7,
         "thursday": 2,
         "monthly": 0
       },
