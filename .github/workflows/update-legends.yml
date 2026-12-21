@@ -100,6 +100,10 @@ jobs:
       - name: Download scores and update medal feed
         id: score_download
         run: python tools/update_legends.py
+      - name: Audit synchronized iScored scoring rules (read-only)
+        if: ${{ steps.score_download.outcome == 'success' }}
+        continue-on-error: true
+        run: python tools/audit_iscored_integration.py --snapshot "$ARCADE_APPROVED_SCORE_SNAPSHOT"
       - name: Preview Gold history secret evidence (NO awards or pushes)
         run: python tools/gold_history_secret_preview.py
       - name: Capture permanent approved-score evidence (PREVIEW ONLY)
