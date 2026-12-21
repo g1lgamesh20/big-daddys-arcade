@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
+from score_rules import score_phrase
 
 ROOT = Path(__file__).resolve().parents[1]
 FEED = ROOT / 'medals.json'
@@ -47,7 +48,7 @@ def make_payload(a):
         'app_id': APP_ID,
         'included_segments': ['All'],
         'headings': {'en': f'{emoji} NEW {medal} MEDAL!'},
-        'contents': {'en': f'{player} earned {rank}{"st" if rank == 1 else "nd" if rank == 2 else "rd"} place in {game} with {score:,} points!'},
+        'contents': {'en': f'{player} earned {rank}{"st" if rank == 1 else "nd" if rank == 2 else "rd"} place in {game} with {score_phrase(a.get("game_id"), score)}!'},
         'url': ARCADE_URL+'#medals?score='+str(a['id']),
         'idempotency_key': key,
         'data': {'medal_score_id': str(a['id']), 'medal': a['medal']},
