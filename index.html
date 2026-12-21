@@ -605,6 +605,16 @@ body:not(.arcade-deck-modal-open) .thursday-challenge{display:none!important}
 <select id="monthly-pool-filter" style="padding:7px;background:#211532;color:white;border:1px solid #6deeff;border-radius:6px"><option value="all">All games</option><option value="eligible">Eligible only</option><option value="excluded">Excluded only</option></select>
 <select id="monthly-pool-category" aria-label="Filter by game type" style="padding:7px;background:#211532;color:white;border:1px solid #6deeff;border-radius:6px"><option value="all">All types</option><option value="Arcade">Arcade</option><option value="Pinball">Pinball</option><option value="Console">Console</option><option value="Driving">Driving</option><option value="Gun">Gun</option><option value="Other">Other</option><option value="Uncategorized">Uncategorized</option></select>
 <p id="monthly-pool-status" role="status" aria-live="polite" style="font-size:12px">Open this section to load games.</p>
+<details id="challenge-tag-migration" style="margin:8px 0;padding:9px;border:1px solid #6deeff;border-radius:8px">
+<summary style="cursor:pointer;color:#8cff7b;font-weight:700">🏷️ CHALLENGE EXCLUSION MIGRATION</summary>
+<p style="font-size:12px">In iScored, create the tag <strong>Challenge Excluded</strong>. Add it only to the games listed under “Tag still needed.” Keep all existing tags. After a successful inventory sync, refresh this page to check progress.</p>
+<p id="challenge-tag-migration-status" role="status" aria-live="polite" style="font-size:12px">Waiting for verified game tags. Existing exclusions remain in effect.</p>
+<div id="challenge-tag-migration-list" style="max-height:260px;overflow-y:auto;overscroll-behavior:contain;padding:4px;font-size:12px"></div>
+<button type="button" id="challenge-tag-migration-copy" disabled style="margin-top:8px;padding:8px;background:#31134c;color:white;border:1px solid #6deeff;border-radius:6px">COPY REMAINING GAMES</button>
+<p id="challenge-tag-migration-copy-status" role="status" style="font-size:12px"></p>
+<a href="https://github.com/g1lgamesh20/big-daddys-arcade/actions/workflows/sync-iscored-game-scoring.yml" target="_blank" rel="noopener noreferrer">SYNC iSCORED INVENTORY NOW ↗</a>
+<p style="font-size:12px;color:#b9a8cb">This is a read-only migration checklist. Matching tags never activate eligibility automatically.</p>
+</details>
 <div id="monthly-pool-list" style="height:270px;overflow-y:auto;overflow-anchor:none;overscroll-behavior:contain;border:1px solid #61457a;border-radius:6px;padding:8px"></div>
 <p style="font-size:12px;color:#b8f9ff">Categories follow iScored tags automatically. For games with no recognized tag, choose a fallback category and save it with the Category Save workflow. Eligibility checkboxes are unchanged.</p>
 <p id="monthly-pool-tags-status" role="status" style="font-size:12px;color:#a9e9d7"></p><details id="monthly-pool-inventory-only" hidden style="font-size:12px;margin:6px 0"><summary></summary><div></div></details><p id="monthly-pool-category-status" role="status" aria-live="polite" style="font-size:12px">Category changes: 0 unsaved</p>
@@ -1368,6 +1378,82 @@ See you on the leaderboard! 🏆`;
     function gameTags(id){
       return activeTagIds.has(id)&&Array.isArray(tagData[id]?.tags)?tagData[id].tags.filter(t=>typeof t==='string'):[];
     }
+    function compareChallengeExclusions(savedIds, data){
+      const validId=id=>typeof id==='string'&&/^[0-9]{1,12}$/.test(id);
+      if(!Array.isArray(savedIds)||!savedIds.every(validId)||new Set(savedIds).size!==savedIds.length||
+         data?.schema_version!==1||!data.games||typeof data.games!=='object'||Array.isArray(data.games)||
+         !Array.isArray(data.active_ids)||!data.active_ids.length||!data.active_ids.every(validId)||
+         new Set(data.active_ids).size!==data.active_ids.length||
+         !Array.isArray(data.unavailable_tag_ids)||!data.unavailable_tag_ids.every(validId)){
+        return null;
+      }
+      const saved=new Set(savedIds),active=new Set(data.active_ids),unavailable=new Set(data.unavailable_tag_ids);
+      const needs=[],extra=[],matched=[],unverified=[],absent=[];
+      for(const id of active){
+        const tags=data.games[id]?.tags;
+        if(unavailable.has(id)||!Array.isArray(tags)||!tags.every(t=>typeof t==='string')){
+          unverified.push(id);continue;
+        }
+        const tagged=tags.some(t=>t.trim().toLowerCase()==='challenge excluded');
+        if(saved.has(id)){(tagged?matched:needs).push(id);}
+        else if(tagged)extra.push(id);
+      }
+      for(const id of saved)if(!active.has(id))absent.push(id);
+      return {needs,extra,matched,unverified,absent,activeExcluded:savedIds.length-absent.length,
+              ready:needs.length===0&&extra.length===0&&unverified.length===0};
+    }
+    const migration=panel.querySelector('#challenge-tag-migration');
+    const migrationStatus=panel.querySelector('#challenge-tag-migration-status');
+    const migrationList=panel.querySelector('#challenge-tag-migration-list');
+    const migrationCopy=panel.querySelector('#challenge-tag-migration-copy');
+    const migrationCopyStatus=panel.querySelector('#challenge-tag-migration-copy-status');
+    let remainingMigrationText='';
+    function drawChallengeMigration(savedIds,data,names){
+      const result=compareChallengeExclusions(savedIds,data);
+      if(!result||data.active_ids.length<300){
+        migrationStatus.textContent='Tag audit unavailable or incomplete. Existing exclusions remain in effect.';
+        return;
+      }
+      const {needs,extra,matched,unverified,absent,activeExcluded,ready}=result;
+      migration.querySelector('summary').textContent='🏷️ CHALLENGE EXCLUSION MIGRATION — '+(ready?'ACTIVE LISTS MATCH':needs.length+' LEFT TO TAG');
+      migrationStatus.textContent=matched.length+' / '+activeExcluded+' active exclusions matched • '+needs.length+' tag still needed • '+extra.length+' unexpected tags • '+unverified.length+' unverified • '+absent.length+' absent exclusions retained. '+(ready?'Ready for operator review; not activated.':'Existing exclusions remain in effect.');
+      const name=id=>names[id]||games[id]||'Game '+id;
+      const ordered=ids=>[...ids].sort((a,b)=>name(a).localeCompare(name(b)));
+      migrationList.replaceChildren();
+      const addGroup=(title,ids,marker)=>{
+        if(!ids.length)return;
+        const heading=document.createElement('p');
+        heading.style.cssText='font-weight:700;color:#8defff;margin:8px 0 4px';
+        heading.textContent=title+' ('+ids.length+')';
+        const ul=document.createElement('ul');
+        ul.style.cssText='margin:0;padding-left:18px;';
+        for(const id of ordered(ids)){
+          const li=document.createElement('li');
+          li.textContent=marker+name(id)+' (#'+id+')';
+          ul.append(li);
+        }
+        migrationList.append(heading,ul);
+      };
+      addGroup('Tag still needed',needs,'☐ ');
+      addGroup('Unexpected tag — review in iScored',extra,'⚠ ');
+      addGroup('Tag data unavailable — wait for sync',unverified,'? ');
+      addGroup('Verified matches',matched,'✓ ');
+      addGroup('Absent from iScored — keep excluded',absent,'• ');
+      remainingMigrationText=ordered(needs).map(id=>name(id)+' (#'+id+')').join('\n');
+      migrationCopy.disabled=!remainingMigrationText;
+    }
+    migrationCopy.addEventListener('click',async()=>{
+      if(!remainingMigrationText)return;
+      try{
+        await navigator.clipboard.writeText(remainingMigrationText);
+        migrationCopyStatus.textContent='Copied games still needing the tag.';
+      }catch(_){
+        let area=migration.querySelector('textarea');
+        if(!area){area=document.createElement('textarea');area.readOnly=true;area.style.cssText='width:100%;min-height:90px;margin-top:8px';migrationCopy.after(area);}
+        area.value=remainingMigrationText;area.select();
+        migrationCopyStatus.textContent='Copy the selected list.';
+      }
+    });
     function updateStatus(shownCount){
       const total=Object.keys(games).length;
       status.textContent=(total-excluded.size)+' eligible • '+excluded.size+' excluded • '+shownCount+' shown';
@@ -1460,9 +1546,10 @@ See you on the leaderboard! 🏆`;
             const mapped=[...activeTagIds].filter(id=>autoCategory(id)).length;
             const gaps=[...activeTagIds].filter(id=>!Object.hasOwn(games,id));
             tagStatus.textContent=mapped+' of '+activeTagIds.size+' room games categorized by iScored tags • '+gaps.length+' not in event catalog'+(unavailableTagIds.size?' • '+unavailableTagIds.size+' tag sources unavailable':'')+'. Edit tags in iScored; manual categories are fallback only.';
+            let names={};
+            try{if(e?.ok)names=(await e.json()).games||{};}catch(_){}
+            drawChallengeMigration(pool.excluded_game_ids.map(String),data,names);
             if(gaps.length){
-              let names={};
-              try{if(e?.ok)names=(await e.json()).games||{};}catch(_){}
               inventoryOnly.hidden=false;
               inventoryOnly.querySelector('summary').textContent='View '+gaps.length+' inventory-only games (not added to event pool)';
               const list=inventoryOnly.querySelector('div');
