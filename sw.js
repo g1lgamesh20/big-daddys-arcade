@@ -1,5 +1,5 @@
 
-const CACHE = 'hall-of-legends-v22-birthday-party-fx';
+const CACHE = 'hall-of-legends-v23-birthday-week';
 
 const FILES = [
   './',
@@ -15,8 +15,8 @@ const FILES = [
   './daily-retro-trivia.js?v=trivia-nav-20261222',
   './trivia-permanent-awards.js?v=20261222',
   './trivia-attract.js?v=guess-20261222',
-  './birthday-spotlight.js?v=party-fx-20261222',
-  './birthday-spotlight.css?v=party-fx-20261222',
+  './birthday-spotlight.js?v=birthday-week-20261222',
+  './birthday-spotlight.css?v=birthday-week-20261222',
   './attract-mode.js?v=birthday-20261222',
   './attract-visuals.css?v=trivia-guess-20261222',
   './manifest.webmanifest',
