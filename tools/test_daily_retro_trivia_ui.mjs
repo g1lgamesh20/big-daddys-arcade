@@ -2,13 +2,13 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 globalThis.window={addEventListener(){}};
 const {remainingMs,rankTrivia,createTriviaAPI}=await import('../daily-retro-trivia.js');
-const clock={deadline:'2026-12-22T12:00:15Z',server_now:'2026-12-22T12:00:00Z'};
+const clock={deadline:'2026-12-22T12:00:25Z',server_now:'2026-12-22T12:00:00Z'};
 test('server absolute deadline and network delay',()=>{
- assert.equal(remainingMs(clock,0,500),14500);
- assert.equal(remainingMs(clock,5000,1000),9000);
- assert.equal(remainingMs(clock,20000),0);
+ assert.equal(remainingMs(clock,0,500),24500);
+ assert.equal(remainingMs(clock,5000,1000),19000);
+ assert.equal(remainingMs(clock,30000),0);
  assert.equal(remainingMs({},0),0);
- assert.equal(remainingMs({...clock,deadline:'2026-12-22T12:00:30Z'},0),15000);
+ assert.equal(remainingMs({...clock,deadline:'2026-12-22T12:00:30Z'},0),25000);
 });
 test('competition ties, accuracy and no empty ranks',()=>{
  const rows=rankTrivia([{player:'B',correct:8,attempts:10,longest_streak:4},{player:'A',correct:8,attempts:12,longest_streak:3},{player:'C',correct:5,attempts:8,longest_streak:2},{player:'D',correct:0,attempts:0,longest_streak:0}]);
@@ -50,7 +50,7 @@ const settle=()=>new Promise(resolve=>setTimeout(resolve,10));
 test('official dialog: explicit start, stable deadline, failed answer reconciliation, tie ranks',async()=>{
  let state='ready',deadline,selected,starts=0,answers=0;
  const mock=async(action,body={})=>{
-  if(action==='start'){starts++;if(state==='ready'){state='playing';deadline=Date.now()+15000;}}
+  if(action==='start'){starts++;if(state==='ready'){state='playing';deadline=Date.now()+25000;}}
   if(action==='answer'){answers++;selected=body.choice;state='finished';throw Error('Network failure after write');}
   if(action==='leaderboard')return {state:'leaderboard',players:[{player:'A',correct:3,attempts:4,longest_streak:2},{player:'B',correct:3,attempts:3,longest_streak:3}]};
   if(state==='ready')return {state};
@@ -66,7 +66,7 @@ test('official dialog: explicit start, stable deadline, failed answer reconcilia
  const choice=root.querySelectorAll('.trivia-choice')[1];choice.click();choice.click();await settle();
  assert.equal(answers,1);assert.match(root.textContent,/Connection interrupted/);
  root.querySelectorAll('button').find(x=>x.textContent==='CHECK STATUS').click();await settle();
- assert.match(root.textContent,/CORRECT!/);assert.equal(root.querySelectorAll('.correct-choice').length,1);
+ assert.match(root.textContent,/CORRECT!/);assert.equal(root.querySelectorAll('.correct-choice').length,1);assert.match(root.textContent,/Correct answer: B/);assert.match(root.textContent,/Your recorded answer: B/);assert.match(root.textContent,/Check back tomorrow/);
  root.querySelectorAll('button').find(x=>x.textContent==='TRIVIA LEADERBOARD').click();await settle();
  assert.deepEqual(root.querySelectorAll('tr').slice(1).map(x=>x.children[0].textContent),['1','1']);
  assert.equal(answers,1);dialog.close();
@@ -102,4 +102,19 @@ test('disabled production stays hidden; signout clears an open modal',async()=>{
  state='ready';window.dispatchEvent(new Event('arcade-player-pass-activated'));await settle();assert.equal(launch.hidden,false);
  launch.click();await settle();const root=doc.body.children.at(-1);assert.equal(root.open,true);
  session=null;callback('SIGNED_OUT',null);await settle();assert.equal(root.open,false);assert.equal(launch.hidden,true);assert.equal(root.querySelectorAll('.trivia-choice').length,0);
+});
+
+test('completed menu remains purple destination, reopens actual result on status, never starts again',async()=>{
+ const launch=new FakeElement('button');launch.append(new FakeElement('small'));launch.hidden=true;doc.getElementById=()=>launch;
+ let state='ready',calls=[],session={access_token:'mock',user:{id:'player2'}};
+ const response=()=>state==='finished'?{state,day:'2026-12-22',prompt:'Review question',choices:['A','B','C','D'],selected:1,correct:false,correct_choice:2,explanation:'Review fact'}:{state};
+ const supabase={auth:{getSession:async()=>({data:{session}}),onAuthStateChange:fn=>fn('INITIAL_SESSION',session)},functions:{invoke:async(_,p)=>{calls.push(p.body.action);return {data:response()};}}};
+ mountDailyRetroTrivia({supabase});await settle();assert.equal(launch.hidden,false);
+ state='finished';launch.click();await settle();const root=doc.body.children.at(-1);
+ assert.match(root.textContent,/Review question/);assert.match(root.textContent,/Review fact/);assert.match(root.textContent,/Your recorded answer: A/);
+ assert.equal(launch.hidden,false);assert.match(launch.textContent,/TODAY’S RESULTS/);root.close();await settle();
+ assert.equal(launch.hidden,false);
+ window.dispatchEvent(new Event('arcade-player-pass-verification-started'));await settle();assert.equal(launch.hidden,false);
+ launch.click();await settle();assert.match(root.textContent,/Review fact/);assert(root.querySelectorAll('.trivia-choice').every(x=>x.disabled));assert(calls.every(x=>x==='status'));root.close();await settle();
+ state='ready';window.dispatchEvent(new Event('pageshow'));await settle();assert.match(launch.textContent,/25-SECOND DAILY QUIZ/);
 });

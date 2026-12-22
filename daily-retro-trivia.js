@@ -1,6 +1,6 @@
 /* Daily Retro Trivia: presentation only. All official questions, timing and results
    come from the authenticated Edge Function. No answer data in storage or cache. */
-export const ROUND_MS = 15000;
+export const ROUND_MS = 25000;
 const available = new Set(['ready','playing','finished','day_ending']);
 const validChoices = data => typeof data?.prompt === 'string' &&
   Array.isArray(data.choices) && data.choices.length === 4 && data.choices.every(s => typeof s === 'string');
@@ -53,7 +53,7 @@ const messages={
   not_started:'No attempt was found. Check today’s status.',
   forbidden:'This action requires verified operator access.'
 };
-export function createTriviaDialog(api,{preview=false,onState=()=>{}}={}) {
+export function createTriviaDialog(api,{preview=false,onState=()=>{},onClose=()=>{}}={}) {
   const dialog=el('dialog',undefined,'trivia-dialog');
   dialog.setAttribute('aria-label',preview?'Daily Retro Trivia practice preview':'Daily Retro Trivia');
   const shell=el('div',undefined,'trivia-shell'),head=el('header',undefined,'trivia-header'),heading=el('h2','DAILY RETRO TRIVIA');
@@ -76,9 +76,9 @@ export function createTriviaDialog(api,{preview=false,onState=()=>{}}={}) {
   function footer(){const row=el('div',undefined,'trivia-footer');row.append(button('TRIVIA LEADERBOARD',()=>request('leaderboard'),'trivia-secondary'));return row;}
   function ready(data){
     content.replaceChildren(el('div','?','trivia-question-mark'),el('h3','Ready to play?','trivia-prompt'),
-      el('p','One question. Four choices. 15 seconds.','trivia-rules'),
+      el('p','One question. Four choices. 25 seconds.','trivia-rules'),
       el('p','Your timer begins only when you press Start. One official attempt per day. New question at midnight Eastern.','trivia-detail'),
-      button('START • 15 SECONDS',()=>request('start')),footer());
+      button('START • 25 SECONDS',()=>request('start')),footer());
     focus(content.querySelector('button'));
   }
   function question(data,finished){
@@ -86,7 +86,7 @@ export function createTriviaDialog(api,{preview=false,onState=()=>{}}={}) {
     content.replaceChildren();
     if(!finished){
       const clock=el('div',undefined,'trivia-clock');
-      const seconds=el('span','15','trivia-seconds');seconds.setAttribute('aria-label','Seconds remaining');
+      const seconds=el('span','25','trivia-seconds');seconds.setAttribute('aria-label','Seconds remaining');
       const track=el('div',undefined,'trivia-track');track.setAttribute('aria-hidden','true');
       const bar=el('div',undefined,'trivia-bar');track.append(bar);
       clock.append(seconds,el('span','SECONDS LEFT','trivia-clock-label'),track);content.append(clock);
@@ -102,16 +102,20 @@ export function createTriviaDialog(api,{preview=false,onState=()=>{}}={}) {
       b.append(el('span',String.fromCharCode(65+i),'trivia-letter'),el('span',choice));
       if(finished){
         b.disabled=true;
-        if(data.correct_choice===i+1){b.classList.add('correct-choice');b.append(el('span','✓ Correct','trivia-choice-status'));}
+        if(data.correct_choice===i+1){b.classList.add('correct-choice');b.append(el('span',data.selected===i+1?'✓ Correct • Your pick':'✓ Correct','trivia-choice-status'));}
         else if(data.selected===i+1){b.classList.add('wrong-choice');b.append(el('span','✕ Your pick','trivia-choice-status'));}
       }
       grid.append(b);
     });
     content.append(grid);
     if(finished){
+      const summary=el('div',undefined,'trivia-review-summary');
+      const correct=el('p');correct.append(el('strong','Correct answer: '),el('span',data.choices[data.correct_choice-1]||'Unavailable'));
+      const recorded=el('p');recorded.append(el('strong','Your recorded answer: '),el('span',data.selected==null?'No answer — time expired':data.choices[data.selected-1]||'Unavailable'));
+      summary.append(correct,recorded);content.append(summary);
       const fact=el('div',undefined,'trivia-fact');fact.append(el('strong','DID YOU KNOW?'),el('p',data.explanation||''));
       const a=sourceLink(data.source);if(a&&!preview)fact.append(a);
-      content.append(fact,el('p',preview?'Practice result only.':'Today’s attempt is complete. Return tomorrow!','trivia-detail'),footer());
+      content.append(fact,el('p',preview?'Practice result only.':'Today’s attempt is complete. Check back tomorrow for a new question!','trivia-detail'),footer());
       if(preview)content.append(button('PLAY PRACTICE AGAIN',()=>request('reset')));
       focus(content.querySelector('.trivia-secondary'));
     }else{
@@ -195,7 +199,7 @@ export function createTriviaDialog(api,{preview=false,onState=()=>{}}={}) {
   }
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&current?.state==='playing'){paused=true;disable();stop();}else resume();});
   window.addEventListener('pageshow',resume);
-  dialog.addEventListener('close',()=>{if(dialog.open)return;++generation;clear();paused=false;returnFocus?.focus?.();returnFocus=null;});
+  dialog.addEventListener('close',()=>{if(dialog.open)return;++generation;clear();paused=false;returnFocus?.focus?.();returnFocus=null;onClose();});
   return {
     open(){if(disposed||dialog.open)return;returnFocus=document.activeElement;dialog.showModal();request('status');},
     close(){if(dialog.open){++generation;clear();dialog.close();}},
@@ -207,11 +211,13 @@ export function mountDailyRetroTrivia({supabase}) {
   const launch=document.getElementById('daily-retro-trivia-open');if(!launch)return;
   const api=createTriviaAPI(supabase);let discovery=0,userId=null,active=false;
   const setVisible=state=>{
-    active=available.has(state);launch.hidden=!active;
+    if(available.has(state)){active=true;launch.hidden=false;}
+    else if(['disabled','pass_required','forbidden','bank_not_ready','bank_empty'].includes(state)){active=false;launch.hidden=true;return;}
+    else return; // Temporary connection/status failures must not remove an available destination.
     const status=launch.querySelector('small');
-    if(status)status.textContent=state==='finished'?'TODAY’S RESULT':state==='playing'?'RESUME ATTEMPT':'15-SECOND DAILY QUIZ';
+    if(status)status.textContent=state==='finished'?'TODAY’S RESULTS • REVIEW':state==='playing'?'RESUME ATTEMPT':'25-SECOND DAILY QUIZ';
   };
-  const quiz=createTriviaDialog(api,{onState:state=>{if(state!=='leaderboard')setVisible(state);}});
+  const quiz=createTriviaDialog(api,{onState:state=>{if(state!=='leaderboard')setVisible(state);},onClose:()=>void refresh()});
   async function refresh(){
     const id=++discovery;
     if(quiz.isOpen)return;
@@ -220,7 +226,7 @@ export function mountDailyRetroTrivia({supabase}) {
   }
   launch.addEventListener('click',()=>{++discovery;quiz.open();});
   window.addEventListener('arcade-player-pass-activated',()=>{void refresh();});
-  window.addEventListener('arcade-player-pass-verification-started',()=>{if(!quiz.isOpen){++discovery;launch.hidden=true;active=false;}});
+  window.addEventListener('arcade-player-pass-verification-started',()=>{if(!quiz.isOpen)void refresh();});
   window.addEventListener('pageshow',()=>void refresh());
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refresh();});
   supabase.auth.onAuthStateChange((event,session)=>{
@@ -231,6 +237,10 @@ export function mountDailyRetroTrivia({supabase}) {
     // Don't await Supabase calls inside an auth callback.
     if(next&&event!=='TOKEN_REFRESHED')setTimeout(refresh,0);
   });
+  const easternDay=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  let lastDay=easternDay();
+  const rollover=setInterval(()=>{const day=easternDay();if(day!==lastDay&&!document.hidden){lastDay=day;if(quiz.isOpen)quiz.refresh();else void refresh();}},1000);
+  rollover?.unref?.(); // Node harness only; browsers return a numeric interval ID.
   void refresh();
 }
 function practiceAPI(){

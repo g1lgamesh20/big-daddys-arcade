@@ -1,7 +1,7 @@
 # Daily Retro Trivia — implementation checkpoint, Dec 22 2026
 
 ## Approved design
-One shared question per Eastern calendar day, four shuffled choices, one official attempt per verified Player Pass player, server-enforced 15 seconds from start, no speed points and no effect on PAPA standings, lifetime correct answers and longest streak, midnight Eastern rollover. Timer does not restart on refresh or device change. Correct answer, sourced fun fact after completion. No new daily pushes.
+One shared question per Eastern calendar day, four shuffled choices, one official attempt per verified Player Pass player, server-enforced 25 seconds from start, no speed points and no effect on PAPA standings, lifetime correct answers and longest streak, midnight Eastern rollover. Timer does not restart on refresh or device change. Correct answer, sourced fun fact after completion. No new daily pushes.
 Question bank: 365 before launch (310 classic 1972–1999, 55 modern 2000+). Curated and fact checked, no live generation. Keep unseen questions first; least-recently-used fallback when all have appeared; taking one question out of rotation does not erase history. Day assignment occurs on the first real attempt; everybody shares it. The stock RPC is DON/GitHub only; threshold 60 unused, UI notice not yet integrated. Initial bank and subsequent batches must remain out of the public GitHub repository (even Git history), site caches, or downloadable client files. Never include an answer key in client-side source.
 
 ## Foundation implemented
@@ -48,3 +48,7 @@ First 5 seconds display only yesterday’s question and “Take a guess…”; t
 ## Production launch — 2026-12-22
 - DON tested and approved the trivia/attract preview. Live catalog includes all 12 milestones; new future Divine Final Form and Divine Platinum calculations include the verified trivia trophy projection, following their existing Legendary/non-Divine requirements. Previously earned permanent awards are never revoked.
 - Production activation is a separate operator-authorized config update after release checks; installation migration remains disabled by default. No test attempts or awards are retained. No daily push, score, iScored or PAPA changes.
+
+## 25-second timer and daily review — 2026-12-22
+- New attempts use a 25-second server deadline and matching frontend timer; previously completed attempts and any already-issued deadlines remain unchanged. No retries or resets.
+- Games destination uses the shared purple deck theme; completed results stay available through authenticated status throughout the same Eastern day. Review shows question, correct answer, recorded answer (or timeout), fact and tomorrow reminder.
