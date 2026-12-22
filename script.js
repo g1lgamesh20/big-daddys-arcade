@@ -32,7 +32,7 @@ window.arcadeCountableAwards=function(rows){
   const spotlight=document.querySelector('#player-spotlight');
   const close=document.querySelector('#player-close');
   const seeAll=document.querySelector('#player-see-all');
-  let refreshProfilePerformance=null;
+  let refreshProfilePerformance=null,activeProfileTab=0;
   let players=[], victories={}, gotmWins={}, verifiedAwards={}, dailyCounts={}, challengeCounts={thursday:{},monthly:{}}, selected='', previousFocus=null;
   // Operator-approved global default: Arcade character select (2026-11-27).
   // Saved per-device choices override it.
@@ -318,10 +318,11 @@ window.arcadeCountableAwards=function(rows){
     refreshProfilePerformance=refreshPerformance;
     void refreshPerformance();
     const tabs=document.createElement('div');tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Player profile views');
-    tabs.style.cssText='display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:12px 0';
+    tabs.style.cssText='display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:12px 0';
     const panels=document.createElement('div');
-    const overview=document.createElement('section'),achievements=document.createElement('section'),history=document.createElement('section');
-    const sections=[overview,achievements,history],labels=['OVERVIEW','ACHIEVEMENTS','HISTORY'];
+    const overview=document.createElement('section'),achievements=document.createElement('section'),history=document.createElement('section'),advanced=document.createElement('section');
+    const sections=[overview,achievements,history,advanced],labels=['OVERVIEW','ACHIEVEMENTS','HISTORY','STATS'];
+    let statsStarted=false;
     const stat=card.querySelector('.player-stat-grid');
     if(stat)overview.append(stat);
     for(const item of [...card.children]){
@@ -360,26 +361,29 @@ window.arcadeCountableAwards=function(rows){
       tabs.append(btn);return btn;
     });
     function activate(index,focus=false){
+      activeProfileTab=index;
+      if(index===3&&!statsStarted){statsStarted=true;if(window.arcadeAdvancedPlayerStats)void window.arcadeAdvancedPlayerStats.mount(advanced,p,earned).catch(()=>{advanced.textContent='Advanced statistics temporarily unavailable.';});else advanced.textContent='Advanced statistics temporarily unavailable.';}
       buttons.forEach((btn,i)=>{const on=i===index;btn.setAttribute('aria-selected',String(on));btn.tabIndex=on?0:-1;btn.style.background=on?'#71316f':'#190b2d';btn.style.borderColor=on?'#8cff6e':'#ff55c8';sections[i].hidden=!on;});
       if(focus)buttons[index].focus();
     }
     buttons.forEach((btn,i)=>btn.addEventListener('click',()=>activate(i)));
-    tabs.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const active=buttons.findIndex(b=>b.getAttribute('aria-selected')==='true');activate(event.key==='Home'?0:event.key==='End'?2:(active+(event.key==='ArrowRight'?1:2))%3,true);});
+    function tabKeys(event){if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const available=buttons.map((b,i)=>({b,i})).filter(x=>event.currentTarget.contains(x.b));if(!available.length)return;const selectedIndex=available.findIndex(x=>x.b.getAttribute('aria-selected')==='true');const pos=event.key==='Home'?0:event.key==='End'?available.length-1:(Math.max(0,selectedIndex)+(event.key==='ArrowRight'?1:available.length-1))%available.length;activate(available[pos].i,true);}
+    tabs.addEventListener('keydown',tabKeys);
     sections.forEach((section,i)=>{section.id='arcade-profile-panel-'+i;section.setAttribute('role','tabpanel');section.setAttribute('aria-labelledby',buttons[i].id);section.tabIndex=0;panels.append(section);});
-    activate(0);
+    activate(activeProfileTab);
     shell.append(heading,tabs,panels);
     // Opt-in visual comparison: default player cards remain completely unchanged.
     const preview=activePlayerCardStyle;
     shell.dataset.playerCardStyle=preview;
     const styleLabel=document.createElement('div');
     styleLabel.className='arcade-player-style-indicator';
-    styleLabel.textContent='CARD STYLE: '+({classic:'CLASSIC • 3 TABS',arcade:'ARCADE • 3 TABS',flip:'COLLECTOR • FLIP CARD'})[preview];
+    styleLabel.textContent='CARD STYLE: '+({classic:'CLASSIC • 4 TABS',arcade:'ARCADE • 4 TABS',flip:'COLLECTOR • FLIP CARD'})[preview];
     shell.prepend(styleLabel);
     if(preview==='arcade'||preview==='flip'){
       shell.classList.add('arcade-profile-preview','arcade-profile-preview-'+preview);
       const notice=document.createElement('div');
       notice.className='arcade-profile-preview-notice';
-      notice.textContent=preview==='arcade'?'★ CHARACTER SELECT • THREE-TAB PREVIEW ★':'★ COLLECTOR CARD • FLIP PREVIEW ★';
+      notice.textContent=preview==='arcade'?'★ CHARACTER SELECT • FOUR-TAB PREVIEW ★':'★ COLLECTOR CARD • FLIP PREVIEW ★';
       shell.prepend(notice);
       const portrait=heading.querySelector('.player-card-portrait');
       if(portrait)portrait.classList.add('arcade-preview-portrait');
@@ -390,7 +394,7 @@ window.arcadeCountableAwards=function(rows){
       }
       if(preview==='arcade'){
         // Visibly different cabinet layout: portrait/name marquee above a two-column
-        // stat-and-trophy dashboard. Preserve all three existing tab panels.
+        // stat-and-trophy dashboard. Preserve all four tab panels.
         const marquee=document.createElement('div');
         marquee.className='arcade-preview-select-marquee';
         marquee.style.cssText='display:flex;align-items:center;justify-content:center;gap:8px';
@@ -443,9 +447,9 @@ window.arcadeCountableAwards=function(rows){
         // Preserve original live tab and panel implementations; only reorganize the opt-in preview.
         tabs.removeChild(buttons[0]);overview.remove();
         const backTabs=document.createElement('div');backTabs.className='arcade-preview-back-tabs';
-        backTabs.append(buttons[1],buttons[2]);
+        backTabs.append(buttons[1],buttons[2],buttons[3]);backTabs.addEventListener('keydown',tabKeys);
         const backPanels=document.createElement('div');backPanels.className='arcade-preview-back-panels';
-        backPanels.append(achievements,history);
+        backPanels.append(achievements,history,advanced);
         front.append(heading,overview,flipFront);
         back.append(backTitle,backTabs,backPanels,flipBack);
         tabs.remove();panels.remove();
@@ -453,12 +457,12 @@ window.arcadeCountableAwards=function(rows){
         function showSide(side){
           const isBack=side==='back';
           front.hidden=isBack;back.hidden=!isBack;
-          activate(isBack?1:0);
+          activate(isBack?(activeProfileTab>0?activeProfileTab:1):0);
           overview.hidden=isBack;
         }
         flipFront.addEventListener('click',()=>{showSide('back');flipBack.focus();});
         flipBack.addEventListener('click',()=>{showSide('front');flipFront.focus();});
-        showSide('front');
+        showSide(activeProfileTab>0?'back':'front');
       }
     }
     return shell;
@@ -476,7 +480,7 @@ window.arcadeCountableAwards=function(rows){
     selected=p.player;detail.replaceChildren(makeProfile(p));
     list.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.player===selected?'true':'false'));
   }
-  function open(name){if(!players.length)return;previousFocus=document.activeElement;dialog.hidden=false;document.body.classList.add('player-dialog-open');showPlayer(name||players[0].player);close.focus();}
+  function open(name){if(!players.length)return;activeProfileTab=0;previousFocus=document.activeElement;dialog.hidden=false;document.body.classList.add('player-dialog-open');showPlayer(name||players[0].player);close.focus();}
   function dismiss(){dialog.hidden=true;document.body.classList.remove('player-dialog-open');previousFocus?.focus?.();}
   function browse(){list.replaceChildren();players.forEach(p=>{const b=document.createElement('button');b.type='button';b.className='player-browse-button';b.dataset.player=p.player;b.textContent='#'+p.rank+' '+p.player;b.addEventListener('click',()=>showPlayer(p.player));list.append(b);});}
   window.arcadeSetPlayers=function(rows){
@@ -488,7 +492,7 @@ window.arcadeCountableAwards=function(rows){
   dialog.addEventListener('click',e=>{if(e.target===dialog)dismiss();});
   seeAll.addEventListener('click',()=>open());
   document.addEventListener('keydown',e=>{if(dialog.hidden)return;if(e.key==='Escape'){e.stopPropagation();dismiss();}if(e.key==='Tab'){
-    const els=[...dialog.querySelectorAll('button:not([disabled])')];if(!els.length)return;
+    const els=[...dialog.querySelectorAll('button:not([disabled]),select:not([disabled])')].filter(el=>el.tabIndex>=0&&!el.closest('[hidden]'));if(!els.length)return;
     const first=els[0],last=els[els.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
     else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
   }});
