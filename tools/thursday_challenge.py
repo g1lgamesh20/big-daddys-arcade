@@ -8,7 +8,8 @@ import json, os, hashlib
 from datetime import datetime, date, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
-from urllib.request import Request, urlopen
+from urllib.request import Request
+from iscored_fetch_retry import read_scores
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'thursday-challenge.json'
@@ -33,9 +34,7 @@ def parse_time(value):
 
 def fetch():
     req=Request(URL,headers={'Accept':'application/json','User-Agent':'BigDaddysArcadeThursdayChallenge/1.0'})
-    with urlopen(req,timeout=30) as r:
-        data=json.load(r)
-    if not isinstance(data,dict) or not isinstance(data.get('scores'),list):raise ValueError('Missing iScored scores')
+    data=read_scores(req)
     return data['scores']
 
 def build(now=None,rows=None):
