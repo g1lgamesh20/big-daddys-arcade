@@ -115,3 +115,19 @@
 .attract-live-line{display:block;font-size:clamp(10px,2vw,15px);color:#aaff77;margin-top:3px;text-shadow:none}
 .attract-hub-stage .arcade-attract-heading{color:#8aff79;text-shadow:0 0 14px #63ff55}
 @media(max-height:600px){.attract-stage{gap:5px}.attract-feature-banner{max-height:26vh}.attract-stage .arcade-attract-heading{font-size:clamp(19px,5vw,38px)}.attract-versus{min-height:90px}.attract-stage-caption{font-size:11px}.attract-podium-item{padding:4px}}
+
+/* Closed trivia: neon gold question, emerald verified answer, readable fact. */
+.attract-trivia-stage{gap:clamp(5px,1.2vh,13px);box-sizing:border-box;width:min(100%,710px)}
+.attract-trivia-stage .arcade-attract-heading{color:#ffe47b;text-shadow:0 0 12px #ff9b4a;font-size:clamp(20px,4vw,40px);margin:0}
+.attract-trivia-day{color:#b7a8d7;font:700 clamp(10px,1.6vw,14px)/1.2 system-ui,sans-serif}
+.attract-trivia-question{font:850 clamp(17px,3.3vw,29px)/1.25 system-ui,sans-serif;color:#fff;margin:0;overflow-wrap:anywhere}
+.attract-trivia-answer-box{box-sizing:border-box;width:100%;padding:clamp(8px,1.6vh,16px);border:2px solid #73ff9e;border-radius:12px;background:linear-gradient(145deg,#112e27,#131b30);box-shadow:0 0 16px #67ff7a44;display:grid;gap:4px}
+.attract-trivia-answer-box span,.attract-trivia-fact-box strong{font:800 clamp(10px,1.5vw,13px)/1.2 system-ui,sans-serif;letter-spacing:.13em;color:#8dffb1}
+.attract-trivia-answer-box strong{color:#a5ffc0;font:900 clamp(18px,3.5vw,33px)/1.2 system-ui,sans-serif;text-shadow:0 0 10px #4eff8344;overflow-wrap:anywhere}
+.attract-trivia-fact-box{box-sizing:border-box;width:100%;padding:clamp(8px,1.6vh,14px);border:1px solid #9f71cf;border-radius:10px;background:#211338;color:#e9dffb}
+.attract-trivia-fact-box strong{color:#e7bbff}
+.attract-trivia-fact-box p{font:500 clamp(13px,2.1vw,19px)/1.4 system-ui,sans-serif;margin:4px 0 0;overflow-wrap:anywhere}
+.attract-trivia-stage .attract-stage-caption{font-size:clamp(10px,1.7vw,15px);letter-spacing:.06em}
+.attract-trivia-long .attract-trivia-question{font-size:clamp(15px,2.5vw,23px)}
+.attract-trivia-long .attract-trivia-fact-box p{font-size:clamp(12px,1.8vw,16px);line-height:1.3}
+@media(max-height:600px){.attract-trivia-stage{gap:4px}.attract-trivia-stage .arcade-attract-heading{font-size:clamp(17px,3vw,26px)}.attract-trivia-question{font-size:clamp(14px,2.4vw,20px)}.attract-trivia-answer-box,.attract-trivia-fact-box{padding:5px 8px}.attract-trivia-answer-box strong{font-size:clamp(15px,2.8vw,23px)}.attract-trivia-fact-box p{font-size:clamp(11px,1.9vw,14px);line-height:1.25}}

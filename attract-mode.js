@@ -1,5 +1,5 @@
 /* Hall of Legends Attract Mode Phase 2.
-   Read-only from public content and the Olympic historical archive; never publish or award.
+   Read-only from public content, the Olympic historical archive and closed trivia reveal; never publish or award.
    Single 60-second idle clock; independently rotate arcade display modes. */
 (() => {
  'use strict';
@@ -13,7 +13,7 @@
  const medalGame=document.getElementById('attract-medal-game');
  const medalHeading=document.getElementById('attract-medal-heading');
  const storageKey='big-daddys-arcade-attract-enabled-v1';
- const IDLE_MS=60000, STAGE_MS=8500;
+ const IDLE_MS=60000, STAGE_MS=8500, TRIVIA_STAGE_MS=14000;
  let enabled=true,idleTimer=null,rotation=null,stageIndex=0,medalIndex=0,priorFocus=null;
  try{enabled=localStorage.getItem(storageKey)!=='false';}catch(_){}
  toggle.checked=enabled;
@@ -135,8 +135,21 @@
   }).catch(()=>{}).finally(()=>{olympicsRequest=null;});
  }
  function showStage(){
-  if(!stages.length)return;
-  const stage=stages[stageIndex++%stages.length];
+  if(!stages.length||overlay.hidden)return;
+  let stage=null;
+  try {
+  // Skip an unavailable trivia stage without displaying a blank screen.
+  // The closed-day feed is prepared asynchronously at attract start and refreshed
+  // on subsequent cycles. Never read the active quiz or start an attempt.
+  for(let i=0;i<stages.length;i++){
+   const candidate=stages[stageIndex++%stages.length];
+   if(candidate.dataset.attractStage==='trivia-yesterday'){
+    void window.arcadeTriviaAttract?.prepare();
+    if(!window.arcadeTriviaAttract?.render(TRIVIA_STAGE_MS+1000))continue;
+   }
+   stage=candidate;break;
+  }
+  if(!stage)return;
   if(stage.dataset.attractStage==='crt')refreshCRT();
   if(stage.dataset.attractStage==='medals')refreshMedal();
   if(stage.dataset.attractStage==='player')refreshPlayer();
@@ -146,9 +159,13 @@
   if(stage.dataset.attractStage==='olympics')refreshOlympics();
   for(const item of stages)item.hidden=item!==stage;
   overlay.dataset.attractMode=stage.dataset.attractStage;
+  } finally {
+   if(!overlay.hidden)rotation=setTimeout(showStage,stage?.dataset.attractStage==='trivia-yesterday'?TRIVIA_STAGE_MS:STAGE_MS);
+  }
  }
  function stop(){
-  clearInterval(rotation);rotation=null;
+  clearTimeout(rotation);rotation=null;
+  window.arcadeTriviaAttract?.clear();
   if(overlay.hidden)return;
   overlay.hidden=true;
   if(priorFocus?.isConnected)priorFocus.focus({preventScroll:true});
@@ -157,9 +174,9 @@
   if(!enabled||isBlocked()||!overlay.hidden)return;
   priorFocus=document.activeElement;
   stageIndex=0;medalIndex=0;trophyIndex=0;
-  overlay.hidden=false;showStage();
+  overlay.hidden=false;void window.arcadeTriviaAttract?.prepare();showStage();
   exitButton?.focus({preventScroll:true});
-  rotation=setInterval(showStage,STAGE_MS);
+
  }
  function checkIdle(){
   if(!enabled||!overlay.hidden)return;
