@@ -1,5 +1,5 @@
 // Preserve OneSignal's native click and analytics; supplement warm PWA routing.
-importScripts("./notification-target.js");
+importScripts("./notification-target.js?v=warm-resume-20261222");
 self.addEventListener('install',event=>event.waitUntil(self.skipWaiting()));
 self.addEventListener('notificationclick',event=>{
  const notice=event.notification?.data;
@@ -17,8 +17,10 @@ self.addEventListener('notificationclick',event=>{
   if(client.url!==url.href&&typeof client.navigate==='function'){
    try{const navigated=await client.navigate(url.href);if(navigated){await navigated.focus().catch(()=>{});return;}}catch{}
   }
-  client.postMessage(message);
-  try{await client.focus();}catch{}
+  // Resume first: Safari may suspend the open PWA and not process a message until focused.
+  let active=client;
+  try{active=await client.focus()||client;}catch{}
+  active.postMessage(message);
  })().catch(()=>{}));
 });
 importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");

@@ -1,6 +1,6 @@
 /* Notification destinations: only fixed, local, known sections. */
 (()=>{
- let last='';
+ let last='',pending=false;
  const read=async path=>{const r=await fetch(path,{cache:'no-store'});if(!r.ok)throw Error('Unavailable');return r.json();};
  async function dated(kind,p,hash){
   const date=p.get('date'),mode=p.get('mode');if(!date||!(kind==='thursday'?/^\d{4}-\d{2}-\d{2}$/:/^\d{4}-\d{2}$/).test(date))return;
@@ -24,15 +24,31 @@
  }
  function route(){
   const hash=location.hash;
-  if(!hash||hash===last)return;
-  last=hash;
+  if(!hash){last='';pending=false;return;}
+  if(document.hidden){pending=true;return;}
+  if(hash===last&&!pending)return;
+  pending=false;last=hash;
   const [kind,query='']=hash.slice(1).split('?');
   const p=new URLSearchParams(query);
   const scroll=id=>document.getElementById(id)?.scrollIntoView({block:'start'});
   const open=id=>{const panel=document.getElementById(id);if(panel)panel.open=true;};
   const feed=()=>{open('legends-hub-entry');document.getElementById('legends-feed-tab')?.click();};
   const attract=document.getElementById('arcade-attract');if(attract&&!attract.hidden)document.getElementById('arcade-attract-exit')?.dispatchEvent(new Event('pointerdown',{bubbles:true}));
-  if(kind==='medals'){
+  // An already-open read-only overlay can cover the intended notification.
+  // Use its own close action to preserve focus/scroll cleanup; don't dismiss forms.
+  for(const [id,close,keep] of [
+   ['achievement-showcase-dialog','achievement-showcase-close','achievements'],
+   ['trophy-hunters-dialog','trophy-hunters-close',''],
+   ['player-dialog','player-close',''],
+   ['leaders-dialog','leaders-close','']
+  ]){
+   const panel=document.getElementById(id);
+   if(kind!==keep&&panel&&!panel.hidden)document.getElementById(close)?.click();
+  }
+  const news=document.querySelector('.arcade-news-overlay:not([hidden])');
+  if(kind!=='news'&&news)news.querySelector('.arcade-news-close')?.click();
+  if(kind==='duel'){scroll('arcade-duel-entry');}
+  else if(kind==='medals'){
    feed();
    const score=p.get('score');
    if(score&&/^\d+$/.test(score)){window.arcadePendingMedal=score;window.dispatchEvent(new Event('arcade-medal-link'));}
@@ -46,7 +62,12 @@
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',route);else route();
  window.addEventListener('hashchange',()=>{last='';route();});
- window.addEventListener('pageshow',route);
+ // A suspended PWA can process the hash before its UI is visible. Replay the
+ // actual hash event on resume so independent achievement/inbox handlers also run.
+ function resume(){if(!document.hidden&&pending){last='';pending=false;window.dispatchEvent(new Event('hashchange'));}else route();}
+ window.addEventListener('pageshow',resume);
+ window.addEventListener('focus',resume);
+ document.addEventListener('visibilitychange',resume);
  // Handle both SDK and direct service-worker click delivery.
  let recentClick=null;
  window.arcadeHandleNotificationClick=event=>{
@@ -61,8 +82,8 @@
    if(location.href===target.href)location.reload();else location.assign(target.href);
    return;
   }
-  if(location.hash!==target.hash)location.hash=target.hash;
-  else window.dispatchEvent(new Event('hashchange'));
+  if(location.hash!==target.hash){pending=true;location.hash=target.hash;}
+  else {last='';pending=true;if(!document.hidden)window.dispatchEvent(new Event('hashchange'));}
  };
  globalThis.navigator?.serviceWorker?.addEventListener('message',event=>{
   if(event.data?.type==='arcade-notification-click')window.arcadeHandleNotificationClick(event.data.click);
