@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict'),{compute,duelOutcomes,duelSummary,dailyStreak}=require('../advanced-player-stats.js');
+const now=new Date('2026-12-22T20:00:00-05:00'),player={player:'DON',rank:1,points:100,games:4,gold:2,silver:1,bronze:0};
+const feed={updated_at:now.toISOString(),standings:[player],points_history:{'2026-12-15':{DON:80}},player_game_stats:{DON:{strongest:[{game:'Joust',rank:1,competitors:4}],categories:{Arcade:3,Console:1}}}};
+const play=(date,player='DON')=>({player,date,kind:'daily',event_key:'daily:'+date});
+const ledger={schema_version:1,awards:[{type:'daily_champion',player:'DON',date:'2026-12-21'}],verified_plays:[play('2026-12-19'),play('2026-12-20'),play('2026-12-20'),play('2026-12-18','FO'),play('2027-01-01')]};
+const e=(id,day,w,a,b,type='played',opp='FO')=>({duel_id:id,event_type:'completed',challenger_name:'DON',opponent_name:opp,winner_name:w,occurred_at:'2026-12-'+day+'T18:00:00Z',game_name:'Joust',challenger_score:a,opponent_score:b,resolution_type:type});
+const events=[e('1','10','DON',50,100),e('2','11','DON',100,0),e('3','12','FO',10,20),e('4','13','DON',100,null,'opponent_no_show'),e('5','14',null,10,10),e('6','15',null,null,null,'double_no_show'),{...e('7','16','DON',100,5),event_type:'accepted'},e('2','11','DON',100,0)];
+const history={schema_version:1,best:{DON:{rank:1,date:'2026-12-15'}},snapshots:{'2026-12-15':{DON:4},'2026-12-22':{DON:2}}};
+const d=compute(player,feed,ledger,[{player:'DON',type:'trivia_streak_7'},{player:'DON',type:'trivia_correct_25'}],events,history,now);
+assert.equal(d.podiumRate,75);assert.equal(d.gain,20);assert.equal(d.delta,2);assert.equal(d.duels.wins,3);assert.equal(d.duels.losses,1);assert.equal(d.duels.ties,1);assert.equal(d.duels.voids,1);assert.equal(d.duels.noShowWins,1);assert.equal(d.duels.rate,60);assert.equal(d.duels.longest,2);assert.equal(d.duels.current,0);assert.equal(d.duels.bigWin.id,'2');assert.equal(d.rivals.length,1);assert.equal(d.rivals[0].rows.length,6);
+assert.deepEqual(d.daily,{current:3,longest:3,days:3});assert.equal(d.triviaStreak,7);assert.equal(d.triviaCorrect,25);assert.equal(d.categories[0][0],'Arcade');
+assert.equal(compute(player,null,null,[],null,null,now).duels,null);assert.equal(compute(player,null,null,[],null,null,now).gain,null);
+assert.equal(duelOutcomes('DON',[e('x','10','DON',1,null,'challenger_no_show')]).length,0);
+assert.equal(dailyStreak('DON',ledger,new Date('2026-12-23T05:01:00Z')).current,0);
+assert.equal(duelSummary([]).rate,null);
+console.log('Advanced stats: verified streaks, ranked data, normalized score gaps, rivals, no-show and missing-data safeguards passed');
