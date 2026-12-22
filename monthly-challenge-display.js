@@ -93,5 +93,5 @@
   }catch(_){control=null;last=null;}
   draw();
  }
- poll();setInterval(poll,5*60*1000);setInterval(draw,30*1000);
+ window.arcadeVisiblePoll(poll,5*60*1000);setInterval(()=>{if(!document.hidden)draw();},30*1000);
 })();

@@ -1,11 +1,13 @@
 
-const CACHE = 'hall-of-legends-v27-watchdog-app';
+const CACHE = 'hall-of-legends-v28-performance';
 
 const FILES = [
   './',
   './index.html',
   './style.css',
   './script.js',
+  './script.js?v=performance-20261222',
+  './arcade-live.js?v=performance-20261222',
   './game-marquee.js',
   './game-logo-map.json',
   './iscored-game-scoring.json',
@@ -14,7 +16,7 @@ const FILES = [
   './daily-retro-trivia.css?v=trivia-nav-20261222',
   './daily-retro-trivia.js?v=trivia-nav-20261222',
   './trivia-permanent-awards.js?v=20261222',
-  './trivia-attract.js?v=guess-20261222',
+  './trivia-attract.js?v=performance-20261222',
   './birthday-spotlight.js?v=birthday-week-20261222',
   './birthday-spotlight.css?v=birthday-week-20261222',
   './attract-mode.js?v=birthday-20261222',
@@ -64,29 +66,27 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Explicit live-only operator diagnostics must not silently use offline data.
-  if (request.cache === 'no-store' && /\/(?:refresh-health|daily-champion|thursday-challenge|monthly-challenge-live|monthly-challenge-control|holiday-notification-state|thursday-notification-state|friday-champion-notification-state|verified-challenge-awards)\.json$/.test(url.pathname)) return;
+  // Live-only requests must never create cache entries or serve stale data.
+  // Repeated timestamped feed requests otherwise accumulate indefinitely.
+  if (request.cache === 'no-store') return;
 
   event.respondWith((async () => {
-    const cache = await caches.open(CACHE);
-
     try {
       const response = await fetch(request);
-
       if (response.ok && response.type === 'basic') {
-        await cache.put(request, response.clone());
+        // A full/unavailable cache must not discard a successful network response.
+        try { const cache=await caches.open(CACHE); await cache.put(request,response.clone()); } catch (_) {}
       }
-
       return response;
     } catch (error) {
-      const cached = await caches.match(request);
-      if (cached) return cached;
-
-      if (request.mode === 'navigate') {
-        const fallback = await cache.match('./index.html');
-        if (fallback) return fallback;
-      }
-
+      try {
+        const cached=await caches.match(request);
+        if(cached)return cached;
+        if(request.mode==='navigate'){
+          const cache=await caches.open(CACHE),fallback=await cache.match('./index.html');
+          if(fallback)return fallback;
+        }
+      } catch (_) {}
       throw error;
     }
   })());

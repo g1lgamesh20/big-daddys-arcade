@@ -30,7 +30,7 @@
  function prepare(){
   if(!valid(data))data=null;
   if(pending)return pending;
-  if(requestedAt&&Date.now()-requestedAt<60000)return Promise.resolve(data);
+  if(requestedAt&&Date.now()-requestedAt<(data?10*60*1000:60000))return Promise.resolve(data);
   const id=++generation;requestedAt=Date.now();controller=new AbortController();
   const requestController=controller;
   const timeout=setTimeout(()=>requestController.abort(),5000);
