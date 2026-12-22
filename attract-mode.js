@@ -144,6 +144,7 @@
   // on subsequent cycles. Never read the active quiz or start an attempt.
   for(let i=0;i<stages.length;i++){
    const candidate=stages[stageIndex++%stages.length];
+   if(candidate.dataset.attractStage==='birthday'&&!window.arcadeBirthdaySpotlight?.renderAttract(STAGE_MS+1000))continue;
    if(candidate.dataset.attractStage==='trivia-yesterday'){
     void window.arcadeTriviaAttract?.prepare();
     if(!window.arcadeTriviaAttract?.render(TRIVIA_STAGE_MS+1000))continue;

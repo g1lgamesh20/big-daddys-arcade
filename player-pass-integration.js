@@ -109,6 +109,7 @@ export async function mountArcadePlayerPass({
         operatorHost, operatorEnabled: true, operatorSupabase: supabase,
       }).remove(); // Operator controls remain inside the guarded room.
       mountTriviaOperator({host:operatorHost,supabase});
+      window.arcadeBirthdaySpotlight?.mountPreview(operatorHost);
       mountOperatorReadiness({host:operatorHost,supabase});
       mountDuelCutoffReview({host:operatorHost,supabase});
       const badges=document.createElement('section');

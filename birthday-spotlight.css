@@ -1,0 +1,22 @@
+#birthday-spotlight[hidden]{display:none!important}
+#birthday-spotlight{display:grid;gap:12px;margin:16px auto;max-width:800px}
+.birthday-card{box-sizing:border-box;min-width:0;position:relative;text-align:center;padding:clamp(15px,4vw,25px);border:2px solid #ffd76e;border-radius:18px;background:radial-gradient(ellipse at 18% 20%,#62345c 0%,transparent 52%),linear-gradient(145deg,#28204c,#110b24 75%);box-shadow:0 0 18px #ffc64e66,inset 0 0 20px #fbab4622;color:#fff}
+.birthday-card .birthday-kicker{color:#ffb5ee;font:900 clamp(12px,2.8vw,15px)/1.3 system-ui,sans-serif;letter-spacing:.12em;margin:0 0 16px}
+.birthday-card-row{display:flex;align-items:center;justify-content:center;gap:clamp(12px,4vw,24px);text-align:left}
+.birthday-message{min-width:0}
+.birthday-portrait{flex:0 1 clamp(70px,20vw,134px);width:clamp(70px,20vw,134px);aspect-ratio:1;display:grid;place-items:center;overflow:hidden;border:2px solid #a6ff85;border-radius:14px;background:#1b122a;box-shadow:0 0 13px #91ff7777}
+.birthday-portrait img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+.birthday-portrait [hidden]{display:none!important}
+.birthday-portrait-fallback{font-size:clamp(30px,9vw,70px)}
+.birthday-card .birthday-greeting{font:900 clamp(23px,5.5vw,46px)/1.05 Impact,'Arial Black',system-ui,sans-serif;letter-spacing:.035em;margin:0;color:#ffe276;text-shadow:0 0 14px #ff85bb80;overflow-wrap:anywhere}
+.birthday-card .birthday-tagline{font:800 clamp(13px,3vw,18px)/1.4 system-ui,sans-serif;color:#d6ffb3;margin:9px 0 0}
+.birthday-card .birthday-bonus{font:650 clamp(12px,2.7vw,15px)/1.5 system-ui,sans-serif;color:#fff0d4;margin:17px 0 0}
+.birthday-preview-dialog{max-width:min(600px,94vw);width:100%;box-sizing:border-box;background:#130e23;border:1px solid #e8aeff;border-radius:18px;padding:12px;color:white}
+.birthday-preview-dialog::backdrop{background:#08030cdd}
+.birthday-preview-note{font:500 12px/1.5 system-ui,sans-serif;color:#e3cbe9}
+#attract-birthday-cards{width:min(94%,880px);max-height:80vh;display:grid;gap:12px;overflow:auto}
+.birthday-card-attract{padding:clamp(13px,3vh,36px)}
+.birthday-card-attract .birthday-greeting{font-size:clamp(25px,5vw,64px)}
+.birthday-card-attract .birthday-portrait{flex-basis:clamp(70px,20vh,180px);width:clamp(70px,20vh,180px)}
+.birthday-card-attract .birthday-bonus{font-size:clamp(12px,2.7vh,20px)}
+@media(max-height:480px){.birthday-card-attract .birthday-portrait{flex-basis:70px;width:70px}.birthday-card-attract .birthday-kicker{margin-bottom:6px}.birthday-card-attract .birthday-bonus{margin-top:8px}}
