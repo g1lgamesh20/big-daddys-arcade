@@ -25,7 +25,8 @@ def select_game(year, catalog_path="monthly-game-catalog.json", pool_path="month
     ids = sorted(CLOWN_GAME_IDS)
     index = int.from_bytes(hashlib.sha256(f"arcade-april-fools:{year}".encode()).digest()[:8], "big") % len(ids)
     game_id = ids[index]
-    if game_id not in catalog or game_id in excluded:
+    from game_eligibility import allowed_game_ids
+    if game_id not in catalog or game_id in excluded or game_id not in allowed_game_ids([game_id],'seasonal'):
         raise ValueError("Selected clown game unavailable; refusing to announce or silently substitute")
     return game_id, catalog[game_id]
 
