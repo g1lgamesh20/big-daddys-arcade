@@ -53,6 +53,10 @@ def begin(record,players,history,rng=random.SystemRandom(),allowed=None,pools=No
     reveal(record,len(players),history,rng)
     event=record['event_id']
     pool=(json.loads(POOL.read_text())['pools'] if pools is None else pools)[event]
+    if pools is None:
+        from game_eligibility import allowed_game_ids
+        allowed_games=allowed_game_ids([g['id'] for g in pool],'fight_club')
+        pool=[g for g in pool if str(g['id']) in allowed_games]
     if not pool:raise ValueError('No eligible games')
     order=players[:];rng.shuffle(order)
     teams=[];boss=None
