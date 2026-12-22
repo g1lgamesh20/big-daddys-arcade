@@ -17,7 +17,7 @@ from monthly_benchmark import analyze, get_scores, bounds
 
 NY=ZoneInfo('America/New_York')
 
-def check(month, state, catalog, pool, key, rows, now):
+def check(month, state, catalog, pool, key, rows, now, *, tag_data=None):
     if not re.fullmatch(r'20\d{2}-(0[1-9]|1[0-2])',month):
         raise ValueError('Invalid monthly audit period')
     if not isinstance(state,dict) or state.get('version')!=1:
@@ -33,11 +33,9 @@ def check(month, state, catalog, pool, key, rows, now):
         raise ValueError('Encrypted selection game ID missing')
     if game not in catalog.get('games',{}):
         raise ValueError('Mystery game is no longer in the game catalog')
-    excluded=pool.get('excluded_game_ids')
-    if not isinstance(excluded,list):
-        raise ValueError('Invalid game exclusion settings')
-    if secret.get('method')!='operator' and game in excluded:
-        raise ValueError('Randomly selected mystery game is currently excluded')
+    from game_eligibility import allowed_game_ids
+    if game not in allowed_game_ids([game], 'monthly', data=tag_data):
+        raise ValueError('Mystery game is currently excluded or unavailable')
     start,end=bounds(month)
     locked=secret.get('benchmark_lock')
     if locked:
