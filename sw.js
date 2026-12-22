@@ -1,5 +1,5 @@
 
-const CACHE = 'hall-of-legends-v17-trivia-guess';
+const CACHE = 'hall-of-legends-v18-trivia-live';
 
 const FILES = [
   './',
@@ -10,7 +10,7 @@ const FILES = [
   './game-logo-map.json',
   './iscored-game-scoring.json',
   './iscored-game-tags.json',
-  './achievement-showcase.js',
+  './achievement-showcase.js?v=trivia-live-20261222',
   './daily-retro-trivia.css?v=20261222',
   './daily-retro-trivia.js?v=awards-20261222',
   './trivia-permanent-awards.js?v=20261222',
