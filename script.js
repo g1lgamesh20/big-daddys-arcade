@@ -532,8 +532,62 @@ window.arcadeCountableAwards=function(rows){
 const reset=document.querySelector('#reset');reset.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));let deferredPrompt;window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredPrompt=event;(()=>{const install=document.querySelector('#install');if(install)install.hidden=false})()});document.querySelector('#install')?.addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;const install=document.querySelector('#install');if(install)install.hidden=true});if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 const leadersDialog=document.querySelector('#leaders-dialog'),leadersOpen=document.querySelector('#leaders-open'),leadersClose=document.querySelector('#leaders-close'),leadersAll=document.querySelector('#leaders-all');
 let lastLeadersFocus=null;
-function openLeaders(){lastLeadersFocus=document.activeElement;leadersDialog.hidden=false;document.body.classList.add('leaders-dialog-open');leadersClose.focus()}
-function closeLeaders(){leadersDialog.hidden=true;document.body.classList.remove('leaders-dialog-open');if(lastLeadersFocus&&lastLeadersFocus.focus)lastLeadersFocus.focus()}
+// Overall Leaders: read the existing public reputation RPCs only while the dialog is open.
+const leaderboardBadgeMeta={chicken:['🐔','The Chicken'],ghost:['👻','The Ghost'],warrior:['🛡️','Valiant Warrior'],gladiator:['⚔️','The Gladiator'],honorless:['🐕','The Honorless Dog']};
+let leaderboardBadgeRows=[],leaderboardDogRows=[],leaderboardBadgeRequest=0,leaderboardBadgeExpiry=null;
+function renderLeaderboardBadges(){
+  clearTimeout(leaderboardBadgeExpiry);
+  const now=Date.now(),byPlayer=new Map();
+  let nextExpiry=Infinity;
+  const add=(player,type)=>{
+    const key=String(player||'').trim().toUpperCase();
+    if(!key||!Object.hasOwn(leaderboardBadgeMeta,type))return;
+    if(!byPlayer.has(key))byPlayer.set(key,new Set());
+    byPlayer.get(key).add(type);
+  };
+  for(const b of leaderboardBadgeRows){
+    const expiry=Date.parse(b.expires_at);
+    if(expiry>now&&Object.hasOwn(leaderboardBadgeMeta,b.badge)){
+      add(b.player,b.badge);nextExpiry=Math.min(nextExpiry,expiry);
+    }
+  }
+  for(const d of leaderboardDogRows)if(d.active===true)add(d.player,'honorless');
+  for(const group of leadersAll.querySelectorAll('[data-leader-badge-player]')){
+    group.replaceChildren();
+    for(const type of byPlayer.get(group.dataset.leaderBadgePlayer)||[]){
+      const [icon,label]=leaderboardBadgeMeta[type],badge=document.createElement('b');
+      badge.className='leaders-current-badge';badge.textContent=icon;
+      badge.title=label;badge.setAttribute('role','img');badge.setAttribute('aria-label',label);
+      group.append(badge);
+    }
+    group.hidden=!group.childElementCount;
+  }
+  if(!leadersDialog.hidden&&Number.isFinite(nextExpiry)){
+    leaderboardBadgeExpiry=setTimeout(renderLeaderboardBadges,Math.min(2147483647,Math.max(1,nextExpiry-now)));
+  }
+}
+async function refreshLeaderboardBadges(){
+  if(leadersDialog.hidden||document.hidden)return;
+  const request=++leaderboardBadgeRequest;
+  const read=async rpc=>{
+    const r=await fetch('https://jrqzwlowxofnyqpmjgkg.supabase.co/rest/v1/rpc/'+rpc,
+      {method:'POST',headers:{apikey:'sb_publishable_AYOK3FB6Kw0Oun_Sugq1wQ_brAZ3VRi','Content-Type':'application/json'},body:'{}',cache:'no-store'});
+    if(!r.ok)throw Error('Badge lookup unavailable');
+    const rows=await r.json();
+    if(!Array.isArray(rows))throw Error('Invalid badge response');
+    return rows.filter(x=>x&&typeof x==='object');
+  };
+  const [duels,dogs]=await Promise.allSettled([read('arcade_duel_active_badges'),read('arcade_honorless_dog_players')]);
+  if(request!==leaderboardBadgeRequest||leadersDialog.hidden)return;
+  leaderboardBadgeRows=duels.status==='fulfilled'?duels.value:[];
+  leaderboardDogRows=dogs.status==='fulfilled'?dogs.value:[];
+  renderLeaderboardBadges();
+}
+setInterval(()=>{if(!leadersDialog.hidden&&!document.hidden)refreshLeaderboardBadges();},60000);
+document.addEventListener('visibilitychange',()=>{if(!leadersDialog.hidden&&!document.hidden)refreshLeaderboardBadges();});
+
+function openLeaders(){lastLeadersFocus=document.activeElement;leadersDialog.hidden=false;document.body.classList.add('leaders-dialog-open');leadersClose.focus();refreshLeaderboardBadges()}
+function closeLeaders(){leadersDialog.hidden=true;leaderboardBadgeRequest++;clearTimeout(leaderboardBadgeExpiry);leaderboardBadgeRows=[];leaderboardDogRows=[];renderLeaderboardBadges();document.body.classList.remove('leaders-dialog-open');if(lastLeadersFocus&&lastLeadersFocus.focus)lastLeadersFocus.focus()}
 leadersOpen.addEventListener('click',openLeaders);leadersClose.addEventListener('click',closeLeaders);
 leadersDialog.addEventListener('click',e=>{if(e.target===leadersDialog)closeLeaders()});
 document.addEventListener('keydown',e=>{if(leadersDialog.hidden||!document.querySelector('#player-dialog').hidden)return;if(e.key==='Escape')closeLeaders();if(e.key==='Tab'){const items=[...leadersDialog.querySelectorAll('button:not([disabled]),a[href]')];if(!items.length)return;const first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
@@ -642,7 +696,7 @@ document.addEventListener('keydown',e=>{if(leadersDialog.hidden||!document.query
  function show(){if(!entries.length)return;const e=entries[position];panel.replaceChildren();const label=document.createElement('p');label.className='legend-kind';label.textContent=e.kind==='recent'?'RECENT SCORE':'GAME CHAMPION';const h=document.createElement('p');h.className='legend-headline';h.textContent=String(e.player).toUpperCase();const g=document.createElement('p');g.className='legend-detail';g.textContent=String(e.game).toUpperCase();const sc=document.createElement('p');sc.className='legend-score';sc.textContent=window.arcadeFormatScore(e);panel.append(label,h,g,sc);counter.textContent=`${position+1} / ${entries.length}`;}
  function move(delta){position=(position+delta+entries.length)%entries.length;show()}
  document.querySelector('#legend-prev').addEventListener('click',()=>{lastManualLegendBrowse=Date.now();lastManualSwitch=Date.now();move(-1);});document.querySelector('#legend-next').addEventListener('click',()=>{lastManualLegendBrowse=Date.now();lastManualSwitch=Date.now();move(1);});
- async function refresh(){try{await arcadeScoringReady;const response=await window.arcadeReadFeed('legends.json');if(!response.ok)throw Error('Unavailable');const data=await response.json();const next=Array.isArray(data.entries)?data.entries.filter(e=>e&&typeof e.player==='string'&&typeof e.game==='string'&&Number.isFinite(Number(e.score))):[];if(!next.length){source.textContent='AWAITING FIRST LIVE SCORE SYNC — SEE iSCORED FOR RECORDS';return}entries=next;allChampions=Array.isArray(data.champions)?data.champions.filter(c=>c&&typeof c.game_id==='string'&&typeof c.player==='string'&&Number.isFinite(Number(c.score))):[];position=Math.min(position,entries.length-1);controls.hidden=entries.length<2;updatedAt=data.updated_at;updateChampion();source.textContent=updatedAt?'SCORES SYNCED '+new Date(updatedAt).toLocaleString():'VERIFIED iSCORED SCORE FEED';show();const rankings=document.querySelector('#papa-standings');if(rankings){rankings.replaceChildren();const allStandings=Array.isArray(data.standings)?data.standings.filter(r=>r&&typeof r.player==='string'&&Number.isFinite(Number(r.points))):[];const standings=allStandings.slice(0,5);window.arcadeSetPlayers?.(allStandings);leadersAll.replaceChildren();allStandings.forEach((r,i)=>{const row=document.createElement('div');row.className='leaders-full-row';const name=document.createElement('button');name.type='button';name.className='player-name-link';name.textContent=`${i+1}. ${r.player.toUpperCase()}`;name.addEventListener('click',()=>{closeLeaders();window.arcadeOpenPlayer?.(r.player);});const pts=document.createElement('span');pts.textContent=`${Number(r.points).toLocaleString('en-US')} PTS`;row.append(name,pts);leadersAll.append(row)});standings.forEach((r,i)=>{const line=document.createElement('div');line.className='papa-row';line.innerHTML='';const playerLink=document.createElement('button');playerLink.type='button';playerLink.className='player-name-link';playerLink.textContent=`${i+1}. ${String(r.player).toUpperCase()}`;playerLink.addEventListener('click',()=>window.arcadeOpenPlayer?.(r.player));line.append(playerLink,document.createTextNode(` — ${Number(r.points).toLocaleString()} PTS`));rankings.append(line)});document.querySelector('#papa-section').hidden=!standings.length;leadersOpen.disabled=!standings.length;}}
+ async function refresh(){try{await arcadeScoringReady;const response=await window.arcadeReadFeed('legends.json');if(!response.ok)throw Error('Unavailable');const data=await response.json();const next=Array.isArray(data.entries)?data.entries.filter(e=>e&&typeof e.player==='string'&&typeof e.game==='string'&&Number.isFinite(Number(e.score))):[];if(!next.length){source.textContent='AWAITING FIRST LIVE SCORE SYNC — SEE iSCORED FOR RECORDS';return}entries=next;allChampions=Array.isArray(data.champions)?data.champions.filter(c=>c&&typeof c.game_id==='string'&&typeof c.player==='string'&&Number.isFinite(Number(c.score))):[];position=Math.min(position,entries.length-1);controls.hidden=entries.length<2;updatedAt=data.updated_at;updateChampion();source.textContent=updatedAt?'SCORES SYNCED '+new Date(updatedAt).toLocaleString():'VERIFIED iSCORED SCORE FEED';show();const rankings=document.querySelector('#papa-standings');if(rankings){rankings.replaceChildren();const allStandings=Array.isArray(data.standings)?data.standings.filter(r=>r&&typeof r.player==='string'&&Number.isFinite(Number(r.points))):[];const standings=allStandings.slice(0,5);window.arcadeSetPlayers?.(allStandings);leadersAll.replaceChildren();allStandings.forEach((r,i)=>{const row=document.createElement('div');row.className='leaders-full-row';const name=document.createElement('button');name.type='button';name.className='player-name-link';name.textContent=`${i+1}. ${r.player.toUpperCase()}`;name.addEventListener('click',()=>{closeLeaders();window.arcadeOpenPlayer?.(r.player);});const pts=document.createElement('span');pts.textContent=`${Number(r.points).toLocaleString('en-US')} PTS`;const identity=document.createElement('div');identity.className='leaders-player-identity';const badges=document.createElement('div');badges.className='leaders-current-badges';badges.dataset.leaderBadgePlayer=String(r.player).trim().toUpperCase();badges.hidden=true;identity.append(name,badges);row.append(identity,pts);leadersAll.append(row)});renderLeaderboardBadges();standings.forEach((r,i)=>{const line=document.createElement('div');line.className='papa-row';line.innerHTML='';const playerLink=document.createElement('button');playerLink.type='button';playerLink.className='player-name-link';playerLink.textContent=`${i+1}. ${String(r.player).toUpperCase()}`;playerLink.addEventListener('click',()=>window.arcadeOpenPlayer?.(r.player));line.append(playerLink,document.createTextNode(` — ${Number(r.points).toLocaleString()} PTS`));rankings.append(line)});document.querySelector('#papa-section').hidden=!standings.length;leadersOpen.disabled=!standings.length;}}
  catch(err){source.textContent=entries.length?'PREVIOUSLY SYNCED SCORES — LIVE UPDATE UNAVAILABLE':'SCORE FEED UNAVAILABLE — OPEN iSCORED FOR SCORES';}}
  await window.arcadeVisiblePoll(refresh,10*60*1000).initial;setInterval(()=>{if(!document.hidden&&activePage===2&&entries.length>1&&!reducedMotion()&&Date.now()-lastManualLegendBrowse>=30000)move(1)},8000);
   setInterval(()=>{if(!document.hidden)updateChampion();},60*1000);
