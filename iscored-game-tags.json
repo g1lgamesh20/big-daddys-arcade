@@ -782,20 +782,32 @@
       ]
     },
     "115016": {
-      "category": null,
-      "tags": []
+      "category": "Pinball",
+      "tags": [
+        "Legends",
+        "Pinball"
+      ]
     },
     "115017": {
-      "category": null,
-      "tags": []
+      "category": "Pinball",
+      "tags": [
+        "Challenge Excluded",
+        "Legends",
+        "Pinball"
+      ]
     },
     "115018": {
-      "category": null,
-      "tags": []
+      "category": "Pinball",
+      "tags": [
+        "Legends",
+        "Pinball"
+      ]
     },
     "115021": {
-      "category": null,
-      "tags": []
+      "category": "Console",
+      "tags": [
+        "Atari 2600"
+      ]
     },
     "49991": {
       "category": "Arcade",
