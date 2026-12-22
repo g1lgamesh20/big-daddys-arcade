@@ -4,6 +4,7 @@
  * deployed Edge Function base URL and a real Turnstile token callback.
  * Do not enable until migrations, endpoints, operator bootstrap and tests pass.
  */
+import { mountTriviaOperator } from "./daily-retro-trivia.js?v=20261222";
 import { mountPlayerPass } from "./player-pass-ui.js?v=inbox-20261202b";
 import { createPlayerPassTurnstile } from "./player-pass-turnstile.js";
 import { mountOperatorGitHubLogin } from "./player-pass-github-operator.js";
@@ -107,6 +108,7 @@ export async function mountArcadePlayerPass({
         host: operatorHost, supabase, handles, endpoint, getTurnstileToken: tokenProvider,
         operatorHost, operatorEnabled: true, operatorSupabase: supabase,
       }).remove(); // Operator controls remain inside the guarded room.
+      mountTriviaOperator({host:operatorHost,supabase});
       mountOperatorReadiness({host:operatorHost,supabase});
       mountDuelCutoffReview({host:operatorHost,supabase});
       const badges=document.createElement('section');

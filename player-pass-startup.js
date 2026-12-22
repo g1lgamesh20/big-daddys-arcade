@@ -1,7 +1,8 @@
 /* Production-only public configuration; NOT an Edge Function secret. */
+import {mountDailyRetroTrivia} from "./daily-retro-trivia.js?v=20261222";
 import {mountDuelSlogans} from './duel-slogan-settings.js?v=20261208';
 import {mountDuelHomeReminder} from "./duel-home-reminder.js?v=label-cleanup-20261207";
-import { mountArcadePlayerPass } from "./player-pass-integration.js?v=refresh-recovery-20261206";
+import { mountArcadePlayerPass } from "./player-pass-integration.js?v=daily-trivia-20261222";
 import { startAutomaticPlayerPushBinding } from "./player-push-auto-bind.js?v=verified-device-proof-20261205";
 const URL = "https://jrqzwlowxofnyqpmjgkg.supabase.co";
 const KEY = "sb_publishable_AYOK3FB6Kw0Oun_Sugq1wQ_brAZ3VRi";
@@ -22,6 +23,7 @@ export async function startArcadePlayerPass({ createClient } = {}) {
   });
   if(window.arcadeMountFightClubAuth)window.arcadeMountFightClubAuth(supabase);
   else window.addEventListener('arcade-fight-club-ready',()=>window.arcadeMountFightClubAuth(supabase),{once:true});
+  mountDailyRetroTrivia({supabase});
   mountDuelHomeReminder({supabase});
   mountDuelSlogans({supabase});
   // This is a PUBLIC site key, not the server-side secret. Must be configured
