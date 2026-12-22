@@ -115,7 +115,7 @@ def update_daily_champion(champions, updated_at):
         date = (today+timedelta(days=offset)).isoformat()
         prior = existing.get(date)
         avoid = days[-1]['game_id'] if days else None
-        if prior and prior['game_id'] in eligible and (offset == 0 or (prior['game_id'] in selectable and (prior['game_id'] != avoid or len(selectable) == 1))):
+        if prior and prior['game_id'] in eligible and (offset == 0 or prior['game_id'] in selectable):
             # Preserve valid announced selections, but repair removed games and repeats.
             chosen = {**prior, 'game':eligible[prior['game_id']]}
         else:
