@@ -178,7 +178,11 @@ def capture_daily_baselines(rows,archive,live,previous,now):
         if not eligible:continue
         existing=out.get(day)
         if existing and existing.get('game_id')!=gid:
-            raise ValueError('Daily baseline game changed: '+day)
+            # This loop is strictly pre-start. Allow a replacement only when the
+            # previously preselected game is no longer eligible under iScored tags.
+            from game_eligibility import allowed_game_ids
+            if existing.get('game_id') in allowed_game_ids([existing.get('game_id')], 'daily'):
+                raise ValueError('Daily baseline game changed: '+day)
         out[day]={'game_id':gid,'starting_champion_score':best_score(gid,eligible),'scoring_rule':signature(gid),
                   'observed_at':now.isoformat(),
                   'evidence':'pre_start_approved_iscored_score_snapshot'}
