@@ -68,7 +68,13 @@ export function createDuelSupabaseBackend({supabase}={}){
   if(!verified||!sessionUserId)throw new Error("Verified Player Pass required");
   const {data,error}=await supabase.rpc("arcade_duel_eligible_games");
   if(error||!Array.isArray(data))throw new Error("Unable to load Duel games");
-  return data.map(g=>({id:Number(g.id),name:g.name,eligible:g.eligible===true}));
+  const r=await fetch('./iscored-game-tags.json',{cache:'no-store'});
+  if(!r.ok)throw new Error("Unable to load game availability");
+  const tags=await r.json();
+  if(tags?.schema_version!==1||!tags.games||!Array.isArray(tags.active_ids)||tags.active_ids.length<300||!Array.isArray(tags.unavailable_tag_ids))throw new Error("Game availability is incomplete");
+  const active=new Set(tags.active_ids),unavailable=new Set(tags.unavailable_tag_ids);
+  const playable=id=>id!=='1'&&active.has(id)&&!unavailable.has(id)&&Array.isArray(tags.games[id]?.tags)&&tags.games[id].tags.every(t=>typeof t==='string'&&t.trim().toLowerCase()!=='unplayable');
+  return data.filter(g=>playable(String(g.id))).map(g=>({id:Number(g.id),name:g.name,eligible:g.eligible===true}));
  }
  async function createInvitation({opponentId,gameId,oathAccepted,requestKey}={}){
   if(!verified||!sessionUserId||typeof opponentId!=="string"||
