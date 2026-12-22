@@ -43,6 +43,12 @@ export function summarizeReadiness({health,daily,weekly,monthly,monthlyControl,h
   const reason=sampled>15?'Monitor sample overdue or missing':w.status==='fresh'&&beat>35?'Score heartbeat now stale':({fresh:'Score heartbeat fresh',stale:'Score heartbeat stale',fetch_error:'Heartbeat request failed',invalid_heartbeat:'Invalid heartbeat',regressed_heartbeat:'Heartbeat moved backward',not_checked:'Waiting for first check'})[w.status]||'Unknown monitor status';
   add(healthy?'ok':'warning','Independent score watchdog',reason+' • last checked '+time(w.last_checked_at)+' • score refreshed '+time(w.heartbeat_at)+(w.pending?' • check pending':'')+' • '+(w.recovery_enabled?'Automatic recovery enabled':'Monitor only; automatic recovery not enabled'));
  }
+ if(w){
+  const rs=w.recovery_status;
+  const outcome=({disabled:'Disabled',queued:'Request queued',claimed:'Request in progress',verified_read:'GitHub read access verified; write not yet tested',credential_missing:'GitHub credential missing',auth_error:'GitHub authorization failed',api_error:'GitHub request failed',network_error:'Network failure',skipped_fresh:'Skipped; score already refreshed',invalid_heartbeat:'Invalid or inaccessible heartbeat; did not dispatch',accepted:'GitHub accepted backup request; score refresh not yet confirmed',unconfirmed:'Request outcome unconfirmed',cancelled:'Cancelled by freshness or safety gate'})[rs]||'Not yet configured';
+  const warning=['credential_missing','auth_error','api_error','network_error','invalid_heartbeat','unconfirmed'].includes(rs);
+  add(warning?'warning':w.recovery_enabled&&rs==='accepted'?'ok':'info','Automatic score recovery',(w.recovery_enabled?'Enabled':'Disabled')+' • '+outcome+' • last backup request '+time(w.recovery_last_attempt_at)+' • last accepted '+time(w.recovery_last_accepted_at)+(Number.isInteger(w.recovery_last_http_status)?' • HTTP '+w.recovery_last_http_status:''));
+ }
  for(const j of server.jobs||[]){
   const cutoff=j.jobname.includes('every-minute')?5:26*60;
   add(j.active&&j.status==='succeeded'&&age(j.start_time,now)<=cutoff?'ok':'warning','Job: '+j.jobname,(j.active?'Enabled':'Disabled')+' • '+(j.status||'no run')+' • '+time(j.start_time)+' • dispatch only, not delivery proof');

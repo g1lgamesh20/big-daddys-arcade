@@ -28,3 +28,10 @@ assert.equal(monitorRow({...freshMonitor,last_checked_at:'2026-12-24T14:40:00Z'}
 assert.equal(monitorRow({...freshMonitor,heartbeat_at:'2026-12-24T14:20:00Z'}).level,'warning');
 assert.equal(monitorRow(null).level,'unknown');
 console.log('PASS: independent monitor freshness, errors, stale samples, monitor-only semantics');
+
+const recoveryRow=w=>summarizeReadiness({server:{score_watchdog:w}},holidayNow).find(x=>x.title==='Automatic score recovery');
+assert.equal(recoveryRow({...freshMonitor,recovery_status:'credential_missing'}).level,'warning');
+assert.match(recoveryRow({...freshMonitor,recovery_status:'verified_read'}).detail,/write not yet tested/);
+assert.match(recoveryRow({...freshMonitor,recovery_enabled:true,recovery_status:'accepted'}).detail,/score refresh not yet confirmed/);
+assert.equal(recoveryRow({...freshMonitor,recovery_enabled:true,recovery_status:'network_error'}).level,'warning');
+console.log('PASS: recovery credential, acceptance and disabled status');
