@@ -1,5 +1,5 @@
 
-const CACHE = 'hall-of-legends-v16-trivia-attract';
+const CACHE = 'hall-of-legends-v17-trivia-guess';
 
 const FILES = [
   './',
@@ -14,9 +14,9 @@ const FILES = [
   './daily-retro-trivia.css?v=20261222',
   './daily-retro-trivia.js?v=awards-20261222',
   './trivia-permanent-awards.js?v=20261222',
-  './trivia-attract.js?v=20261222',
-  './attract-mode.js?v=trivia-yesterday-20261222',
-  './attract-visuals.css?v=trivia-yesterday-20261222',
+  './trivia-attract.js?v=guess-20261222',
+  './attract-mode.js?v=trivia-guess-20261222',
+  './attract-visuals.css?v=trivia-guess-20261222',
   './manifest.webmanifest',
   './assets/arcade-logo.png',
   './assets/icon-192.png',
