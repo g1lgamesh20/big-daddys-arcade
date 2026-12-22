@@ -1,4 +1,4 @@
-#daily-retro-trivia-open[hidden]{display:none!important}
+#daily-retro-trivia-open[hidden],#trivia-leaderboard-open[hidden]{display:none!important}
 .deck-action.deck-purple{color:#c18bff;box-shadow:0 0 12px #c18bff50}
 .trivia-dialog{box-sizing:border-box;width:min(94vw,650px);max-width:650px;max-height:90vh;max-height:90dvh;overflow:auto;border:2px solid #fbd76b;border-radius:20px;padding:0;color:#faffff;background:#0e0920;box-shadow:0 0 32px #f8ad5566,0 0 70px #a743df55;font:600 16px/1.45 system-ui,sans-serif;text-align:center;color-scheme:dark}
 .trivia-dialog::backdrop{background:rgba(4,1,13,.88)}
