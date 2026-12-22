@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 import json
 import unittest
+from datetime import datetime, timezone, timedelta
+T0=datetime(2026,12,22,12,tzinfo=timezone.utc)
 from sync_iscored_inventory import plan, SCORING, INVENTORY, LOGOS, STATUS, TAGS
 
 def row(gid, name, logo=None, **extra):
@@ -12,7 +14,7 @@ class SyncTest(unittest.TestCase):
         self.inventory = {"games":{"1":"Old name","2":"Absent","3":"Historical"}}
         self.logos = {"1":"/images/games/game1","2":"/images/games/game2","3":"/images/games/game3"}
     def runplan(self, raw):
-        return plan(raw,self.old,self.inventory,self.logos,minimum=1)
+        return plan(raw,self.old,self.inventory,self.logos,minimum=1,now=T0)
     def test_add_rename_and_change_art(self):
         out,report=self.runplan([row(1,"Renamed","/community/images/games/game99",scores=[{"email":"PRIVATE"}]),row(4,"New zero-score","/images/games/game4",scores=[])])
         self.assertEqual(out[INVENTORY]["games"],{"1":"Renamed","2":"Absent","3":"Historical","4":"New zero-score"})
@@ -61,10 +63,32 @@ class SyncTest(unittest.TestCase):
     def test_stable_second_run_and_return(self):
         raw=[row(1,"Renamed","/images/games/game10"),row(4,"New")]
         a,_=self.runplan(raw)
-        b,report=plan(raw,a[SCORING],a[INVENTORY],a[LOGOS],minimum=1)
+        b,report=plan(raw,a[SCORING],a[INVENTORY],a[LOGOS],minimum=1,prior_status=a[STATUS],now=T0+timedelta(minutes=2))
         self.assertEqual(a,b)
         self.assertTrue(all(not v for v in report.values()))
-        c,_=plan(raw+[row(2,"Back")],b[SCORING],b[INVENTORY],b[LOGOS],minimum=1)
+        c,_=plan(raw+[row(2,"Back")],b[SCORING],b[INVENTORY],b[LOGOS],minimum=1,prior_status=b[STATUS],now=T0+timedelta(hours=1))
         self.assertNotIn("2",c[STATUS]["absent_from_current_feed_ids"])
         self.assertEqual(c[LOGOS]["2"],self.logos["2"])
+    def test_retirement_confirmation_restoration_and_score_rules(self):
+        self.old["games"]["2"].update(score_type="time", sort_ascending=True)
+        raw=[row(1,"Old name"),row(4,"New")]
+        a,_=self.runplan(raw)
+        self.assertEqual(a[STATUS]["pending_retirement_ids"],["2","3"])
+        self.assertEqual(a[STATUS]["retired_ids"],[])
+        self.assertEqual(a[STATUS]["retained_scoring_rules"]["2"],self.old["games"]["2"])
+        def later(out, feed, hours):
+            return plan(feed,out[SCORING],out[INVENTORY],out[LOGOS],minimum=1,
+                        prior_tags=out[TAGS],prior_status=out[STATUS],now=T0+timedelta(hours=hours))[0]
+        b=later(a,raw,23)
+        self.assertEqual(b[STATUS]["retired_ids"],[])
+        c=later(b,raw,24)
+        self.assertEqual(c[STATUS]["retired_ids"],["2","3"])
+        self.assertEqual(c[STATUS]["pending_retirement_ids"],[])
+        self.assertEqual(c[LOGOS]["2"],self.logos["2"])
+        self.assertEqual(c[STATUS]["retained_scoring_rules"]["2"],self.old["games"]["2"])
+        self.assertEqual(c,later(c,raw,48))
+        d=later(c,raw+[row(2,"Back",ScoreType="time",SortAscending="ascending")],49)
+        self.assertNotIn("2",d[STATUS]["retired_ids"])
+        self.assertNotIn("2",d[STATUS]["retained_scoring_rules"])
+        self.assertEqual(d[LOGOS]["2"],self.logos["2"])
 if __name__=="__main__": unittest.main()
