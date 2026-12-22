@@ -1,15 +1,16 @@
 
-const CACHE = 'hall-of-legends-v33-trophy-ranks';
+const CACHE = 'hall-of-legends-v34-advanced-player-stats';
 
 const FILES = [
   './',
   './index.html',
   './style.css',
   './script.js',
+  './advanced-player-stats.js?v=20261222',
   './trophy-hunter-trends.js?v=20261222',
   './fight-club-awards.js?v=fellowship-20261216',
   './performance-badges.js?v=20261222',
-  './script.js?v=trophy-ranks-20261222',
+  './script.js?v=advanced-stats-20261222',
   './arcade-live.js?v=performance-20261222',
   './game-marquee.js',
   './game-logo-map.json',
