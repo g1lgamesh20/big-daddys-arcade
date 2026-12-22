@@ -2,7 +2,7 @@
 import {mountDailyRetroTrivia} from "./daily-retro-trivia.js?v=trivia-nav-20261222";
 import {mountDuelSlogans} from './duel-slogan-settings.js?v=20261208';
 import {mountDuelHomeReminder} from "./duel-home-reminder.js?v=label-cleanup-20261207";
-import { mountArcadePlayerPass } from "./player-pass-integration.js?v=watchdog-20261222";
+import { mountArcadePlayerPass } from "./player-pass-integration.js?v=watchdog-recovery-20261222";
 import { startAutomaticPlayerPushBinding } from "./player-push-auto-bind.js?v=verified-device-proof-20261205";
 const URL = "https://jrqzwlowxofnyqpmjgkg.supabase.co";
 const KEY = "sb_publishable_AYOK3FB6Kw0Oun_Sugq1wQ_brAZ3VRi";
