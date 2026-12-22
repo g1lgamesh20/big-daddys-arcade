@@ -1,4 +1,5 @@
 {
+  "absence_observations": {},
   "absent_from_current_feed_ids": [],
   "active_game_count": 339,
   "active_ids": [
@@ -391,6 +392,9 @@
     "113225",
     "114356"
   ],
+  "pending_retirement_ids": [],
   "retained_logo_ids": [],
+  "retained_scoring_rules": {},
+  "retired_ids": [],
   "schema_version": 1
 }
