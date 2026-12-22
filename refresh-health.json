@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "target_interval_minutes": 30,
-  "last_success_at": "2026-12-22T12:46:24.321227+00:00",
+  "last_success_at": "2026-12-22T14:01:23.169633+00:00",
   "last_trigger": "workflow_dispatch",
   "last_scheduled_success_at": "2026-12-22T08:58:35.469655+00:00",
   "last_backstop_success_at": "2026-12-22T08:11:48.980217+00:00",
