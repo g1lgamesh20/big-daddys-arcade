@@ -49,14 +49,10 @@ def read_json(path):
 
 def eligible_ids():
     games = read_json(CATALOG).get('games')
-    excluded = read_json(POOL).get('excluded_game_ids')
-    if not isinstance(games, dict) or not isinstance(excluded, list):
-        raise ValueError('Game catalog/pool has an invalid structure')
-    if not all(isinstance(gid, str) and isinstance(name, str) for gid, name in games.items()):
-        raise ValueError('Invalid game identifiers in catalog')
-    if not all(isinstance(gid, str) for gid in excluded):
-        raise ValueError('Invalid exclusion IDs')
-    permitted = sorted(set(games) - set(excluded))
+    if not isinstance(games, dict) or not all(isinstance(gid,str) and isinstance(name,str) for gid,name in games.items()):
+        raise ValueError('Invalid game catalog')
+    from game_eligibility import allowed_game_ids
+    permitted = sorted(allowed_game_ids(games, 'monthly'))
     if not permitted:
         raise ValueError('No eligible games. Selection aborted.')
     return games, permitted
@@ -119,8 +115,8 @@ def main(now=None):
     override_month = os.environ.get('MONTHLY_OVERRIDE_MONTH', '').strip()
     override = os.environ.get('MONTHLY_OVERRIDE_GAME_ID', '').strip() if override_month == month else ''
     if override:
-        if override not in games:
-            raise ValueError('Operator secret references unknown game ID')
+        if override not in permitted:
+            raise ValueError('Operator selection is not currently eligible')
         chosen = override
         method = 'operator'
     else:
