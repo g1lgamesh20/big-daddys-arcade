@@ -185,6 +185,16 @@ def build_podium(rows):
     return podium
 
 
+def points_history(result, previous):
+    """Capture actual latest Eastern-day points; retain an eight-day comparison window."""
+    observed = datetime.fromisoformat(result['updated_at']).astimezone(ZoneInfo('America/New_York')).date()
+    today = observed.isoformat()
+    first = (observed - timedelta(days=7)).isoformat()
+    existing = previous.get('points_history', {})
+    history = {k: v for k, v in existing.items() if isinstance(k, str) and first <= k <= today and isinstance(v, dict)} if isinstance(existing, dict) else {}
+    history[today] = {r['player']: r['points'] for r in result['standings']}
+    return history
+
 def main():
     req = Request(URL,headers={'User-Agent':'BigDaddysArcadeLegends/1.7','Accept':'application/json'})
     from iscored_fetch_retry import read_scores
@@ -285,6 +295,12 @@ def main():
     if next_baselines!=prior_baselines:
         BASELINES.write_text(json.dumps(next_baselines,indent=2)+'\n',encoding='utf-8')
         print('Refreshed future Daily Champion baseline snapshots before midnight ET')
+    try:
+        previous = json.loads(OUTPUT.read_text(encoding='utf-8')) if OUTPUT.exists() else {}
+        if not isinstance(previous, dict): previous = {}
+    except (OSError, ValueError):
+        previous = {}  # Missing history must never prevent a successful score refresh.
+    result['points_history'] = points_history(result, previous)
     OUTPUT.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print('Updated',result['total_games'],'games and',result['total_players'],'players')
 if __name__=='__main__': main()

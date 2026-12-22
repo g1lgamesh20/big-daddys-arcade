@@ -32,6 +32,7 @@ window.arcadeCountableAwards=function(rows){
   const spotlight=document.querySelector('#player-spotlight');
   const close=document.querySelector('#player-close');
   const seeAll=document.querySelector('#player-see-all');
+  let refreshProfilePerformance=null;
   let players=[], victories={}, gotmWins={}, verifiedAwards={}, dailyCounts={}, challengeCounts={thursday:{},monthly:{}}, selected='', previousFocus=null;
   // Operator-approved global default: Arcade character select (2026-11-27).
   // Saved per-device choices override it.
@@ -290,6 +291,32 @@ window.arcadeCountableAwards=function(rows){
         });
         badgeGroup.append(button);
       }).catch(()=>{});
+    // Current performance badges share one read-only projection with Overall Leaders.
+    let performanceRenderToken=0;
+    async function refreshPerformance(){
+      const token=++performanceRenderToken;
+      const badges=await (window.arcadeFetchPerformanceBadges?.()||Promise.resolve(new Map()));
+      if(token!==performanceRenderToken||!name.isConnected||dialog.hidden)return;
+      const wanted=[...(badges.get(p.player)||[])];
+      const old=[...badgeGroup.querySelectorAll('[data-performance-badge]')];
+      if(old.map(x=>x.dataset.performanceBadge).join(',')===wanted.join(','))return;
+      if(old.some(x=>x.getAttribute('aria-expanded')==='true'))badgeDetails.hidden=true;
+      old.forEach(x=>x.remove());
+      for(const id of wanted){
+        const [icon,label,description]=window.arcadePerformanceBadgeMeta[id];
+        const button=document.createElement('button');button.type='button';button.textContent=icon;button.dataset.performanceBadge=id;
+        button.setAttribute('aria-label',label);button.setAttribute('aria-expanded','false');
+        button.style.cssText='font-size:24px;padding:3px;border:1px solid #7dff65;border-radius:8px;background:#182c25;color:white;cursor:pointer;min-width:42px;min-height:42px';
+        button.addEventListener('click',()=>{
+          const open=button.getAttribute('aria-expanded')==='true';
+          badgeGroup.querySelectorAll('button').forEach(x=>x.setAttribute('aria-expanded','false'));
+          button.setAttribute('aria-expanded',String(!open));badgeDetails.hidden=open;badgeDetails.textContent=label+' • '+description;
+        });
+        badgeGroup.append(button);
+      }
+    }
+    refreshProfilePerformance=refreshPerformance;
+    void refreshPerformance();
     const tabs=document.createElement('div');tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Player profile views');
     tabs.style.cssText='display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:12px 0';
     const panels=document.createElement('div');
@@ -522,6 +549,8 @@ window.arcadeCountableAwards=function(rows){
     victories=counts;gotmWins=monthly;verifiedAwards=detail;
     featured();if(!dialog.hidden)showPlayer(selected);
   }catch(_){/* Preserve previous verified results if network is unavailable. */}}
+  setInterval(()=>{if(!dialog.hidden&&!document.hidden)void refreshProfilePerformance?.();},60000);
+  document.addEventListener('visibilitychange',()=>{if(!dialog.hidden&&!document.hidden)void refreshProfilePerformance?.();});
   const winsPoll=window.arcadeVisiblePoll(refreshWins,10*60*1000);
   window.addEventListener('arcade-trivia-awards-changed',winsPoll.refresh);
   // Recheck the permanent verified-awards ledger when players return to the app.
@@ -534,6 +563,7 @@ const leadersDialog=document.querySelector('#leaders-dialog'),leadersOpen=docume
 let lastLeadersFocus=null;
 // Overall Leaders: read the existing public reputation RPCs only while the dialog is open.
 const leaderboardBadgeMeta={chicken:['🐔','The Chicken'],ghost:['👻','The Ghost'],warrior:['🛡️','Valiant Warrior'],gladiator:['⚔️','The Gladiator'],honorless:['🐕','The Honorless Dog']};
+let leaderboardPerformance=new Map();
 let leaderboardBadgeRows=[],leaderboardDogRows=[],leaderboardBadgeRequest=0,leaderboardBadgeExpiry=null;
 function renderLeaderboardBadges(){
   clearTimeout(leaderboardBadgeExpiry);
@@ -541,7 +571,7 @@ function renderLeaderboardBadges(){
   let nextExpiry=Infinity;
   const add=(player,type)=>{
     const key=String(player||'').trim().toUpperCase();
-    if(!key||!Object.hasOwn(leaderboardBadgeMeta,type))return;
+    if(!key||!Object.hasOwn(leaderboardBadgeMeta,type)&&!Object.hasOwn(window.arcadePerformanceBadgeMeta||{},type))return;
     if(!byPlayer.has(key))byPlayer.set(key,new Set());
     byPlayer.get(key).add(type);
   };
@@ -552,10 +582,11 @@ function renderLeaderboardBadges(){
     }
   }
   for(const d of leaderboardDogRows)if(d.active===true)add(d.player,'honorless');
+  for(const [player,badges] of leaderboardPerformance)for(const badge of badges)add(player,badge);
   for(const group of leadersAll.querySelectorAll('[data-leader-badge-player]')){
     group.replaceChildren();
     for(const type of byPlayer.get(group.dataset.leaderBadgePlayer)||[]){
-      const [icon,label]=leaderboardBadgeMeta[type],badge=document.createElement('b');
+      const [icon,label]=leaderboardBadgeMeta[type]||window.arcadePerformanceBadgeMeta[type],badge=document.createElement('b');
       badge.className='leaders-current-badge';badge.textContent=icon;
       badge.title=label;badge.setAttribute('role','img');badge.setAttribute('aria-label',label);
       group.append(badge);
@@ -577,17 +608,18 @@ async function refreshLeaderboardBadges(){
     if(!Array.isArray(rows))throw Error('Invalid badge response');
     return rows.filter(x=>x&&typeof x==='object');
   };
-  const [duels,dogs]=await Promise.allSettled([read('arcade_duel_active_badges'),read('arcade_honorless_dog_players')]);
+  const [duels,dogs,performance]=await Promise.allSettled([read('arcade_duel_active_badges'),read('arcade_honorless_dog_players'),window.arcadeFetchPerformanceBadges?.()]);
   if(request!==leaderboardBadgeRequest||leadersDialog.hidden)return;
   leaderboardBadgeRows=duels.status==='fulfilled'?duels.value:[];
   leaderboardDogRows=dogs.status==='fulfilled'?dogs.value:[];
+  leaderboardPerformance=performance.status==='fulfilled'&&performance.value instanceof Map?performance.value:new Map();
   renderLeaderboardBadges();
 }
 setInterval(()=>{if(!leadersDialog.hidden&&!document.hidden)refreshLeaderboardBadges();},60000);
 document.addEventListener('visibilitychange',()=>{if(!leadersDialog.hidden&&!document.hidden)refreshLeaderboardBadges();});
 
 function openLeaders(){lastLeadersFocus=document.activeElement;leadersDialog.hidden=false;document.body.classList.add('leaders-dialog-open');leadersClose.focus();refreshLeaderboardBadges()}
-function closeLeaders(){leadersDialog.hidden=true;leaderboardBadgeRequest++;clearTimeout(leaderboardBadgeExpiry);leaderboardBadgeRows=[];leaderboardDogRows=[];renderLeaderboardBadges();document.body.classList.remove('leaders-dialog-open');if(lastLeadersFocus&&lastLeadersFocus.focus)lastLeadersFocus.focus()}
+function closeLeaders(){leadersDialog.hidden=true;leaderboardBadgeRequest++;clearTimeout(leaderboardBadgeExpiry);leaderboardBadgeRows=[];leaderboardDogRows=[];leaderboardPerformance=new Map();renderLeaderboardBadges();document.body.classList.remove('leaders-dialog-open');if(lastLeadersFocus&&lastLeadersFocus.focus)lastLeadersFocus.focus()}
 leadersOpen.addEventListener('click',openLeaders);leadersClose.addEventListener('click',closeLeaders);
 leadersDialog.addEventListener('click',e=>{if(e.target===leadersDialog)closeLeaders()});
 document.addEventListener('keydown',e=>{if(leadersDialog.hidden||!document.querySelector('#player-dialog').hidden)return;if(e.key==='Escape')closeLeaders();if(e.key==='Tab'){const items=[...leadersDialog.querySelectorAll('button:not([disabled]),a[href]')];if(!items.length)return;const first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});

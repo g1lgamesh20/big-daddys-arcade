@@ -1,12 +1,13 @@
 
-const CACHE = 'hall-of-legends-v31-leader-badges';
+const CACHE = 'hall-of-legends-v32-performance-badges';
 
 const FILES = [
   './',
   './index.html',
   './style.css',
   './script.js',
-  './script.js?v=leader-badges-20261222',
+  './performance-badges.js?v=20261222',
+  './script.js?v=performance-badges-20261222',
   './arcade-live.js?v=performance-20261222',
   './game-marquee.js',
   './game-logo-map.json',
@@ -17,7 +18,7 @@ const FILES = [
   './daily-retro-trivia.js?v=trivia-nav-20261222',
   './trivia-permanent-awards.js?v=20261222',
   './trivia-attract.js?v=performance-20261222',
-  './birthday-spotlight.js?v=birthday-week-20261222',
+  './birthday-spotlight.js?v=badge-week-20261222',
   './birthday-spotlight.css?v=birthday-week-20261222',
   './attract-mode.js?v=birthday-20261222',
   './attract-visuals.css?v=trivia-guess-20261222',
