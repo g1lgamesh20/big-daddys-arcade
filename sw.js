@@ -1,5 +1,5 @@
 
-const CACHE = 'hall-of-legends-v24-reliability';
+const CACHE = 'hall-of-legends-v25-watchdog';
 
 const FILES = [
   './',

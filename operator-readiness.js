@@ -35,6 +35,14 @@ export function summarizeReadiness({health,daily,weekly,monthly,monthlyControl,h
  const ids=awards?.map(x=>x?.id)||[],invalid=ids.filter(x=>typeof x!=='string'||!x).length,duplicates=ids.length-new Set(ids).size;
  add(!awards?'unknown':invalid||duplicates?'warning':'ok','Verified achievement ledger',awards?ids.length+' records • '+duplicates+' duplicate IDs • '+invalid+' missing IDs':'Ledger unavailable.');
  if(!server){add('unknown','Private operator checks','Unavailable. Verify DON GitHub operator access and retry.');return rows;}
+ const w=server.score_watchdog;
+ if(!w){add('unknown','Independent score watchdog','Monitoring status unavailable.');}
+ else{
+  const sampled=age(w.last_checked_at,now),beat=age(w.heartbeat_at,now);
+  const healthy=w.status==='fresh'&&sampled<=15&&beat<=35;
+  const reason=sampled>15?'Monitor sample overdue or missing':w.status==='fresh'&&beat>35?'Score heartbeat now stale':({fresh:'Score heartbeat fresh',stale:'Score heartbeat stale',fetch_error:'Heartbeat request failed',invalid_heartbeat:'Invalid heartbeat',regressed_heartbeat:'Heartbeat moved backward',not_checked:'Waiting for first check'})[w.status]||'Unknown monitor status';
+  add(healthy?'ok':'warning','Independent score watchdog',reason+' • last checked '+time(w.last_checked_at)+' • score refreshed '+time(w.heartbeat_at)+(w.pending?' • check pending':'')+' • '+(w.recovery_enabled?'Automatic recovery enabled':'Monitor only; automatic recovery not enabled'));
+ }
  for(const j of server.jobs||[]){
   const cutoff=j.jobname.includes('every-minute')?5:26*60;
   add(j.active&&j.status==='succeeded'&&age(j.start_time,now)<=cutoff?'ok':'warning','Job: '+j.jobname,(j.active?'Enabled':'Disabled')+' • '+(j.status||'no run')+' • '+time(j.start_time)+' • dispatch only, not delivery proof');

@@ -18,3 +18,13 @@ assert.equal(at('Christmas announcement').level,'ok');
 assert.equal(at('Christmas announcement',Date.parse('2026-12-25T15:00:00Z')).level,'ok');
 assert.equal(at('New Year announcement',Date.parse('2027-01-01T15:00:00Z')).level,'warning');
 console.log('PASS: stricter refresh threshold, paused month, Eastern announcement windows and holiday acceptance');
+
+const monitorRow=(w)=>summarizeReadiness({server:{score_watchdog:w}},holidayNow).find(x=>x.title==='Independent score watchdog');
+const freshMonitor={status:'fresh',last_checked_at:'2026-12-24T14:57:00Z',heartbeat_at:'2026-12-24T14:45:00Z',recovery_enabled:false};
+assert.equal(monitorRow(freshMonitor).level,'ok');
+assert.match(monitorRow(freshMonitor).detail,/Monitor only/);
+assert.equal(monitorRow({...freshMonitor,status:'fetch_error'}).level,'warning');
+assert.equal(monitorRow({...freshMonitor,last_checked_at:'2026-12-24T14:40:00Z'}).level,'warning');
+assert.equal(monitorRow({...freshMonitor,heartbeat_at:'2026-12-24T14:20:00Z'}).level,'warning');
+assert.equal(monitorRow(null).level,'unknown');
+console.log('PASS: independent monitor freshness, errors, stale samples, monitor-only semantics');
