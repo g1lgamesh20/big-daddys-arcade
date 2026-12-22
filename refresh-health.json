@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "target_interval_minutes": 30,
-  "last_success_at": "2026-12-22T06:59:55.153087+00:00",
+  "last_success_at": "2026-12-22T08:11:48.980217+00:00",
   "last_trigger": "backstop",
   "last_scheduled_success_at": "2026-12-22T02:09:56.707706+00:00",
-  "last_backstop_success_at": "2026-12-22T06:59:55.153087+00:00",
-  "last_automatic_success_at": "2026-12-22T06:59:55.153087+00:00",
-  "previous_success_gap_minutes": 58.6,
-  "estimated_missed_intervals_since_previous_success": 0,
+  "last_backstop_success_at": "2026-12-22T08:11:48.980217+00:00",
+  "last_automatic_success_at": "2026-12-22T08:11:48.980217+00:00",
+  "previous_success_gap_minutes": 71.9,
+  "estimated_missed_intervals_since_previous_success": 1,
   "monitoring_note": "Missing schedule events cannot create an alert by themselves. Check the age of last_success_at; only successful completed refreshes write this file."
 }
