@@ -597,28 +597,30 @@ body:not(.arcade-deck-modal-open) .thursday-challenge{display:none!important}
 <p id="arcade-reset-score-rules-status" role="status" aria-live="polite" style="margin:9px 0 0">Waiting for verified DON operator access.</p>
 </section>
 <section style="margin:12px 0;padding:12px;border:1px solid #6deeff;border-radius:10px;background:#140d25"><strong>🎮 GAME OF THE MONTH — ACTIVATION</strong><p>Pause now or enable for the next full month. GitHub operator sign-in required.</p><a href="https://github.com/g1lgamesh20/big-daddys-arcade/actions/workflows/monthly-challenge-control.yml" target="_blank" rel="noopener noreferrer">ENABLE / PAUSE GAME OF THE MONTH ↗</a></section><details id="monthly-pool-manager" style="margin:12px 0;padding:12px;border:1px solid #6deeff;border-radius:10px;background:#140d25;color:#fff">
-<summary style="cursor:pointer;color:#8cff7b;font-weight:700">🎮 GAME POOLS — iSCORED ELIGIBILITY ▾</summary>
-<p style="font-size:12px">Edit game tags in iScored. Daily uses every playable category; Thursday and Monthly additionally skip Challenge Excluded.</p>
+<summary style="cursor:pointer;color:#8cff7b;font-weight:700">🎮 GAME MANAGEMENT — iSCORED ▾</summary>
+<p style="font-size:12px">Manage games and tags in iScored. This panel reports automatic synchronization; no separate eligibility list to maintain.</p>
 <label for="monthly-pool-search">Search game name, tag or ID</label>
 <input id="monthly-pool-search" type="search" placeholder="Search games…" style="display:block;width:100%;padding:9px;margin:6px 0;background:#211532;color:white;border:1px solid #6deeff;border-radius:6px">
 <label for="monthly-pool-filter">Show</label>
-<select id="monthly-pool-filter" style="padding:7px;background:#211532;color:white;border:1px solid #6deeff;border-radius:6px"><option value="all">All games</option><option value="eligible">Thursday / Monthly eligible</option><option value="daily">Daily eligible</option><option value="excluded">Thursday / Monthly excluded</option><option value="unplayable">Unplayable / unavailable</option></select>
+<select id="monthly-pool-filter" style="padding:7px;background:#211532;color:white;border:1px solid #6deeff;border-radius:6px"><option value="all">All games</option><option value="eligible">Thursday / Monthly eligible</option><option value="daily">Daily eligible</option><option value="excluded">Thursday / Monthly excluded</option><option value="unplayable">Unplayable / unavailable</option><option value="inactive">Inactive / retired</option></select>
 <select id="monthly-pool-category" aria-label="Filter by game type" style="padding:7px;background:#211532;color:white;border:1px solid #6deeff;border-radius:6px"><option value="all">All types</option><option value="Arcade">Arcade</option><option value="Pinball">Pinball</option><option value="Console">Console</option><option value="Driving">Driving</option><option value="Gun">Gun</option><option value="Other">Other</option><option value="Uncategorized">Uncategorized</option></select>
 <p id="monthly-pool-status" role="status" aria-live="polite" style="font-size:12px">Open this section to load games.</p>
 <section style="margin:8px 0;padding:9px;border:1px solid #6deeff;border-radius:8px">
-<strong style="color:#8cff7b">iSCORED TAG POLICY</strong>
+<strong style="color:#8cff7b">INVENTORY &amp; ELIGIBILITY</strong>
+<p id="game-inventory-health" role="status" style="font-size:12px">Waiting for inventory status.</p>
+<details id="game-retirement-details" hidden><summary>Inactive games</summary><div></div></details>
 <p id="challenge-tag-migration-status" role="status" aria-live="polite" style="font-size:12px">Waiting for verified game tags.</p>
 <p style="font-size:12px">Counts reflect tag eligibility, before game-specific scoring and event requirements. Existing announced events and historical records are preserved.</p>
 <a href="https://github.com/g1lgamesh20/big-daddys-arcade/actions/workflows/sync-iscored-game-scoring.yml" target="_blank" rel="noopener noreferrer">SYNC iSCORED INVENTORY NOW ↗</a>
 </section>
 <div id="monthly-pool-list" style="height:270px;overflow-y:auto;overflow-anchor:none;overscroll-behavior:contain;border:1px solid #61457a;border-radius:6px;padding:8px"></div>
-<p style="font-size:12px;color:#b8f9ff">Categories follow iScored tags automatically. For games with no recognized tag, choose a fallback category and save it with the Category Save workflow. Eligibility is managed exclusively through iScored tags.</p>
-<p id="monthly-pool-tags-status" role="status" style="font-size:12px;color:#a9e9d7"></p><details id="monthly-pool-inventory-only" hidden style="font-size:12px;margin:6px 0"><summary></summary><div></div></details><p id="monthly-pool-category-status" role="status" aria-live="polite" style="font-size:12px">Category changes: 0 unsaved</p>
+<p id="monthly-pool-tags-status" role="status" style="font-size:12px;color:#a9e9d7"></p><details id="monthly-pool-inventory-only" hidden style="font-size:12px;margin:6px 0"><summary></summary><div></div></details><details><summary>Advanced category fallback</summary><p style="font-size:12px;color:#b8f9ff">Categories follow iScored tags automatically. For games with no recognized tag, choose a fallback category and save it with the Category Save workflow. Eligibility is managed exclusively through iScored tags.</p>
+<p id="monthly-pool-category-status" role="status" aria-live="polite" style="font-size:12px">Category changes: 0 unsaved</p>
 <button type="button" id="monthly-pool-category-copy" style="margin-top:10px;padding:10px;background:#5b3488;color:#fff;border:0;border-radius:6px">🏷️ COPY CATEGORY CHANGES FOR GITHUB</button>
 <a href="https://github.com/g1lgamesh20/big-daddys-arcade/actions/workflows/monthly-game-categories-save.yml" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin:8px;color:#8beaff">🔐 OPEN CATEGORY SAVE WORKFLOW</a>
-<p style="font-size:12px">For custom display names or fallback categories use the <a href="https://github.com/g1lgamesh20/big-daddys-arcade/actions/workflows/arcade-label-game.yml" target="_blank" rel="noopener noreferrer">🏷️ Label Game workflow</a>.</p>
+<p style="font-size:12px">For custom display names or fallback categories use the <a href="https://github.com/g1lgamesh20/big-daddys-arcade/actions/workflows/arcade-label-game.yml" target="_blank" rel="noopener noreferrer">🏷️ Label Game workflow</a>.</p></details>
 </details>
-<a href="./marquee-import.html" aria-label="Open Marquee Map Updater">🖼️ MARQUEE MAP UPDATER — ADD NEW GAMES &amp; ARTWORK</a>
+<a href="./marquee-import.html" aria-label="Open Marquee Map Updater">🖼️ MANUAL MARQUEE TROUBLESHOOTING</a>
 <a href="https://github.com/g1lgamesh20/big-daddys-arcade/actions/workflows/update-legends.yml" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub Actions to manually refresh Hall of Legends scores">🔄 REFRESH SCORES NOW (GITHUB)</a>
 <p>Manual score refresh from your phone: sign in to GitHub, choose <strong>Run workflow</strong>, leave branch set to <strong>main</strong>, then tap the green <strong>Run workflow</strong> button. Watch for a successful run before expecting updated scores. This opens GitHub securely; tapping this shortcut alone does not start or confirm a refresh. If the button is hidden on mobile, use your browser's Desktop Site option.</p>
 <p><a href="https://github.com/g1lgamesh20/big-daddys-arcade/actions/workflows/arcade-bulletin-manage.yml" target="_blank" rel="noopener noreferrer">✏️ EDIT ARCADE NEWS BULLETIN (GITHUB)</a></p><p><a href="https://github.com/g1lgamesh20/big-daddys-arcade/actions/workflows/arcade-bulletin-manage.yml" target="_blank" rel="noopener noreferrer">🗑️ DELETE ARCADE NEWS BULLETIN (GITHUB)</a></p><p><a href="https://github.com/g1lgamesh20/big-daddys-arcade/actions/workflows/arcade-bulletin.yml" target="_blank" rel="noopener noreferrer">📰 PUBLISH ARCADE NEWS + SEND PUSH (GITHUB)</a></p>
@@ -1297,16 +1299,16 @@ See you on the leaderboard! 🏆`;
     overlay.id='monthly-pool-overlay';
     overlay.setAttribute('role','dialog');
     overlay.setAttribute('aria-modal','true');
-    overlay.setAttribute('aria-label','Monthly Game Pool editor');
+    overlay.setAttribute('aria-label','iScored Game Management');
     overlay.hidden=true;
     overlay.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(4,2,12,.94);padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));box-sizing:border-box;overflow:hidden;display:none;flex-direction:column;align-items:center;';
     const toolbar=document.createElement('div');
     toolbar.style.cssText='width:min(100%,850px);display:flex;align-items:center;justify-content:space-between;gap:12px;color:#8cff7b;font-weight:700;padding:5px 0 12px;';
     const heading=document.createElement('span');
-    heading.textContent='🎮 GAME POOLS — iSCORED ELIGIBILITY';
+    heading.textContent='🎮 GAME MANAGEMENT — iSCORED';
     const close=document.createElement('button');
     close.type='button';close.textContent='✕ CLOSE';
-    close.setAttribute('aria-label','Close Monthly Game Pool editor');
+    close.setAttribute('aria-label','Close iScored Game Management');
     close.style.cssText='background:#40204f;color:#fff;border:1px solid #6deeff;border-radius:8px;padding:10px 14px;cursor:pointer;';
     toolbar.append(heading,close);
     overlay.append(toolbar);
@@ -1385,7 +1387,7 @@ See you on the leaderboard! 🏆`;
       }
       return {daily,regular,unplayable,unverified};
     }
-    let dailyEligible=new Set(),regularEligible=new Set(),unplayableIds=new Set();
+    let dailyEligible=new Set(),regularEligible=new Set(),unplayableIds=new Set(),retiredIds=new Set(),pendingIds=new Set(),inventoryVerified=false;
     const migrationStatus=panel.querySelector('#challenge-tag-migration-status');
     function updateStatus(shownCount){
       const total=Object.keys(games).length;
@@ -1398,7 +1400,7 @@ See you on the leaderboard! 🏆`;
       const shown=entries.filter(([id,name])=>{
         const meta=labels[id]||{};
         const match=(name+' '+(meta.label||'')+' '+id+' '+gameTags(id).join(' ')).toLocaleLowerCase().includes(query);
-        return match && (mode.value==='all'||(mode.value==='daily'&&dailyEligible.has(id))||(mode.value==='eligible'&&regularEligible.has(id))||(mode.value==='excluded'&&!regularEligible.has(id))||(mode.value==='unplayable'&&!dailyEligible.has(id))) && (category.value==='all'||gameCategory(id)===category.value);
+        return match && (mode.value==='all'||(mode.value==='daily'&&dailyEligible.has(id))||(mode.value==='eligible'&&regularEligible.has(id))||(mode.value==='excluded'&&!regularEligible.has(id))||(mode.value==='unplayable'&&activeTagIds.has(id)&&!dailyEligible.has(id))||(mode.value==='inactive'&&inventoryVerified&&!activeTagIds.has(id))) && (category.value==='all'||gameCategory(id)===category.value);
       });
       updateStatus(shown.length);
       const priorScroll=list.scrollTop;
@@ -1410,11 +1412,11 @@ See you on the leaderboard! 🏆`;
         const checkbox=document.createElement('span');
         checkbox.style.cssText='min-width:18px;font-size:14px;';
         checkbox.textContent=regularEligible.has(id)?'✓':dailyEligible.has(id)?'◐':'✕';
-        checkbox.title=regularEligible.has(id)?'All regular challenges':dailyEligible.has(id)?'Daily only':'Not selectable';
+        checkbox.title=retiredIds.has(id)?'Retired':pendingIds.has(id)?'Missing — retirement pending':regularEligible.has(id)?'All regular challenges':dailyEligible.has(id)?'Daily only':'Not selectable';
         const text=document.createElement('span');
         text.style.cssText='display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere;';
         const title=document.createElement('span');
-        title.textContent=meta.label||name;
+        title.textContent=(meta.label||name)+(retiredIds.has(id)?' — Retired':pendingIds.has(id)?' — Missing (pending)':inventoryVerified&&!activeTagIds.has(id)?' — Inactive':'');
         text.append(title);
         const tags=gameTags(id), mapped=autoCategory(id);
         if(tags.length||mapped){
@@ -1431,10 +1433,10 @@ See you on the leaderboard! 🏆`;
         categoryPicker.style.cssText='margin-left:auto;min-width:105px;max-width:145px;padding:6px;background:#211532;color:white;border:1px solid #6deeff;border-radius:5px;font-size:12px;';
         for(const value of categoryChoices){const option=document.createElement('option');option.value=value;option.textContent=value;categoryPicker.append(option);}
         categoryPicker.value=gameCategory(id);
-        categoryPicker.disabled=!!mapped;
+        categoryPicker.disabled=!!mapped||!activeTagIds.has(id);
         if(mapped)categoryPicker.title='Category follows iScored tags. Change the tags in iScored.';
         categoryPicker.addEventListener('change',()=>{
-          if(mapped)return;
+          if(mapped||!activeTagIds.has(id))return;
           const original=meta.category||'Uncategorized';
           if(categoryPicker.value===original)categoryEdits.delete(id);
           else categoryEdits.set(id,categoryPicker.value);
@@ -1451,12 +1453,13 @@ See you on the leaderboard! 🏆`;
       if(loaded)return;
       status.textContent='Loading game pool…';
       try{
-        const [a,b,c,d,e]=await Promise.all([
+        const [a,b,c,d,e,f]=await Promise.all([
           fetch('monthly-game-catalog.json',{cache:'no-store'}),
           fetch('monthly-game-pool.json',{cache:'no-store'}),
           fetch('monthly-game-labels.json',{cache:'no-store'}),
           fetch('iscored-game-tags.json',{cache:'no-store'}).catch(()=>null),
-          fetch('marquee-game-inventory.json',{cache:'no-store'}).catch(()=>null)]);
+          fetch('marquee-game-inventory.json',{cache:'no-store'}).catch(()=>null),
+          fetch('iscored-inventory-status.json',{cache:'no-store'}).catch(()=>null)]);
         if(!a.ok||!b.ok)throw Error('Game catalog or exclusions not available');
         const catalog=await a.json(), pool=await b.json();
         if(!catalog.games||!Array.isArray(pool.excluded_game_ids))throw Error('Invalid game pool data');
@@ -1475,6 +1478,29 @@ See you on the leaderboard! 🏆`;
             tagStatus.textContent=mapped+' of '+activeTagIds.size+' room games categorized by iScored tags • '+gaps.length+' not in event catalog'+(unavailableTagIds.size?' • '+unavailableTagIds.size+' tag sources unavailable':'')+'. Edit tags in iScored; manual categories are fallback only.';
             let names={};
             try{if(e?.ok)names=(await e.json()).games||{};}catch(_){}
+            const inventoryHealth=panel.querySelector('#game-inventory-health');
+            try{
+              const inventory=f?.ok?await f.json():null;
+              if(inventory?.schema_version!==1||!Array.isArray(inventory.active_ids)||!Array.isArray(inventory.absent_from_current_feed_ids)||!Array.isArray(inventory.missing_display_logo_ids)||inventory.active_ids.length!==activeTagIds.size||!inventory.active_ids.every(id=>activeTagIds.has(id)))throw Error('Inventory status not synchronized');
+              inventoryVerified=true;
+              retiredIds=new Set(inventory.retired_ids||[]);
+              pendingIds=new Set(inventory.pending_retirement_ids||inventory.absent_from_current_feed_ids);
+              inventoryHealth.textContent=inventory.active_ids.length+' active • '+pendingIds.size+' missing (pending) • '+retiredIds.size+' retired • '+inventory.missing_display_logo_ids.length+' missing marquees.';
+              const registration=panel.querySelector('#game-retirement-details');
+              const entries=inventory.absent_from_current_feed_ids;
+              if(entries.length){
+                registration.hidden=false;
+                const target=registration.querySelector('div');
+                target.replaceChildren();
+                for(const id of entries){
+                  const item=document.createElement('p');
+                  item.textContent=(names[id]||games[id]||'#'+id)+' — '+(retiredIds.has(id)?'Retired':'Missing (pending)');
+                  target.append(item);
+                }
+              }
+              // Include all known names without adding inactive games to event pools.
+              games={...names,...games};
+            }catch(_){inventoryHealth.textContent='Inventory status is not yet synchronized; retirement counts unavailable.';}
             const policy=tagSelectionPolicy(data);
             if(policy&&activeTagIds.size>=300){
               dailyEligible=policy.daily;regularEligible=policy.regular;unplayableIds=policy.unplayable;

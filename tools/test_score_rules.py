@@ -1,6 +1,11 @@
 """Prospective scorer integration: ranking, time formatting, no historic award replay."""
 import copy
 import unittest
+import json
+import tempfile
+from pathlib import Path
+from unittest.mock import patch
+import score_rules
 from datetime import datetime, timezone, timedelta
 from score_rules import better, rank_key, display, require_known, signature
 from update_legends import build, build_podium
@@ -34,6 +39,20 @@ class ScoreRules(unittest.TestCase):
         self.assertEqual([display(TIME,n) for n in (6010,6011,6012)],['0:06.01']*3)
         with self.assertRaises(ValueError): rank_key(PONG,10)
         with self.assertRaises(ValueError): require_known([row(1,'A','missing',1)])
+    def test_retained_rule_preserves_historical_time_order(self):
+        with tempfile.TemporaryDirectory() as folder:
+            active=Path(folder)/'active.json'
+            status=Path(folder)/'status.json'
+            active.write_text(json.dumps({'schema_version':1,'games':{'1':{'score_type':'points','sort_ascending':False}}}))
+            status.write_text(json.dumps({'retained_scoring_rules':{'2':{'score_type':'time','sort_ascending':True},'1':{'score_type':'time','sort_ascending':True}}}))
+            try:
+                with patch.object(score_rules,'CATALOG',active),patch.object(score_rules,'STATUS',status):
+                    score_rules.catalog.cache_clear()
+                    require_known([row(1,'A','2',6010)])
+                    self.assertTrue(better('2',6010,6012))
+                    self.assertTrue(better('1',100,90))
+            finally:
+                score_rules.catalog.cache_clear()
     def test_rank_medals_papa_ties_and_personal_best(self):
         rows=[row(1,'A',TIME,6012),row(2,'A',TIME,6010),row(3,'B',TIME,6010),
               row(4,'C',TIME,6011),row(5,'A',LOW,79),row(6,'C',LOW,78),
