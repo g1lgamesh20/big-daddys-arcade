@@ -1,6 +1,6 @@
 {
   "absent_from_current_feed_ids": [],
-  "active_game_count": 335,
+  "active_game_count": 339,
   "active_ids": [
     "49991",
     "49992",
@@ -336,11 +336,15 @@
     "115016",
     "115017",
     "115018",
-    "115021"
+    "115021",
+    "115244",
+    "115245",
+    "115246",
+    "115247"
   ],
-  "active_mapped_count": 314,
+  "active_mapped_count": 318,
   "invalid_source_logo_ids": [],
-  "known_game_count": 335,
+  "known_game_count": 339,
   "missing_display_logo_ids": [
     "50171",
     "50217",
