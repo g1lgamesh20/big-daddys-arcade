@@ -10,6 +10,7 @@ from functools import lru_cache
 from pathlib import Path
 
 CATALOG = Path(__file__).resolve().parents[1] / 'iscored-game-scoring.json'
+STATUS = CATALOG.with_name('iscored-inventory-status.json')
 STANDARD = {'score_type': 'points', 'sort_ascending': False}
 
 @lru_cache(maxsize=1)
@@ -17,10 +18,17 @@ def catalog():
     data = json.loads(CATALOG.read_text(encoding='utf-8'))
     if data.get('schema_version') != 1 or not isinstance(data.get('games'), dict) or not data['games']:
         raise ValueError('Invalid iScored scoring catalog')
-    for rule in data['games'].values():
+    retained = {}
+    if STATUS.exists():
+        status = json.loads(STATUS.read_text(encoding='utf-8'))
+        retained = status.get('retained_scoring_rules', {})
+        if not isinstance(retained, dict):
+            raise ValueError('Invalid retained scoring metadata')
+    games = {**retained, **data['games']}
+    for rule in games.values():
         if rule.get('score_type') not in ('points', 'time', 'winslosses') or type(rule.get('sort_ascending')) is not bool:
             raise ValueError('Invalid iScored scoring rule')
-    return data['games']
+    return games
 
 def rule(game_id):
     return catalog().get(str(game_id), STANDARD)
