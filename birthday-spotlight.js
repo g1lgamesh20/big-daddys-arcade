@@ -114,7 +114,7 @@
     section.append(button);host.append(section);
   }
   window.addEventListener('arcade-verified-admin-changed',event=>{admin=event.detail?.verified===true;if(!admin&&previewDialog?.open)previewDialog.close();});
-  window.arcadeBirthdaySpotlight={renderAttract,mountPreview};
+  window.arcadeBirthdaySpotlight={renderAttract,mountPreview,async badgePlayers(){await load();return birthdayWeek(config).map(x=>x.name);}};
   function tick(){refreshHome();void load();}
   tick();setInterval(tick,30000);
   window.addEventListener('pageshow',tick);
