@@ -8,7 +8,8 @@ send notifications, and never add anything to permanent trophy counts.
 import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.request import Request, urlopen
+from urllib.request import Request
+from iscored_fetch_retry import read_scores
 from zoneinfo import ZoneInfo
 from thursday_challenge import parse_time
 from score_rules import better, numeric, signature, valid_baseline
@@ -109,8 +110,7 @@ def main():
     available=selections()
     if not available:raise ValueError('No selected challenges; preserving candidate history')
     req=Request(URL,headers={'Accept':'application/json','User-Agent':'BigDaddysPendingAwards/1.0'})
-    with urlopen(req,timeout=35) as response:data=json.load(response)
-    if not isinstance(data,dict) or not isinstance(data.get('scores'),list):raise ValueError('Missing iScored scores')
+    data=read_scores(req)
     previous=read(OUT,{'schema_version':1,'candidates':[]})
     result=collect(data['scores'],available,existing=previous)
     OUT.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

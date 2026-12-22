@@ -1,16 +1,36 @@
 /* Read-only DON readiness panel. No notifications or recovery actions are triggered. */
 const time=v=>v&&Number.isFinite(Date.parse(v))?new Date(v).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}):'not recorded';
-const age=(v,now)=>v&&Number.isFinite(Date.parse(v))?Math.max(0,(now-Date.parse(v))/60000):Infinity;
+const age=(v,now)=>v&&Number.isFinite(Date.parse(v))?(Date.parse(v)>now+300000?Infinity:Math.max(0,(now-Date.parse(v))/60000)):Infinity;
 const easternDate=now=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(now));
-export function summarizeReadiness({health,daily,weekly,monthly,ledger,server},now=Date.now()){
+export function summarizeReadiness({health,daily,weekly,monthly,monthlyControl,holidayLedger,thursdayPush,fridayPush,ledger,server},now=Date.now()){
  const rows=[];const add=(level,title,detail)=>rows.push({level,title,detail});
  const gap=age(health?.last_success_at,now),scheduled=age(health?.last_scheduled_success_at,now);
- add(!health?'unknown':gap>90?'warning':'ok','Score refresh',health?'Last success '+time(health.last_success_at)+' • scheduled '+time(health.last_scheduled_success_at)+' • backstop '+time(health.last_backstop_success_at)+(scheduled>90?' • scheduled refresh overdue':''):'Refresh health unavailable');
- if(health&&scheduled>90)add('warning','Scheduled score refresh','Last scheduled success '+time(health.last_scheduled_success_at)+'. Check GitHub Actions. Last automatic recovery: '+time(health.last_backstop_success_at)+'. Use existing manual refresh if necessary.');
+ const automatic=age(health?.last_automatic_success_at||health?.last_scheduled_success_at,now);
+ add(!health?'unknown':gap>35?'warning':'ok','Score refresh',health?'Last success '+time(health.last_success_at)+' • target 30 min • '+(Number.isFinite(gap)?Math.round(gap)+' min old':'timestamp missing or invalid')+' • previous successful gap '+(health.previous_success_gap_minutes??'unknown')+' min':'Refresh health unavailable');
+ if(health&&scheduled>65)add('warning','Scheduled score refresh','Last scheduled success '+time(health.last_scheduled_success_at)+'. Last backstop '+time(health.last_backstop_success_at)+'. Check GitHub Actions.');
+ if(health)add(automatic>65?'warning':'info','Automatic recovery','Last automatic success '+time(health.last_automatic_success_at||health.last_scheduled_success_at)+' • backstop '+time(health.last_backstop_success_at)+'. Successful runs only; not proof of all scheduled dispatches.');
  const today=easternDate(now),day=daily?.days?.find(x=>x.date===today);
  add(day?'ok':'warning','Daily challenge',day?day.game+' • '+today:'No current Eastern-date selection found.');
  add(weekly?'info':'unknown','Thursday challenge',weekly?String(weekly.game||'No game')+' • '+String(weekly.thursday_date||weekly.week||'')+' • '+String(weekly.status||'unknown'):'Weekly state unavailable.');
- add(!monthly?'unknown':monthly.month!==today.slice(0,7)||monthly.status==='provisional'?'warning':'ok','Monthly challenge',monthly?String(monthly.game||'No game')+' • '+monthly.month+' • '+monthly.status+' • '+String(monthly.approval_status||'approval status unknown'):'Monthly state unavailable.');
+ add(monthlyControl?.enabled===false?'info':!monthly?'unknown':monthly.month!==today.slice(0,7)||monthly.status==='provisional'?'warning':'ok','Monthly challenge',monthlyControl?.enabled===false?'Paused by operator; no monthly event expected.':monthly?String(monthly.game||'No game')+' • '+monthly.month+' • '+monthly.status+' • '+String(monthly.approval_status||'approval status unknown'):'Monthly state unavailable.');
+ const localHour=Number(new Intl.DateTimeFormat('en-GB',{timeZone:'America/New_York',hour:'2-digit',hourCycle:'h23'}).format(new Date(now)));
+ const date=new Date(today+'T00:00:00Z'),weekday=date.getUTCDay(),week=new Date(date);
+ week.setUTCDate(date.getUTCDate()-(weekday+3)%7);
+ const weekKey=week.toISOString().slice(0,10);
+ for(const [title,state,due] of [['Thursday announcement',thursdayPush,weekday!==4||localHour>=9],['Friday champion announcement',fridayPush,weekday!==4&&(weekday!==5||localHour>=9)]]){
+  const weeks=Array.isArray(state?.announced_weeks)?state.announced_weeks:null, recorded=weeks?.includes(weekKey);
+  add(!weeks?'unknown':recorded?'ok':due?'warning':'info',title,recorded?'Recorded for '+weekKey+' • not proof of device delivery.':!weeks?'Announcement state unavailable.':due?'No record for '+weekKey+' • check whether the event/result is eligible to announce.':'Not due yet for '+weekKey);
+ }
+ const holidayRecords=holidayLedger?.schema_version===1&&holidayLedger.accepted&&typeof holidayLedger.accepted==='object'&&!Array.isArray(holidayLedger.accepted)?Object.values(holidayLedger.accepted):null;
+ const latest=holidayRecords?.filter(x=>x&&typeof x.kind==='string'&&Number.isFinite(Date.parse(x.accepted_at))).sort((a,b)=>Date.parse(b.accepted_at)-Date.parse(a.accepted_at))[0];
+ add(!holidayRecords?'unknown':'info','Holiday and birthday announcements',!holidayRecords?'Acceptance ledger unavailable.':latest?'Latest provider acceptance '+time(latest.accepted_at)+' • '+latest.date+' • not proof of device delivery.':'No provider acceptance recorded since monitoring began.');
+ const yesterday=new Date(date);yesterday.setUTCDate(date.getUTCDate()-1);
+ for(const [md,kind,title] of [['12-24','christmas','Christmas announcement'],['12-31','new_year','New Year announcement']]){
+  const dateKey=today.endsWith(md)?today:yesterday.toISOString().slice(0,10).endsWith(md)?yesterday.toISOString().slice(0,10):null;
+  if(!dateKey)continue;
+  const confirmed=holidayRecords?.find(x=>x?.kind===kind&&x.date===dateKey&&Number.isFinite(Date.parse(x.accepted_at)));
+  add(!holidayRecords?'unknown':confirmed?'ok':dateKey!==today||localHour>=9?'warning':'info',title,confirmed?'Provider accepted '+time(confirmed.accepted_at)+' • not proof of device delivery.':!holidayRecords?'Acceptance ledger unavailable.':dateKey!==today||localHour>=9?'No provider acceptance recorded for '+dateKey:'Scheduled for 9 AM Eastern.');
+ }
  const awards=Array.isArray(ledger?.awards)?ledger.awards:null;
  const ids=awards?.map(x=>x?.id)||[],invalid=ids.filter(x=>typeof x!=='string'||!x).length,duplicates=ids.length-new Set(ids).size;
  add(!awards?'unknown':invalid||duplicates?'warning':'ok','Verified achievement ledger',awards?ids.length+' records • '+duplicates+' duplicate IDs • '+invalid+' missing IDs':'Ledger unavailable.');
@@ -38,7 +58,7 @@ export function mountOperatorReadiness({host,supabase}){
  const button=doc.createElement('button');button.type='button';button.textContent='↻ RUN READ-ONLY CHECK';
  const status=doc.createElement('p');status.setAttribute('role','status');status.textContent='Open and run check. No pushes or data changes.';
  const list=doc.createElement('div');panel.append(summary,button,status,list);host.append(panel);
- const paths={health:'refresh-health.json',daily:'daily-champion.json',weekly:'thursday-challenge.json',monthly:'monthly-challenge-live.json',ledger:'verified-challenge-awards.json'};
+ const paths={health:'refresh-health.json',daily:'daily-champion.json',weekly:'thursday-challenge.json',monthly:'monthly-challenge-live.json',monthlyControl:'monthly-challenge-control.json',holidayLedger:'holiday-notification-state.json',thursdayPush:'thursday-notification-state.json',fridayPush:'friday-champion-notification-state.json',ledger:'verified-challenge-awards.json'};
  async function read(path){try{const r=await fetch('./'+path,{cache:'no-store'});return r.ok?await r.json():null;}catch{return null;}}
  button.addEventListener('click',async()=>{
   if(button.disabled||!host.isConnected)return;button.disabled=true;list.replaceChildren();status.textContent='Checking…';

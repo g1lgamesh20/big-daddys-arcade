@@ -103,3 +103,34 @@ matches = birthday_events_for(date(2026,12,24), same_day) + events_for(date(2026
 assert {e[0] for e in matches} == {"birthday:AAA","birthday:BBB","christmas"}
 assert len({event_idempotency_key(date(2026,12,24),e[0]) for e in matches}) == 3
 print("Annual birthday greetings, independent retry keys and holiday overlap passed.")
+
+# Offline provider simulation: overlapping successful and failed messages,
+# then retry only the missing event using the original key.
+from tempfile import TemporaryDirectory
+from io import BytesIO
+from urllib.error import HTTPError
+from send_holiday_event_push import send_events
+with TemporaryDirectory() as folder:
+    state = Path(folder) / 'state.json'
+    state.write_text('{"schema_version":1,"accepted":{}}')
+    day=date(2026,12,24)
+    events=[('christmas','Christmas','Message'),('birthday:TEST','Birthday','Message')]
+    calls=[]
+    def fake(req, timeout):
+        payload=json.loads(req.data)
+        calls.append(payload['idempotency_key'])
+        if len(calls)==2:
+            raise HTTPError(req.full_url,503,'temporary',{},None)
+        return BytesIO(b'{"id":"fake-id"}')
+    try:
+        send_events(day,events,'fake-key',state,opener=fake)
+        raise AssertionError('Expected failed overlapping announcement')
+    except RuntimeError:
+        pass
+    assert len(json.loads(state.read_text())['accepted'])==1
+    send_events(day,events,'fake-key',state,opener=fake)
+    assert calls[1]==calls[2] and len(calls)==3
+    assert len(json.loads(state.read_text())['accepted'])==2
+    send_events(day,events,'fake-key',state,opener=fake)
+    assert len(calls)==3
+print("Persistent acceptance and selective retry tests passed.")

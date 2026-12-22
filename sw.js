@@ -1,5 +1,5 @@
 
-const CACHE = 'hall-of-legends-v23-birthday-week';
+const CACHE = 'hall-of-legends-v24-reliability';
 
 const FILES = [
   './',
@@ -63,6 +63,9 @@ self.addEventListener('fetch', event => {
   if (/\/OneSignalSDK(?:Updater)?Worker\.js$/.test(url.pathname)) {
     return;
   }
+
+  // Explicit live-only operator diagnostics must not silently use offline data.
+  if (request.cache === 'no-store' && /\/(?:refresh-health|daily-champion|thursday-challenge|monthly-challenge-live|monthly-challenge-control|holiday-notification-state|thursday-notification-state|friday-champion-notification-state|verified-challenge-awards)\.json$/.test(url.pathname)) return;
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);

@@ -16,7 +16,7 @@ on:
         default: false
         type: boolean
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: holiday-legends-event-push
   cancel-in-progress: false
@@ -31,10 +31,24 @@ jobs:
       - name: Test holiday dates and windows
         run: python3 tools/test_holiday_event_push.py
       - name: Announce holiday (9 AM Eastern target, same-day retries)
-        if: github.event_name == 'schedule' || inputs.send_push == true
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.send_push == true)
         env:
           ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
         run: python3 tools/send_holiday_event_push.py --send
+      - name: Persist confirmed holiday push acceptance
+        if: always() && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.send_push == true)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add holiday-notification-state.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Record confirmed holiday notification acceptance"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          exit 1
       - name: Preview event without sending
         if: github.event_name == 'workflow_dispatch' && inputs.send_push != true
         env:

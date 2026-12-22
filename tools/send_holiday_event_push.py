@@ -15,6 +15,7 @@ from zoneinfo import ZoneInfo
 
 EASTERN = ZoneInfo("America/New_York")
 APP_ID = "6aca5b1a-5845-489a-a739-4d979d7f7cb4"
+STATE = Path(__file__).resolve().parents[1] / "holiday-notification-state.json"
 ARCADE_URL = "https://g1lgamesh20.github.io/big-daddys-arcade/"
 
 def nth_weekday(year, month, weekday, nth):
@@ -108,12 +109,33 @@ def run():
         return
     key=os.environ.get("ONESIGNAL_REST_API_KEY","").strip() if args.send else ""
     if args.send and not key: raise ValueError("Missing ONESIGNAL_REST_API_KEY")
-    failures = []
+    if not args.send:
+        for kind,title,body in events:
+            print(json.dumps({"date":day.isoformat(),"event":kind,"title":title,"message":body,"send":False},ensure_ascii=False))
+        return
+    send_events(day,events,key)
+
+def send_events(day, events, key, state_path=STATE, opener=None, clock=None):
+    """Persist only provider-confirmed acceptance. Never claim device delivery."""
+    opener = opener or urlopen
+    clock = clock or (lambda: dt.datetime.now(dt.timezone.utc))
+    state = json.loads(state_path.read_text(encoding="utf-8"))
+    if state.get("schema_version") != 1 or not isinstance(state.get("accepted"),dict):
+        raise ValueError("Invalid holiday acceptance ledger")
+    accepted = state["accepted"]
+    for idem, record in accepted.items():
+        if not isinstance(record,dict) or not isinstance(record.get("kind"),str):
+            raise ValueError("Invalid holiday acceptance record")
+        event_day=dt.date.fromisoformat(record["date"])
+        stamp=dt.datetime.fromisoformat(record["accepted_at"])
+        if stamp.tzinfo is None or event_idempotency_key(event_day,record["kind"]) != idem:
+            raise ValueError("Invalid holiday acceptance record")
+    failures=[]
     for kind,title,body in events:
-        print(json.dumps({"date":day.isoformat(),"event":kind,"title":title,"message":body,"send":args.send},ensure_ascii=False))
-        if not args.send: continue
-        # Stable per-event/date idempotency: overlapping events remain independent.
-        idem=event_idempotency_key(day, kind)
+        idem=event_idempotency_key(day,kind)
+        if idem in accepted:
+            print("Holiday push already accepted:",kind)
+            continue
         payload={"app_id":APP_ID,"included_segments":["All"],"headings":{"en":title},
                  "contents":{"en":body},"url":ARCADE_URL,"idempotency_key":idem,
                  "data":{"kind":"holiday_announcement","holiday":kind,"date":day.isoformat()}}
@@ -122,16 +144,20 @@ def run():
                     headers={"Authorization":"Key "+key,"Content-Type":"application/json","Accept":"application/json"},
                     method="POST")
         try:
-            with urlopen(req,timeout=30) as response:
+            with opener(req,timeout=30) as response:
                 result=json.load(response)
-            if not result.get("id"): raise RuntimeError("OneSignal did not confirm notification ID")
-            print("OneSignal accepted holiday push:",result["id"])
+            if not isinstance(result,dict) or not isinstance(result.get("id"),str) or not result["id"].strip() or result.get("errors"):
+                raise RuntimeError("OneSignal did not confirm notification ID")
+            accepted[idem]={"date":day.isoformat(),"kind":kind,"accepted_at":clock().isoformat()}
+            temp=state_path.with_suffix(".tmp")
+            temp.write_text(json.dumps(state,indent=2)+"\n",encoding="utf-8")
+            temp.replace(state_path)
+            print("OneSignal accepted holiday push:",kind)
         except (HTTPError, URLError, TimeoutError, RuntimeError, ValueError) as exc:
-            # Let other overlapping events proceed even when one fails.
             failures.append(kind)
-            print(f"Holiday push {kind} failed: {type(exc).__name__}", file=sys.stderr)
+            print(f"Holiday push {kind} failed: {type(exc).__name__}",file=sys.stderr)
     if failures:
-        raise RuntimeError("Retry required for: " + ", ".join(failures))
+        raise RuntimeError("Retry required for: "+", ".join(failures))
 
 if __name__=="__main__":
     try:run()
