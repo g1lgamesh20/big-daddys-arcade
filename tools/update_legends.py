@@ -103,7 +103,7 @@ def update_daily_champion(champions, updated_at):
     eligible = {str(row['game_id']):row['game'] for row in champions
                 if str(row.get('game', '')).strip().casefold() != 'test game'}
     from game_eligibility import allowed_game_ids
-    selectable = allowed_game_ids(eligible.keys())
+    selectable = allowed_game_ids(eligible.keys(), 'daily')
     if not selectable:
         print('No eligible daily games; preserving existing daily champion feed')
         return
@@ -115,7 +115,7 @@ def update_daily_champion(champions, updated_at):
         date = (today+timedelta(days=offset)).isoformat()
         prior = existing.get(date)
         avoid = days[-1]['game_id'] if days else None
-        if prior and prior['game_id'] in eligible and (prior['game_id'] != avoid or len(eligible) == 1):
+        if prior and prior['game_id'] in eligible and (offset == 0 or (prior['game_id'] in selectable and (prior['game_id'] != avoid or len(selectable) == 1))):
             # Preserve valid announced selections, but repair removed games and repeats.
             chosen = {**prior, 'game':eligible[prior['game_id']]}
         else:
