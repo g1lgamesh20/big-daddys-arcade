@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict');
+const {derive}=require('../performance-badges.js');
+const now=new Date('2026-12-22T18:00:00-05:00');
+const play=(player,date)=>({player,date,kind:'daily',event_key:'daily:'+date+':123:'+player});
+const ledger={schema_version:1,awards:[{type:'thursday_champion',player:'FO',date:'2026-12-10'},{type:'thursday_champion',player:'SPC',date:'2026-12-17'}],verified_plays:[...Array.from({length:7},(_,i)=>play('DON','2026-12-'+(15+i))),...Array.from({length:6},(_,i)=>play('FO','2026-12-'+(16+i))),play('FO','2026-12-21')]};
+const feed={updated_at:now.toISOString(),standings:[{player:'DON',points:100},{player:'FO',points:100},{player:'SPC',points:70},{player:'NEW',points:999}],points_history:{'2026-12-15':{DON:50,FO:50,SPC:80}}};
+const remote=[{player:'DON',badge:'brainiac',verified_until:'2026-12-23T00:00:00Z'},{player:'SPC',badge:'unstoppable',verified_until:'2026-12-23T00:00:00Z'},{player:'FO',badge:'brainiac',verified_until:'2026-12-22T00:00:00Z'},{player:'FO',badge:'honorless',verified_until:'2026-12-23T00:00:00Z'}];
+const b=derive(ledger,feed,['SPC'],remote,now);
+assert.deepEqual([...b.get('DON')],['on_fire','rising','brainiac']);
+assert.deepEqual([...b.get('FO')],['rising']);
+assert.deepEqual([...b.get('SPC')],['reigning','birthday','unstoppable']);
+assert(!b.has('NEW'));assert(!derive(ledger,{...feed,points_history:{}},[],[],now).get('DON').has('rising'));
+assert(!derive(ledger,feed,[],[],new Date('2026-12-23T00:00:00-05:00')).has('DON'));
+assert.equal(derive(null,{updated_at:'invalid'},null,null,now).size,0);
+console.log('Temporary performance badge rules passed');
