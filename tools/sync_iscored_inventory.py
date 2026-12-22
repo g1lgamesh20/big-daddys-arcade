@@ -11,6 +11,7 @@ import json
 import os
 import re
 import tempfile
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from urllib.request import Request, urlopen
 from sync_iscored_game_scoring import URL, normalize
@@ -99,7 +100,46 @@ def validated_maps(previous, inventory, logos):
                for k,v in previous["games"].items()):
         raise ValueError("Invalid prior scoring record")
 
-def plan(raw, previous, inventory, logos, *, minimum=300, prior_tags=None):
+def track_absence(absent, previous, prior_status, now):
+    """Confirm retirement only after 24 hours and a later valid snapshot."""
+    prior_status = prior_status if prior_status is not None else {}
+    prior = prior_status.get("absence_observations", {})
+    saved = prior_status.get("retained_scoring_rules", {})
+    if not isinstance(prior, dict) or not isinstance(saved, dict):
+        raise ValueError("Invalid saved retirement state")
+    if now.tzinfo is None:
+        raise ValueError("Retirement clock must be timezone aware")
+    now = now.astimezone(timezone.utc)
+    observations, retained = {}, {}
+    for gid in absent:
+        item = prior.get(gid)
+        if item is None:
+            item = {"first_missing_at": now.isoformat()}
+        elif not isinstance(item, dict):
+            raise ValueError("Invalid absence observation")
+        else:
+            item = dict(item)
+            first = datetime.fromisoformat(item["first_missing_at"])
+            if first.tzinfo is None or first > now:
+                raise ValueError("Invalid absence timestamp")
+            if "retired_at" in item:
+                retired = datetime.fromisoformat(item["retired_at"])
+                if retired.tzinfo is None or retired > now or retired - first < timedelta(hours=24):
+                    raise ValueError("Invalid retirement timestamp")
+            elif now - first >= timedelta(hours=24):
+                item["retired_at"] = now.isoformat()
+        observations[gid] = item
+        rule = previous["games"].get(gid, saved.get(gid))
+        if rule is not None:
+            if not isinstance(rule, dict) or rule.get("score_type") not in ("points", "time", "winslosses") or type(rule.get("sort_ascending")) is not bool:
+                raise ValueError("Invalid retained scoring rule")
+            retained[gid] = dict(rule)
+    retired = sorted((gid for gid, item in observations.items() if "retired_at" in item), key=int)
+    return {"absence_observations": observations, "retired_ids": retired,
+            "pending_retirement_ids": sorted(absent - set(retired), key=int),
+            "retained_scoring_rules": retained}
+
+def plan(raw, previous, inventory, logos, *, minimum=300, prior_tags=None, prior_status=None, now=None):
     validated_maps(previous, inventory, logos)
     current = normalize(raw)
     games = current["games"]
@@ -139,6 +179,7 @@ def plan(raw, previous, inventory, logos, *, minimum=300, prior_tags=None):
         "missing_display_logo_ids": ordered(missing_display),
         "retained_logo_ids": ordered((set(missing_source) | set(invalid_source)) & set(logos)),
     }
+    status.update(track_absence(set(merged_names) - active, previous, prior_status, now or datetime.now(timezone.utc)))
     report = {
         "new_game_ids": ordered(active - set(names)),
         "new_inventory_ids": ordered(active - set(inventory["games"])),
@@ -158,11 +199,13 @@ def sync(root=ROOT, *, preview=False):
     with urlopen(request, timeout=45) as response:
         raw = json.load(response)
     outputs, report = plan(raw, read_json(root, SCORING), read_json(root, INVENTORY), read_json(root, LOGOS),
-                           prior_tags=read_json(root, TAGS) if (root / TAGS).exists() else None)
+                           prior_tags=read_json(root, TAGS) if (root / TAGS).exists() else None,
+                           prior_status=read_json(root, STATUS) if (root / STATUS).exists() else None)
     for k,v in report.items():
         print(f"{k}: {len(v)}")
     print(json.dumps({k:v for k,v in outputs[STATUS].items() if isinstance(v,int)}, sort_keys=True))
     print(f"Missing artwork: {len(outputs[STATUS]['missing_display_logo_ids'])}; absent IDs tracked, not deleted: {len(outputs[STATUS]['absent_from_current_feed_ids'])}")
+    print(f"Retirement pending: {len(outputs[STATUS]['pending_retirement_ids'])}; confirmed: {len(outputs[STATUS]['retired_ids'])}")
     tags = outputs[TAGS]
     print(f"Categorized: {sum(bool(tags['games'].get(gid, {}).get('category')) for gid in tags['active_ids'])}; "
           f"tag data unavailable: {len(tags['unavailable_tag_ids'])}")
