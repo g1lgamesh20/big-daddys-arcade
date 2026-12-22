@@ -23,9 +23,21 @@
     image.decoding='async';image.addEventListener('error',()=>{image.hidden=true;fallback.hidden=false;},{once:true});
     fallback.hidden=true;box.append(image,fallback);return box;
   }
+  function confetti(){
+    const layer=element('div','birthday-confetti');
+    layer.setAttribute('aria-hidden','true');
+    for(let i=0;i<24;i++)layer.append(element('i','birthday-confetti-piece birthday-confetti-'+i));
+    return layer;
+  }
+  function cake(){
+    const art=element('span','birthday-pixel-cake');
+    art.setAttribute('aria-hidden','true');return art;
+  }
   function card(name,{attract=false,preview=false}={}) {
     const article=element('article','birthday-card'+(attract?' birthday-card-attract':''));
-    article.append(element('p','birthday-kicker',preview?'OPERATOR PREVIEW — SAMPLE ONLY':'🎉 BIRTHDAY SPOTLIGHT 🎉'));
+    article.append(confetti());
+    const banner=element('div','birthday-banner');
+    banner.append(element('p','birthday-kicker',preview?'OPERATOR PREVIEW — SAMPLE ONLY':'🎉 BIRTHDAY SPOTLIGHT 🎉'),cake());article.append(banner);
     const row=element('div','birthday-card-row'),message=element('div','birthday-message');
     message.append(element('h2','birthday-greeting','HAPPY BIRTHDAY, '+name+'!'),element('p','birthday-tagline','Another year, another level!'));
     row.append(portrait(name),message);article.append(row);
