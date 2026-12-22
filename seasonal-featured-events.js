@@ -21,13 +21,16 @@
     if(month===em&&day===ed)result.push('easter');
     return result;
   }
-  async function select(kind,year,catalog,pool) {
+  async function select(kind,year,catalog,pool,tags) {
+    if(tags?.schema_version!==1||!tags.games||!Array.isArray(tags.active_ids)||tags.active_ids.length<300||!Array.isArray(tags.unavailable_tag_ids))throw Error('Tag inventory unavailable');
+    const active=new Set(tags.active_ids), unavailable=new Set(tags.unavailable_tag_ids);
+    const playable=id=>id!=='1'&&active.has(id)&&!unavailable.has(id)&&Array.isArray(tags.games[id]?.tags)&&tags.games[id].tags.every(t=>typeof t==='string'&&t.trim().toLowerCase()!=='unplayable');
     const excluded=new Set(pool.excluded_game_ids.map(String));
-    const ids=(kind==='april-fools'?[...clownIds]:Object.keys(catalog.games).filter(id=>!excluded.has(id)&&!clownIds.has(id))).sort();
+    const ids=(kind==='april-fools'?[...clownIds]:Object.keys(catalog.games).filter(id=>!excluded.has(id)&&!clownIds.has(id)&&playable(id))).sort();
     if(!ids.length)throw Error('No eligible featured game');
     const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('arcade-'+kind+':'+year));
     const idx=Number(new DataView(digest).getBigUint64(0)%BigInt(ids.length));
-    if(excluded.has(ids[idx])||!catalog.games[ids[idx]])throw Error('Selected game unavailable');
+    if(excluded.has(ids[idx])||!catalog.games[ids[idx]]||!playable(ids[idx]))throw Error('Selected game unavailable');
     return [ids[idx],catalog.games[ids[idx]]];
   }
   async function render(now=new Date()) {
@@ -37,7 +40,7 @@
     if(!kinds.length)return;
     let data;
     if(kinds.some(k=>k!=='reveal')){
-      try {data=await Promise.all(['monthly-game-catalog.json','monthly-game-pool.json'].map(async path=>{const r=await fetch(path,{cache:'no-store'});if(!r.ok)throw Error(path);return r.json();}));}
+      try {data=await Promise.all(['monthly-game-catalog.json','monthly-game-pool.json','iscored-game-tags.json'].map(async path=>{const r=await fetch(path,{cache:'no-store'});if(!r.ok)throw Error(path);return r.json();}));}
       catch(error){console.warn('Seasonal game unavailable',error);}
     }
     if(events(new Date()).join()!==kinds.join())return;

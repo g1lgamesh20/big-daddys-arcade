@@ -78,12 +78,12 @@ def main():
     scoreboard=json.loads((ROOT/'legends.json').read_text()) if '--scoreboard' in sys.argv else None
     journal=None; approved_rows=None; eligible_ids=None
     if scoreboard is not None:
-        from game_eligibility import allowed_game_ids
+        from game_eligibility import legacy_allowed_game_ids
         journal=json.loads((ROOT/'secret-score-evidence.json').read_text())
         snapshot=os.environ.get('ARCADE_APPROVED_SCORE_SNAPSHOT')
         if snapshot:
             approved_rows=json.loads(Path(snapshot).read_text())['scores']
-            eligible_ids=allowed_game_ids(r['game_id'] for r in scoreboard['champions'])
+            eligible_ids=legacy_allowed_game_ids(r['game_id'] for r in scoreboard['champions'])
     added=activate(ledger,history,scoreboard,journal=journal,approved_rows=approved_rows,eligible_ids=eligible_ids)
     if added:
         temp=path.with_suffix('.divine.tmp');temp.write_text(json.dumps(ledger,ensure_ascii=False,indent=2)+'\n');temp.replace(path)

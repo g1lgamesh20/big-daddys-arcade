@@ -33,7 +33,9 @@ def easter(year):
 def select_easter_game(year, catalog_path="monthly-game-catalog.json", pool_path="monthly-game-pool.json"):
     catalog = json.loads(Path(catalog_path).read_text())["games"]
     excluded = set(map(str, json.loads(Path(pool_path).read_text())["excluded_game_ids"])) | set(CLOWN_GAME_IDS)
-    available = sorted((gid, name) for gid, name in catalog.items() if gid not in excluded)
+    from game_eligibility import allowed_game_ids
+    allowed=allowed_game_ids(catalog,'seasonal')
+    available = sorted((gid, name) for gid, name in catalog.items() if gid not in excluded and gid in allowed)
     if not available:
         raise ValueError("No eligible Easter featured game")
     index = int.from_bytes(hashlib.sha256(f"arcade-easter:{year}".encode()).digest()[:8], "big") % len(available)

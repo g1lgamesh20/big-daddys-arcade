@@ -334,7 +334,11 @@
     "115016",
     "115017",
     "115018",
-    "115021"
+    "115021",
+    "115244",
+    "115245",
+    "115246",
+    "115247"
   ],
   "games": {
     "101598": {
@@ -353,7 +357,8 @@
       "category": "Arcade",
       "tags": [
         "1 Credit",
-        "Arcade"
+        "Arcade",
+        "Challenge Excluded"
       ]
     },
     "101601": {
@@ -408,6 +413,7 @@
     "101612": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "FX3",
         "Pinball"
       ]
@@ -415,6 +421,7 @@
     "106101": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "FX3",
         "Pinball"
       ]
@@ -422,6 +429,7 @@
     "106139": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "FX3",
         "Pinball"
       ]
@@ -429,6 +437,7 @@
     "106140": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "FX3",
         "Pinball"
       ]
@@ -436,6 +445,7 @@
     "106165": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "FX3",
         "Pinball"
       ]
@@ -443,6 +453,7 @@
     "106166": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "FX3",
         "Pinball"
       ]
@@ -450,6 +461,7 @@
     "106167": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "FX3",
         "Pinball"
       ]
@@ -457,6 +469,7 @@
     "106169": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "FX3",
         "Pinball"
       ]
@@ -464,6 +477,7 @@
     "106171": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "FX3",
         "Pinball"
       ]
@@ -471,6 +485,7 @@
     "106174": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "FX3",
         "Pinball"
       ]
@@ -478,6 +493,7 @@
     "106681": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "FX3",
         "Pinball"
       ]
@@ -485,6 +501,7 @@
     "106682": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "FX3",
         "Pinball"
       ]
@@ -492,6 +509,7 @@
     "106683": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "FX3",
         "Pinball"
       ]
@@ -499,6 +517,7 @@
     "106684": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "FX3",
         "Pinball"
       ]
@@ -586,36 +605,47 @@
     "112918": {
       "category": "Pinball",
       "tags": [
-        "Pinball"
+        "Challenge Excluded",
+        "Pinball",
+        "Unplayable"
       ]
     },
     "112919": {
       "category": "Pinball",
       "tags": [
-        "Pinball"
+        "Challenge Excluded",
+        "Pinball",
+        "Unplayable"
       ]
     },
     "112920": {
       "category": "Pinball",
       "tags": [
-        "Pinball"
+        "Challenge Excluded",
+        "Pinball",
+        "Unplayable"
       ]
     },
     "112922": {
       "category": "Pinball",
       "tags": [
-        "Pinball"
+        "Challenge Excluded",
+        "Pinball",
+        "Unplayable"
       ]
     },
     "112923": {
       "category": "Pinball",
       "tags": [
-        "Pinball"
+        "Challenge Excluded",
+        "Pinball",
+        "Unplayable"
       ]
     },
     "113220": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "FX3",
         "Pinball"
       ]
@@ -623,6 +653,7 @@
     "113221": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "FX3",
         "Pinball"
       ]
@@ -636,12 +667,15 @@
     "113231": {
       "category": "Pinball",
       "tags": [
-        "Pinball"
+        "Challenge Excluded",
+        "Pinball",
+        "Unplayable"
       ]
     },
     "113274": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "Legends",
         "Pinball"
       ]
@@ -668,43 +702,57 @@
     "113816": {
       "category": "Pinball",
       "tags": [
-        "Pinball"
+        "Challenge Excluded",
+        "Pinball",
+        "Unplayable"
       ]
     },
     "113817": {
       "category": "Pinball",
       "tags": [
-        "Pinball"
+        "Challenge Excluded",
+        "Pinball",
+        "Unplayable"
       ]
     },
     "113818": {
       "category": "Pinball",
       "tags": [
-        "Pinball"
+        "Challenge Excluded",
+        "Pinball",
+        "Unplayable"
       ]
     },
     "113819": {
       "category": "Pinball",
       "tags": [
-        "Pinball"
+        "Challenge Excluded",
+        "Pinball",
+        "Unplayable"
       ]
     },
     "113824": {
       "category": "Pinball",
       "tags": [
-        "Pinball"
+        "Challenge Excluded",
+        "Pinball",
+        "Unplayable"
       ]
     },
     "113827": {
       "category": "Pinball",
       "tags": [
-        "Pinball"
+        "Challenge Excluded",
+        "Pinball",
+        "Unplayable"
       ]
     },
     "113844": {
       "category": "Pinball",
       "tags": [
-        "Pinball"
+        "Challenge Excluded",
+        "Pinball",
+        "Unplayable"
       ]
     },
     "114095": {
@@ -734,7 +782,9 @@
     "114533": {
       "category": "Pinball",
       "tags": [
-        "Pinball"
+        "Challenge Excluded",
+        "Pinball",
+        "Unplayable"
       ]
     },
     "114601": {
@@ -784,6 +834,7 @@
     "115016": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "Legends",
         "Pinball"
       ]
@@ -799,6 +850,7 @@
     "115018": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "Legends",
         "Pinball"
       ]
@@ -807,6 +859,30 @@
       "category": "Console",
       "tags": [
         "Atari 2600"
+      ]
+    },
+    "115244": {
+      "category": "Arcade",
+      "tags": [
+        "Arcade"
+      ]
+    },
+    "115245": {
+      "category": "Arcade",
+      "tags": [
+        "Arcade"
+      ]
+    },
+    "115246": {
+      "category": "Arcade",
+      "tags": [
+        "Arcade"
+      ]
+    },
+    "115247": {
+      "category": "Arcade",
+      "tags": [
+        "Arcade"
       ]
     },
     "49991": {
@@ -1174,6 +1250,7 @@
     "50055": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "Pinball"
       ]
     },
@@ -1337,6 +1414,7 @@
       "category": "Driving",
       "tags": [
         "Arcade",
+        "Challenge Excluded",
         "Driving"
       ]
     },
@@ -1630,13 +1708,15 @@
     "50317": {
       "category": "Arcade",
       "tags": [
-        "Arcade"
+        "Arcade",
+        "Challenge Excluded"
       ]
     },
     "50318": {
       "category": "Arcade",
       "tags": [
-        "Arcade"
+        "Arcade",
+        "Challenge Excluded"
       ]
     },
     "50319": {
@@ -1802,6 +1882,7 @@
     "50388": {
       "category": "Console",
       "tags": [
+        "Challenge Excluded",
         "Sega Dreamcast"
       ]
     },
@@ -1930,6 +2011,7 @@
     "58362": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "FX3",
         "Pinball"
       ]
@@ -1937,6 +2019,7 @@
     "62265": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "FX3",
         "Pinball"
       ]
@@ -2012,6 +2095,7 @@
     "71990": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "FX3",
         "Pinball"
       ]
@@ -2019,6 +2103,7 @@
     "71993": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "Legends",
         "Pinball"
       ]
@@ -2058,7 +2143,8 @@
       "category": "Arcade",
       "tags": [
         "1 Credit",
-        "Arcade"
+        "Arcade",
+        "Challenge Excluded"
       ]
     },
     "72621": {
@@ -2072,12 +2158,14 @@
       "category": "Arcade",
       "tags": [
         "1 Credit",
-        "Arcade"
+        "Arcade",
+        "Challenge Excluded"
       ]
     },
     "72950": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "Pinball"
       ]
     },
@@ -2326,6 +2414,7 @@
     "86258": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "FX3",
         "Pinball"
       ]
@@ -2333,6 +2422,7 @@
     "86260": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "FX3",
         "Pinball"
       ]
@@ -2340,6 +2430,7 @@
     "86262": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "FX3",
         "Pinball"
       ]
@@ -2347,6 +2438,7 @@
     "86263": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "FX3",
         "Pinball"
       ]
@@ -2354,6 +2446,7 @@
     "86264": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "FX3",
         "Pinball"
       ]
@@ -2361,6 +2454,7 @@
     "86265": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "FX3",
         "Pinball"
       ]
@@ -2368,6 +2462,7 @@
     "86266": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "FX3",
         "Pinball"
       ]
@@ -2375,6 +2470,7 @@
     "86267": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "FX3",
         "Pinball"
       ]
@@ -2382,6 +2478,7 @@
     "86385": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "Legends",
         "Pinball"
       ]
@@ -2389,6 +2486,7 @@
     "86386": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "Legends",
         "Pinball"
       ]
@@ -2396,6 +2494,7 @@
     "86388": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "Legends",
         "Pinball"
       ]
@@ -2403,6 +2502,7 @@
     "86393": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "Legends",
         "Pinball"
       ]
@@ -2410,6 +2510,7 @@
     "86395": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "FX3",
         "Pinball"
       ]
@@ -2417,6 +2518,7 @@
     "86396": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "FX3",
         "Pinball"
       ]
@@ -2424,6 +2526,7 @@
     "86746": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "FX3",
         "Pinball"
       ]
@@ -2431,6 +2534,7 @@
     "86751": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "FX3",
         "Pinball"
       ]
@@ -2438,6 +2542,7 @@
     "86756": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "FX3",
         "Pinball"
       ]
@@ -2445,12 +2550,15 @@
     "86776": {
       "category": "Pinball",
       "tags": [
-        "Pinball"
+        "Challenge Excluded",
+        "Pinball",
+        "Unplayable"
       ]
     },
     "86901": {
       "category": "Pinball",
       "tags": [
+        "Challenge Excluded",
         "FX3",
         "Pinball"
       ]

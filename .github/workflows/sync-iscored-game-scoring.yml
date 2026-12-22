@@ -10,6 +10,11 @@ on:
       - tools/sync_iscored_inventory.py
       - tools/test_sync_iscored_inventory.py
       - tools/test_game_category_ui.js
+      - tools/game_eligibility.py
+      - tools/test_game_eligibility.py
+      - tools/test_tag_eligibility_edge.mjs
+      - supabase/functions/fight-club-event/tag-eligibility.mjs
+      - supabase/functions/duel-create-with-bests/tag-eligibility.mjs
       - .github/workflows/sync-iscored-game-scoring.yml
 permissions:
   contents: write
@@ -34,6 +39,10 @@ jobs:
         run: python tools/test_sync_iscored_inventory.py
       - name: Test tag category display and fallback
         run: node tools/test_game_category_ui.js
+      - name: Test challenge selection policies and server filters
+        run: |
+          python tools/test_game_eligibility.py
+          node tools/test_tag_eligibility_edge.mjs
       - name: Fetch and synchronize game metadata only
         run: python tools/sync_iscored_inventory.py
       - name: Publish changed inventory, artwork paths, tags and scoring metadata

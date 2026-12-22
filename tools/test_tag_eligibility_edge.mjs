@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {playableIds,filterLegacyPools,filterMultiplayerPool} from '../supabase/functions/fight-club-event/tag-eligibility.mjs';
+import {playableIds as duelPlayable} from '../supabase/functions/duel-create-with-bests/tag-eligibility.mjs';
+const fixture={schema_version:1,active_ids:['10','11','12','13'],unavailable_tag_ids:['12'],games:{'10':{tags:['Challenge Excluded']},'11':{tags:['Unplayable']},'12':{tags:[]},'13':{tags:['Pinball']}}};
+const allowed=playableIds(fixture,1);
+assert.deepEqual([...allowed],['10','13']);
+assert.deepEqual([...duelPlayable(fixture,1)],['10','13']);
+assert.deepEqual(filterLegacyPools({pools:{king:[{id:'10'},{id:'11'},{id:'12'}]}},allowed).pools.king,[{id:'10'}]);
+assert.equal(filterMultiplayerPool([{game:{iscored_id:'11'}},{game:{iscored_id:null}},{game:{iscored_id:'10'}}],allowed).length,2);
+assert.throws(()=>playableIds(fixture));
+console.log('Server-side Fight Club and Duel tag filtering passed.');
