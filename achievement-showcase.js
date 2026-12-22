@@ -23,6 +23,7 @@
     {id:'olympics',name:'🏛️ Arcade Olympics'},
     {id:'duel',name:'⚔️ Duel Achievements'},
     {id:'fight_club',name:'🥊 Fight Club'},
+    {id:'trivia',name:'🧠 Daily Retro Trivia'},
     {id:'special',name:'❓ Special Achievements'},
     {id:'legacy',name:'🏛️ Legacy Achievements'},
   ];
@@ -62,6 +63,7 @@
     "divine_celestial_calendar":"divine",
     "divine_final_form":"divine",
     ...Object.fromEntries(window.arcadeDuelAchievementCatalog.map(x=>[x[0],x[4]])),
+    ...Object.fromEntries((window.arcadeTriviaAchievementCatalog||[]).map(x=>[x[0],x[4]])),
     "olympic_champion": "legendary",
     "olympic_silver": "epic",
     "olympic_bronze": "rare",
@@ -396,6 +398,7 @@
   }
 
   for(const [id,emoji,name,description] of window.arcadeDuelAchievementCatalog)add(id,'duel',emoji,name,description,id);
+  for(const [id,emoji,name,description,rarity] of (window.arcadeTriviaAchievementCatalog||[]))add(id,rarity==='divine'?'divine':'trivia',emoji,name,description,id,0,'planned','Coming when Daily Retro Trivia launches. Earned trophies are permanent; missed days, wrong answers and timeouts break a correct-answer streak.');
   // Validate the full catalog after every achievement has been registered.
   add("divine_platinum",'divine',"💠","The Divine Platinum","Unlock every obtainable non-Divine achievement. Legacy trophies excluded.","divine_platinum",0,'live',"Permanent verified Divine Artifact.");
   add("divine_daily_500",'divine',"☀️","The Eternal Challenger","Participate in 500 different verified Daily Challenges.","divine_daily_500",500,'live',"Permanent verified Divine Artifact.");
@@ -494,7 +497,7 @@
   function unlocked(player,entry){
     const playerAwards=uniqueAwards(player);
     if(entry.kind.startsWith('legacy_')||entry.kind.startsWith('divine_')||entry.kind.startsWith('olympic_'))return playerAwards.some(a=>a.type===entry.kind);
-    if(entry.kind.startsWith('fight_club_'))return playerAwards.some(a=>a.type===entry.kind);
+    if(entry.kind.startsWith('fight_club_')||entry.kind.startsWith('trivia_'))return playerAwards.some(a=>a.type===entry.kind);
     if(entry.kind.startsWith('duel_'))return playerAwards.some(a=>a.type===entry.kind);
     if(entry.kind==='daily_champion'||entry.kind==='thursday_champion'||entry.kind==='gotm_champion')
       return playerAwards.some(a=>a.type===entry.kind);
@@ -641,7 +644,7 @@
         if(won){
           const matches=uniqueAwards(selected).filter(a=>{
             // Duel awards use kind:PLAYER IDs; match the verified award type.
-            if(entry.kind.startsWith('legacy_')||entry.kind.startsWith('divine_')||entry.kind.startsWith('duel_')||entry.kind.startsWith('fight_club_')||entry.kind.startsWith('olympic_'))return a.type===entry.kind;
+            if(entry.kind.startsWith('legacy_')||entry.kind.startsWith('divine_')||entry.kind.startsWith('duel_')||entry.kind.startsWith('fight_club_')||entry.kind.startsWith('trivia_')||entry.kind.startsWith('olympic_'))return a.type===entry.kind;
             if(entry.kind==='daily_champion'||entry.kind==='thursday_champion'||entry.kind==='gotm_champion')
               return a.type===entry.kind;
             if(entry.kind==='holiday_milestone'||entry.kind==='arcade_olympics_milestone')
@@ -772,7 +775,7 @@
           seenIds.add(entry.id);awards.push(entry);
         }
       }
-      const duelAwards=[...await window.arcadeFetchDuelAwards(),...await (window.arcadeFetchFightClubAwards?.()||[])];
+      const duelAwards=[...await window.arcadeFetchDuelAwards(),...await (window.arcadeFetchFightClubAwards?.()||[]),...await (window.arcadeFetchTriviaAwards?.()||[])];
       const duelSeen=new Set(awards.map(a=>a.id));
       for(const entry of duelAwards)if(!duelSeen.has(entry.id)){duelSeen.add(entry.id);awards.push(entry);}
       history=rawHistory?.schema_version===1?rawHistory:{};
@@ -903,4 +906,5 @@
   });
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!dialog.hidden)loadData();});
   window.addEventListener('arcade-easter-egg-earned',()=>{if(!dialog.hidden)loadData();});
+  window.addEventListener('arcade-trivia-awards-changed',()=>{if(!dialog.hidden)loadData();});
 })();
