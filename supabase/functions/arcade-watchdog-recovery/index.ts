@@ -1,4 +1,38 @@
-// GitHub credential stays in Edge Function secrets. Never include it in responses or logs.
+// Credentials stay in Edge Function secrets. Never include them in responses or logs.
+import {createPrivateKey,sign} from "node:crypto";
+import {Buffer} from "node:buffer";
+const APP_ID_NAME="ARCADE_WATCHDOG_GITHUB_APP_ID";
+const APP_KEY_NAME="ARCADE_WATCHDOG_GITHUB_APP_PRIVATE_KEY";
+const API="https://api.github.com";
+const REPO="g1lgamesh20/big-daddys-arcade";
+class AppAuthError extends Error {
+ httpStatus:number|null;
+ constructor(httpStatus:number|null=null){super("App authorization failed");this.httpStatus=httpStatus;}
+}
+function ghHeaders(token:string) {
+ return {Authorization:"Bearer "+token,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2026-03-10","User-Agent":"BigDaddysArcadeWatchdog/1.0"};
+}
+async function appToken(id:string,pem:string):Promise<string>{
+ // GitHub uses RS256 with a short-lived app JWT. Node crypto accepts both PKCS#1 and PKCS#8 PEM.
+ if(!/^\d{1,20}$/.test(id)||pem.length>20000)throw new AppAuthError();
+ const now=Math.floor(Date.now()/1000);
+ const encode=(p:unknown)=>Buffer.from(JSON.stringify(p)).toString("base64url");
+ const unsigned=encode({alg:"RS256",typ:"JWT"})+"."+encode({iat:now-60,exp:now+480,iss:id});
+ let jwt:string;
+ try{jwt=unsigned+"."+sign("RSA-SHA256",Buffer.from(unsigned),createPrivateKey(pem.replace(/\\n/g,"\n"))).toString("base64url");}catch{throw new AppAuthError();}
+ const headers=ghHeaders(jwt);
+ const installed=await fetch(API+"/repos/"+REPO+"/installation",{headers,redirect:"error",signal:AbortSignal.timeout(6000)});
+ if(installed.status!==200)throw new AppAuthError(installed.status);
+ const installation=await installed.json();
+ if(!Number.isSafeInteger(installation?.id)||installation.id<=0||String(installation.app_id)!==id||installation.suspended_at||installation.permissions?.actions!=="write")throw new AppAuthError(installed.status);
+ const r=await fetch(API+"/app/installations/"+installation.id+"/access_tokens",{method:"POST",headers:{...headers,"Content-Type":"application/json"},body:JSON.stringify({repositories:["big-daddys-arcade"],permissions:{actions:"write"}}),redirect:"error",signal:AbortSignal.timeout(6000)});
+ if(r.status!==201)throw new AppAuthError(r.status);
+ const data=await r.json();
+ if(typeof data?.token!=="string"||!data.token||data.permissions?.actions!=="write"||!Number.isFinite(Date.parse(data.expires_at))||Date.parse(data.expires_at)<=Date.now()+60000)throw new AppAuthError(r.status);
+ if(Array.isArray(data.repositories)&&(data.repositories.length!==1||data.repositories[0]?.full_name!==REPO))throw new AppAuthError(r.status);
+ return data.token;
+}
+
 const TOKEN_NAME = "ARCADE_WATCHDOG_GITHUB_TOKEN";
 const WORKFLOW = "https://api.github.com/repos/g1lgamesh20/big-daddys-arcade/actions/workflows/score-refresh-backstop.yml";
 const HEARTBEAT = "https://raw.githubusercontent.com/g1lgamesh20/big-daddys-arcade/main/refresh-health.json";
@@ -34,16 +68,30 @@ Deno.serve(async(req:Request)=>{
  const finish=async(outcome:string,http_status:number|null=null)=>{
   try{const done=await rpc("arcade_watchdog_finish",{request_nonce:nonce,outcome,http_status});return json(done===true?200:503);}catch{return json(503);}
  };
- const token=Deno.env.get(TOKEN_NAME)?.trim();
+ // A partially configured or failing App cannot silently pass a verification via PAT.
+ const pat=Deno.env.get(TOKEN_NAME)?.trim(),appId=Deno.env.get(APP_ID_NAME)?.trim(),appKey=Deno.env.get(APP_KEY_NAME)?.trim();
+ let token=pat,source="pat";
+ if(appId||appKey){
+  if(!appId||!appKey){
+   if(claim.mode==="verify"||!pat)return await finish("app_config_incomplete");
+   source="pat_fallback";
+  }else{
+   try{token=await appToken(appId,appKey);source="app";}
+   catch(err){
+    if(claim.mode==="verify"||!pat)return await finish("app_auth_error",err instanceof AppAuthError?err.httpStatus:null);
+    source="pat_fallback";
+   }
+  }
+ }
  if(!token)return await finish("credential_missing");
- const headers={Authorization:"Bearer "+token,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2026-03-10","User-Agent":"BigDaddysArcadeWatchdog/1.0"};
+ const headers=ghHeaders(token);
  try{
   if(claim.mode==="verify"){
    const r=await fetch(WORKFLOW,{headers,redirect:"error",signal:AbortSignal.timeout(9000)});
    if(r.status===401||r.status===403||r.status===404)return await finish("auth_error",r.status);
    if(r.status!==200)return await finish("api_error",r.status);
    const w=await r.json();
-   return await finish(w?.state==="active"&&w?.path===".github/workflows/score-refresh-backstop.yml"?"verified_read":"api_error",r.status);
+   return await finish(w?.state==="active"&&w?.path===".github/workflows/score-refresh-backstop.yml"?(source==="app"?"verified_app":"verified_read"):"api_error",r.status);
   }
   const probe=await fetch(HEARTBEAT+"?watchdog="+Date.now(),{headers:{"Cache-Control":"no-cache","User-Agent":"BigDaddysArcadeWatchdog/1.0"},redirect:"error",signal:AbortSignal.timeout(6000)});
   if(!probe.ok)return await finish("invalid_heartbeat",probe.status);
@@ -54,7 +102,7 @@ Deno.serve(async(req:Request)=>{
   if(now-stamp<=45*60000)return await finish("skipped_fresh",probe.status);
   // Dispatch only the existing backstop; it rechecks staleness/pending primary runs.
   const r=await fetch(WORKFLOW+"/dispatches",{method:"POST",headers:{...headers,"Content-Type":"application/json"},body:JSON.stringify({ref:"main"}),redirect:"error",signal:AbortSignal.timeout(9000)});
-  if(r.status===200||r.status===204)return await finish("accepted",r.status);
+  if(r.status===200||r.status===204)return await finish(source==="app"?"accepted_app":source==="pat_fallback"?"accepted_pat_fallback":"accepted",r.status);
   return await finish([401,403,404].includes(r.status)?"auth_error":"api_error",r.status);
  }catch{return await finish("network_error");}
 });

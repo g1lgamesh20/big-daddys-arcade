@@ -1,5 +1,5 @@
 
-const CACHE = 'hall-of-legends-v26-watchdog-recovery';
+const CACHE = 'hall-of-legends-v27-watchdog-app';
 
 const FILES = [
   './',

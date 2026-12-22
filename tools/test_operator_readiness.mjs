@@ -35,3 +35,9 @@ assert.match(recoveryRow({...freshMonitor,recovery_status:'verified_read'}).deta
 assert.match(recoveryRow({...freshMonitor,recovery_enabled:true,recovery_status:'accepted'}).detail,/score refresh not yet confirmed/);
 assert.equal(recoveryRow({...freshMonitor,recovery_enabled:true,recovery_status:'network_error'}).level,'warning');
 console.log('PASS: recovery credential, acceptance and disabled status');
+
+assert.match(recoveryRow({...freshMonitor,recovery_enabled:true,recovery_status:'verified_app'}).detail,/App minted scoped token/);
+assert.equal(recoveryRow({...freshMonitor,recovery_enabled:true,recovery_status:'app_auth_error'}).level,'warning');
+assert.equal(recoveryRow({...freshMonitor,recovery_enabled:true,recovery_status:'accepted_pat_fallback'}).level,'warning');
+assert.match(recoveryRow({...freshMonitor,recovery_enabled:true,recovery_status:'accepted_app'}).detail,/score refresh not yet confirmed/);
+console.log('PASS: App verification, fallback warning and App recovery acceptance');
