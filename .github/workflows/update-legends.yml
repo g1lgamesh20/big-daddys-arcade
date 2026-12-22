@@ -35,6 +35,11 @@ jobs:
           node --check achievement-showcase.js
           node tools/test_achievement_display_audit.cjs
           node --check easter-egg.js
+      - name: Verify temporary reputation badges and points snapshots (offline)
+        run: |
+          node tools/test_leaderboard_badges.cjs
+          node tools/test_performance_badges.cjs
+          python tools/test_points_history.py
       - name: Test game marquee preloader without network requests
         run: node tools/test_game_marquee.js
       - name: Test future marquee updates and game-inventory merge safeguards
