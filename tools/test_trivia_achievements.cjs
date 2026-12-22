@@ -11,7 +11,7 @@ assert.equal(catalog.length,12);assert.equal(new Set(catalog.map(a=>a[0])).size,
 const script=read('script.js'),gallery=read('achievement-showcase.js'),index=read('index.html');
 vm.runInContext(script.split('// Player stat cards:')[0],ctx);
 vm.runInContext(gallery.slice(0,gallery.indexOf('  // Public, read-only achievement descriptions'))+'globalThis.entries=entries;globalThis.rarities=APPROVED_RARITY;})();',ctx);
-for(const [id,,name,,rarity] of catalog){const e=ctx.entries.find(e=>e.id===id);assert(e);assert.equal(e.name,name);assert.equal(ctx.rarities[id],rarity);assert.equal(e.status,'planned');}
+for(const [id,,name,,rarity] of catalog){const e=ctx.entries.find(e=>e.id===id);assert(e);assert.equal(e.name,name);assert.equal(ctx.rarities[id],rarity);assert.equal(e.status,'live');}
 assert.equal(new Set(ctx.entries.map(e=>e.id)).size,ctx.entries.length);
 assert.equal(ctx.entries.length,Object.keys(ctx.rarities).length);
 const mapping=gallery.slice(gallery.indexOf('  const uniqueAwards='),gallery.indexOf('  function progress('));
@@ -27,5 +27,5 @@ const one={window:ctx.window,awards:[],entries:ctx.entries};vm.createContext(one
  const rankCode=script.slice(script.indexOf('  function rankPlayers('),script.indexOf('  function playerButton('));
  vm.runInContext(rankCode+'globalThis.rankPlayers=rankPlayers;',ctx);
  const ranks=ctx.rankPlayers(awards);assert.equal(ranks.length,2);assert.equal(ranks[0].rank,1);assert.equal(ranks[1].rank,1);
- console.log('PASS: 12 catalog milestones, rarity consistency, permanent trophy mapping, deduplication, gated planned state, read-only projection, inbox/Hub/profile/Trophy Hunters integration.');
+ console.log('PASS: 12 catalog milestones, rarity consistency, permanent trophy mapping, deduplication, live catalog state, read-only projection, inbox/Hub/profile/Trophy Hunters integration.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

@@ -43,3 +43,8 @@ Question bank: 365 before launch (310 classic 1972–1999, 55 modern 2000+). Cur
 
 ### Attract Mode guess phase
 First 5 seconds display only yesterday’s question and “Take a guess…”; then the correct answer and fact appear for the remaining 9 seconds. Reveal timer is cleared on stage transitions and exit, reset on every rotation and validated against the previous Eastern-day expiry. No changes to the 15-second official quiz, backend reveal policy, or other attract durations.
+
+
+## Production launch — 2026-12-22
+- DON tested and approved the trivia/attract preview. Live catalog includes all 12 milestones; new future Divine Final Form and Divine Platinum calculations include the verified trivia trophy projection, following their existing Legendary/non-Divine requirements. Previously earned permanent awards are never revoked.
+- Production activation is a separate operator-authorized config update after release checks; installation migration remains disabled by default. No test attempts or awards are retained. No daily push, score, iScored or PAPA changes.
