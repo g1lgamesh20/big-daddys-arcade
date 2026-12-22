@@ -61,6 +61,7 @@ def build(raw):
             per_player.setdefault(row['player'], []).append(papa_points(rank))
             if rank == 1: champions.append({**row, 'rank':1})
     # Current medal positions across all games (not lifetime medal alerts).
+    game_details = {player: [] for player in per_player}
     podium_counts = {player: {'gold': 0, 'silver': 0, 'bronze': 0} for player in per_player}
     for group in games.values():
         group.sort(key=lambda x: (rank_key(x['game_id'],x['score']), x['player']))
@@ -70,6 +71,7 @@ def build(raw):
             if row['score'] != prior_score:
                 rank = i + 1
             prior_score = row['score']
+            game_details[row['player']].append({'game': row['game'], 'game_id': row['game_id'], 'rank': rank, 'competitors': len(group)})
             if rank in (1, 2, 3):
                 podium_counts[row['player']][('gold', 'silver', 'bronze')[rank - 1]] += 1
     standings = [{'player':player,'points':sum(sorted(points,reverse=True)[:1000]),
@@ -78,10 +80,27 @@ def build(raw):
     standings.sort(key=lambda x:(-x['points'],-x['games'],x['player']))
     recent = sorted(valid,key=lambda x:x['date'],reverse=True)[:12]
     champions.sort(key=lambda x:(x['game'].casefold(),x['player']))
+    # Aggregate only public scoreboard ranks, not raw submissions or guessed play time.
+    try:
+        tag_data = json.loads(OUTPUT.with_name('iscored-game-tags.json').read_text(encoding='utf-8'))
+        categories = tag_data.get('games', {}) if isinstance(tag_data, dict) else {}
+        if not isinstance(categories, dict): categories = {}
+    except (OSError, ValueError):
+        categories = {}
+    summary = {}
+    for player, rows in game_details.items():
+        coverage = {}
+        for row in rows:
+            tag = categories.get(row['game_id'], {})
+            category = str(tag.get('category') or 'Uncategorized') if isinstance(tag, dict) else 'Uncategorized'
+            coverage[category] = coverage.get(category, 0) + 1
+        strongest = sorted(rows, key=lambda r:(r['rank'], -r['competitors'], r['game'].casefold(), r['game_id']))[:8]
+        summary[player] = {'categories': coverage, 'strongest': strongest}
     return {'updated_at':datetime.now(timezone.utc).isoformat(),
             'source':'iScored public read API',
             'scoring_note':'PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.',
             'standings':standings,
+            'player_game_stats':summary,
             'champions':champions,
             'entries': [{'kind':'champion',**row} for row in champions] + [{'kind':'recent',**row} for row in recent],
             'total_games':len(games),'total_players':len(per_player)}
