@@ -95,7 +95,7 @@ test('timeout reconciles status without submitting an answer',async()=>{
  assert.match(root.textContent,/TIME’S UP!/);assert.deepEqual(calls,['status','start','status']);dialog.close();
 });
 test('disabled production stays hidden; signout clears an open modal',async()=>{
- const launch=new FakeElement('button');launch.append(new FakeElement('small'));launch.hidden=true;doc.getElementById=()=>launch;
+ const launch=new FakeElement('button');launch.append(new FakeElement('small'));launch.hidden=true;doc.getElementById=id=>id==='daily-retro-trivia-open'?launch:null;
  let state='disabled',callback;let session={access_token:'mock',user:{id:'player1'}};
  const supabase={auth:{getSession:async()=>({data:{session}}),onAuthStateChange:fn=>{callback=fn;fn('INITIAL_SESSION',session);}},functions:{invoke:async()=>({data:{state}})}};
  mountDailyRetroTrivia({supabase});await settle();assert.equal(launch.hidden,true);
@@ -105,16 +105,27 @@ test('disabled production stays hidden; signout clears an open modal',async()=>{
 });
 
 test('completed menu remains purple destination, reopens actual result on status, never starts again',async()=>{
- const launch=new FakeElement('button');launch.append(new FakeElement('small'));launch.hidden=true;doc.getElementById=()=>launch;
+ const launch=new FakeElement('button');launch.append(new FakeElement('small'));launch.hidden=true;doc.getElementById=id=>id==='daily-retro-trivia-open'?launch:null;
  let state='ready',calls=[],session={access_token:'mock',user:{id:'player2'}};
  const response=()=>state==='finished'?{state,day:'2026-12-22',prompt:'Review question',choices:['A','B','C','D'],selected:1,correct:false,correct_choice:2,explanation:'Review fact'}:{state};
  const supabase={auth:{getSession:async()=>({data:{session}}),onAuthStateChange:fn=>fn('INITIAL_SESSION',session)},functions:{invoke:async(_,p)=>{calls.push(p.body.action);return {data:response()};}}};
  mountDailyRetroTrivia({supabase});await settle();assert.equal(launch.hidden,false);
  state='finished';launch.click();await settle();const root=doc.body.children.at(-1);
  assert.match(root.textContent,/Review question/);assert.match(root.textContent,/Review fact/);assert.match(root.textContent,/Your recorded answer: A/);
- assert.equal(launch.hidden,false);assert.match(launch.textContent,/TODAY’S RESULTS/);root.close();await settle();
+ assert.equal(launch.hidden,false);assert.match(launch.title,/Review today’s result/);root.close();await settle();
  assert.equal(launch.hidden,false);
  window.dispatchEvent(new Event('arcade-player-pass-verification-started'));await settle();assert.equal(launch.hidden,false);
  launch.click();await settle();assert.match(root.textContent,/Review fact/);assert(root.querySelectorAll('.trivia-choice').every(x=>x.disabled));assert(calls.every(x=>x==='status'));root.close();await settle();
- state='ready';window.dispatchEvent(new Event('pageshow'));await settle();assert.match(launch.textContent,/25-SECOND DAILY QUIZ/);
+ state='ready';window.dispatchEvent(new Event('pageshow'));await settle();assert.match(launch.title,/Play today’s trivia question/);
+});
+
+test('Players leaderboard opens standings directly without starting a quiz and respects Player Pass',async()=>{
+ const launch=new FakeElement('button'),leaders=new FakeElement('button');launch.hidden=leaders.hidden=true;
+ launch.append(new FakeElement('small'));launch.lastChild.textContent='DAILY TRIVIA QUESTIONS';
+ doc.getElementById=id=>id==='daily-retro-trivia-open'?launch:id==='trivia-leaderboard-open'?leaders:null;
+ let session={access_token:'mock',user:{id:'player3'}},callback,calls=[];
+ const supabase={auth:{getSession:async()=>({data:{session}}),onAuthStateChange:fn=>{callback=fn;fn('INITIAL_SESSION',session);}},functions:{invoke:async(_,p)=>{calls.push(p.body.action);return {data:p.body.action==='leaderboard'?{state:'leaderboard',players:[{player:'DON',correct:4,attempts:5,longest_streak:3}]}:{state:'ready'}};}}};
+ mountDailyRetroTrivia({supabase});await settle();assert.equal(launch.hidden,false);assert.equal(leaders.hidden,false);assert.match(launch.textContent,/DAILY TRIVIA QUESTIONS/);
+ calls=[];leaders.click();await settle();const root=doc.body.children.at(-1);assert.match(root.textContent,/TRIVIA LEADERBOARD/);assert.match(root.textContent,/DON/);assert.deepEqual(calls,['leaderboard']);assert.equal(root.querySelectorAll('.trivia-choice').length,0);
+ session=null;callback('SIGNED_OUT',null);await settle();assert.equal(root.open,false);assert.equal(launch.hidden,true);assert.equal(leaders.hidden,true);
 });
