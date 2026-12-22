@@ -63,9 +63,9 @@ export function createTriviaDialog(api,{preview=false,onState=()=>{}}={}) {
   const notice=el('p','','trivia-notice');notice.setAttribute('role','status');
   shell.append(head);if(preview)shell.append(previewLabel);shell.append(content,notice);dialog.append(shell);document.body.append(dialog);
   let generation=0,busy=false,timer=null,current=null,startedAt=0,rtt=0,lastSecond=null,returnFocus=null;
-  let paused=false,disposed=false;
+  let paused=false,disposed=false,lastAwardRefreshDay=null;
   function stop(){if(timer!==null){clearInterval(timer);timer=null;}}
-  function clear(){stop();current=null;busy=false;content.replaceChildren();notice.textContent='';}
+  function clear(){stop();current=null;lastAwardRefreshDay=null;busy=false;content.replaceChildren();notice.textContent='';}
   function controls(){return [...content.querySelectorAll('button')];}
   function disable(){controls().forEach(b=>b.disabled=true);}
   function focus(node){if(dialog.open&&!document.hidden)node?.focus({preventScroll:true});}
@@ -154,6 +154,10 @@ export function createTriviaDialog(api,{preview=false,onState=()=>{}}={}) {
   }
   function render(data){
     current=data;notice.textContent='';stop();onState(data.state);
+    if(!preview&&data.state==='finished'&&data.correct&&data.day!==lastAwardRefreshDay){
+      lastAwardRefreshDay=data.day;window.arcadeInvalidateTriviaAwards?.();
+      window.dispatchEvent(new Event('arcade-trivia-awards-changed'));
+    }
     if(data.state==='ready')ready(data);
     else if(data.state==='playing')question(data,false);
     else if(data.state==='finished')question(data,true);

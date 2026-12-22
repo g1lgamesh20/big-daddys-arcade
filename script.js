@@ -183,9 +183,10 @@ window.arcadeCountableAwards=function(rows){
         ['Game of the Month',a=>String(a.type||'').startsWith('gotm_')||String(a.type||'').startsWith('monthly_')],
         ['Gold Mastery',a=>a.type==='golden_encore_milestone'],
         ['Duel Achievements',a=>String(a.type||'').startsWith('duel_')],
+        ['Daily Retro Trivia',a=>String(a.type||'').startsWith('trivia_')],
         ['Arcade Olympics',a=>/^(arcade_olympics_|olympic_)/.test(a.type||'')&&a.type!=='olympic_founding'],
         ['Legacy Achievements',a=>a.type==='olympic_founding'],
-        ['Other Achievements',a=>!/^(arcade_olympics_|olympic_)/.test(a.type||'')&&!String(a.type||'').startsWith('duel_')&&!['thursday_champion','golden_encore_milestone'].includes(a.type)&&!String(a.type||'').startsWith('daily_')&&!String(a.type||'').startsWith('gotm_')&&!String(a.type||'').startsWith('monthly_')]
+        ['Other Achievements',a=>!/^(arcade_olympics_|olympic_)/.test(a.type||'')&&!String(a.type||'').startsWith('duel_')&&!String(a.type||'').startsWith('trivia_')&&!['thursday_champion','golden_encore_milestone'].includes(a.type)&&!String(a.type||'').startsWith('daily_')&&!String(a.type||'').startsWith('gotm_')&&!String(a.type||'').startsWith('monthly_')]
       ];
       for(const [heading,belongs] of categories){
         const entries=earned.filter(belongs);
@@ -469,7 +470,7 @@ window.arcadeCountableAwards=function(rows){
     if(!res.ok)return;
     const data=await res.json();
     if(data.schema_version!==1||!Array.isArray(data.awards))return;
-    data.awards.push(...await window.arcadeFetchDuelAwards(),...await (window.arcadeFetchFightClubAwards?.()||[]));
+    data.awards.push(...await window.arcadeFetchDuelAwards(),...await (window.arcadeFetchFightClubAwards?.()||[]),...await (window.arcadeFetchTriviaAwards?.()||[]));
     const counts={}, monthly={}, detail={}, seen=new Set(), dailyDays={};
     for(const award of data.awards){
       if(!award||typeof award.id!=='string'||!award.id.trim()
@@ -522,6 +523,7 @@ window.arcadeCountableAwards=function(rows){
     featured();if(!dialog.hidden)showPlayer(selected);
   }catch(_){/* Preserve previous verified results if network is unavailable. */}}
   refreshWins();setInterval(refreshWins,10*60*1000);
+  window.addEventListener('arcade-trivia-awards-changed',refreshWins);
   // Recheck the permanent verified-awards ledger when players return to the app.
   // This refresh never writes trophies or triggers push notifications.
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshWins();});
@@ -1059,7 +1061,7 @@ async function arcadeSubmitTrash(){
       if(!response.ok)throw Error('Trophy ledger unavailable');
       const data=await response.json();
       if(data.schema_version!==1||!Array.isArray(data.awards))throw Error('Invalid verified trophy ledger');
-      hunters=rankPlayers([...data.awards,...await window.arcadeFetchDuelAwards(),...await (window.arcadeFetchFightClubAwards?.()||[])]);
+      hunters=rankPlayers([...data.awards,...await window.arcadeFetchDuelAwards(),...await (window.arcadeFetchFightClubAwards?.()||[]),...await (window.arcadeFetchTriviaAwards?.()||[])]);
       render();
     }catch(_){
       // Keep the last verified snapshot if temporarily offline; never infer new awards.
@@ -1099,5 +1101,6 @@ async function arcadeSubmitTrash(){
   });
   refresh();
   setInterval(refresh,10*60*1000);
+  window.addEventListener('arcade-trivia-awards-changed',refresh);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
 })();
