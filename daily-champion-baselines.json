@@ -195,7 +195,7 @@
     "game_id": "50242",
     "starting_champion_score": 56640,
     "scoring_rule": "points:descending",
-    "observed_at": "2026-12-22T00:31:19.324888+00:00",
+    "observed_at": "2026-12-22T01:31:14.824577+00:00",
     "evidence": "pre_start_approved_iscored_score_snapshot"
   }
 }
