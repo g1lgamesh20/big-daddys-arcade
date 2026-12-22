@@ -103,21 +103,31 @@ export async function mountArcadePlayerPass({
         inner = developerRoom.querySelector("#arcade-developer-control-inner");
       }
       if (!inner) return;
-      inner.append(operatorHost);
+      inner.querySelector(".arcade-control-room").append(operatorHost);
+      function group(title,description){
+        const section=document.createElement('details');section.className='arcade-operator-group';
+        const summary=document.createElement('summary');summary.textContent=title;
+        const note=document.createElement('p');note.textContent=description;
+        const contents=document.createElement('div');section.append(summary,note,contents);operatorHost.append(section);return contents;
+      }
+      const health=group('🩺 SYSTEM HEALTH','Read-only snapshot of scheduled refreshes, notifications and independent recovery.');
+      mountOperatorReadiness({host:health,supabase});
+      const players=group('👥 PLAYER PASS & DEVICES','Issue or manage player activation codes and registered push devices.');
       mountPlayerPass({
-        host: operatorHost, supabase, handles, endpoint, getTurnstileToken: tokenProvider,
-        operatorHost, operatorEnabled: true, operatorSupabase: supabase,
+        host: players, supabase, handles, endpoint, getTurnstileToken: tokenProvider,
+        operatorHost: players, operatorEnabled: true, operatorSupabase: supabase,
       }).remove(); // Operator controls remain inside the guarded room.
-      mountTriviaOperator({host:operatorHost,supabase});
-      window.arcadeBirthdaySpotlight?.mountPreview(operatorHost);
-      mountOperatorReadiness({host:operatorHost,supabase});
-      mountDuelCutoffReview({host:operatorHost,supabase});
+      const extras=group('🎂 TRIVIA & BIRTHDAY PREVIEWS','Check trivia stock and preview the displays without awarding real trophies.');
+      mountTriviaOperator({host:extras,supabase});
+      window.arcadeBirthdaySpotlight?.mountPreview(extras);
+      const duels=group('⚔️ DUEL REVIEW & CORRECTIONS','Review cutoff evidence and correct badges only when a verified mistake or violation occurred.');
+      mountDuelCutoffReview({host:duels,supabase});
       const badges=document.createElement('section');
       badges.style.cssText='margin:16px 0;padding:14px;border:1px solid #ff58c9;border-radius:12px';
       const title=document.createElement('h3');title.textContent='⚔️ DUEL BADGE CORRECTIONS';
       const refresh=document.createElement('button');refresh.type='button';refresh.textContent='LOAD ACTIVE BADGES';
       const status=document.createElement('p');status.setAttribute('role','status');
-      const list=document.createElement('div');badges.append(title,refresh,status,list);operatorHost.append(badges);
+      const list=document.createElement('div');badges.append(title,refresh,status,list);duels.append(badges);
       async function load(){
         refresh.disabled=true;list.replaceChildren();status.textContent='Loading…';
         try{
@@ -178,7 +188,7 @@ export async function mountArcadePlayerPass({
       }
       dogSelect.addEventListener('change',dogButtons);dogLoad.addEventListener('click',refreshDog);
       dogIssue.addEventListener('click',()=>actDog('issue'));dogPardon.addEventListener('click',()=>actDog('pardon'));
-      dog.append(dogTitle,dogNote,dogLoad,dogSelect,dogIssue,dogPardon,dogStatus);operatorHost.append(dog);
+      dog.append(dogTitle,dogNote,dogLoad,dogSelect,dogIssue,dogPardon,dogStatus);duels.append(dog);
     } catch (_) {
       if (current === operatorGeneration) operatorHost.replaceChildren();
     }
