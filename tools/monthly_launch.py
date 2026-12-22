@@ -72,6 +72,12 @@ def run(now=None, rows=None):
     if private.get('month')!=month or not isinstance(private.get('game_id'),str):
         raise ValueError('Sealed selection did not match month')
     gid=private['game_id']
+    existing = read_json(PUBLIC) if PUBLIC.exists() else {}
+    if not (existing.get('month') == month and existing.get('status') == 'provisional' and str(existing.get('game_id')) == gid):
+        from game_eligibility import allowed_game_ids
+        if gid not in allowed_game_ids([gid], 'monthly'):
+            print('Sealed selection is no longer eligible; launch postponed without revealing game.')
+            return 'ineligible_selection'
     cutoff=now.replace(hour=CUTOFF_HOUR,minute=0,second=0,microsecond=0)
     # Midnight ET: the first workflow run after local midnight locks the starting record.
     if 'benchmark_lock' not in private and now<cutoff:
