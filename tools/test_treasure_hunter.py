@@ -32,6 +32,13 @@ class TreasureTests(unittest.TestCase):
   x=evaluate([],catalog(),None,T0)
   x=evaluate([],{'games':{'B':'Galaga','C':'Test Game'}},x,T0+timedelta(hours=2))
   self.assertNotIn('A',x['empty_games'])
+ def test_absent_historical_game_cannot_become_empty_or_earn_gold(self):
+  x=evaluate([],catalog(),None,T0,active_ids={'A','B'})
+  x=evaluate([],catalog(),x,T0+timedelta(hours=2),active_ids={'B'})
+  self.assertNotIn('A',x['empty_games'])
+  x=evaluate(rows(),catalog(),x,T0+timedelta(hours=3),active_ids={'A','B'})
+  self.assertEqual(x['first_gold'],[])
+  self.assertIn('A',x['seen_scored_games'])
  def test_first_gold(self):self.assertEqual(len(seeded()['first_gold']),1)
  def test_preview(self):self.assertEqual(len(preview(journal(),seeded())['candidates']),1)
  def test_same_refresh_gold_before_journal_observation(self):
