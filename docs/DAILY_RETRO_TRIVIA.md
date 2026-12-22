@@ -40,3 +40,6 @@ Question bank: 365 before launch (310 classic 1972–1999, 55 modern 2000+). Cur
 - Browser preloads in memory only while Attract Mode is open; fail closed when unavailable, no valid yesterday, expired, or not enough time before midnight to finish the slide. It skips the slide rather than show a blank, sample or stale question. Clears on exit. No daily pushes, scores, or PAPA changes.
 - Transaction-only synthetic projection test passed disabled/no play/current reuse and strict grants; rollback. Frontend tests cover fixed GET, no-store, stale/invalid/expired dates, Eastern DST, and exiting mid-request. Existing Attract regression updated to permit only the already-approved public Olympic archive fetch in the original controller (prior false-positive assertion); new network request isolated in trivia-attract.js.
 - Trivia is still disabled pending activation. No actual browser layout confirmation yet.
+
+### Attract Mode guess phase
+First 5 seconds display only yesterday’s question and “Take a guess…”; then the correct answer and fact appear for the remaining 9 seconds. Reveal timer is cleared on stage transitions and exit, reset on every rotation and validated against the previous Eastern-day expiry. No changes to the 15-second official quiz, backend reveal policy, or other attract durations.

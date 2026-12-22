@@ -136,6 +136,7 @@
  }
  function showStage(){
   if(!stages.length||overlay.hidden)return;
+  window.arcadeTriviaAttract?.hideReveal();
   let stage=null;
   try {
   // Skip an unavailable trivia stage without displaying a blank screen.
