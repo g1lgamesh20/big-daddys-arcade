@@ -466,7 +466,7 @@ window.arcadeCountableAwards=function(rows){
     else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
   }});
   async function refreshWins(){try{
-    const res=await fetch('./verified-challenge-awards.json?refresh='+Date.now(),{cache:'no-store'});
+    const res=await window.arcadeReadFeed('verified-challenge-awards.json');
     if(!res.ok)return;
     const data=await res.json();
     if(data.schema_version!==1||!Array.isArray(data.awards))return;
@@ -522,11 +522,10 @@ window.arcadeCountableAwards=function(rows){
     victories=counts;gotmWins=monthly;verifiedAwards=detail;
     featured();if(!dialog.hidden)showPlayer(selected);
   }catch(_){/* Preserve previous verified results if network is unavailable. */}}
-  refreshWins();setInterval(refreshWins,10*60*1000);
-  window.addEventListener('arcade-trivia-awards-changed',refreshWins);
+  const winsPoll=window.arcadeVisiblePoll(refreshWins,10*60*1000);
+  window.addEventListener('arcade-trivia-awards-changed',winsPoll.refresh);
   // Recheck the permanent verified-awards ledger when players return to the app.
   // This refresh never writes trophies or triggers push notifications.
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshWins();});
   setInterval(()=>{if(!document.hidden)featured();},60*1000);
 })();
 
@@ -581,7 +580,7 @@ document.addEventListener('keydown',e=>{if(leadersDialog.hidden||!document.query
   document.querySelector('#records-next').addEventListener('click',()=>{lastManualRecordBrowse=Date.now();lastManualSwitch=Date.now();moveRecord(1);});
   async function refreshRecords(){
     try{
-      const response=await fetch('./arcade-records.json?refresh='+Date.now(),{cache:'no-store'});
+      const response=await window.arcadeReadFeed('arcade-records.json');
       if(!response.ok)throw Error('Record history not yet available');
       const data=await response.json();
       const next=Array.isArray(data.records)?data.records.filter(r=>r&&typeof r.player==='string'&&typeof r.game==='string'&&Number.isFinite(Number(r.score))):[];
@@ -592,8 +591,7 @@ document.addEventListener('keydown',e=>{if(leadersDialog.hidden||!document.query
       showRecord();recordSource.textContent='PERMANENT FIRST-PLACE HISTORY • SYNCED WITH iSCORED';
     }catch(_){if(!records.length)showRecord();recordSource.textContent='AWAITING RECORD HISTORY SYNC';}
   }
-  refreshRecords();setInterval(refreshRecords,10*60*1000);
-  setInterval(()=>{if(!document.hidden&&false&&records.length>1&&!reducedMotion()&&Date.now()-lastManualRecordBrowse>=30000)moveRecord(1)},8000);
+  window.arcadeVisiblePoll(refreshRecords,10*60*1000);
   function easternDay(){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
   let championSchedule=[], allChampions=[], dailyGoldBaselines={};
   async function refreshChampionSchedule(){
@@ -639,14 +637,14 @@ document.addEventListener('keydown',e=>{if(leadersDialog.hidden||!document.query
     }
     elements.forEach(([tag,cls,value])=>{const el=document.createElement(tag);el.className=cls;el.textContent=value;target.append(el);});
   }
-  refreshChampionSchedule();setInterval(refreshChampionSchedule,10*60*1000);
+  window.arcadeVisiblePoll(refreshChampionSchedule,10*60*1000);
 
  function show(){if(!entries.length)return;const e=entries[position];panel.replaceChildren();const label=document.createElement('p');label.className='legend-kind';label.textContent=e.kind==='recent'?'RECENT SCORE':'GAME CHAMPION';const h=document.createElement('p');h.className='legend-headline';h.textContent=String(e.player).toUpperCase();const g=document.createElement('p');g.className='legend-detail';g.textContent=String(e.game).toUpperCase();const sc=document.createElement('p');sc.className='legend-score';sc.textContent=window.arcadeFormatScore(e);panel.append(label,h,g,sc);counter.textContent=`${position+1} / ${entries.length}`;}
  function move(delta){position=(position+delta+entries.length)%entries.length;show()}
  document.querySelector('#legend-prev').addEventListener('click',()=>{lastManualLegendBrowse=Date.now();lastManualSwitch=Date.now();move(-1);});document.querySelector('#legend-next').addEventListener('click',()=>{lastManualLegendBrowse=Date.now();lastManualSwitch=Date.now();move(1);});
- async function refresh(){try{await arcadeScoringReady;const response=await fetch('./legends.json?refresh='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('Unavailable');const data=await response.json();const next=Array.isArray(data.entries)?data.entries.filter(e=>e&&typeof e.player==='string'&&typeof e.game==='string'&&Number.isFinite(Number(e.score))):[];if(!next.length){source.textContent='AWAITING FIRST LIVE SCORE SYNC — SEE iSCORED FOR RECORDS';return}entries=next;allChampions=Array.isArray(data.champions)?data.champions.filter(c=>c&&typeof c.game_id==='string'&&typeof c.player==='string'&&Number.isFinite(Number(c.score))):[];position=Math.min(position,entries.length-1);controls.hidden=entries.length<2;updatedAt=data.updated_at;updateChampion();source.textContent=updatedAt?'SCORES SYNCED '+new Date(updatedAt).toLocaleString():'VERIFIED iSCORED SCORE FEED';show();const rankings=document.querySelector('#papa-standings');if(rankings){rankings.replaceChildren();const allStandings=Array.isArray(data.standings)?data.standings.filter(r=>r&&typeof r.player==='string'&&Number.isFinite(Number(r.points))):[];const standings=allStandings.slice(0,5);window.arcadeSetPlayers?.(allStandings);leadersAll.replaceChildren();allStandings.forEach((r,i)=>{const row=document.createElement('div');row.className='leaders-full-row';const name=document.createElement('button');name.type='button';name.className='player-name-link';name.textContent=`${i+1}. ${r.player.toUpperCase()}`;name.addEventListener('click',()=>{closeLeaders();window.arcadeOpenPlayer?.(r.player);});const pts=document.createElement('span');pts.textContent=`${Number(r.points).toLocaleString('en-US')} PTS`;row.append(name,pts);leadersAll.append(row)});standings.forEach((r,i)=>{const line=document.createElement('div');line.className='papa-row';line.innerHTML='';const playerLink=document.createElement('button');playerLink.type='button';playerLink.className='player-name-link';playerLink.textContent=`${i+1}. ${String(r.player).toUpperCase()}`;playerLink.addEventListener('click',()=>window.arcadeOpenPlayer?.(r.player));line.append(playerLink,document.createTextNode(` — ${Number(r.points).toLocaleString()} PTS`));rankings.append(line)});document.querySelector('#papa-section').hidden=!standings.length;leadersOpen.disabled=!standings.length;}}
+ async function refresh(){try{await arcadeScoringReady;const response=await window.arcadeReadFeed('legends.json');if(!response.ok)throw Error('Unavailable');const data=await response.json();const next=Array.isArray(data.entries)?data.entries.filter(e=>e&&typeof e.player==='string'&&typeof e.game==='string'&&Number.isFinite(Number(e.score))):[];if(!next.length){source.textContent='AWAITING FIRST LIVE SCORE SYNC — SEE iSCORED FOR RECORDS';return}entries=next;allChampions=Array.isArray(data.champions)?data.champions.filter(c=>c&&typeof c.game_id==='string'&&typeof c.player==='string'&&Number.isFinite(Number(c.score))):[];position=Math.min(position,entries.length-1);controls.hidden=entries.length<2;updatedAt=data.updated_at;updateChampion();source.textContent=updatedAt?'SCORES SYNCED '+new Date(updatedAt).toLocaleString():'VERIFIED iSCORED SCORE FEED';show();const rankings=document.querySelector('#papa-standings');if(rankings){rankings.replaceChildren();const allStandings=Array.isArray(data.standings)?data.standings.filter(r=>r&&typeof r.player==='string'&&Number.isFinite(Number(r.points))):[];const standings=allStandings.slice(0,5);window.arcadeSetPlayers?.(allStandings);leadersAll.replaceChildren();allStandings.forEach((r,i)=>{const row=document.createElement('div');row.className='leaders-full-row';const name=document.createElement('button');name.type='button';name.className='player-name-link';name.textContent=`${i+1}. ${r.player.toUpperCase()}`;name.addEventListener('click',()=>{closeLeaders();window.arcadeOpenPlayer?.(r.player);});const pts=document.createElement('span');pts.textContent=`${Number(r.points).toLocaleString('en-US')} PTS`;row.append(name,pts);leadersAll.append(row)});standings.forEach((r,i)=>{const line=document.createElement('div');line.className='papa-row';line.innerHTML='';const playerLink=document.createElement('button');playerLink.type='button';playerLink.className='player-name-link';playerLink.textContent=`${i+1}. ${String(r.player).toUpperCase()}`;playerLink.addEventListener('click',()=>window.arcadeOpenPlayer?.(r.player));line.append(playerLink,document.createTextNode(` — ${Number(r.points).toLocaleString()} PTS`));rankings.append(line)});document.querySelector('#papa-section').hidden=!standings.length;leadersOpen.disabled=!standings.length;}}
  catch(err){source.textContent=entries.length?'PREVIOUSLY SYNCED SCORES — LIVE UPDATE UNAVAILABLE':'SCORE FEED UNAVAILABLE — OPEN iSCORED FOR SCORES';}}
- await refresh();setInterval(()=>{if(!document.hidden&&activePage===2&&entries.length>1&&!reducedMotion()&&Date.now()-lastManualLegendBrowse>=30000)move(1)},8000);setInterval(refresh,10*60*1000);
+ await window.arcadeVisiblePoll(refresh,10*60*1000).initial;setInterval(()=>{if(!document.hidden&&activePage===2&&entries.length>1&&!reducedMotion()&&Date.now()-lastManualLegendBrowse>=30000)move(1)},8000);
   setInterval(()=>{if(!document.hidden)updateChampion();},60*1000);
   setInterval(()=>{if(!document.hidden&&!document.body.classList.contains('deck-showcase-visible')&&!reducedMotion()&&Date.now()-lastManualSwitch>=30000)switchPage(activePage+1);},10000);
 })();
@@ -657,7 +655,7 @@ document.addEventListener('keydown',e=>{if(leadersDialog.hidden||!document.query
  if(!feed)return;
  async function refresh(){
   try{
-   const response=await fetch('./medals.json?refresh='+Date.now(),{cache:'no-store'});
+   const response=await window.arcadeReadFeed('medals.json');
    if(!response.ok)throw Error('Medal feed not yet generated');
    const data=await response.json();const alerts=Array.isArray(data.alerts)?data.alerts:[];
    feed.replaceChildren();
@@ -683,8 +681,9 @@ document.addEventListener('keydown',e=>{if(leadersDialog.hidden||!document.query
    status.textContent='NEW TOP-3 GAME SCORES ONLY • SYNCED '+(data.updated_at?new Date(data.updated_at).toLocaleString():'WITH iSCORED');
   }catch(e){status.textContent='MEDAL FEED AWAITING FIRST SYNC';}
  }
- window.addEventListener('arcade-medal-link',()=>void refresh());
- await refresh();setInterval(refresh,10*60*1000);
+ const medalPoll=window.arcadeVisiblePoll(refresh,10*60*1000);
+ window.addEventListener('arcade-medal-link',medalPoll.refresh);
+ await medalPoll.initial;
 })();
 
 
@@ -1057,7 +1056,7 @@ async function arcadeSubmitTrash(){
   }
   async function refresh(){
     try{
-      const response=await fetch('./verified-challenge-awards.json?hunters='+Date.now(),{cache:'no-store'});
+      const response=await window.arcadeReadFeed('verified-challenge-awards.json');
       if(!response.ok)throw Error('Trophy ledger unavailable');
       const data=await response.json();
       if(data.schema_version!==1||!Array.isArray(data.awards))throw Error('Invalid verified trophy ledger');
@@ -1099,8 +1098,6 @@ async function arcadeSubmitTrash(){
       }
     }
   });
-  refresh();
-  setInterval(refresh,10*60*1000);
-  window.addEventListener('arcade-trivia-awards-changed',refresh);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
+  const huntersPoll=window.arcadeVisiblePoll(refresh,10*60*1000);
+  window.addEventListener('arcade-trivia-awards-changed',huntersPoll.refresh);
 })();

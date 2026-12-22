@@ -910,7 +910,7 @@ See you on the leaderboard! 🏆`;
  });
 })();
 </script>
-<script src="game-marquee.js?v=verified-logo-map-20261119"></script><script src="duel-permanent-awards.js?v=fatality-20261207"></script><script src="trivia-permanent-awards.js?v=20261222"></script><script src="script.js?v=trivia-awards-20261222"></script><script>
+<script src="arcade-live.js?v=performance-20261222"></script><script src="game-marquee.js?v=verified-logo-map-20261119"></script><script src="duel-permanent-awards.js?v=fatality-20261207"></script><script src="trivia-permanent-awards.js?v=20261222"></script><script src="script.js?v=performance-20261222"></script><script>
 /* Celebrate only newly published medals after an initial baseline. No score writes. */
 (() => {
  const overlay=document.getElementById('arcade-celebrate');
@@ -936,13 +936,13 @@ See you on the leaderboard! 🏆`;
    if(!busy)show({medal:btn.dataset.arcadeMedalPreview,player:'BIG DADDY',game:'DEMO ACHIEVEMENT'});
  }));
 
- async function check(){try{const r=await fetch('./medals.json?celebrate='+Date.now(),{cache:'no-store'});if(!r.ok)return;const d=await r.json();if(!Array.isArray(d.alerts))return;const valid=d.alerts.filter(a=>a&&['gold','silver','bronze'].includes(a.medal)&&typeof a.player==='string'&&typeof a.game==='string');
+ async function check(){try{const r=await window.arcadeReadFeed('medals.json');if(!r.ok)return;const d=await r.json();if(!Array.isArray(d.alerts))return;const valid=d.alerts.filter(a=>a&&['gold','silver','bronze'].includes(a.medal)&&typeof a.player==='string'&&typeof a.game==='string');
  if(!initialized){valid.forEach(a=>seen.add(key(a)));initialized=true;save();return;}
  const fresh=valid.filter(a=>!seen.has(key(a)));fresh.forEach(a=>seen.add(key(a)));if(fresh.length)save();
  // Avoid a wall of popups when multiple achievements appear together.
  if(fresh.length){queue.push(...fresh.slice(0,3));if(!busy)show(queue.shift());}
  }catch(_){} }
- check();setInterval(check,2*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});
+ window.arcadeVisiblePoll(check,2*60*1000);
 })();
 </script><div id="arcade-attract" class="arcade-attract" hidden role="dialog" aria-modal="true" aria-label="Arcade attract mode"><div class="arcade-attract-scene" aria-hidden="true"><div class="arcade-attract-stars"></div><div class="arcade-attract-horizon"></div><div class="arcade-attract-sweep"></div><svg class="arcade-attract-pixels" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="alien-a"><path d="M20 8h8v4h8V8h8v4h4v4h4v16h-4v8h-8v-8h-4v12h-8V32h-4v12h-8V32h-4v8H4v-8H0V16h4v-4h4V8h8v4h4zM12 20v8h8v-8zm24 0v8h8v-8z" fill-rule="evenodd"/></g><g class="alien-b"><path d="M16 8h8v4h16V8h8v8h4v4h4v16h-8v8h-8V32h-8v12h-8V32h-8v12H8v-8H0V20h4v-4h4v-4h8zM12 20v8h8v-8zm32 0v8h8v-8z" fill-rule="evenodd"/></g></svg></div><div class="arcade-attract-inner">
   <section class="attract-stage attract-logo-stage" data-attract-stage="logo" aria-label="Big Daddy's Arcade title screen">
@@ -1035,7 +1035,7 @@ See you on the leaderboard! 🏆`;
   <div class="arcade-attract-prompt">★ TAP ANYWHERE TO PLAY ★</div>
   <button id="arcade-attract-exit" class="arcade-attract-exit" type="button">BACK TO THE ARCADE</button>
 </div></div>
-<script src="trivia-attract.js?v=guess-20261222" defer></script><script src="attract-mode.js?v=birthday-20261222" defer></script><script>
+<script src="trivia-attract.js?v=performance-20261222" defer></script><script src="attract-mode.js?v=birthday-20261222" defer></script><script>
 /* Thursday Challenge: server-selected game, Thursday-only results and champion. */
 (() => {
  const get=id=>document.getElementById(id);
@@ -1134,8 +1134,7 @@ See you on the leaderboard! 🏆`;
    note.textContent='Your regular scores and medal notifications are unaffected.';
   }
  }
- refresh();setInterval(refresh,10*60*1000);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+ window.arcadeVisiblePoll(refresh,10*60*1000);
 })();
 </script><script>
 /* Original Web Audio UI effects. No sound files, network calls or third-party code. */
@@ -1559,7 +1558,7 @@ See you on the leaderboard! 🏆`;
     observer.observe(document.body,{childList:true,subtree:true});
   }
 })();
-</script><script src="monthly-challenge-display.js?v=coming-soon-20261210" defer></script><script src="achievement-showcase.js?v=trivia-live-20261222" defer></script><script src="easter-egg.js?v=player-pass-identity-20261201" defer></script><script type="module" src="player-pass-preview.js?v=watchdog-app-20261222"></script><dialog id="legends-inbox-trophy-dialog" aria-label="Achievement details"><div class="legends-inbox-trophy-content"><form method="dialog" id="legends-inbox-trophy-close-form"><button type="submit" id="legends-inbox-trophy-close" aria-label="Close trophy details">✕</button></form><div id="legends-inbox-trophy-symbol" aria-hidden="true">🏆</div><h3 id="legends-inbox-trophy-title"></h3><p id="legends-inbox-trophy-description"></p><dl id="legends-inbox-trophy-facts"></dl></div></dialog><script src="fight-club-awards.js?v=fellowship-20261216"></script><script id="legends-hub-stage1b-script">
+</script><script src="monthly-challenge-display.js?v=performance-20261222" defer></script><script src="achievement-showcase.js?v=trivia-live-20261222" defer></script><script src="easter-egg.js?v=player-pass-identity-20261201" defer></script><script type="module" src="player-pass-preview.js?v=watchdog-app-20261222"></script><dialog id="legends-inbox-trophy-dialog" aria-label="Achievement details"><div class="legends-inbox-trophy-content"><form method="dialog" id="legends-inbox-trophy-close-form"><button type="submit" id="legends-inbox-trophy-close" aria-label="Close trophy details">✕</button></form><div id="legends-inbox-trophy-symbol" aria-hidden="true">🏆</div><h3 id="legends-inbox-trophy-title"></h3><p id="legends-inbox-trophy-description"></p><dl id="legends-inbox-trophy-facts"></dl></div></dialog><script src="fight-club-awards.js?v=fellowship-20261216"></script><script id="legends-hub-stage1b-script">
 (function(){
 function init(){
 const hub=document.getElementById('legends-hub-entry'),feed=document.getElementById('legends-feed-tab'),inbox=document.getElementById('legends-inbox-tab'),feedPanel=document.getElementById('legends-hub-feed-panel'),inboxPanel=document.getElementById('legends-hub-inbox-panel'),news=document.getElementById('arcade-news-open'),openNews=document.getElementById('legends-open-news');
@@ -1723,8 +1722,8 @@ async function loadPersonalAwards(player){
   awardsList.replaceChildren();medalsList.replaceChildren();if(socialList)socialList.replaceChildren();
   try{
     const [awardResponse,medalResponse,duelAwards,fightClubAwards,triviaAwards]=await Promise.all([
-      fetch('./verified-challenge-awards.json?inbox='+Date.now(),{cache:'no-store'}),
-      fetch('./medals.json?inbox='+Date.now(),{cache:'no-store'}),
+      window.arcadeReadFeed('verified-challenge-awards.json'),
+      window.arcadeReadFeed('medals.json'),
       typeof window.arcadeFetchDuelAwards==='function'?window.arcadeFetchDuelAwards():Promise.resolve([]),
       typeof window.arcadeFetchFightClubAwards==='function'?window.arcadeFetchFightClubAwards():Promise.resolve([]),
       typeof window.arcadeFetchTriviaAwards==='function'?window.arcadeFetchTriviaAwards():Promise.resolve([])
@@ -2000,9 +1999,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   void loadDuels();void loadDuelAwards();void loadPrivateSecretEvents();
   try{
    const [mr,rr,ar,fightClubAwards,triviaAwards]=await Promise.all([
-    fetch('./medals.json?activity='+Date.now(),{cache:'no-store'}),
-    fetch('./arcade-records.json?activity='+Date.now(),{cache:'no-store'}),
-    fetch('./verified-challenge-awards.json?activity='+Date.now(),{cache:'no-store'}),
+    window.arcadeReadFeed('medals.json'),
+    window.arcadeReadFeed('arcade-records.json'),
+    window.arcadeReadFeed('verified-challenge-awards.json'),
     typeof window.arcadeFetchFightClubAwards==='function'?window.arcadeFetchFightClubAwards():Promise.resolve([]),
       typeof window.arcadeFetchTriviaAwards==='function'?window.arcadeFetchTriviaAwards():Promise.resolve([])
    ]);
@@ -2043,8 +2042,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  document.getElementById('legends-inbox-tab')?.addEventListener('click',()=>{void loadDuels();void loadDuelAwards();void loadPrivateSecretEvents();});
  try{if(localStorage.getItem('legends-activity-scope-v1')==='mine')scope='mine';}catch(_){}
  verifiedDuelPlayer=verifiedDuelHandle(window.__arcadeVerifiedPlayerPass);
- render();load();setInterval(load,10*60*1000);
- window.addEventListener('arcade-trivia-awards-changed',load);
+ render();const activityPoll=window.arcadeVisiblePoll(load,10*60*1000);
+ window.addEventListener('arcade-trivia-awards-changed',activityPoll.refresh);
  const observer=new MutationObserver(render);
  observer.observe(privateList,{childList:true,subtree:true});
  const identity=privateList.querySelector('#legends-inbox-identity-note');if(identity)observer.observe(identity,{attributes:true,attributeFilter:['hidden']});
