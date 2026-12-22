@@ -1,5 +1,5 @@
 
-const CACHE = 'hall-of-legends-v29-control-room';
+const CACHE = 'hall-of-legends-v30-hardware-rule';
 
 const FILES = [
   './',
