@@ -40,6 +40,10 @@ jobs:
           node tools/test_leaderboard_badges.cjs
           node tools/test_performance_badges.cjs
           python tools/test_points_history.py
+      - name: Verify advanced player statistics (offline)
+        run: |
+          node tools/test_advanced_player_stats.cjs
+          python tools/test_player_game_stats.py
       - name: Test game marquee preloader without network requests
         run: node tools/test_game_marquee.js
       - name: Test future marquee updates and game-inventory merge safeguards
