@@ -1,12 +1,12 @@
 
-const CACHE = 'hall-of-legends-v30-hardware-rule';
+const CACHE = 'hall-of-legends-v31-leader-badges';
 
 const FILES = [
   './',
   './index.html',
   './style.css',
   './script.js',
-  './script.js?v=performance-20261222',
+  './script.js?v=leader-badges-20261222',
   './arcade-live.js?v=performance-20261222',
   './game-marquee.js',
   './game-logo-map.json',
