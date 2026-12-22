@@ -8,7 +8,7 @@ from score_rules import numeric
 from personal_best_preview import ROOT
 STATE=ROOT/'treasure-hunter-state.json'
 CATALOG=ROOT/'monthly-game-catalog.json'
-def evaluate(rows,catalog,prior,now):
+def evaluate(rows,catalog,prior,now,active_ids=None):
     if now.tzinfo is None:raise ValueError('Timezone required')
     if not isinstance(catalog,dict) or not isinstance(catalog.get('games'),dict):raise ValueError('Invalid game catalog')
     if prior is not None and (not isinstance(prior,dict) or prior.get('schema_version')!=1 or not isinstance(prior.get('empty_games'),dict) or not isinstance(prior.get('first_gold'),list) or not isinstance(prior.get('seen_scored_games'),list)):raise ValueError('Invalid prospective state')
@@ -19,6 +19,7 @@ def evaluate(rows,catalog,prior,now):
     # Existing scored IDs are permanently ineligible for a first-ever Gold.
     # A missing score in one API response is NOT proof that a game is empty.
     valid_games={str(gid) for gid,name in catalog['games'].items() if str(name).strip().casefold()!='test game' and numeric(gid)}
+    if active_ids is not None:valid_games &= set(active_ids)
     state['empty_games']={gid:item for gid,item in state['empty_games'].items() if gid in valid_games and gid not in seen}
     for gid,item in list(state['empty_games'].items()):
         if gid in scored or item.get('confirmed_empty_at'):continue
@@ -49,7 +50,11 @@ def sync(rows,now=None):
     now=now or datetime.now(timezone.utc)
     catalog=json.loads(CATALOG.read_text(encoding='utf-8'))
     prior=json.loads(STATE.read_text(encoding='utf-8')) if STATE.exists() else None
-    state=evaluate(rows,catalog,prior,now)
+    status=json.loads((ROOT/'iscored-inventory-status.json').read_text(encoding='utf-8'))
+    active=status.get('active_ids')
+    if status.get('schema_version')!=1 or not isinstance(active,list) or len(active)<300 or len(set(active))!=len(active) or not all(isinstance(gid,str) and gid.isdigit() for gid in active):
+        raise ValueError('Invalid active room inventory for Treasure Hunter')
+    state=evaluate(rows,catalog,prior,now,active_ids=active)
     if state!=prior:STATE.write_text(json.dumps(state,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
     print('Treasure Hunter prospective empty games:',len(state['empty_games']),'first Gold events:',len(state['first_gold']))
 if __name__=='__main__':raise SystemExit('Run through update_legends.py using the approved score feed')
