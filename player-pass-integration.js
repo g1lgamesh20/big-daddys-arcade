@@ -189,6 +189,63 @@ export async function mountArcadePlayerPass({
       dogSelect.addEventListener('change',dogButtons);dogLoad.addEventListener('click',refreshDog);
       dogIssue.addEventListener('click',()=>actDog('issue'));dogPardon.addEventListener('click',()=>actDog('pardon'));
       dog.append(dogTitle,dogNote,dogLoad,dogSelect,dogIssue,dogPardon,dogStatus);duels.append(dog);
+      const guyNight=group('🕹️ GUY NIGHT BADGES','Assign or remove either weekly title. Only one holder per badge; titles remain until manually removed or reassigned. No push or trophy is issued.');
+      const weeklyPanel=document.createElement('section');
+      weeklyPanel.style.cssText='margin:12px 0;padding:12px;border:1px solid #ffbd62;border-radius:12px';
+      const weeklyBadge=document.createElement('select');weeklyBadge.setAttribute('aria-label','Guy Night badge');
+      const weeklyMeta={scumbag:'🗑️ Scumbag of the Week',hero:'🦸 Hero of the Week'};
+      for(const [value,label] of Object.entries(weeklyMeta)){const option=document.createElement('option');option.value=value;option.textContent=label;weeklyBadge.append(option);}
+      const weeklyPlayer=document.createElement('select');weeklyPlayer.setAttribute('aria-label','Select player for Guy Night badge');
+      const weeklyLoad=document.createElement('button');weeklyLoad.type='button';weeklyLoad.textContent='LOAD PLAYERS';
+      const weeklyIssue=document.createElement('button');weeklyIssue.type='button';weeklyIssue.textContent='ASSIGN BADGE';weeklyIssue.disabled=true;
+      const weeklyRemove=document.createElement('button');weeklyRemove.type='button';weeklyRemove.textContent='REMOVE BADGE';weeklyRemove.disabled=true;
+      const weeklyHolder=document.createElement('p');weeklyHolder.textContent='Load players to see the current holder.';
+      const weeklyStatus=document.createElement('p');weeklyStatus.setAttribute('role','status');
+      let weeklyRows=[],weeklyBusy=false;
+      function weeklySelected(){return weeklyRows.find(r=>r.badge===weeklyBadge.value&&r.player===weeklyPlayer.value);}
+      function weeklyButtons(){
+        const row=weeklySelected(),holder=weeklyRows.find(r=>r.badge===weeklyBadge.value&&r.active===true);
+        weeklyIssue.disabled=weeklyBusy||!row||row.active===true;weeklyRemove.disabled=weeklyBusy||!row||row.active!==true;
+        weeklyIssue.textContent=holder&&holder.player!==row?.player?'REASSIGN BADGE':'ASSIGN BADGE';
+        weeklyHolder.textContent=weeklyRows.length?(holder?'Current holder: '+holder.player:'No current holder.'):'Load players to see the current holder.';
+      }
+      function weeklyOptions(){
+        const previous=weeklyPlayer.value;weeklyPlayer.replaceChildren();
+        for(const row of weeklyRows.filter(r=>r.badge===weeklyBadge.value)){
+          const option=document.createElement('option');option.value=row.player;option.textContent=row.player+(row.active?' — ACTIVE':'');weeklyPlayer.append(option);
+        }
+        if([...weeklyPlayer.options].some(o=>o.value===previous))weeklyPlayer.value=previous;
+        weeklyButtons();
+      }
+      async function refreshWeekly(){
+        weeklyBusy=true;weeklyLoad.disabled=true;weeklyButtons();weeklyStatus.textContent='Loading verified players…';
+        try{
+          const {data,error}=await supabase.rpc('arcade_guy_night_badges');if(error||!Array.isArray(data))throw Error('Unavailable');
+          if(!weeklyPanel.isConnected)return;
+          weeklyRows=data.filter(r=>Object.hasOwn(weeklyMeta,r.badge)&&typeof r.player==='string');weeklyOptions();weeklyStatus.textContent='Select a badge and player.';
+        }catch(_){weeklyRows=[];weeklyOptions();weeklyStatus.textContent='Unable to load verified players.';}
+        finally{weeklyBusy=false;weeklyLoad.disabled=false;weeklyButtons();}
+      }
+      async function actWeekly(action){
+        const row=weeklySelected();if(weeklyBusy||!row||!weeklyPanel.isConnected||row.active===(action==='issue'))return;
+        const label=weeklyMeta[row.badge],holder=weeklyRows.find(r=>r.badge===row.badge&&r.active===true);
+        const reason=window.prompt((action==='issue'?'Reason for assigning ':'Reason for removing ')+label+(action==='issue'?' to ':' from ')+row.player+'? (Private operator record)');
+        if(!reason?.trim()||reason.trim().length>500)return;
+        const message=action==='issue'?'Assign '+label+' to '+row.player+(holder&&holder.player!==row.player?' and clear it from '+holder.player:'')+'?':'Remove '+label+' from '+row.player+'?';
+        if(!window.confirm(message))return;
+        weeklyBusy=true;weeklyLoad.disabled=true;weeklyButtons();
+        try{
+          const {data,error}=await supabase.rpc('arcade_guy_night_badge_action',{p_player:row.player,p_badge:row.badge,p_action:action,p_reason:reason.trim()});
+          if(error||data!==true)throw Error('Not confirmed');
+          window.dispatchEvent(new CustomEvent('arcade-guy-night-badges-changed'));await refreshWeekly();
+          if(weeklyPanel.isConnected)weeklyStatus.textContent=action==='issue'?label+' assigned to '+row.player+'.':label+' removed from '+row.player+'.';
+        }catch(_){weeklyStatus.textContent='Action not confirmed. Reload players and verify DON access.';}
+        finally{weeklyBusy=false;weeklyLoad.disabled=false;weeklyButtons();}
+      }
+      weeklyBadge.addEventListener('change',weeklyOptions);weeklyPlayer.addEventListener('change',weeklyButtons);weeklyLoad.addEventListener('click',refreshWeekly);
+      weeklyIssue.addEventListener('click',()=>actWeekly('issue'));weeklyRemove.addEventListener('click',()=>actWeekly('remove'));
+      weeklyPanel.append(weeklyBadge,weeklyHolder,weeklyLoad,weeklyPlayer,weeklyIssue,weeklyRemove,weeklyStatus);guyNight.append(weeklyPanel);
+
     } catch (_) {
       if (current === operatorGeneration) operatorHost.replaceChildren();
     }
