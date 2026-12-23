@@ -242,26 +242,28 @@ async function readGuyNightBadges(){
     shell.className='arcade-character-profile';
     shell.style.cssText='border:2px solid #ff55c8;border-radius:15px;padding:13px;background:linear-gradient(145deg,#1a0a34,#060b22);box-shadow:0 0 22px #ff46b73d;color:white';
     const heading=document.createElement('div');
+    heading.className='arcade-profile-heading';
     heading.style.cssText='text-align:center;margin-bottom:12px;padding:12px;border:1px solid #7dff65;border-radius:10px;background:radial-gradient(ellipse at top,#32204b,#0b0b20)';
     const kicker=document.createElement('p');
+    kicker.className='arcade-profile-kicker';
     kicker.textContent='★ SELECT YOUR LEGEND ★';
     kicker.style.cssText='color:#80ff65;font:900 12px system-ui,sans-serif;letter-spacing:.15em;margin:0 0 8px';
     const portrait=card.querySelector('.player-card-portrait');
-    if(portrait){portrait.style.cssText='display:block;max-width:150px;max-height:150px;object-fit:contain;margin:0 auto 8px;image-rendering:pixelated';heading.append(kicker,portrait);}
+    if(portrait){heading.classList.add('has-portrait');portrait.style.cssText='display:block;max-width:150px;max-height:150px;object-fit:contain;margin:0 auto 8px;image-rendering:pixelated';heading.append(kicker,portrait);}
     else heading.append(kicker);
     const name=document.createElement('h3');name.textContent=p.player;
     name.style.cssText='font:900 clamp(23px,6vw,38px) Impact,system-ui,sans-serif;letter-spacing:.09em;color:#fff;text-shadow:0 0 12px #ff54c8;margin:4px 0';
-    const rank=document.createElement('p');rank.textContent='PLAYER '+String(p.rank).padStart(2,'0')+' / '+players.length;
+    const rank=document.createElement('p');rank.className='arcade-profile-rank';rank.textContent='PLAYER '+String(p.rank).padStart(2,'0')+' / '+players.length;
     rank.style.cssText='font:800 12px system-ui,sans-serif;color:#7beeff;margin:0';
     // Equal side columns keep the name centered beneath the portrait, regardless of badges.
-    const nameRow=document.createElement('div');
+    const nameRow=document.createElement('div');nameRow.className='arcade-profile-name-row';
     nameRow.style.cssText='display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;width:100%;gap:4px';
     name.style.gridColumn='2';name.style.textAlign='center';
     const badgeGroup=document.createElement('div');
     badgeGroup.style.cssText='grid-column:3;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:3px;min-width:0';
     nameRow.append(name,badgeGroup);heading.append(nameRow,rank);
     // Temporary Duel reputation is intentionally separate from the trophy ledger.
-    const badgeDetails=document.createElement('div');
+    const badgeDetails=document.createElement('div');badgeDetails.className='arcade-profile-badge-details';
     badgeDetails.hidden=true;badgeDetails.style.cssText='margin:8px 0;color:#ffe1f6;font:600 12px/1.5 system-ui;overflow-wrap:anywhere';
     heading.append(badgeDetails);
     const badgeMeta={chicken:['🐔','THE CHICKEN','YOU TALKED THE TALK… THEN BAWKED THE BAWK!'],ghost:['👻','THE GHOST','LAST SEEN TALKING TRASH.'],warrior:['🛡️','VALIANT WARRIOR','You answered the call. You fought with honor. You lost spectacularly!'],gladiator:['⚔️','THE GLADIATOR','CHALLENGE ACCEPTED. RIVAL DEFEATED.']};
@@ -407,18 +409,24 @@ async function readGuyNightBadges(){
     sections.forEach((section,i)=>{section.id='arcade-profile-panel-'+i;section.setAttribute('role','tabpanel');section.setAttribute('aria-labelledby',buttons[i].id);section.tabIndex=0;panels.append(section);});
     activate(activeProfileTab);
     shell.append(heading,tabs,panels);
-    // Opt-in visual comparison: default player cards remain completely unchanged.
+    // Shared live panels, with three distinct presentation styles.
     const preview=activePlayerCardStyle;
     shell.dataset.playerCardStyle=preview;
     const styleLabel=document.createElement('div');
     styleLabel.className='arcade-player-style-indicator';
     styleLabel.textContent='CARD STYLE: '+({classic:'CLASSIC • 4 TABS',arcade:'ARCADE • 4 TABS',flip:'COLLECTOR • FLIP CARD'})[preview];
     shell.prepend(styleLabel);
+    if(preview==='classic'){
+      shell.classList.add('arcade-profile-classic');
+      kicker.textContent='PLAYER PROFILE';
+      rank.textContent='CURRENT RANK #'+p.rank+' / '+players.length;
+      if(stat)overview.prepend(stat);
+    }
     if(preview==='arcade'||preview==='flip'){
       shell.classList.add('arcade-profile-preview','arcade-profile-preview-'+preview);
       const notice=document.createElement('div');
       notice.className='arcade-profile-preview-notice';
-      notice.textContent=preview==='arcade'?'★ CHARACTER SELECT • FOUR-TAB PREVIEW ★':'★ COLLECTOR CARD • FLIP PREVIEW ★';
+      notice.textContent=preview==='arcade'?'★ CHARACTER SELECT • FOUR TABS ★':'★ COLLECTOR CARD • FLIP ★';
       shell.prepend(notice);
       const portrait=heading.querySelector('.player-card-portrait');
       if(portrait)portrait.classList.add('arcade-preview-portrait');
@@ -472,31 +480,43 @@ async function readGuyNightBadges(){
       if(preview==='flip'){
         const front=document.createElement('div'),back=document.createElement('div');
         front.className='arcade-preview-front';back.className='arcade-preview-back';
-        const flipFront=document.createElement('button'),flipBack=document.createElement('button');
-        flipFront.type='button';flipBack.type='button';
-        flipFront.className='arcade-preview-flip-button';flipBack.className='arcade-preview-flip-button';
+        const flipFront=document.createElement('button'),flipBack=document.createElement('button'),flipStats=document.createElement('button');
+        flipFront.type='button';flipBack.type='button';flipStats.type='button';
+        flipFront.className='arcade-preview-flip-button';flipBack.className='arcade-preview-flip-button';flipStats.className='arcade-preview-flip-button arcade-preview-stats-shortcut';
+        flipStats.textContent='📈 VIEW ADVANCED STATS';
         flipFront.textContent='↻ FLIP CARD • VIEW CAREER RECORD';
         flipBack.textContent='↶ FLIP BACK • PLAYER CARD';
         const backTitle=document.createElement('h3');backTitle.className='arcade-preview-back-title';
         backTitle.textContent='★ PLAYER CAREER RECORD ★';
         // Preserve original live tab and panel implementations; only reorganize the opt-in preview.
         tabs.removeChild(buttons[0]);overview.remove();
+        overview.removeAttribute('role');overview.removeAttribute('aria-labelledby');overview.removeAttribute('tabindex');
         const backTabs=document.createElement('div');backTabs.className='arcade-preview-back-tabs';
+        backTabs.setAttribute('role','tablist');backTabs.setAttribute('aria-label','Collector card career views');
         backTabs.append(buttons[1],buttons[2],buttons[3]);backTabs.addEventListener('keydown',tabKeys);
         const backPanels=document.createElement('div');backPanels.className='arcade-preview-back-panels';
         backPanels.append(achievements,history,advanced);
-        front.append(heading,overview,flipFront);
-        back.append(backTitle,backTabs,backPanels,flipBack);
+        const actions=document.createElement('div');actions.className='arcade-preview-flip-actions';actions.append(flipFront,flipStats);
+        front.append(heading,actions,overview);
+        back.append(backTitle,flipBack,backTabs,backPanels);
         tabs.remove();panels.remove();
         footer.before(front,back);
-        function showSide(side){
+        let lastBackTab=activeProfileTab>0?activeProfileTab:1;
+        function showSide(side,index){
           const isBack=side==='back';
+          if(!isBack&&activeProfileTab>0)lastBackTab=activeProfileTab;
           front.hidden=isBack;back.hidden=!isBack;
-          activate(isBack?(activeProfileTab>0?activeProfileTab:1):0);
+          if(isBack){lastBackTab=index??(activeProfileTab>0?activeProfileTab:lastBackTab);activate(lastBackTab);}
+          else activate(0);
           overview.hidden=isBack;
         }
-        flipFront.addEventListener('click',()=>{showSide('back');flipBack.focus();});
-        flipBack.addEventListener('click',()=>{showSide('front');flipFront.focus();});
+        function focusSide(target){
+          shell.closest('.leaders-dialog-inner')?.scrollTo({top:0,behavior:'auto'});
+          target.focus({preventScroll:true});
+        }
+        flipFront.addEventListener('click',()=>{showSide('back');focusSide(buttons[activeProfileTab]);});
+        flipStats.addEventListener('click',()=>{showSide('back',3);focusSide(buttons[3]);});
+        flipBack.addEventListener('click',()=>{showSide('front');focusSide(flipFront);});
         showSide(activeProfileTab>0?'back':'front');
       }
     }
