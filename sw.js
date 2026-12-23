@@ -1,11 +1,11 @@
 
-const CACHE = 'hall-of-legends-v38-frame-alignment';
+const CACHE = 'hall-of-legends-v39-original-frame';
 
 const FILES = [
   './',
   './index.html',
   './style.css',
-  './style.css?v=frame-alignment-20261223',
+  './style.css?v=original-frame-20261223',
   './seasonal-effects.css?v=frame-alignment-20261223',
   './seasonal-effects.js?v=ornaments-20261223',
   './script.js',
