@@ -7,6 +7,8 @@ import os
 import pathlib
 import sys
 import urllib.request
+import urllib.parse
+from html.parser import HTMLParser
 from zoneinfo import ZoneInfo
 
 from openpyxl import load_workbook
@@ -40,10 +42,32 @@ def read_rows(source):
     finally:
         workbook.close()
 
+class WorkbookLink(HTMLParser):
+    """Read the same view-only link published in the ranking popup."""
+    url = ""
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "a" and attrs.get("id") == "guy-night-workbook-link":
+            self.url = attrs.get("href", "")
+
+def workbook_download_url():
+    override = os.environ.get("GUY_NIGHT_WORKBOOK_DOWNLOAD_URL", "")
+    if override:
+        return override
+    link = WorkbookLink()
+    link.feed(pathlib.Path("index.html").read_text(encoding="utf-8"))
+    parsed = urllib.parse.urlsplit(link.url)
+    if parsed.scheme != "https" or parsed.hostname != "1drv.ms":
+        raise ValueError("Missing OneDrive link")
+    query = urllib.parse.parse_qsl(parsed.query, keep_blank_values=True)
+    query = [(key, value) for key, value in query if key != "download"]
+    query.append(("download", "1"))
+    return urllib.parse.urlunsplit(parsed._replace(query=urllib.parse.urlencode(query)))
+
 def fetch_workbook():
-    url = os.environ.get("GUY_NIGHT_WORKBOOK_DOWNLOAD_URL", "")
+    url = workbook_download_url()
     if not url.startswith("https://"):
-        raise ValueError("A private HTTPS workbook download URL is required")
+        raise ValueError("An HTTPS workbook download URL is required")
     request = urllib.request.Request(url, headers={"User-Agent": "GuyNightRankings/1.0"})
     with urllib.request.urlopen(request, timeout=45) as response:
         if not response.geturl().startswith("https://"):
