@@ -155,13 +155,16 @@ export function createTriviaDialog(api,{preview=false,onState=()=>{},onClose=()=
         const tr=el('tr');
         [p.rank,p.player,p.correct,p.accuracy+'%',p.longest_streak].forEach((v,i)=>{
           const td=el('td',String(v));
-          if(i===1&&p.played_today===true){td.classList.add('trivia-played-today');td.setAttribute('aria-label',p.player+' — played today');}
+          if(i===1&&p.played_today===true&&typeof p.correct_today==='boolean'){
+            td.classList.add(p.correct_today?'trivia-played-today':'trivia-incorrect-today');
+            td.setAttribute('aria-label',p.player+(p.correct_today?' — correct today':' — incorrect or timed out today'));
+          }
           tr.append(td);
         });
         tbody.append(tr);
       });table.append(thead,tbody);wrapper.append(table);content.append(wrapper);
       const legend=el('p',undefined,'trivia-detail trivia-played-legend');
-      legend.append(el('span','Neon green names','trivia-played-today'),document.createTextNode(' = played today'));
+      legend.append(el('span','Green = correct','trivia-played-today'),document.createTextNode(' · '),el('span','Pink = incorrect / timed out','trivia-incorrect-today'),document.createTextNode(' · White = not played today'));
       content.append(legend);
     }
     content.append(el('p','Ranked by lifetime correct answers. Equal totals share a rank.','trivia-detail'),button('BACK TO TODAY',()=>request('status')));
@@ -262,7 +265,7 @@ function practiceAPI(){
   const question={day:'practice',prompt:'Practice round: which symbol is a star?',category:'Interface practice',choices:['Circle ○','Star ★','Triangle △','Square □']};
   return async function(action,extra={}){
     if(action==='reset'){state='ready';selected=null;return {state};}
-    if(action==='leaderboard')return {state:'leaderboard',players:[{player:'DEMO A',correct:8,attempts:10,longest_streak:4,played_today:true},{player:'DEMO B',correct:8,attempts:12,longest_streak:3,played_today:false},{player:'DEMO C',correct:5,attempts:8,longest_streak:2,played_today:true}]};
+    if(action==='leaderboard')return {state:'leaderboard',players:[{player:'DEMO A',correct:8,attempts:10,longest_streak:4,played_today:true,correct_today:true},{player:'DEMO B',correct:8,attempts:12,longest_streak:3,played_today:false,correct_today:false},{player:'DEMO C',correct:5,attempts:8,longest_streak:2,played_today:true,correct_today:false}]};
     if(action==='start'&&state==='ready'){deadline=Date.now()+ROUND_MS;state='playing';}
     if(state==='playing'&&Date.now()>=deadline)state='finished';
     if(action==='answer'&&state==='playing'){selected=extra.choice;state='finished';}
