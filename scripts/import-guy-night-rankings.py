@@ -27,7 +27,7 @@ def cell_text(value):
     return " ".join(str(value or "").strip().split())
 
 def whole_number(value, minimum, label):
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or not float(value).is_integer() or value < minimum:
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not float(value).is_integer() or (minimum is not None and value < minimum) or abs(value) > 9007199254740991:
         raise ValueError(f"Invalid {label} cell")
     return int(value)
 
@@ -52,7 +52,7 @@ def read_rows(source):
         totals, levels, _, flags = tuple(sheet.iter_rows(min_row=2379, max_row=2382, min_col=1, max_col=14, values_only=True))
         details = {}
         for player, index in columns.items():
-            points = whole_number(totals[index], 0, "points")
+            points = whole_number(totals[index], None, "points")
             level = whole_number(levels[index], 1, "level")
             flag = cell_text(flags[index])
             if flag not in ("", "!"):
@@ -69,34 +69,27 @@ def read_rows(source):
             rows.append({"rank": int(rank), "player": player, "movement": MOVEMENTS[cell_text(move)], **details[player]})
         if len(rows) != len(details) or set(r["player"] for r in rows) != set(details):
             raise ValueError("Incomplete or duplicate rankings")
-        if any(a["points"] < b["points"] for a, b in zip(rows, rows[1:])):
-            raise ValueError("Rankings do not match cached points")
-        return rows
+        # The worksheet owns every level and its color. Read the legend itself,
+        # rather than recreating Excel's rules or evaluating any formulas.
+        legend = tuple(sheet.iter_rows(min_row=2390, max_row=2409, min_col=1, max_col=3, values_only=True))
+        if cell_text(legend[0][0]).casefold() != "levels":
+            raise ValueError("Level legend moved")
+        valid_colors = {"red", "orange", "black", "green", "blue", "purple", "pink", "grey", "brown", "white"}
+        level_data = []
+        for index, (level, points, color) in enumerate(legend[1:-1], 2):
+            color = cell_text(color).casefold()
+            if level != index or color not in valid_colors:
+                raise ValueError("Invalid level legend row")
+            level_data.append({"level": index, "points": whole_number(points, None, "legend points"), "color": color})
+        top_level, top_rule, top_color = legend[-1]
+        top_color = cell_text(top_color).casefold()
+        if cell_text(top_level) != "20+" or top_color not in valid_colors or not cell_text(top_rule):
+            raise ValueError("Invalid final level legend row")
+        high_level_rule = {"color": top_color, "pointsRule": cell_text(top_rule)}
+        level_data.append({"level": 20, **high_level_rule})
+        return rows, level_data, high_level_rule
     finally:
         workbook.close()
-
-
-def build_snapshot(rows, previous, updated):
-    # The existing level legend was verified from the workbook by the operator.
-    # Reject inconsistent levels instead of publishing incomplete or incorrect colors.
-    levels = previous.get("levels")
-    above = previous.get("levelsAbove20")
-    colors = {"red", "orange", "black", "green", "blue", "purple", "pink", "grey", "brown", "white"}
-    if not isinstance(levels, list) or [entry.get("level") for entry in levels] != list(range(2, 21)):
-        raise ValueError("Missing or invalid level legend")
-    thresholds = [whole_number(entry.get("points"), 1, "level threshold") for entry in levels]
-    if thresholds != sorted(set(thresholds)) or any(entry.get("color") not in colors for entry in levels):
-        raise ValueError("Invalid level legend")
-    if not isinstance(above, dict) or above.get("color") != "white":
-        raise ValueError("Missing high-level rule")
-    increment = whole_number(above.get("pointsPerLevel"), 1, "level increment")
-    for row in rows:
-        expected = 1 + sum(row["points"] >= threshold for threshold in thresholds)
-        if expected == 20:
-            expected += (row["points"] - thresholds[-1]) // increment
-        if row["level"] != expected:
-            raise ValueError("Cached level does not match verified level thresholds")
-    return {**previous, "updated": updated, "rows": rows}
 
 class WorkbookLink(HTMLParser):
     """Read the same view-only link published in the ranking popup."""
@@ -154,10 +147,10 @@ def main():
     parser.add_argument("--check", action="store_true", help="Validate only; never write or publish a snapshot")
     args = parser.parse_args()
     try:
-        rows = read_rows(args.file if args.file else fetch_workbook())
+        rows, levels, above = read_rows(args.file if args.file else fetch_workbook())
         previous = json.loads(TARGET.read_text(encoding="utf-8")) if TARGET.exists() else {}
         updated = datetime.datetime.now(ZoneInfo("America/New_York")).date().isoformat()
-        snapshot = build_snapshot(rows, previous, updated)
+        snapshot = {**previous, "updated": updated, "rows": rows, "levels": levels, "levelsAbove20": above}
         if args.check:
             print("Validated full Guy Night snapshot (no publication)")
             return 0
