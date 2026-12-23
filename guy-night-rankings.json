@@ -4,57 +4,180 @@
     {
       "rank": 1,
       "player": "DON",
-      "movement": ""
+      "movement": "",
+      "points": 1288,
+      "level": 10
     },
     {
       "rank": 2,
       "player": "SPC",
-      "movement": ""
+      "movement": "",
+      "points": 694,
+      "level": 7
     },
     {
       "rank": 3,
       "player": "RDG",
-      "movement": ""
+      "movement": "",
+      "points": 275,
+      "level": 5
     },
     {
       "rank": 4,
       "player": "DAY",
-      "movement": ""
+      "movement": "",
+      "points": 274,
+      "level": 5
     },
     {
       "rank": 5,
       "player": "FO",
-      "movement": ""
+      "movement": "",
+      "points": 269,
+      "level": 5
     },
     {
       "rank": 6,
       "player": "KAK",
-      "movement": ""
+      "movement": "",
+      "points": 253,
+      "level": 5
     },
     {
       "rank": 7,
       "player": "POD",
-      "movement": ""
+      "movement": "",
+      "points": 223,
+      "level": 4
     },
     {
       "rank": 8,
       "player": "VJG",
-      "movement": "up"
+      "movement": "up",
+      "points": 150,
+      "level": 4
     },
     {
       "rank": 9,
       "player": "BGR",
-      "movement": "down"
+      "movement": "down",
+      "points": 135,
+      "level": 4
     },
     {
       "rank": 10,
       "player": "MAB",
-      "movement": ""
+      "movement": "",
+      "points": 96,
+      "level": 3
     },
     {
       "rank": 11,
       "player": "GPS",
-      "movement": ""
+      "movement": "",
+      "points": 85,
+      "level": 3
     }
-  ]
+  ],
+  "levels": [
+    {
+      "level": 2,
+      "points": 20,
+      "color": "red"
+    },
+    {
+      "level": 3,
+      "points": 60,
+      "color": "orange"
+    },
+    {
+      "level": 4,
+      "points": 120,
+      "color": "black"
+    },
+    {
+      "level": 5,
+      "points": 240,
+      "color": "green"
+    },
+    {
+      "level": 6,
+      "points": 400,
+      "color": "blue"
+    },
+    {
+      "level": 7,
+      "points": 600,
+      "color": "purple"
+    },
+    {
+      "level": 8,
+      "points": 800,
+      "color": "pink"
+    },
+    {
+      "level": 9,
+      "points": 1000,
+      "color": "grey"
+    },
+    {
+      "level": 10,
+      "points": 1200,
+      "color": "brown"
+    },
+    {
+      "level": 11,
+      "points": 1400,
+      "color": "red"
+    },
+    {
+      "level": 12,
+      "points": 1600,
+      "color": "orange"
+    },
+    {
+      "level": 13,
+      "points": 1800,
+      "color": "black"
+    },
+    {
+      "level": 14,
+      "points": 2000,
+      "color": "green"
+    },
+    {
+      "level": 15,
+      "points": 2200,
+      "color": "blue"
+    },
+    {
+      "level": 16,
+      "points": 2400,
+      "color": "purple"
+    },
+    {
+      "level": 17,
+      "points": 2600,
+      "color": "pink"
+    },
+    {
+      "level": 18,
+      "points": 2800,
+      "color": "grey"
+    },
+    {
+      "level": 19,
+      "points": 3000,
+      "color": "brown"
+    },
+    {
+      "level": 20,
+      "points": 3200,
+      "color": "white"
+    }
+  ],
+  "levelsAbove20": {
+    "pointsPerLevel": 200,
+    "color": "white"
+  }
 }

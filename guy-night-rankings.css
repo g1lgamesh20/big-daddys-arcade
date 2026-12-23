@@ -37,3 +37,35 @@
   #guy-night-rankings-dialog{padding:14px}
   #guy-night-rankings-dialog .gn-rank{grid-template-columns:36px minmax(0,1fr) 27px;gap:8px}
 }
+
+/* Original Guy Night score points and level colors, in the same CRT leaderboard. */
+#guy-night-rankings-dialog .gn-rank-with-level{
+  grid-template-columns:34px minmax(0,1fr) 78px 27px;
+  gap:8px;min-height:49px;padding:5px 9px;
+}
+.gn-player{display:grid;gap:3px;min-width:0}
+#guy-night-rankings-dialog .gn-points{font:600 11px/1.2 system-ui,sans-serif;color:#cbb8e2;white-space:nowrap;letter-spacing:.04em}
+.gn-level{
+  display:grid;justify-items:center;align-content:center;gap:2px;
+  min-height:37px;padding:4px 3px;
+  font:800 11px/1.15 system-ui,sans-serif;letter-spacing:.04em;
+  background:var(--level-bg,#282333);color:var(--level-fg,#e4dce9);border:1px solid var(--level-border,#9287a5);
+  border-radius:6px;box-shadow:0 0 6px color-mix(in srgb,var(--level-border,#9287a5) 24%,transparent);
+}
+.gn-level[hidden]{display:none}
+.gn-level-number{font-size:13px;white-space:nowrap}
+.gn-level-color{font-size:9px;white-space:nowrap}
+.gn-level-red{--level-bg:#4e111e;--level-fg:#ff9da7;--level-border:#ff515f}
+.gn-level-orange{--level-bg:#482707;--level-fg:#ffc889;--level-border:#ff9b3d}
+.gn-level-black{--level-bg:#050508;--level-fg:#f1eff6;--level-border:#77727d}
+.gn-level-green{--level-bg:#103820;--level-fg:#91ffa4;--level-border:#60e583}
+.gn-level-blue{--level-bg:#102c54;--level-fg:#a0d5ff;--level-border:#53a8ff}
+.gn-level-purple{--level-bg:#35134f;--level-fg:#e3b5ff;--level-border:#bd77ff}
+.gn-level-pink{--level-bg:#461536;--level-fg:#ffb0e5;--level-border:#ff6bc9}
+.gn-level-grey{--level-bg:#393942;--level-fg:#e1e1e8;--level-border:#a6a6b5}
+.gn-level-brown{--level-bg:#49280e;--level-fg:#f7c48f;--level-border:#bb8050}
+.gn-level-white{--level-bg:#f0eef5;--level-fg:#211a2b;--level-border:#fff}
+@media(max-width:350px){
+  #guy-night-rankings-dialog .gn-rank-with-level{grid-template-columns:27px minmax(0,1fr) 63px 21px;gap:6px;padding:5px 6px}
+  #guy-night-rankings-dialog .gn-rank-with-level strong{font-size:11px}
+}
