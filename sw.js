@@ -1,5 +1,5 @@
 
-const CACHE = 'hall-of-legends-v41-guy-night-badges';
+const CACHE = 'hall-of-legends-v42-everyday-hero';
 
 const FILES = [
   './',
@@ -9,20 +9,21 @@ const FILES = [
   './seasonal-effects.css?v=frame-alignment-20261223',
   './seasonal-effects.js?v=ornaments-20261223',
   './script.js',
+  './guy-night-permanent-awards.js?v=everyday-hero-20261223',
   './player-pass-preview.js?v=guy-night-badges-20261223',
   './player-pass-startup.js?v=guy-night-badges-20261223',
   './player-pass-integration.js?v=guy-night-badges-20261223',
   './advanced-player-stats.js?v=20261222',
-  './trophy-hunter-trends.js?v=20261222',
+  './trophy-hunter-trends.js?v=everyday-hero-20261223',
   './fight-club-awards.js?v=fellowship-20261216',
   './performance-badges.js?v=20261222',
-  './script.js?v=guy-night-badges-20261223',
+  './script.js?v=everyday-hero-20261223',
   './arcade-live.js?v=performance-20261222',
   './game-marquee.js',
   './game-logo-map.json',
   './iscored-game-scoring.json',
   './iscored-game-tags.json',
-  './achievement-showcase.js?v=trivia-live-20261222',
+  './achievement-showcase.js?v=everyday-hero-20261223',
   './daily-retro-trivia.css?v=trivia-nav-20261222',
   './daily-retro-trivia.js?v=trivia-nav-20261222',
   './trivia-permanent-awards.js?v=20261222',
