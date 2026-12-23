@@ -407,7 +407,7 @@
 .deck-tab[aria-expanded="true"]{background:linear-gradient(140deg,#34304d,#121525);box-shadow:0 0 19px currentColor,inset 0 0 14px #ffffff12}
 .deck-symbol{font-size:37px;line-height:1}.deck-pac{font-family:Arial,sans-serif;font-size:48px}.deck-destinations{padding-top:15px}.deck-group:not([hidden]){display:grid;gap:10px}
 .deck-action{min-height:68px;border-radius:16px;background:linear-gradient(160deg,#20233a,#0c1020);border:2px solid currentColor;color:#a2ff74;box-shadow:0 0 12px #a2ff7440,inset 0 0 10px #ffffff0b;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;cursor:pointer;padding:12px 8px;font-size:clamp(12px,3vw,17px);letter-spacing:.04em;touch-action:manipulation}
-.deck-action small{font-size:10px;letter-spacing:.15em;color:#d7d8e4}.deck-pink{color:#ff77cb;box-shadow:0 0 12px #ff77cb50}.deck-cyan{color:#75e9ff;box-shadow:0 0 12px #75e9ff50}
+.deck-action small{font-size:10px;letter-spacing:.15em;color:#d7d8e4;text-transform:uppercase;text-align:center;line-height:1.45;overflow-wrap:anywhere;max-width:100%}.deck-pink{color:#ff77cb;box-shadow:0 0 12px #ff77cb50}.deck-cyan{color:#75e9ff;box-shadow:0 0 12px #75e9ff50}
 .deck-tab:focus-visible,.deck-action:focus-visible{outline:3px solid white;outline-offset:3px}
 body:not(.deck-showcase-visible) #arcade-showcase{display:none!important}
 body.deck-showcase-visible #arcade-showcase .arcade-showcase-nav,body.deck-showcase-visible #arcade-showcase .arcade-showcase-hint{display:none!important}
@@ -541,16 +541,16 @@ body:not(.arcade-deck-modal-open) .thursday-challenge{display:none!important}
 <button type="button" id="daily-retro-trivia-open" class="deck-action deck-purple" aria-haspopup="dialog" hidden><strong>RETRO TRIVIA</strong><small>DAILY TRIVIA QUESTIONS</small></button>
 </div>
 <div class="deck-group" data-deck-panel="trophies" hidden>
-<button type="button" class="deck-action deck-green" data-deck-action="achievements"><strong>ACHIEVEMENTS</strong></button>
-<button type="button" class="deck-action deck-pink" data-deck-action="hunters"><strong>TROPHY HUNTERS</strong></button>
+<button type="button" class="deck-action deck-green" data-deck-action="achievements"><strong>ACHIEVEMENTS</strong><small>UNLOCKABLE ARCADE TROPHIES</small></button>
+<button type="button" class="deck-action deck-pink" data-deck-action="hunters"><strong>TROPHY HUNTERS</strong><small>RANKED BY TROPHIES EARNED</small></button>
 
-<button type="button" id="olympic-hof-open" class="deck-action deck-cyan" aria-haspopup="dialog" aria-controls="olympic-hof-dialog"><strong>ARCADE OLYMPICS</strong></button>
-<button type="button" id="guy-night-rankings-open" class="deck-action deck-purple" aria-haspopup="dialog" aria-controls="guy-night-rankings-dialog"><strong>GUY NIGHT ACHIEVEMENTS</strong></button>
+<button type="button" id="olympic-hof-open" class="deck-action deck-cyan" aria-haspopup="dialog" aria-controls="olympic-hof-dialog"><strong>ARCADE OLYMPICS</strong><small>Since 2015</small></button>
+<button type="button" id="guy-night-rankings-open" class="deck-action deck-purple" aria-haspopup="dialog" aria-controls="guy-night-rankings-dialog"><strong>GUY NIGHT ACHIEVEMENTS</strong><small>The O.G. Guy Night Achievements</small></button>
 </div>
 <div class="deck-group" data-deck-panel="players" hidden>
-<button type="button" class="deck-action deck-cyan" data-deck-action="cards"><strong>🪪 PLAYER CARDS</strong></button>
-<button type="button" class="deck-action deck-green" data-deck-action="leaders"><strong>🏅 OVERALL LEADERS</strong></button>
-<button type="button" id="trivia-leaderboard-open" class="deck-action deck-purple" aria-haspopup="dialog" hidden><strong>🕹️ TRIVIA LEADERBOARD</strong></button>
+<button type="button" class="deck-action deck-cyan" data-deck-action="cards"><strong>🪪 PLAYER CARDS</strong><small>PLAYER PROFILES &amp; STATS</small></button>
+<button type="button" class="deck-action deck-green" data-deck-action="leaders"><strong>🏅 OVERALL LEADERS</strong><small>ARCADE SCORE RANKINGS</small></button>
+<button type="button" id="trivia-leaderboard-open" class="deck-action deck-purple" aria-haspopup="dialog" hidden><strong>🕹️ TRIVIA LEADERBOARD</strong><small>DAILY TRIVIA RANKINGS</small></button>
 </div></div>
 </section><section id="birthday-spotlight" aria-label="Birthday Spotlight" aria-live="polite" hidden></section><section id="seasonal-featured-events" class="legends" aria-label="Seasonal arcade events" aria-live="polite" hidden></section>
 <style>
@@ -2100,7 +2100,7 @@ document.querySelectorAll('[data-duel-sound-preview]').forEach(button=>button.ad
   </div>
 </dialog>
 <script defer src="olympic-hall-of-fame.js?v=placement-average-20261208"></script>
-<script defer src="notification-target.js?v=warm-resume-20261222"></script><script defer src="notification-navigation.js?v=warm-resume-20261222"></script><script src="fight-club-console.js?v=multiplayer-stage4-20261220" defer></script><script src="monthly-challenge-display.js?v=coming-soon-20261210" defer></script><link rel="stylesheet" href="guy-night-rankings.css?v=workbook-link-20261223">
+<script defer src="notification-target.js?v=warm-resume-20261222"></script><script defer src="notification-navigation.js?v=warm-resume-20261222"></script><script src="fight-club-console.js?v=multiplayer-stage4-20261220" defer></script><script src="monthly-challenge-display.js?v=coming-soon-20261210" defer></script><link rel="stylesheet" href="guy-night-rankings.css?v=crt-leaderboard-20261223">
 <dialog id="guy-night-rankings-dialog" aria-labelledby="guy-night-rankings-title">
   <div class="gn-heading"><h2 id="guy-night-rankings-title">GUY NIGHT ACHIEVEMENTS</h2><button type="button" aria-label="Close Guy Night Achievements">✕</button></div>
   <p id="guy-night-rankings-status" role="status">Loading rankings…</p>
