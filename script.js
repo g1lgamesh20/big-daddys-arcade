@@ -536,7 +536,7 @@ async function readGuyNightBadges(){
     if(!res.ok)return;
     const data=await res.json();
     if(data.schema_version!==1||!Array.isArray(data.awards))return;
-    data.awards.push(...await window.arcadeFetchDuelAwards(),...await (window.arcadeFetchFightClubAwards?.()||[]),...await (window.arcadeFetchTriviaAwards?.()||[]));
+    data.awards.push(...await window.arcadeFetchDuelAwards(),...await (window.arcadeFetchFightClubAwards?.()||[]),...await (window.arcadeFetchTriviaAwards?.()||[]),...await (window.arcadeFetchGuyNightAwards?.()||[]));
     const counts={}, monthly={}, detail={}, seen=new Set(), dailyDays={};
     for(const award of data.awards){
       if(!award||typeof award.id!=='string'||!award.id.trim()
@@ -593,6 +593,7 @@ async function readGuyNightBadges(){
   window.addEventListener('arcade-guy-night-badges-changed',()=>{if(!dialog.hidden&&!document.hidden)void refreshProfilePerformance?.();});
   const winsPoll=window.arcadeVisiblePoll(refreshWins,10*60*1000);
   window.addEventListener('arcade-trivia-awards-changed',winsPoll.refresh);
+  window.addEventListener('arcade-guy-night-badges-changed',winsPoll.refresh);
   // Recheck the permanent verified-awards ledger when players return to the app.
   // This refresh never writes trophies or triggers push notifications.
   setInterval(()=>{if(!document.hidden)featured();},60*1000);
@@ -1262,4 +1263,5 @@ async function arcadeSubmitTrash(){
   });
   const huntersPoll=window.arcadeVisiblePoll(refresh,10*60*1000);
   window.addEventListener('arcade-trivia-awards-changed',huntersPoll.refresh);
+  window.addEventListener('arcade-guy-night-badges-changed',huntersPoll.refresh);
 })();

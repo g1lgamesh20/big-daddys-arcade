@@ -1,0 +1,3 @@
+# Everyday Hero (operator reference)
+
+One Epic permanent secret trophy per player, derived from the first verified Hero of the Week issue in the private append-only Guy Night action history. Removal, reassignment and subsequent grants never revoke or duplicate it. Scumbag does not qualify. Public RPC projects earned trophies only, no audit reason or actor; the gallery conceals unearned title/emoji/description and supports existing verified DON reveal. Public Legends Hub shows generic secret unlock announcements. Trophy Hunters, Player Cards, personal inbox, gallery, and Divine Platinum use the verified projection; scheduled ledger sync deduplicates IDs. No new push routing enabled. Migration applied and rollback tests passed; zero real awards at rollout.

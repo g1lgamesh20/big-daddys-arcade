@@ -124,6 +124,7 @@
     "holiday_milestone:25": "epic",
     "arcade_olympics_milestone:5": "epic",
     "secret_high_five": "epic",
+    "secret_everyday_hero": "epic",
     "secret_pong_perfection": "epic",
     "secret_photo_finish": "epic",
     "secret_arcade_hopper": "epic",
@@ -397,6 +398,7 @@
       'Hidden Wave 2 trophy. Awaiting verified historical evidence before automatic issuance.');
   }
 
+  add('secret_everyday_hero','special','🦸','Everyday Hero','Not all heroes wear capes.','secret_everyday_hero',0,'live','Verified permanent secret trophy.');
   for(const [id,emoji,name,description] of window.arcadeDuelAchievementCatalog)add(id,'duel',emoji,name,description,id);
   for(const [id,emoji,name,description,rarity] of (window.arcadeTriviaAchievementCatalog||[]))add(id,rarity==='divine'?'divine':'trivia',emoji,name,description,id,0,'live','Earned trophies are permanent; missed days, wrong answers and timeouts break a correct-answer streak.');
   // Validate the full catalog after every achievement has been registered.
@@ -427,6 +429,7 @@
   ])));
   // These are discovery hints only; no client-side action can award a trophy.
   const SECRET_GOALS={
+    secret_everyday_hero:'Receive Hero of the Week from Big Daddy for the first time.',
     secret_fatality_dealt:'Win a verified played Duel with a positive score at least five times your rival’s positive score.',
     secret_fatality_received:'Lose a verified played Duel in which your rival scores at least five times your positive score.',
     secret_frogger_management:'Challenge FO to a Duel on Frogger. FO earns this by submitting a verified qualifying score in a Frogger Duel.',
@@ -775,7 +778,7 @@
           seenIds.add(entry.id);awards.push(entry);
         }
       }
-      const duelAwards=[...await window.arcadeFetchDuelAwards(),...await (window.arcadeFetchFightClubAwards?.()||[]),...await (window.arcadeFetchTriviaAwards?.()||[])];
+      const duelAwards=[...await window.arcadeFetchDuelAwards(),...await (window.arcadeFetchFightClubAwards?.()||[]),...await (window.arcadeFetchTriviaAwards?.()||[]),...await (window.arcadeFetchGuyNightAwards?.()||[])];
       const duelSeen=new Set(awards.map(a=>a.id));
       for(const entry of duelAwards)if(!duelSeen.has(entry.id)){duelSeen.add(entry.id);awards.push(entry);}
       history=rawHistory?.schema_version===1?rawHistory:{};
@@ -907,4 +910,5 @@
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!dialog.hidden)loadData();});
   window.addEventListener('arcade-easter-egg-earned',()=>{if(!dialog.hidden)loadData();});
   window.addEventListener('arcade-trivia-awards-changed',()=>{if(!dialog.hidden)loadData();});
+  window.addEventListener('arcade-guy-night-badges-changed',()=>{if(!dialog.hidden)loadData();});
 })();

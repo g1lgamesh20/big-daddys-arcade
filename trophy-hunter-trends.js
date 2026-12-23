@@ -49,17 +49,19 @@ async function fetchDynamic(adapters,fetchImpl=fetch){
    if(offset>=100000)throw Error('Award page safety limit');
   }
  }
- const [duels,trivia,fight]=await Promise.all([
+ const [duels,trivia,fight,heroes]=await Promise.all([
   pages(API+'/rest/v1/rpc/arcade_duel_permanent_awards?order=id.asc',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}),
   pages(API+'/rest/v1/arcade_trivia_awards?select=type,player,date,verified_at&order=type.asc,player.asc',{}),
-  read(API+'/functions/v1/fight-club-event')
+  read(API+'/functions/v1/fight-club-event'),
+  pages(API+'/rest/v1/rpc/arcade_guy_night_permanent_awards?order=id.asc',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})
  ]);
  if(fight?.ok!==true||!Array.isArray(fight.events))throw Error('Invalid Fight Club evidence');
  const duelTypes=new Set(adapters.arcadeDuelAchievementCatalog.map(x=>x[0]));duelTypes.add('divine_god_of_war');
  const triviaTypes=new Set(adapters.arcadeTriviaAchievementCatalog.map(x=>x[0]));
  const duelAwards=duels.filter(x=>x&&duelTypes.has(x.type)&&typeof x.id==='string'&&typeof x.player==='string');
  const triviaAwards=trivia.filter(x=>x&&triviaTypes.has(x.type)&&typeof x.player==='string'&&/^[A-Z0-9 ]{1,24}$/.test(x.player)&&validDate(x.date)&&Number.isFinite(Date.parse(x.verified_at))).map(x=>({...x,id:x.type+':'+x.player}));
- return [...duelAwards,...adapters.arcadeDeriveFightClubAwards(fight.events),...triviaAwards];
+ const heroAwards=heroes.filter(x=>x?.type==='secret_everyday_hero'&&typeof x.player==='string'&&x.id===x.type+':'+x.player&&validDate(x.date)&&Number.isFinite(Date.parse(x.verified_at)));
+ return [...duelAwards,...adapters.arcadeDeriveFightClubAwards(fight.events),...triviaAwards,...heroAwards];
 }
 const api={day,shift,record,initial,movement,bestFor,fetchDynamic};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.arcadeTrophyHunterTrends=api;
