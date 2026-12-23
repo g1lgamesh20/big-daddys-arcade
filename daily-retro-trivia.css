@@ -57,3 +57,5 @@
 /* Today's resolved official attempts: the name alone lights up. */
 .trivia-table td.trivia-played-today,.trivia-played-legend .trivia-played-today{color:#86ff63;font-weight:900;text-shadow:0 0 5px #86ff6388,0 0 12px #56ff3380}
 .trivia-played-legend{margin:9px 0 0}
+
+.trivia-table td.trivia-incorrect-today,.trivia-played-legend .trivia-incorrect-today{color:#ff77cb;font-weight:900;text-shadow:0 0 5px #ff77cb99,0 0 12px #ff369d88}
