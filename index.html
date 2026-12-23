@@ -545,6 +545,7 @@ body:not(.arcade-deck-modal-open) .thursday-challenge{display:none!important}
 <button type="button" class="deck-action deck-pink" data-deck-action="hunters"><strong>TROPHY HUNTERS</strong></button>
 
 <button type="button" id="olympic-hof-open" class="deck-action deck-cyan" aria-haspopup="dialog" aria-controls="olympic-hof-dialog"><strong>ARCADE OLYMPICS</strong></button>
+<button type="button" id="guy-night-rankings-open" class="deck-action deck-purple" aria-haspopup="dialog" aria-controls="guy-night-rankings-dialog"><strong>GUY NIGHT ACHIEVEMENTS</strong></button>
 </div>
 <div class="deck-group" data-deck-panel="players" hidden>
 <button type="button" class="deck-action deck-cyan" data-deck-action="cards"><strong>🪪 PLAYER CARDS</strong></button>
@@ -2099,4 +2100,12 @@ document.querySelectorAll('[data-duel-sound-preview]').forEach(button=>button.ad
   </div>
 </dialog>
 <script defer src="olympic-hall-of-fame.js?v=placement-average-20261208"></script>
-<script defer src="notification-target.js?v=warm-resume-20261222"></script><script defer src="notification-navigation.js?v=warm-resume-20261222"></script><script src="fight-club-console.js?v=multiplayer-stage4-20261220" defer></script><script src="monthly-challenge-display.js?v=coming-soon-20261210" defer></script></body></html>
+<script defer src="notification-target.js?v=warm-resume-20261222"></script><script defer src="notification-navigation.js?v=warm-resume-20261222"></script><script src="fight-club-console.js?v=multiplayer-stage4-20261220" defer></script><script src="monthly-challenge-display.js?v=coming-soon-20261210" defer></script><link rel="stylesheet" href="guy-night-rankings.css?v=20261223">
+<dialog id="guy-night-rankings-dialog" aria-labelledby="guy-night-rankings-title">
+  <div class="gn-heading"><h2 id="guy-night-rankings-title">GUY NIGHT ACHIEVEMENTS</h2><button type="button" aria-label="Close Guy Night Achievements">✕</button></div>
+  <p id="guy-night-rankings-status" role="status">Loading rankings…</p>
+  <ol id="guy-night-rankings-list" aria-label="Guy Night achievement rankings"></ol>
+  <p class="gn-footnote">↑ Moved up · ↓ Moved down</p>
+</dialog>
+<script defer src="guy-night-rankings.js?v=20261223"></script>
+</body></html>
