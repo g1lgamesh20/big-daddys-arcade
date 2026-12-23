@@ -462,8 +462,18 @@ body.arcade-deck-modal-open{overflow:hidden}
 #trophy-hunters-dialog .trophy-hunters-row .trophy-hunters-count{font-size:clamp(11px,2vw,14px)!important;text-align:right;line-height:1.5}
 @media(max-width:620px){#trophy-hunters-dialog .trophy-hunters-row{grid-template-columns:50px minmax(0,1fr)!important;row-gap:5px!important}#trophy-hunters-dialog .trophy-hunters-row .trophy-hunters-count{grid-column:2!important;text-align:left!important}#trophy-hunters-dialog .trophy-hunters-row strong{font-size:clamp(12px,3.4vw,17px)!important}}
 </style><style id="arcade-trophy-podium-final-tune">
-/* Restore View All leaderboard to its original vertical position; retain pixel names. */
-#trophy-hunters-dialog .leaders-dialog-inner{margin:0 auto!important;max-height:calc(100dvh - 100px)!important}
+/* View All: keep the close button below iPhone status-bar/notch shading. */
+#trophy-hunters-dialog:not([hidden]){
+  --th-safe-top:max(26px,calc(env(safe-area-inset-top,0px) + 18px));
+  --th-safe-bottom:max(20px,calc(env(safe-area-inset-bottom,0px) + 12px));
+  box-sizing:border-box!important;
+  padding:var(--th-safe-top) 12px var(--th-safe-bottom)!important;
+}
+#trophy-hunters-dialog .leaders-dialog-inner{
+  box-sizing:border-box!important;
+  margin:0 auto!important;
+  max-height:calc(100dvh - var(--th-safe-top,26px) - var(--th-safe-bottom,20px))!important;
+}
 /* The podium is inside the Control Deck's own modal, not the View All dialog. */
 .arcade-deck-dialog[data-theme="hunters"] .arcade-deck-dialog-inner{margin-top:clamp(38px,7vh,76px)!important}
 .arcade-deck-dialog[data-theme="hunters"] .arcade-deck-dialog-head{padding-top:12px!important;padding-bottom:18px!important}
