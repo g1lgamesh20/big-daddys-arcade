@@ -21,10 +21,11 @@ assert(!Object.hasOwn(h.snapshots,'2026-12-22'));
 assert.equal(trend.bestFor(h,'DON').date,'2026-12-22');
 assert.throws(()=>trend.record({schema_version:1},a,now));
 const dynamic=Array.from({length:100},(_,i)=>({id:'duel_issue:P'+i,type:'duel_issue',player:'P'+i}));
+const hero={id:'secret_everyday_hero:DON',type:'secret_everyday_hero',player:'DON',date:'2026-12-22',verified_at:'2026-12-23T02:00:00Z'};
 let calls=[];
-const mock=async url=>{calls.push(url);return {ok:true,json:async()=>url.includes('fight-club')?{ok:true,events:[]}:url.includes('arcade_trivia_awards')?[]:url.includes('offset=0')?dynamic:[]}};
+const mock=async url=>{calls.push(url);return {ok:true,json:async()=>url.includes('fight-club')?{ok:true,events:[]}:url.includes('arcade_trivia_awards')?[]:url.includes('arcade_guy_night_permanent_awards')?[hero]:url.includes('offset=0')?dynamic:[]}};
 (async()=>{
- const awards=await trend.fetchDynamic(ctx.window,mock);assert.equal(awards.length,100);assert(calls.some(u=>u.includes('offset=100')));
+ const awards=await trend.fetchDynamic(ctx.window,mock);assert.equal(awards.length,101);assert(awards.some(a=>a.id===hero.id));assert(calls.some(u=>u.includes('offset=100')));
  await assert.rejects(trend.fetchDynamic(ctx.window,async url=>({ok:!url.includes('fight-club'),json:async()=>[]})));
  console.log('Trophy Hunters movement, shared competition ranks, observed bests, paging and failed-source safeguards passed');
 })().catch(e=>{console.error(e);process.exitCode=1});
