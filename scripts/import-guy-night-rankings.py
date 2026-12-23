@@ -1,4 +1,4 @@
-"""Read only the Guy Night rank block from a saved Excel workbook."""
+"""Import the verified Guy Night rankings, points, levels, and reward flags."""
 import argparse
 import datetime
 import io
@@ -26,22 +26,77 @@ MAX_BYTES = 30 * 1024 * 1024
 def cell_text(value):
     return " ".join(str(value or "").strip().split())
 
+def whole_number(value, minimum, label):
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not float(value).is_integer() or value < minimum:
+        raise ValueError(f"Invalid {label} cell")
+    return int(value)
+
+
 def read_rows(source):
     workbook = load_workbook(source, read_only=True, data_only=True)
     try:
         sheet = workbook["Achievements"]
+        # Names in row 2 identify the player columns; never infer from rank order.
+        header = next(sheet.iter_rows(min_row=2, max_row=2, min_col=1, max_col=14, values_only=True))
+        columns = {}
+        for index, value in enumerate(header):
+            player = PLAYERS.get(cell_text(value).casefold())
+            if player:
+                if player in columns:
+                    raise ValueError("Duplicate player header")
+                columns[player] = index
+        if set(columns) != set(PLAYERS.values()):
+            raise ValueError("Player header changed")
+
+        # Read the saved formula values and the operator's reward flags together.
+        totals, levels, _, flags = tuple(sheet.iter_rows(min_row=2379, max_row=2382, min_col=1, max_col=14, values_only=True))
+        details = {}
+        for player, index in columns.items():
+            points = whole_number(totals[index], 0, "points")
+            level = whole_number(levels[index], 1, "level")
+            flag = cell_text(flags[index])
+            if flag not in ("", "!"):
+                raise ValueError("Unexpected reward flag")
+            details[player] = {"points": points, "level": level, "rewardPending": flag == "!"}
+
         if cell_text(sheet["M2384"].value).casefold() != "rank":
             raise ValueError("Rank header moved")
         rows = []
         for move, rank, name in sheet.iter_rows(min_row=2385, max_row=2395, min_col=12, max_col=14, values_only=True):
             if isinstance(rank, bool) or rank != len(rows) + 1 or cell_text(name).casefold() not in PLAYERS or cell_text(move) not in MOVEMENTS:
                 raise ValueError("Unexpected rank, player or arrow")
-            rows.append({"rank": int(rank), "player": PLAYERS[cell_text(name).casefold()], "movement": MOVEMENTS[cell_text(move)]})
-        if len(rows) != 11 or len({r["player"] for r in rows}) != 11:
+            player = PLAYERS[cell_text(name).casefold()]
+            rows.append({"rank": int(rank), "player": player, "movement": MOVEMENTS[cell_text(move)], **details[player]})
+        if len(rows) != len(details) or set(r["player"] for r in rows) != set(details):
             raise ValueError("Incomplete or duplicate rankings")
+        if any(a["points"] < b["points"] for a, b in zip(rows, rows[1:])):
+            raise ValueError("Rankings do not match cached points")
         return rows
     finally:
         workbook.close()
+
+
+def build_snapshot(rows, previous, updated):
+    # The existing level legend was verified from the workbook by the operator.
+    # Reject inconsistent levels instead of publishing incomplete or incorrect colors.
+    levels = previous.get("levels")
+    above = previous.get("levelsAbove20")
+    colors = {"red", "orange", "black", "green", "blue", "purple", "pink", "grey", "brown", "white"}
+    if not isinstance(levels, list) or [entry.get("level") for entry in levels] != list(range(2, 21)):
+        raise ValueError("Missing or invalid level legend")
+    thresholds = [whole_number(entry.get("points"), 1, "level threshold") for entry in levels]
+    if thresholds != sorted(set(thresholds)) or any(entry.get("color") not in colors for entry in levels):
+        raise ValueError("Invalid level legend")
+    if not isinstance(above, dict) or above.get("color") != "white":
+        raise ValueError("Missing high-level rule")
+    increment = whole_number(above.get("pointsPerLevel"), 1, "level increment")
+    for row in rows:
+        expected = 1 + sum(row["points"] >= threshold for threshold in thresholds)
+        if expected == 20:
+            expected += (row["points"] - thresholds[-1]) // increment
+        if row["level"] != expected:
+            raise ValueError("Cached level does not match verified level thresholds")
+    return {**previous, "updated": updated, "rows": rows}
 
 class WorkbookLink(HTMLParser):
     """Read the same view-only link published in the ranking popup."""
@@ -96,16 +151,21 @@ def fetch_workbook():
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--file", type=pathlib.Path, help="Test/import a saved workbook instead of downloading")
+    parser.add_argument("--check", action="store_true", help="Validate only; never write or publish a snapshot")
     args = parser.parse_args()
     try:
         rows = read_rows(args.file if args.file else fetch_workbook())
         previous = json.loads(TARGET.read_text(encoding="utf-8")) if TARGET.exists() else {}
-        if previous.get("rows") == rows:
-            print("Rankings unchanged")
-            return 0
         updated = datetime.datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+        snapshot = build_snapshot(rows, previous, updated)
+        if args.check:
+            print("Validated full Guy Night snapshot (no publication)")
+            return 0
+        if previous == snapshot:
+            print("Rankings already verified today")
+            return 0
         temporary = TARGET.with_suffix(".tmp")
-        temporary.write_text(json.dumps({"updated": updated, "rows": rows}, indent=2) + "\n", encoding="utf-8")
+        temporary.write_text(json.dumps(snapshot, indent=2) + "\n", encoding="utf-8")
         temporary.replace(TARGET)
         print("Rankings imported")
         return 0
