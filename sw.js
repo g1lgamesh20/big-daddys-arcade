@@ -1,11 +1,12 @@
 
-const CACHE = 'hall-of-legends-v48-trivia-today-results';
+const CACHE = 'hall-of-legends-v49-profile-design-four-tabs';
 
 const FILES = [
   './',
   './index.html',
   './style.css',
   './style.css?v=divine-intense-20261223',
+  './player-profile-preview.css?v=profile-design-20261223',
   './seasonal-effects.css?v=frame-alignment-20261223',
   './seasonal-effects.js?v=ornaments-20261223',
   './script.js',
@@ -17,7 +18,7 @@ const FILES = [
   './trophy-hunter-trends.js?v=everyday-hero-20261223',
   './fight-club-awards.js?v=fellowship-20261216',
   './performance-badges.js?v=20261222',
-  './script.js?v=everyday-hero-20261223',
+  './script.js?v=profile-design-20261223',
   './arcade-live.js?v=performance-20261222',
   './guy-night-rankings.css?v=crt-leaderboard-20261223',
   './guy-night-rankings.js?v=20261223',
