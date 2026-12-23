@@ -1,0 +1,12 @@
+#guy-night-rankings-dialog{width:min(420px,calc(100% - 28px));max-height:calc(100dvh - 32px);overflow:auto;box-sizing:border-box;background:linear-gradient(155deg,#221431,#0b1023);color:#fff;border:2px solid #bf89ff;border-radius:18px;padding:18px;box-shadow:0 0 26px #a268ff9c;font-family:system-ui,sans-serif}
+#guy-night-rankings-dialog::backdrop{background:#030513d9}
+.gn-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.gn-heading h2{font-size:clamp(15px,4.3vw,22px);line-height:1.2;letter-spacing:.04em;color:#d4a7ff;margin:0;text-shadow:0 0 8px #b66afd}
+.gn-heading button{flex:none;width:42px;height:42px;background:#1c122d;border:1px solid #bf89ff;border-radius:10px;color:white;font-size:20px;cursor:pointer}
+#guy-night-rankings-status{font-size:12px;color:#cbb8e2;margin:0 0 12px}
+#guy-night-rankings-list{list-style:none;display:grid;gap:6px;padding:0;margin:0}
+.gn-rank{display:grid;grid-template-columns:42px 1fr 34px;align-items:center;min-height:38px;padding:4px 10px;gap:10px;border:1px solid #8158a766;border-radius:8px;background:#120f23;font-size:17px}
+.gn-place{text-align:center;font-weight:900;color:#c9a8e9}.gn-rank-1 .gn-place{color:#fce6a0}.gn-rank-2 .gn-place{color:#d8dce9}.gn-rank-3 .gn-place{color:#f3ab77}
+.gn-rank-1{border-color:#f4d075;box-shadow:0 0 8px #f4d07544}.gn-rank-2{border-color:#a9bedc}.gn-rank-3{border-color:#d49160}
+.gn-movement{text-align:center;font-size:24px;font-weight:900;line-height:1}.gn-up{color:#68ff90}.gn-down{color:#ff6578}
+.gn-footnote{font-size:11px;color:#cbb8e2;margin:12px 0 0;text-align:center}

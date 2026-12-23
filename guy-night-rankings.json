@@ -1,0 +1,60 @@
+{
+  "updated": "2026-12-23",
+  "rows": [
+    {
+      "rank": 1,
+      "player": "DON",
+      "movement": ""
+    },
+    {
+      "rank": 2,
+      "player": "SPC",
+      "movement": ""
+    },
+    {
+      "rank": 3,
+      "player": "RDG",
+      "movement": ""
+    },
+    {
+      "rank": 4,
+      "player": "DAY",
+      "movement": ""
+    },
+    {
+      "rank": 5,
+      "player": "FO",
+      "movement": ""
+    },
+    {
+      "rank": 6,
+      "player": "KAK",
+      "movement": ""
+    },
+    {
+      "rank": 7,
+      "player": "POD",
+      "movement": ""
+    },
+    {
+      "rank": 8,
+      "player": "VJG",
+      "movement": "up"
+    },
+    {
+      "rank": 9,
+      "player": "BGR",
+      "movement": "down"
+    },
+    {
+      "rank": 10,
+      "player": "MAB",
+      "movement": ""
+    },
+    {
+      "rank": 11,
+      "player": "GPS",
+      "movement": ""
+    }
+  ]
+}
