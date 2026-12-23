@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "started_on": "2026-12-22",
-  "updated_at": "2026-12-23T02:35:32.083Z",
+  "updated_at": "2026-12-23T03:22:42.885Z",
   "snapshots": {
     "2026-12-22": {
       "SPC": 1,
@@ -12,7 +12,7 @@
       "POD": 6,
       "BGR": 7,
       "DAY": 8,
-      "MAB": 8,
+      "MAB": 9,
       "FO": 10,
       "GPS": 11,
       "BOB": 12,
