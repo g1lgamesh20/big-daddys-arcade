@@ -24,6 +24,17 @@ window.arcadeCountableAwards=function(rows){
   const gold=new Set(rows.filter(a=>a?.type==='gotm_podium_1').map(a=>String(a.player||'').trim().toUpperCase()+':'+String(a.event_month||a.date||'').slice(0,7)));
   return rows.filter(a=>a?.type!=='gotm_champion'||!gold.has(String(a.player||'').trim().toUpperCase()+':'+String(a.event_month||a.date||'').slice(0,7)));
 };
+// Guy Night reputation badges are operator-issued and never count as trophies.
+const guyNightBadgeMeta=Object.freeze({
+  scumbag:['🗑️','Scumbag of the Week','Guy Night cleanup duty — issued by Big Daddy.'],
+  hero:['🦸','Hero of the Week','Recognized for a considerate or awesome act at Guy Night.']
+});
+async function readGuyNightBadges(){
+  const r=await fetch('https://jrqzwlowxofnyqpmjgkg.supabase.co/rest/v1/rpc/arcade_guy_night_badges',{method:'POST',headers:{apikey:'sb_publishable_AYOK3FB6Kw0Oun_Sugq1wQ_brAZ3VRi','Content-Type':'application/json'},body:'{}',cache:'no-store'});
+  if(!r.ok)throw Error('Guy Night badges unavailable');
+  const rows=await r.json();if(!Array.isArray(rows))throw Error('Invalid badge report');
+  return rows.filter(b=>b&&b.active===true&&typeof b.player==='string'&&Object.hasOwn(guyNightBadgeMeta,b.badge));
+}
 // Player stat cards: read-only iScored scoreboard and permanent verified challenge trophy collection.
 (function initArcadePlayerCards(){
   const dialog=document.querySelector('#player-dialog');
@@ -315,8 +326,32 @@ window.arcadeCountableAwards=function(rows){
         badgeGroup.append(button);
       }
     }
-    refreshProfilePerformance=refreshPerformance;
-    void refreshPerformance();
+    let guyNightRenderToken=0;
+    async function refreshGuyNight(){
+      const token=++guyNightRenderToken;
+      const rows=await readGuyNightBadges().catch(()=>[]);
+      if(token!==guyNightRenderToken||!name.isConnected||dialog.hidden)return;
+      const wanted=rows.filter(b=>b.player===p.player);
+      const old=[...badgeGroup.querySelectorAll('[data-guy-night-badge]')];
+      if(old.map(x=>x.dataset.guyNightBadge+':'+x.dataset.issuedAt).join(',')===wanted.map(b=>b.badge+':'+b.issued_at).join(','))return;
+      if(old.some(x=>x.getAttribute('aria-expanded')==='true'))badgeDetails.hidden=true;
+      old.forEach(x=>x.remove());
+      for(const b of wanted){
+        const [icon,label,description]=guyNightBadgeMeta[b.badge],button=document.createElement('button');
+        button.type='button';button.textContent=icon;button.dataset.guyNightBadge=b.badge;button.dataset.issuedAt=b.issued_at;
+        button.setAttribute('aria-label',label);button.setAttribute('aria-expanded','false');
+        button.style.cssText='font-size:24px;padding:3px;border:1px solid '+(b.badge==='hero'?'#71ff82':'#ff6464')+';border-radius:8px;background:'+(b.badge==='hero'?'#182c25':'#391525')+';color:white;cursor:pointer;min-width:42px;min-height:42px';
+        button.addEventListener('click',()=>{
+          const open=button.getAttribute('aria-expanded')==='true';
+          badgeGroup.querySelectorAll('button').forEach(x=>x.setAttribute('aria-expanded','false'));
+          button.setAttribute('aria-expanded',String(!open));badgeDetails.hidden=open;
+          badgeDetails.textContent=label+' • '+description+' • Issued '+new Date(b.issued_at).toLocaleDateString('en-US',{timeZone:'America/New_York'})+' • Active until Big Daddy removes or reassigns it.';
+        });
+        badgeGroup.append(button);
+      }
+    }
+    refreshProfilePerformance=()=>{void refreshPerformance();void refreshGuyNight();};
+    refreshProfilePerformance();
     const tabs=document.createElement('div');tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Player profile views');
     tabs.style.cssText='display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:12px 0';
     const panels=document.createElement('div');
@@ -555,6 +590,7 @@ window.arcadeCountableAwards=function(rows){
   }catch(_){/* Preserve previous verified results if network is unavailable. */}}
   setInterval(()=>{if(!dialog.hidden&&!document.hidden)void refreshProfilePerformance?.();},60000);
   document.addEventListener('visibilitychange',()=>{if(!dialog.hidden&&!document.hidden)void refreshProfilePerformance?.();});
+  window.addEventListener('arcade-guy-night-badges-changed',()=>{if(!dialog.hidden&&!document.hidden)void refreshProfilePerformance?.();});
   const winsPoll=window.arcadeVisiblePoll(refreshWins,10*60*1000);
   window.addEventListener('arcade-trivia-awards-changed',winsPoll.refresh);
   // Recheck the permanent verified-awards ledger when players return to the app.
@@ -566,9 +602,9 @@ const reset=document.querySelector('#reset');reset.addEventListener('click',()=>
 const leadersDialog=document.querySelector('#leaders-dialog'),leadersOpen=document.querySelector('#leaders-open'),leadersClose=document.querySelector('#leaders-close'),leadersAll=document.querySelector('#leaders-all');
 let lastLeadersFocus=null;
 // Overall Leaders: read the existing public reputation RPCs only while the dialog is open.
-const leaderboardBadgeMeta={chicken:['🐔','The Chicken'],ghost:['👻','The Ghost'],warrior:['🛡️','Valiant Warrior'],gladiator:['⚔️','The Gladiator'],honorless:['🐕','The Honorless Dog']};
+const leaderboardBadgeMeta={chicken:['🐔','The Chicken'],ghost:['👻','The Ghost'],warrior:['🛡️','Valiant Warrior'],gladiator:['⚔️','The Gladiator'],honorless:['🐕','The Honorless Dog'],...guyNightBadgeMeta};
 let leaderboardPerformance=new Map();
-let leaderboardBadgeRows=[],leaderboardDogRows=[],leaderboardBadgeRequest=0,leaderboardBadgeExpiry=null;
+let leaderboardBadgeRows=[],leaderboardDogRows=[],leaderboardGuyNightRows=[],leaderboardBadgeRequest=0,leaderboardBadgeExpiry=null;
 function renderLeaderboardBadges(){
   clearTimeout(leaderboardBadgeExpiry);
   const now=Date.now(),byPlayer=new Map();
@@ -586,6 +622,7 @@ function renderLeaderboardBadges(){
     }
   }
   for(const d of leaderboardDogRows)if(d.active===true)add(d.player,'honorless');
+  for(const b of leaderboardGuyNightRows)add(b.player,b.badge);
   for(const [player,badges] of leaderboardPerformance)for(const badge of badges)add(player,badge);
   for(const group of leadersAll.querySelectorAll('[data-leader-badge-player]')){
     group.replaceChildren();
@@ -612,18 +649,20 @@ async function refreshLeaderboardBadges(){
     if(!Array.isArray(rows))throw Error('Invalid badge response');
     return rows.filter(x=>x&&typeof x==='object');
   };
-  const [duels,dogs,performance]=await Promise.allSettled([read('arcade_duel_active_badges'),read('arcade_honorless_dog_players'),window.arcadeFetchPerformanceBadges?.()]);
+  const [duels,dogs,performance,guyNight]=await Promise.allSettled([read('arcade_duel_active_badges'),read('arcade_honorless_dog_players'),window.arcadeFetchPerformanceBadges?.(),readGuyNightBadges()]);
   if(request!==leaderboardBadgeRequest||leadersDialog.hidden)return;
   leaderboardBadgeRows=duels.status==='fulfilled'?duels.value:[];
   leaderboardDogRows=dogs.status==='fulfilled'?dogs.value:[];
+  leaderboardGuyNightRows=guyNight.status==='fulfilled'?guyNight.value:[];
   leaderboardPerformance=performance.status==='fulfilled'&&performance.value instanceof Map?performance.value:new Map();
   renderLeaderboardBadges();
 }
 setInterval(()=>{if(!leadersDialog.hidden&&!document.hidden)refreshLeaderboardBadges();},60000);
 document.addEventListener('visibilitychange',()=>{if(!leadersDialog.hidden&&!document.hidden)refreshLeaderboardBadges();});
+window.addEventListener('arcade-guy-night-badges-changed',()=>{if(!leadersDialog.hidden&&!document.hidden)refreshLeaderboardBadges();});
 
 function openLeaders(){lastLeadersFocus=document.activeElement;leadersDialog.hidden=false;document.body.classList.add('leaders-dialog-open');leadersClose.focus();refreshLeaderboardBadges()}
-function closeLeaders(){leadersDialog.hidden=true;leaderboardBadgeRequest++;clearTimeout(leaderboardBadgeExpiry);leaderboardBadgeRows=[];leaderboardDogRows=[];leaderboardPerformance=new Map();renderLeaderboardBadges();document.body.classList.remove('leaders-dialog-open');if(lastLeadersFocus&&lastLeadersFocus.focus)lastLeadersFocus.focus()}
+function closeLeaders(){leadersDialog.hidden=true;leaderboardBadgeRequest++;clearTimeout(leaderboardBadgeExpiry);leaderboardBadgeRows=[];leaderboardDogRows=[];leaderboardGuyNightRows=[];leaderboardPerformance=new Map();renderLeaderboardBadges();document.body.classList.remove('leaders-dialog-open');if(lastLeadersFocus&&lastLeadersFocus.focus)lastLeadersFocus.focus()}
 leadersOpen.addEventListener('click',openLeaders);leadersClose.addEventListener('click',closeLeaders);
 leadersDialog.addEventListener('click',e=>{if(e.target===leadersDialog)closeLeaders()});
 document.addEventListener('keydown',e=>{if(leadersDialog.hidden||!document.querySelector('#player-dialog').hidden)return;if(e.key==='Escape')closeLeaders();if(e.key==='Tab'){const items=[...leadersDialog.querySelectorAll('button:not([disabled]),a[href]')];if(!items.length)return;const first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
