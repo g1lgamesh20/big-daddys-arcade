@@ -3529,6 +3529,26 @@
       "verified_daily_days": 10,
       "verified_at": "2026-12-21T18:17:56.419250-05:00",
       "verification_method": "operator_verified_daily_play_ledger"
+    },
+    {
+      "id": "daily_champion:2026-12-22:SPC",
+      "event_key": "daily:2026-12-22:50242:SPC",
+      "type": "daily_champion",
+      "name": "Daily Champion",
+      "date": "2026-12-22",
+      "player": "SPC",
+      "game_id": "50242",
+      "game": "New Rally-X",
+      "score": 96090,
+      "score_id": "399568",
+      "verified_at": "2026-12-23T10:31:15.462870-05:00",
+      "original_submitted_at_et": "2026-12-22T22:41:27-05:00",
+      "verification_method": "iscored_postfix_submission_time_and_locked_prestart_baseline",
+      "starting_champion_score": 56640,
+      "starting_champion_observed_at": "2026-12-22T04:46:51.898185+00:00",
+      "starting_champion_evidence": "pre_start_approved_iscored_score_snapshot",
+      "gold_level": true,
+      "win_rule": "strictly_greater_than_locked_starting_champion_score"
     }
   ],
   "verified_plays": [
