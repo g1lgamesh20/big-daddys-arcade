@@ -8,6 +8,8 @@
   const dateLabel = date => new Intl.DateTimeFormat('en-US', {
     month:'short',day:'numeric',year:'numeric',timeZone:'UTC'
   }).format(new Date(date+'T12:00:00Z'));
+  const levelColors = new Set(['red','orange','black','green','blue','purple','pink','grey','brown','white']);
+  const pointsLabel = new Intl.NumberFormat('en-US');
   let request = 0;
   async function load() {
     const token = ++request;
@@ -17,6 +19,7 @@
       if (!response.ok) throw new Error('Rankings unavailable');
       const data = await response.json();
       if (!Array.isArray(data.rows) || !data.rows.length || !/^\d{4}-\d{2}-\d{2}$/.test(data.updated)) throw new Error('Invalid rankings');
+      const colors = new Map((Array.isArray(data.levels)?data.levels:[]).filter(l=>Number.isInteger(l.level)&&levelColors.has(l.color)).map(l=>[l.level,l.color]));
       const fragment = document.createDocumentFragment();
       const players = new Set();
       data.rows.forEach((entry,i) => {
@@ -33,7 +36,23 @@
         movement.className='gn-movement'+(entry.movement?' gn-'+entry.movement:'');
         movement.textContent=entry.movement==='up'?'↑':entry.movement==='down'?'↓':'';
         movement.setAttribute('aria-label',entry.movement==='up'?'Moved up':entry.movement==='down'?'Moved down':'No movement indicated');
-        li.append(rank,player,movement);
+        const identity=document.createElement('div');identity.className='gn-player';identity.append(player);
+        const validPoints=Number.isSafeInteger(entry.points);
+        const validLevel=Number.isSafeInteger(entry.level)&&entry.level>=1;
+        if(validPoints){
+          const points=document.createElement('span');points.className='gn-points';
+          points.textContent=pointsLabel.format(entry.points)+' PTS';
+          identity.append(points);
+        }
+        const color=validLevel?(entry.level>=20?'white':colors.get(entry.level)||'neutral'):'neutral';
+        const level=document.createElement('span');level.className='gn-level gn-level-'+color;
+        if(validLevel){
+          const number=document.createElement('span');number.className='gn-level-number';number.textContent='LV '+entry.level;
+          const name=document.createElement('span');name.className='gn-level-color';name.textContent=color==='neutral'?'':color.toUpperCase();
+          level.append(number,name);level.setAttribute('aria-label','Level '+entry.level+(color==='neutral'?'':' — '+color));
+        }else{level.hidden=true;}
+        li.classList.toggle('gn-rank-with-level',validLevel);
+        li.append(rank,identity,level,movement);
         fragment.append(li);
       });
       if (token !== request) return;
