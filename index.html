@@ -938,7 +938,7 @@ See you on the leaderboard! 🏆`;
  });
 })();
 </script>
-<script src="arcade-live.js?v=performance-20261222"></script><script src="game-marquee.js?v=verified-logo-map-20261119"></script><script src="duel-permanent-awards.js?v=fatality-20261207"></script><script src="trivia-permanent-awards.js?v=20261222"></script><script src="performance-badges.js?v=20261222"></script><script src="fight-club-awards.js?v=fellowship-20261216"></script><script src="trophy-hunter-trends.js?v=20261222"></script><script src="advanced-player-stats.js?v=20261222"></script><script src="script.js?v=guy-night-badges-20261223"></script><script>
+<script src="arcade-live.js?v=performance-20261222"></script><script src="game-marquee.js?v=verified-logo-map-20261119"></script><script src="duel-permanent-awards.js?v=fatality-20261207"></script><script src="guy-night-permanent-awards.js?v=everyday-hero-20261223"></script><script src="trivia-permanent-awards.js?v=20261222"></script><script src="performance-badges.js?v=20261222"></script><script src="fight-club-awards.js?v=fellowship-20261216"></script><script src="trophy-hunter-trends.js?v=everyday-hero-20261223"></script><script src="advanced-player-stats.js?v=20261222"></script><script src="script.js?v=everyday-hero-20261223"></script><script>
 /* Celebrate only newly published medals after an initial baseline. No score writes. */
 (() => {
  const overlay=document.getElementById('arcade-celebrate');
@@ -1586,7 +1586,7 @@ See you on the leaderboard! 🏆`;
     observer.observe(document.body,{childList:true,subtree:true});
   }
 })();
-</script><script src="monthly-challenge-display.js?v=performance-20261222" defer></script><script src="achievement-showcase.js?v=trivia-live-20261222" defer></script><script src="easter-egg.js?v=player-pass-identity-20261201" defer></script><script type="module" src="player-pass-preview.js?v=guy-night-badges-20261223"></script><dialog id="legends-inbox-trophy-dialog" aria-label="Achievement details"><div class="legends-inbox-trophy-content"><form method="dialog" id="legends-inbox-trophy-close-form"><button type="submit" id="legends-inbox-trophy-close" aria-label="Close trophy details">✕</button></form><div id="legends-inbox-trophy-symbol" aria-hidden="true">🏆</div><h3 id="legends-inbox-trophy-title"></h3><p id="legends-inbox-trophy-description"></p><dl id="legends-inbox-trophy-facts"></dl></div></dialog><script id="legends-hub-stage1b-script">
+</script><script src="monthly-challenge-display.js?v=performance-20261222" defer></script><script src="achievement-showcase.js?v=everyday-hero-20261223" defer></script><script src="easter-egg.js?v=player-pass-identity-20261201" defer></script><script type="module" src="player-pass-preview.js?v=guy-night-badges-20261223"></script><dialog id="legends-inbox-trophy-dialog" aria-label="Achievement details"><div class="legends-inbox-trophy-content"><form method="dialog" id="legends-inbox-trophy-close-form"><button type="submit" id="legends-inbox-trophy-close" aria-label="Close trophy details">✕</button></form><div id="legends-inbox-trophy-symbol" aria-hidden="true">🏆</div><h3 id="legends-inbox-trophy-title"></h3><p id="legends-inbox-trophy-description"></p><dl id="legends-inbox-trophy-facts"></dl></div></dialog><script id="legends-hub-stage1b-script">
 (function(){
 function init(){
 const hub=document.getElementById('legends-hub-entry'),feed=document.getElementById('legends-feed-tab'),inbox=document.getElementById('legends-inbox-tab'),feedPanel=document.getElementById('legends-hub-feed-panel'),inboxPanel=document.getElementById('legends-hub-inbox-panel'),news=document.getElementById('arcade-news-open'),openNews=document.getElementById('legends-open-news');
@@ -1749,12 +1749,13 @@ async function loadPersonalAwards(player){
   if(!awardsList||!medalsList)return;
   awardsList.replaceChildren();medalsList.replaceChildren();if(socialList)socialList.replaceChildren();
   try{
-    const [awardResponse,medalResponse,duelAwards,fightClubAwards,triviaAwards]=await Promise.all([
+    const [awardResponse,medalResponse,duelAwards,fightClubAwards,triviaAwards,heroAwards]=await Promise.all([
       window.arcadeReadFeed('verified-challenge-awards.json'),
       window.arcadeReadFeed('medals.json'),
       typeof window.arcadeFetchDuelAwards==='function'?window.arcadeFetchDuelAwards():Promise.resolve([]),
       typeof window.arcadeFetchFightClubAwards==='function'?window.arcadeFetchFightClubAwards():Promise.resolve([]),
-      typeof window.arcadeFetchTriviaAwards==='function'?window.arcadeFetchTriviaAwards():Promise.resolve([])
+      typeof window.arcadeFetchTriviaAwards==='function'?window.arcadeFetchTriviaAwards():Promise.resolve([]),
+      typeof window.arcadeFetchGuyNightAwards==='function'?window.arcadeFetchGuyNightAwards():Promise.resolve([])
     ]);
     if(!awardResponse.ok||!medalResponse.ok)throw Error('verified feeds unavailable');
     const [awardData,medalData]=await Promise.all([awardResponse.json(),medalResponse.json()]);
@@ -1762,7 +1763,7 @@ async function loadPersonalAwards(player){
     const awards=awardData?.schema_version===1&&Array.isArray(awardData.awards)?awardData.awards:[];
     const medals=Array.isArray(medalData?.alerts)?medalData.alerts:[];
     const seenAwards=new Set();
-    const orderedAwards=[...awards,...(Array.isArray(duelAwards)?duelAwards:[]),...(Array.isArray(fightClubAwards)?fightClubAwards:[]),...(Array.isArray(triviaAwards)?triviaAwards:[])].filter(a=>a&&a.type!=='gotm_champion'&&String(a.player||'').trim().toUpperCase()===player).sort((a,b)=>String(b.verified_at||b.date||'').localeCompare(String(a.verified_at||a.date||'')));
+    const orderedAwards=[...awards,...(Array.isArray(duelAwards)?duelAwards:[]),...(Array.isArray(fightClubAwards)?fightClubAwards:[]),...(Array.isArray(triviaAwards)?triviaAwards:[]),...(Array.isArray(heroAwards)?heroAwards:[])].filter(a=>a&&a.type!=='gotm_champion'&&String(a.player||'').trim().toUpperCase()===player).sort((a,b)=>String(b.verified_at||b.date||'').localeCompare(String(a.verified_at||a.date||'')));
     for(const award of orderedAwards){
       const key=String(award.id||award.event_key||'');
       if(!key||seenAwards.has(key))continue;
@@ -1795,6 +1796,7 @@ window.addEventListener('arcade-player-pass-verification-started',clearPersonalA
 function receiveVerifiedPlayerPass(detail){if(detail?.source!=='verified_session_restore')return;const player=String(detail.player||'').trim().toUpperCase();if(!/^[A-Z0-9 ]{1,3}$/.test(player)){clearPersonalAwards();return;}verifiedInboxPlayer=player;if(identityNote)identityNote.textContent='Activate your Player Pass to view your personal awards.';void loadPersonalAwards(player);}
 window.addEventListener('arcade-player-pass-activated',event=>receiveVerifiedPlayerPass(event.detail));
 window.addEventListener('arcade-trivia-awards-changed',()=>{if(verifiedInboxPlayer)void loadPersonalAwards(verifiedInboxPlayer);});
+window.addEventListener('arcade-guy-night-badges-changed',()=>{if(verifiedInboxPlayer)void loadPersonalAwards(verifiedInboxPlayer);});
 // A fast verified restore can finish before the Inbox listener is installed.
 if(window.__arcadeVerifiedPlayerPass)receiveVerifiedPlayerPass(window.__arcadeVerifiedPlayerPass);
 // Do not clear the Inbox on pagehide: iOS fires it when suspending the
@@ -2026,18 +2028,19 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  async function load(){
   void loadDuels();void loadDuelAwards();void loadPrivateSecretEvents();
   try{
-   const [mr,rr,ar,fightClubAwards,triviaAwards]=await Promise.all([
+   const [mr,rr,ar,fightClubAwards,triviaAwards,heroAwards]=await Promise.all([
     window.arcadeReadFeed('medals.json'),
     window.arcadeReadFeed('arcade-records.json'),
     window.arcadeReadFeed('verified-challenge-awards.json'),
     typeof window.arcadeFetchFightClubAwards==='function'?window.arcadeFetchFightClubAwards():Promise.resolve([]),
-      typeof window.arcadeFetchTriviaAwards==='function'?window.arcadeFetchTriviaAwards():Promise.resolve([])
+      typeof window.arcadeFetchTriviaAwards==='function'?window.arcadeFetchTriviaAwards():Promise.resolve([]),
+      typeof window.arcadeFetchGuyNightAwards==='function'?window.arcadeFetchGuyNightAwards():Promise.resolve([])
    ]);
    if(!mr.ok||!rr.ok||!ar.ok)throw Error('activity feed unavailable');
    const [m,r,a]=await Promise.all([mr.json(),rr.json(),ar.json()]);
    const medals=Array.isArray(m.alerts)?m.alerts:[];
    const records=Array.isArray(r.records)?r.records:[];
-   const awards=[...(a.schema_version===1&&Array.isArray(a.awards)?a.awards:[]),...(Array.isArray(fightClubAwards)?fightClubAwards:[]),...(Array.isArray(triviaAwards)?triviaAwards:[])];
+   const awards=[...(a.schema_version===1&&Array.isArray(a.awards)?a.awards:[]),...(Array.isArray(fightClubAwards)?fightClubAwards:[]),...(Array.isArray(triviaAwards)?triviaAwards:[]),...(Array.isArray(heroAwards)?heroAwards:[])];
    const recordIds=new Set(records.map(x=>String(x.id||'')));
    const output=[],seen=new Set();
    for(const item of medals){
@@ -2072,6 +2075,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  verifiedDuelPlayer=verifiedDuelHandle(window.__arcadeVerifiedPlayerPass);
  render();const activityPoll=window.arcadeVisiblePoll(load,10*60*1000);
  window.addEventListener('arcade-trivia-awards-changed',activityPoll.refresh);
+ window.addEventListener('arcade-guy-night-badges-changed',activityPoll.refresh);
  const observer=new MutationObserver(render);
  observer.observe(privateList,{childList:true,subtree:true});
  const identity=privateList.querySelector('#legends-inbox-identity-note');if(identity)observer.observe(identity,{attributes:true,attributeFilter:['hidden']});
