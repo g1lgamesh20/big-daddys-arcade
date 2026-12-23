@@ -92,8 +92,11 @@ function start(){
   [ornaments,attractOrnaments].forEach(group=>group.forEach((c,i)=>{const x=c.getContext('2d'),name=t.items[i%t.items.length],s=sprites[name],size=c.width,scale=Math.max(2,Math.floor((size-8)/Math.max(s.length,s[0].length)));if(!x)return;x.clearRect(0,0,size,size);sprite(x,name,Math.floor((size-s[0].length*scale)/2),Math.floor((size-s.length*scale)/2),scale);}));
  }
  function fit(){
-  w=root.innerWidth;h=root.innerHeight;ratio=Math.min(root.devicePixelRatio||1,1.5);
+  const nextW=root.innerWidth,nextH=root.innerHeight,nextRatio=Math.min(root.devicePixelRatio||1,1.5);
+  if(w===nextW&&h===nextH&&ratio===nextRatio)return false;
+  w=nextW;h=nextH;ratio=nextRatio;
   canvas.width=Math.max(1,Math.floor(w*ratio));canvas.height=Math.max(1,Math.floor(h*ratio));ctx.setTransform(ratio,0,0,ratio,0,0);ctx.imageSmoothingEnabled=false;
+  return true;
  }
  function make(t,initial){
   const edge=Math.random()<.5,frac=(mode||t.kind==='snow')?Math.random():edge?Math.random()*.19:.81+Math.random()*.19;
@@ -151,7 +154,8 @@ function start(){
   preview=s.value==='auto'?null:s.value;previewUntil=preview?Date.now()+300000:0;sync();
  });
  doc.addEventListener('visibilitychange',sync);root.addEventListener('pageshow',sync);
- root.addEventListener('resize',()=>{fit();reset();sync();},{passive:true});
+ let resizeTimer=0;
+ root.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(key&&fit())reset();sync();},160);},{passive:true});
  motion.addEventListener?.('change',sync);
  if(attract)new MutationObserver(sync).observe(attract,{attributes:true,attributeFilter:['hidden']});
  const control=doc.getElementById('arcade-developer-control');if(control)new MutationObserver(sync).observe(control,{childList:true,attributes:true,attributeFilter:['hidden']});
