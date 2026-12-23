@@ -1,6 +1,16 @@
 {
-  "updated_at": "2026-12-23T04:56:40.690207+00:00",
+  "updated_at": "2026-12-23T05:42:49.979268+00:00",
   "alerts": [
+    {
+      "id": "399568",
+      "player": "SPC",
+      "game": "New Rally-X",
+      "game_id": "50242",
+      "score": 96090,
+      "date": "2026-12-22 21:41:27",
+      "rank": 1,
+      "medal": "gold"
+    },
     {
       "id": "399198",
       "player": "SPC",
@@ -990,16 +1000,6 @@
       "date": "2026-11-26 00:14:14",
       "rank": 3,
       "medal": "bronze"
-    },
-    {
-      "id": "390129",
-      "player": "POD",
-      "game": "ATTACK from MARS",
-      "game_id": "86901",
-      "score": 357140240,
-      "date": "2026-11-26 00:10:05",
-      "rank": 2,
-      "medal": "silver"
     }
   ]
 }

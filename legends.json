@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T04:56:40.690207+00:00",
+  "updated_at": "2026-12-23T05:42:49.979268+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
@@ -2584,9 +2584,9 @@
       "player": "SPC",
       "game": "New Rally-X",
       "game_id": "50242",
-      "score": 56640,
-      "date": "2024-02-02 19:52:20",
-      "score_id": "58293",
+      "score": 96090,
+      "date": "2026-12-22 21:41:27",
+      "score_id": "399568",
       "rank": 1
     },
     {
@@ -5535,9 +5535,9 @@
       "player": "SPC",
       "game": "New Rally-X",
       "game_id": "50242",
-      "score": 56640,
-      "date": "2024-02-02 19:52:20",
-      "score_id": "58293",
+      "score": 96090,
+      "date": "2026-12-22 21:41:27",
+      "score_id": "399568",
       "rank": 1
     },
     {
@@ -6735,6 +6735,15 @@
     {
       "kind": "recent",
       "player": "SPC",
+      "game": "New Rally-X",
+      "game_id": "50242",
+      "score": 96090,
+      "date": "2026-12-22 21:41:27",
+      "score_id": "399568"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
       "game": "Ghosts 'n Goblins",
       "game_id": "50042",
       "score": 22600,
@@ -6830,21 +6839,29 @@
       "score": 24,
       "date": "2026-12-17 20:59:48",
       "score_id": "397640"
-    },
-    {
-      "kind": "recent",
-      "player": "DAY",
-      "game": "freeway",
-      "game_id": "50343",
-      "score": 23,
-      "date": "2026-12-17 20:58:01",
-      "score_id": "397638"
     }
   ],
   "total_games": 301,
   "total_players": 15,
   "points_history": {
     "2026-12-22": {
+      "DON": 22110,
+      "VJG": 9442,
+      "SPC": 8730,
+      "DAY": 3610,
+      "KAK": 3024,
+      "RDG": 2785,
+      "POD": 2485,
+      "RPS": 2024,
+      "FO": 1996,
+      "SMS": 1050,
+      "BGR": 863,
+      "BOB": 669,
+      "MAB": 636,
+      "LEY": 259,
+      "GPS": 100
+    },
+    "2026-12-23": {
       "DON": 22110,
       "VJG": 9442,
       "SPC": 8730,

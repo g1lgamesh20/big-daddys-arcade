@@ -1538,7 +1538,7 @@
       ]
     },
     "50242": {
-      "score": 56640,
+      "score": 96090,
       "scoring_rule": "points:descending",
       "holders": [
         "SPC"
@@ -1547,8 +1547,8 @@
       "winning_scores": [
         {
           "player": "SPC",
-          "score": 56640,
-          "score_id": "58293",
+          "score": 96090,
+          "score_id": "399568",
           "game": "New Rally-X"
         }
       ]
@@ -4888,6 +4888,16 @@
       "previous_gold_score": 17580,
       "improved_gold_score": 27090,
       "recorded_at": "2026-12-17T13:42:57.045938+00:00"
+    },
+    {
+      "id": "gold_improvement:399568",
+      "player": "SPC",
+      "game": "New Rally-X",
+      "game_id": "50242",
+      "score_id": "399568",
+      "previous_gold_score": 56640,
+      "improved_gold_score": 96090,
+      "recorded_at": "2026-12-23T05:42:49.993303+00:00"
     }
   ],
   "missing_games": [
