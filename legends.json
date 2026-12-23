@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T23:30:31.362591+00:00",
+  "updated_at": "2026-12-23T00:16:38.192175+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
@@ -124,6 +124,781 @@
       "bronze": 0
     }
   ],
+  "player_game_stats": {
+    "DON": {
+      "categories": {
+        "Pinball": 41,
+        "Driving": 10,
+        "Arcade": 155,
+        "Console": 18,
+        "Gun": 5
+      },
+      "strongest": [
+        {
+          "game": "After Burner Climax",
+          "game_id": "73126",
+          "rank": 1,
+          "competitors": 7
+        },
+        {
+          "game": "Dig Dug",
+          "game_id": "49991",
+          "rank": 1,
+          "competitors": 5
+        },
+        {
+          "game": "Fishing Derby",
+          "game_id": "73125",
+          "rank": 1,
+          "competitors": 5
+        },
+        {
+          "game": "Ghosts 'n Goblins",
+          "game_id": "50042",
+          "rank": 1,
+          "competitors": 5
+        },
+        {
+          "game": "KARNOV",
+          "game_id": "50260",
+          "rank": 1,
+          "competitors": 5
+        },
+        {
+          "game": "Krull",
+          "game_id": "50234",
+          "rank": 1,
+          "competitors": 5
+        },
+        {
+          "game": "PAC-MAN",
+          "game_id": "49994",
+          "rank": 1,
+          "competitors": 5
+        },
+        {
+          "game": "Bubble Bobble",
+          "game_id": "50022",
+          "rank": 1,
+          "competitors": 4
+        }
+      ]
+    },
+    "POD": {
+      "categories": {
+        "Pinball": 7,
+        "Driving": 4,
+        "Arcade": 15,
+        "Console": 2
+      },
+      "strongest": [
+        {
+          "game": "SUPER BREAKOUT",
+          "game_id": "112566",
+          "rank": 1,
+          "competitors": 5
+        },
+        {
+          "game": "World Class Bowling",
+          "game_id": "50354",
+          "rank": 1,
+          "competitors": 3
+        },
+        {
+          "game": "Beetlejuice (Spooky)",
+          "game_id": "113824",
+          "rank": 1,
+          "competitors": 2
+        },
+        {
+          "game": "JAWS (LE) (Stern 2024)",
+          "game_id": "113819",
+          "rank": 1,
+          "competitors": 2
+        },
+        {
+          "game": "King Kong",
+          "game_id": "113844",
+          "rank": 1,
+          "competitors": 1
+        },
+        {
+          "game": "Street Fighter II Hyper Fighting",
+          "game_id": "73285",
+          "rank": 1,
+          "competitors": 1
+        },
+        {
+          "game": "Super Street Fighter 2 Turbo",
+          "game_id": "73286",
+          "rank": 1,
+          "competitors": 1
+        },
+        {
+          "game": "Bad Dudes Vs. Dragon Ninja",
+          "game_id": "112664",
+          "rank": 2,
+          "competitors": 3
+        }
+      ]
+    },
+    "DAY": {
+      "categories": {
+        "Pinball": 15,
+        "Driving": 2,
+        "Arcade": 20,
+        "Console": 3
+      },
+      "strongest": [
+        {
+          "game": "Back to the Future",
+          "game_id": "86258",
+          "rank": 1,
+          "competitors": 4
+        },
+        {
+          "game": "Monster Bash (Williams, 1998)",
+          "game_id": "72616",
+          "rank": 1,
+          "competitors": 3
+        },
+        {
+          "game": "IRON MAN",
+          "game_id": "101612",
+          "rank": 1,
+          "competitors": 2
+        },
+        {
+          "game": "Sonic The Hedgehog Pinball",
+          "game_id": "113827",
+          "rank": 1,
+          "competitors": 2
+        },
+        {
+          "game": "Adventures of Rocky and Bullwinkle and Friends",
+          "game_id": "112920",
+          "rank": 1,
+          "competitors": 1
+        },
+        {
+          "game": "Avengers, The: Age of Ultron",
+          "game_id": "106681",
+          "rank": 1,
+          "competitors": 1
+        },
+        {
+          "game": "Batman 66",
+          "game_id": "86776",
+          "rank": 1,
+          "competitors": 1
+        },
+        {
+          "game": "Batman Forever",
+          "game_id": "112923",
+          "rank": 1,
+          "competitors": 1
+        }
+      ]
+    },
+    "FO": {
+      "categories": {
+        "Pinball": 9,
+        "Driving": 1,
+        "Arcade": 9,
+        "Console": 3
+      },
+      "strongest": [
+        {
+          "game": "Fishing Derby",
+          "game_id": "73125",
+          "rank": 1,
+          "competitors": 5
+        },
+        {
+          "game": "Dragster",
+          "game_id": "50333",
+          "rank": 1,
+          "competitors": 3
+        },
+        {
+          "game": "Black Hole",
+          "game_id": "71993",
+          "rank": 1,
+          "competitors": 2
+        },
+        {
+          "game": "Cactus Jack's",
+          "game_id": "115016",
+          "rank": 1,
+          "competitors": 1
+        },
+        {
+          "game": "E.T.",
+          "game_id": "113221",
+          "rank": 1,
+          "competitors": 1
+        },
+        {
+          "game": "Rescue 911 (Gottlieb 1994)",
+          "game_id": "115017",
+          "rank": 1,
+          "competitors": 1
+        },
+        {
+          "game": "Tesla",
+          "game_id": "113220",
+          "rank": 1,
+          "competitors": 1
+        },
+        {
+          "game": "Wipe Out",
+          "game_id": "115018",
+          "rank": 1,
+          "competitors": 1
+        }
+      ]
+    },
+    "VJG": {
+      "categories": {
+        "Pinball": 3,
+        "Driving": 6,
+        "Arcade": 89,
+        "Console": 5
+      },
+      "strongest": [
+        {
+          "game": "freeway",
+          "game_id": "50343",
+          "rank": 1,
+          "competitors": 10
+        },
+        {
+          "game": "Joust",
+          "game_id": "50051",
+          "rank": 1,
+          "competitors": 8
+        },
+        {
+          "game": "Frogger",
+          "game_id": "49992",
+          "rank": 1,
+          "competitors": 7
+        },
+        {
+          "game": "Donkey Kong",
+          "game_id": "50032",
+          "rank": 1,
+          "competitors": 4
+        },
+        {
+          "game": "CIRCUS CHARLIE",
+          "game_id": "70346",
+          "rank": 1,
+          "competitors": 3
+        },
+        {
+          "game": "Super Hang-On",
+          "game_id": "50327",
+          "rank": 1,
+          "competitors": 3
+        },
+        {
+          "game": "Tapper",
+          "game_id": "49997",
+          "rank": 1,
+          "competitors": 3
+        },
+        {
+          "game": "afterburner 2",
+          "game_id": "50012",
+          "rank": 1,
+          "competitors": 2
+        }
+      ]
+    },
+    "RPS": {
+      "categories": {
+        "Pinball": 4,
+        "Arcade": 19
+      },
+      "strongest": [
+        {
+          "game": "Marvel Antman (Zen Pinball)",
+          "game_id": "86266",
+          "rank": 1,
+          "competitors": 2
+        },
+        {
+          "game": "Teenage Mutant Ninja Turtles (Legends)",
+          "game_id": "86386",
+          "rank": 1,
+          "competitors": 2
+        },
+        {
+          "game": "Elevator Action",
+          "game_id": "50035",
+          "rank": 1,
+          "competitors": 1
+        },
+        {
+          "game": "Moon Knight",
+          "game_id": "86262",
+          "rank": 1,
+          "competitors": 1
+        },
+        {
+          "game": "Hopping Mappy",
+          "game_id": "50229",
+          "rank": 2,
+          "competitors": 2
+        },
+        {
+          "game": "Lock n Chase",
+          "game_id": "50301",
+          "rank": 2,
+          "competitors": 2
+        },
+        {
+          "game": "Simpsons Bowling",
+          "game_id": "101611",
+          "rank": 2,
+          "competitors": 2
+        },
+        {
+          "game": "Super Contra",
+          "game_id": "50058",
+          "rank": 2,
+          "competitors": 2
+        }
+      ]
+    },
+    "KAK": {
+      "categories": {
+        "Pinball": 2,
+        "Driving": 1,
+        "Arcade": 29,
+        "Console": 2
+      },
+      "strongest": [
+        {
+          "game": "BurgerTime",
+          "game_id": "50024",
+          "rank": 1,
+          "competitors": 8
+        },
+        {
+          "game": "Ms. Pac-Man",
+          "game_id": "101598",
+          "rank": 1,
+          "competitors": 6
+        },
+        {
+          "game": "Paperboy",
+          "game_id": "50245",
+          "rank": 1,
+          "competitors": 4
+        },
+        {
+          "game": "Marble Madness",
+          "game_id": "50009",
+          "rank": 1,
+          "competitors": 3
+        },
+        {
+          "game": "Shinobi",
+          "game_id": "50170",
+          "rank": 1,
+          "competitors": 3
+        },
+        {
+          "game": "Pac & Pal",
+          "game_id": "50314",
+          "rank": 1,
+          "competitors": 2
+        },
+        {
+          "game": "Arkanoid",
+          "game_id": "50015",
+          "rank": 2,
+          "competitors": 6
+        },
+        {
+          "game": "Ghosts 'n Goblins",
+          "game_id": "50042",
+          "rank": 2,
+          "competitors": 5
+        }
+      ]
+    },
+    "SPC": {
+      "categories": {
+        "Pinball": 1,
+        "Driving": 5,
+        "Arcade": 81,
+        "Console": 5
+      },
+      "strongest": [
+        {
+          "game": "NIBBLER",
+          "game_id": "50240",
+          "rank": 1,
+          "competitors": 8
+        },
+        {
+          "game": "Castlevania",
+          "game_id": "50391",
+          "rank": 1,
+          "competitors": 6
+        },
+        {
+          "game": "Commando",
+          "game_id": "50026",
+          "rank": 1,
+          "competitors": 6
+        },
+        {
+          "game": "Outrun",
+          "game_id": "50101",
+          "rank": 1,
+          "competitors": 6
+        },
+        {
+          "game": "Amidar",
+          "game_id": "50014",
+          "rank": 1,
+          "competitors": 5
+        },
+        {
+          "game": "Angler Dangler",
+          "game_id": "50217",
+          "rank": 1,
+          "competitors": 5
+        },
+        {
+          "game": "Fishing Derby",
+          "game_id": "73125",
+          "rank": 1,
+          "competitors": 5
+        },
+        {
+          "game": "Galaga",
+          "game_id": "50041",
+          "rank": 1,
+          "competitors": 5
+        }
+      ]
+    },
+    "SMS": {
+      "categories": {
+        "Arcade": 11
+      },
+      "strongest": [
+        {
+          "game": "Duck Hunt",
+          "game_id": "73127",
+          "rank": 1,
+          "competitors": 2
+        },
+        {
+          "game": "journey",
+          "game_id": "50049",
+          "rank": 1,
+          "competitors": 2
+        },
+        {
+          "game": "Lunar Lander",
+          "game_id": "84713",
+          "rank": 1,
+          "competitors": 2
+        },
+        {
+          "game": "Munch Mobile",
+          "game_id": "72188",
+          "rank": 1,
+          "competitors": 1
+        },
+        {
+          "game": "Qix",
+          "game_id": "50316",
+          "rank": 1,
+          "competitors": 1
+        },
+        {
+          "game": "RALLY X",
+          "game_id": "50241",
+          "rank": 1,
+          "competitors": 1
+        },
+        {
+          "game": "X-Men Children of the Atom",
+          "game_id": "101607",
+          "rank": 1,
+          "competitors": 1
+        },
+        {
+          "game": "Time Pilot",
+          "game_id": "50005",
+          "rank": 2,
+          "competitors": 3
+        }
+      ]
+    },
+    "RDG": {
+      "categories": {
+        "Arcade": 27,
+        "Console": 4
+      },
+      "strongest": [
+        {
+          "game": "Arkanoid",
+          "game_id": "50015",
+          "rank": 1,
+          "competitors": 6
+        },
+        {
+          "game": "Bosconian",
+          "game_id": "112913",
+          "rank": 1,
+          "competitors": 6
+        },
+        {
+          "game": "Asteroids",
+          "game_id": "50017",
+          "rank": 1,
+          "competitors": 5
+        },
+        {
+          "game": "Gorf",
+          "game_id": "50044",
+          "rank": 1,
+          "competitors": 4
+        },
+        {
+          "game": "Gyruss",
+          "game_id": "50223",
+          "rank": 1,
+          "competitors": 3
+        },
+        {
+          "game": "Punch Out",
+          "game_id": "50177",
+          "rank": 1,
+          "competitors": 3
+        },
+        {
+          "game": "pac-man atari 2600",
+          "game_id": "50339",
+          "rank": 1,
+          "competitors": 2
+        },
+        {
+          "game": "Star Wars",
+          "game_id": "50001",
+          "rank": 1,
+          "competitors": 2
+        }
+      ]
+    },
+    "BGR": {
+      "categories": {
+        "Arcade": 6,
+        "Console": 4
+      },
+      "strongest": [
+        {
+          "game": "Fishing Derby",
+          "game_id": "73125",
+          "rank": 1,
+          "competitors": 5
+        },
+        {
+          "game": "KARNOV",
+          "game_id": "50260",
+          "rank": 2,
+          "competitors": 5
+        },
+        {
+          "game": "Frogs and Flies",
+          "game_id": "50932",
+          "rank": 2,
+          "competitors": 3
+        },
+        {
+          "game": "megamania",
+          "game_id": "50340",
+          "rank": 2,
+          "competitors": 2
+        },
+        {
+          "game": "Asteroids",
+          "game_id": "50017",
+          "rank": 4,
+          "competitors": 5
+        },
+        {
+          "game": "SPACE INVADERS",
+          "game_id": "50163",
+          "rank": 5,
+          "competitors": 7
+        },
+        {
+          "game": "Ghosts 'n Goblins",
+          "game_id": "50042",
+          "rank": 5,
+          "competitors": 5
+        },
+        {
+          "game": "freeway",
+          "game_id": "50343",
+          "rank": 7,
+          "competitors": 10
+        }
+      ]
+    },
+    "LEY": {
+      "categories": {
+        "Arcade": 3
+      },
+      "strongest": [
+        {
+          "game": "1943",
+          "game_id": "50011",
+          "rank": 2,
+          "competitors": 3
+        },
+        {
+          "game": "1942",
+          "game_id": "50010",
+          "rank": 3,
+          "competitors": 3
+        },
+        {
+          "game": "PAC-MAN",
+          "game_id": "49994",
+          "rank": 4,
+          "competitors": 5
+        }
+      ]
+    },
+    "BOB": {
+      "categories": {
+        "Arcade": 8
+      },
+      "strongest": [
+        {
+          "game": "CENTIPEDE",
+          "game_id": "50025",
+          "rank": 3,
+          "competitors": 4
+        },
+        {
+          "game": "Amidar",
+          "game_id": "50014",
+          "rank": 4,
+          "competitors": 5
+        },
+        {
+          "game": "KARNOV",
+          "game_id": "50260",
+          "rank": 4,
+          "competitors": 5
+        },
+        {
+          "game": "Blue Shark",
+          "game_id": "50220",
+          "rank": 4,
+          "competitors": 4
+        },
+        {
+          "game": "Crystal Castles",
+          "game_id": "50029",
+          "rank": 4,
+          "competitors": 4
+        },
+        {
+          "game": "Joust",
+          "game_id": "50051",
+          "rank": 5,
+          "competitors": 8
+        },
+        {
+          "game": "Galaga",
+          "game_id": "50041",
+          "rank": 5,
+          "competitors": 5
+        },
+        {
+          "game": "Commando",
+          "game_id": "50026",
+          "rank": 6,
+          "competitors": 6
+        }
+      ]
+    },
+    "MAB": {
+      "categories": {
+        "Arcade": 4,
+        "Console": 3
+      },
+      "strongest": [
+        {
+          "game": "Fishing Derby",
+          "game_id": "73125",
+          "rank": 1,
+          "competitors": 5
+        },
+        {
+          "game": "Mouse Trap",
+          "game_id": "50930",
+          "rank": 1,
+          "competitors": 4
+        },
+        {
+          "game": "Mr. Do!",
+          "game_id": "50230",
+          "rank": 2,
+          "competitors": 4
+        },
+        {
+          "game": "Dragster",
+          "game_id": "50333",
+          "rank": 2,
+          "competitors": 3
+        },
+        {
+          "game": "Pac-Land",
+          "game_id": "50244",
+          "rank": 2,
+          "competitors": 2
+        },
+        {
+          "game": "freeway",
+          "game_id": "50343",
+          "rank": 4,
+          "competitors": 10
+        },
+        {
+          "game": "BurgerTime",
+          "game_id": "50024",
+          "rank": 6,
+          "competitors": 8
+        }
+      ]
+    },
+    "GPS": {
+      "categories": {
+        "Arcade": 1
+      },
+      "strongest": [
+        {
+          "game": "SPACE INVADERS",
+          "game_id": "50163",
+          "rank": 1,
+          "competitors": 7
+        }
+      ]
+    }
+  },
   "champions": [
     {
       "player": "SPC",
@@ -6067,5 +6842,24 @@
     }
   ],
   "total_games": 301,
-  "total_players": 15
+  "total_players": 15,
+  "points_history": {
+    "2026-12-22": {
+      "DON": 22110,
+      "VJG": 9442,
+      "SPC": 8730,
+      "DAY": 3610,
+      "KAK": 3024,
+      "RDG": 2785,
+      "POD": 2485,
+      "RPS": 2024,
+      "FO": 1996,
+      "SMS": 1050,
+      "BGR": 863,
+      "BOB": 669,
+      "MAB": 636,
+      "LEY": 259,
+      "GPS": 100
+    }
+  }
 }
