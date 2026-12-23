@@ -152,6 +152,7 @@ export async function mountArcadePlayerPass({
         finally{refresh.disabled=false;}
       }
       refresh.addEventListener('click',load);
+      const manualBadges=group('🏅 BADGE MANAGEMENT','Assign or remove Honorless Dog, Scumbag of the Week and Hero of the Week. These titles remain active until manually removed or reassigned.');
       const dog=document.createElement('section');dog.style.cssText='margin:16px 0;padding:14px;border:1px solid #ff6464;border-radius:12px';
       const dogTitle=document.createElement('h3');dogTitle.textContent='🐕 THE HONORLESS DOG';
       const dogNote=document.createElement('p');dogNote.textContent='Only for confirmed Duel honor-code violations. This badge does not expire. No notification is sent.';
@@ -188,10 +189,11 @@ export async function mountArcadePlayerPass({
       }
       dogSelect.addEventListener('change',dogButtons);dogLoad.addEventListener('click',refreshDog);
       dogIssue.addEventListener('click',()=>actDog('issue'));dogPardon.addEventListener('click',()=>actDog('pardon'));
-      dog.append(dogTitle,dogNote,dogLoad,dogSelect,dogIssue,dogPardon,dogStatus);duels.append(dog);
-      const guyNight=group('🕹️ GUY NIGHT BADGES','Assign or remove either weekly title. Only one holder per badge; titles remain until manually removed or reassigned. No push or trophy is issued.');
+      dog.append(dogTitle,dogNote,dogLoad,dogSelect,dogIssue,dogPardon,dogStatus);manualBadges.append(dog);
       const weeklyPanel=document.createElement('section');
       weeklyPanel.style.cssText='margin:12px 0;padding:12px;border:1px solid #ffbd62;border-radius:12px';
+      const weeklyTitle=document.createElement('h3');weeklyTitle.textContent='🕹️ GUY NIGHT BADGES';
+      const weeklyNote=document.createElement('p');weeklyNote.textContent='Only one holder per weekly badge. Assigning it to another player replaces the previous holder.';
       const weeklyBadge=document.createElement('select');weeklyBadge.setAttribute('aria-label','Guy Night badge');
       const weeklyMeta={scumbag:'🗑️ Scumbag of the Week',hero:'🦸 Hero of the Week'};
       for(const [value,label] of Object.entries(weeklyMeta)){const option=document.createElement('option');option.value=value;option.textContent=label;weeklyBadge.append(option);}
@@ -244,7 +246,7 @@ export async function mountArcadePlayerPass({
       }
       weeklyBadge.addEventListener('change',weeklyOptions);weeklyPlayer.addEventListener('change',weeklyButtons);weeklyLoad.addEventListener('click',refreshWeekly);
       weeklyIssue.addEventListener('click',()=>actWeekly('issue'));weeklyRemove.addEventListener('click',()=>actWeekly('remove'));
-      weeklyPanel.append(weeklyBadge,weeklyHolder,weeklyLoad,weeklyPlayer,weeklyIssue,weeklyRemove,weeklyStatus);guyNight.append(weeklyPanel);
+      weeklyPanel.append(weeklyTitle,weeklyNote,weeklyBadge,weeklyHolder,weeklyLoad,weeklyPlayer,weeklyIssue,weeklyRemove,weeklyStatus);manualBadges.append(weeklyPanel);
 
     } catch (_) {
       if (current === operatorGeneration) operatorHost.replaceChildren();

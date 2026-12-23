@@ -1,5 +1,5 @@
 
-const CACHE = 'hall-of-legends-v50-scroll-performance';
+const CACHE = 'hall-of-legends-v51-badge-management';
 
 const FILES = [
   './',
@@ -12,9 +12,9 @@ const FILES = [
   './arcade-scroll-performance.js?v=scroll-performance-20261223',
   './script.js',
   './guy-night-permanent-awards.js?v=everyday-hero-20261223',
-  './player-pass-preview.js?v=trivia-today-results-20261223',
-  './player-pass-startup.js?v=trivia-today-results-20261223',
-  './player-pass-integration.js?v=trivia-today-results-20261223',
+  './player-pass-preview.js?v=badge-management-20261223',
+  './player-pass-startup.js?v=badge-management-20261223',
+  './player-pass-integration.js?v=badge-management-20261223',
   './advanced-player-stats.js?v=20261222',
   './trophy-hunter-trends.js?v=everyday-hero-20261223',
   './fight-club-awards.js?v=fellowship-20261216',
