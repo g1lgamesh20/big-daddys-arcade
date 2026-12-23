@@ -7,6 +7,7 @@ import os
 import pathlib
 import sys
 import urllib.request
+import urllib.error
 import urllib.parse
 from html.parser import HTMLParser
 from zoneinfo import ZoneInfo
@@ -68,13 +69,28 @@ def fetch_workbook():
     url = workbook_download_url()
     if not url.startswith("https://"):
         raise ValueError("An HTTPS workbook download URL is required")
-    request = urllib.request.Request(url, headers={"User-Agent": "GuyNightRankings/1.0"})
-    with urllib.request.urlopen(request, timeout=45) as response:
-        if not response.geturl().startswith("https://"):
-            raise ValueError("Insecure download redirect")
-        data = response.read(MAX_BYTES + 1)
+    def download(candidate):
+        request = urllib.request.Request(candidate, headers={"User-Agent": "GuyNightRankings/1.0"})
+        with urllib.request.urlopen(request, timeout=45) as response:
+            final_url = response.geturl()
+            if not final_url.startswith("https://"):
+                raise ValueError("Insecure download redirect")
+            return response.read(MAX_BYTES + 1), final_url
+    data, final_url = download(url)
+    # A short OneDrive link can redirect to the viewer and lose its query.
+    # Only try the download parameter on the actual OneDrive viewer redirect.
+    if not data.startswith(b"PK") and not os.environ.get("GUY_NIGHT_WORKBOOK_DOWNLOAD_URL"):
+        parsed = urllib.parse.urlsplit(final_url)
+        if parsed.hostname == "onedrive.live.com":
+            query = urllib.parse.parse_qsl(parsed.query, keep_blank_values=True)
+            if not any(key == "download" and value == "1" for key, value in query):
+                query = [(key, value) for key, value in query if key != "download"]
+                query.append(("download", "1"))
+                data, _ = download(urllib.parse.urlunsplit(parsed._replace(query=urllib.parse.urlencode(query))))
     if len(data) > MAX_BYTES or not data.startswith(b"PK"):
+        print("Download did not return an Excel workbook.", file=sys.stderr)
         raise ValueError("Response was not an Excel workbook")
+    print("Excel workbook downloaded; validating rank cells.")
     return io.BytesIO(data)
 
 def main():
@@ -93,7 +109,11 @@ def main():
         temporary.replace(TARGET)
         print("Rankings imported")
         return 0
-    except Exception:
+    except urllib.error.HTTPError as exc:
+        print(f'OneDrive HTTP status: {exc.code}', file=sys.stderr)
+        return 1
+    except Exception as exc:
+        print(f'Import error category: {type(exc).__name__}', file=sys.stderr)
         # Do not expose the private download URL or workbook contents in public Actions logs.
         print("Guy Night import failed. Check the download link, cached workbook values, and ranking cell layout.", file=sys.stderr)
         return 1
