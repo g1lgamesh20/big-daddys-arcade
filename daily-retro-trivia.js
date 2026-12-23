@@ -151,7 +151,18 @@ export function createTriviaDialog(api,{preview=false,onState=()=>{},onClose=()=
     else{
       const wrapper=el('div',undefined,'trivia-table-wrap'),table=el('table',undefined,'trivia-table');
       const thead=el('thead'),hr=el('tr');['Rank','Player','Correct','Accuracy','Best streak'].forEach(t=>{const th=el('th',t);th.scope='col';hr.append(th);});thead.append(hr);
-      const tbody=el('tbody');rows.forEach(p=>{const tr=el('tr');[p.rank,p.player,p.correct,p.accuracy+'%',p.longest_streak].forEach(v=>tr.append(el('td',String(v))));tbody.append(tr);});table.append(thead,tbody);wrapper.append(table);content.append(wrapper);
+      const tbody=el('tbody');rows.forEach(p=>{
+        const tr=el('tr');
+        [p.rank,p.player,p.correct,p.accuracy+'%',p.longest_streak].forEach((v,i)=>{
+          const td=el('td',String(v));
+          if(i===1&&p.played_today===true){td.classList.add('trivia-played-today');td.setAttribute('aria-label',p.player+' — played today');}
+          tr.append(td);
+        });
+        tbody.append(tr);
+      });table.append(thead,tbody);wrapper.append(table);content.append(wrapper);
+      const legend=el('p',undefined,'trivia-detail trivia-played-legend');
+      legend.append(el('span','Neon green names','trivia-played-today'),document.createTextNode(' = played today'));
+      content.append(legend);
     }
     content.append(el('p','Ranked by lifetime correct answers. Equal totals share a rank.','trivia-detail'),button('BACK TO TODAY',()=>request('status')));
     focus(content.querySelector('button'));
@@ -194,7 +205,7 @@ export function createTriviaDialog(api,{preview=false,onState=()=>{},onClose=()=
         // Reconcile after a sleep/tab switch. Never revive a stale local clock.
         if(busy)return;
         paused=true;disable();request('status');
-      }else if(!preview&&current?.state!=='leaderboard')request('status');
+      }else if(!preview)request(current?.state==='leaderboard'?'leaderboard':'status');
     }
   }
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&current?.state==='playing'){paused=true;disable();stop();}else resume();});
@@ -251,7 +262,7 @@ function practiceAPI(){
   const question={day:'practice',prompt:'Practice round: which symbol is a star?',category:'Interface practice',choices:['Circle ○','Star ★','Triangle △','Square □']};
   return async function(action,extra={}){
     if(action==='reset'){state='ready';selected=null;return {state};}
-    if(action==='leaderboard')return {state:'leaderboard',players:[{player:'DEMO A',correct:8,attempts:10,longest_streak:4},{player:'DEMO B',correct:8,attempts:12,longest_streak:3},{player:'DEMO C',correct:5,attempts:8,longest_streak:2}]};
+    if(action==='leaderboard')return {state:'leaderboard',players:[{player:'DEMO A',correct:8,attempts:10,longest_streak:4,played_today:true},{player:'DEMO B',correct:8,attempts:12,longest_streak:3,played_today:false},{player:'DEMO C',correct:5,attempts:8,longest_streak:2,played_today:true}]};
     if(action==='start'&&state==='ready'){deadline=Date.now()+ROUND_MS;state='playing';}
     if(state==='playing'&&Date.now()>=deadline)state='finished';
     if(action==='answer'&&state==='playing'){selected=extra.choice;state='finished';}

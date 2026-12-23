@@ -1,8 +1,8 @@
 /* Production-only public configuration; NOT an Edge Function secret. */
-import {mountDailyRetroTrivia} from "./daily-retro-trivia.js?v=trivia-nav-20261222";
+import {mountDailyRetroTrivia} from "./daily-retro-trivia.js?v=played-today-20261223";
 import {mountDuelSlogans} from './duel-slogan-settings.js?v=20261208';
 import {mountDuelHomeReminder} from "./duel-home-reminder.js?v=label-cleanup-20261207";
-import { mountArcadePlayerPass } from "./player-pass-integration.js?v=guy-night-badges-20261223";
+import { mountArcadePlayerPass } from "./player-pass-integration.js?v=played-today-20261223";
 import { startAutomaticPlayerPushBinding } from "./player-push-auto-bind.js?v=verified-device-proof-20261205";
 const URL = "https://jrqzwlowxofnyqpmjgkg.supabase.co";
 const KEY = "sb_publishable_AYOK3FB6Kw0Oun_Sugq1wQ_brAZ3VRi";
