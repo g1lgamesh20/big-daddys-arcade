@@ -1,6 +1,11 @@
 name: Guy Night rankings import
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/guy-night-rankings.yml'
+      - 'scripts/import-guy-night-rankings.py'
 permissions:
   contents: write
 concurrency:
