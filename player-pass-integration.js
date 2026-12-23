@@ -152,7 +152,7 @@ export async function mountArcadePlayerPass({
         finally{refresh.disabled=false;}
       }
       refresh.addEventListener('click',load);
-      const manualBadges=group('🏅 BADGE MANAGEMENT','Assign or remove Honorless Dog, Scumbag of the Week and Hero of the Week. These titles remain active until manually removed or reassigned.');
+      const manualBadges=group('🏅 BADGE MANAGEMENT','Assign or remove Honorless Dog, Scumbag of the Week, Hero of the Week and Have You Seen Me? These titles remain active until manually removed or reassigned.');
       const dog=document.createElement('section');dog.style.cssText='margin:16px 0;padding:14px;border:1px solid #ff6464;border-radius:12px';
       const dogTitle=document.createElement('h3');dogTitle.textContent='🐕 THE HONORLESS DOG';
       const dogNote=document.createElement('p');dogNote.textContent='Only for confirmed Duel honor-code violations. This badge does not expire. No notification is sent.';
@@ -193,9 +193,9 @@ export async function mountArcadePlayerPass({
       const weeklyPanel=document.createElement('section');
       weeklyPanel.style.cssText='margin:12px 0;padding:12px;border:1px solid #ffbd62;border-radius:12px';
       const weeklyTitle=document.createElement('h3');weeklyTitle.textContent='🕹️ GUY NIGHT BADGES';
-      const weeklyNote=document.createElement('p');weeklyNote.textContent='Only one holder per weekly badge. Assigning it to another player replaces the previous holder.';
+      const weeklyNote=document.createElement('p');weeklyNote.textContent='Weekly titles have one holder; Have You Seen Me? allows multiple holders.';
       const weeklyBadge=document.createElement('select');weeklyBadge.setAttribute('aria-label','Guy Night badge');
-      const weeklyMeta={scumbag:'🗑️ Scumbag of the Week',hero:'🦸 Hero of the Week'};
+      const weeklyMeta={scumbag:'🗑️ Scumbag of the Week',hero:'🦸 Hero of the Week',missing:'🥛 Have You Seen Me?'};
       for(const [value,label] of Object.entries(weeklyMeta)){const option=document.createElement('option');option.value=value;option.textContent=label;weeklyBadge.append(option);}
       const weeklyPlayer=document.createElement('select');weeklyPlayer.setAttribute('aria-label','Select player for Guy Night badge');
       const weeklyLoad=document.createElement('button');weeklyLoad.type='button';weeklyLoad.textContent='LOAD PLAYERS';
@@ -206,10 +206,10 @@ export async function mountArcadePlayerPass({
       let weeklyRows=[],weeklyBusy=false;
       function weeklySelected(){return weeklyRows.find(r=>r.badge===weeklyBadge.value&&r.player===weeklyPlayer.value);}
       function weeklyButtons(){
-        const row=weeklySelected(),holder=weeklyRows.find(r=>r.badge===weeklyBadge.value&&r.active===true);
+        const row=weeklySelected(),holders=weeklyRows.filter(r=>r.badge===weeklyBadge.value&&r.active===true),multi=weeklyBadge.value==='missing',holder=holders[0];
         weeklyIssue.disabled=weeklyBusy||!row||row.active===true;weeklyRemove.disabled=weeklyBusy||!row||row.active!==true;
-        weeklyIssue.textContent=holder&&holder.player!==row?.player?'REASSIGN BADGE':'ASSIGN BADGE';
-        weeklyHolder.textContent=weeklyRows.length?(holder?'Current holder: '+holder.player:'No current holder.'):'Load players to see the current holder.';
+        weeklyIssue.textContent=!multi&&holder&&holder.player!==row?.player?'REASSIGN BADGE':'ASSIGN BADGE';
+        weeklyHolder.textContent=weeklyRows.length?(holders.length?(multi?'Current holders: '+holders.map(r=>r.player).join(', '):'Current holder: '+holder.player):'No current holders.'):'Load players to see current holders.';
       }
       function weeklyOptions(){
         const previous=weeklyPlayer.value;weeklyPlayer.replaceChildren();
@@ -233,7 +233,7 @@ export async function mountArcadePlayerPass({
         const label=weeklyMeta[row.badge],holder=weeklyRows.find(r=>r.badge===row.badge&&r.active===true);
         const reason=window.prompt((action==='issue'?'Reason for assigning ':'Reason for removing ')+label+(action==='issue'?' to ':' from ')+row.player+'? (Private operator record)');
         if(!reason?.trim()||reason.trim().length>500)return;
-        const message=action==='issue'?'Assign '+label+' to '+row.player+(holder&&holder.player!==row.player?' and clear it from '+holder.player:'')+'?':'Remove '+label+' from '+row.player+'?';
+        const message=action==='issue'?'Assign '+label+' to '+row.player+(row.badge!=='missing'&&holder&&holder.player!==row.player?' and clear it from '+holder.player:'')+'?':'Remove '+label+' from '+row.player+'?';
         if(!window.confirm(message))return;
         weeklyBusy=true;weeklyLoad.disabled=true;weeklyButtons();
         try{
