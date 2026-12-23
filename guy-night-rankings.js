@@ -52,7 +52,10 @@
           level.append(number,name);level.setAttribute('aria-label','Level '+entry.level+(color==='neutral'?'':' — '+color));
         }else{level.hidden=true;}
         li.classList.toggle('gn-rank-with-level',validLevel);
-        li.append(rank,identity,level,movement);
+        const reward=document.createElement('span');reward.className='gn-reward-pending';
+        if(entry.rewardPending===true){reward.textContent='!';reward.title='Recently leveled up — reward pending';reward.setAttribute('aria-label','Recently leveled up — reward pending');}
+        else reward.setAttribute('aria-hidden','true');
+        li.append(rank,identity,level,reward,movement);
         fragment.append(li);
       });
       if (token !== request) return;

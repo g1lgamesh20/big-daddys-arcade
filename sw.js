@@ -1,5 +1,5 @@
 
-const CACHE = 'hall-of-legends-v53-guy-night-levels';
+const CACHE = 'hall-of-legends-v54-guy-night-rewards';
 
 const FILES = [
   './',
@@ -21,8 +21,8 @@ const FILES = [
   './performance-badges.js?v=20261222',
   './script.js?v=missing-badge-20261223',
   './arcade-live.js?v=performance-20261222',
-  './guy-night-rankings.css?v=guy-night-levels-20261223',
-  './guy-night-rankings.js?v=guy-night-levels-20261223',
+  './guy-night-rankings.css?v=guy-night-reward-flags-20261223',
+  './guy-night-rankings.js?v=guy-night-reward-flags-20261223',
   './guy-night-rankings.json',
   './game-marquee.js',
   './game-logo-map.json',
