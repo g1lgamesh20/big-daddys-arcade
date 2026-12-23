@@ -43,3 +43,23 @@
 .arcade-player-style-indicator{margin:0 0 10px;padding:7px 8px;border:1px solid #70e6ef;border-radius:6px;background:#0b1426;color:#b8f9ff;text-align:center;font:900 11px/1.4 system-ui,sans-serif;letter-spacing:.07em}
 .arcade-profile-preview-arcade .arcade-player-style-indicator{border-color:#7eff52;color:#aaff82}
 .arcade-profile-preview-flip .arcade-player-style-indicator{border-color:#ffcb55;color:#ffe49c}
+
+/* Classic is a compact, genuinely distinct four-tab profile. */
+.arcade-profile-classic{border:2px solid #75e9ff!important;border-radius:15px!important;background:linear-gradient(150deg,#142339,#111024)!important;box-shadow:0 0 12px #75e9ff38!important}
+.arcade-profile-classic .arcade-profile-heading{border-color:#75e9ff66!important;background:#101a2c!important;padding:12px!important}
+.arcade-profile-classic .arcade-profile-heading.has-portrait{display:grid;grid-template-columns:minmax(66px,98px) minmax(0,1fr);align-items:center;column-gap:12px;row-gap:5px;text-align:left!important}
+.arcade-profile-classic .arcade-profile-kicker{grid-column:1/-1;color:#75e9ff!important;text-align:left;letter-spacing:.09em!important}
+.arcade-profile-classic .arcade-profile-heading.has-portrait .player-card-portrait{grid-column:1;grid-row:2/4;width:100%;max-width:98px!important;max-height:98px!important;margin:0!important;border:1px solid #75e9ff66;border-radius:7px;box-shadow:none!important}
+.arcade-profile-classic .arcade-profile-heading.has-portrait .arcade-profile-name-row{grid-column:2;grid-row:2;display:flex!important;flex-direction:column;align-items:flex-start!important;gap:5px!important}
+.arcade-profile-classic .arcade-profile-heading.has-portrait .arcade-profile-name-row h3{font-size:clamp(21px,5vw,31px)!important;text-align:left!important;text-shadow:none!important}
+.arcade-profile-classic .arcade-profile-heading.has-portrait .arcade-profile-rank{grid-column:2;grid-row:3;text-align:left;color:#b5e7ff!important}
+.arcade-profile-classic .arcade-profile-badge-details{grid-column:1/-1}
+.arcade-profile-classic [role=tablist] button{border:1px solid #547a97!important;border-radius:8px!important;background:#152438!important;color:#e5f4ff!important}
+.arcade-profile-classic [role=tablist] button[aria-selected=true]{background:#246080!important;border-color:#75e9ff!important;color:#fff!important}
+.arcade-profile-classic .player-stat-cell{background:#17283b;border-color:#547a9766}
+.arcade-profile-classic .arcade-player-style-indicator{border-color:#75e9ff66;color:#b5e7ff}
+.arcade-preview-flip-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 12px}
+.arcade-preview-flip-actions .arcade-preview-flip-button{margin:0;min-height:50px;padding:10px 5px;font-size:clamp(10px,2.7vw,13px)}
+.arcade-preview-flip-actions .arcade-preview-stats-shortcut{border-color:#c18bff;background:#30204e;box-shadow:0 0 10px #c18bff55}
+.arcade-preview-back>.arcade-preview-flip-button{margin:6px 0 10px;min-height:44px;padding:10px 5px}
+.arcade-preview-back-tabs{grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 3px}
