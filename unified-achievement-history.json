@@ -1314,6 +1314,31 @@
       "game_id": "50242",
       "game": "New Rally-X",
       "schedule_source": "daily-champion-history.json",
+      "participants": [
+        "SPC"
+      ],
+      "champions": [],
+      "verified_results": [
+        {
+          "player": "SPC",
+          "role": "participant",
+          "score": 96090,
+          "score_id": "399568",
+          "verified": true,
+          "evidence_source": "verified-challenge-awards.json:verified_plays"
+        }
+      ],
+      "unverified_candidates": [],
+      "verified_participant_count": 1,
+      "verified_champion_count": 0
+    },
+    {
+      "event_key": "daily:2026-12-23",
+      "kind": "daily",
+      "date": "2026-12-23",
+      "game_id": "50220",
+      "game": "Blue Shark",
+      "schedule_source": "daily-champion-history.json",
       "participants": [],
       "champions": [],
       "verified_results": [],
@@ -1444,7 +1469,7 @@
     },
     "SPC": {
       "participation": {
-        "daily": 10,
+        "daily": 11,
         "thursday": 3,
         "monthly": 0
       },

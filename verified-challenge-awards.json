@@ -4268,6 +4268,20 @@
       "trophy_issued": false,
       "original_submitted_at_et": "2026-12-21T18:02:30-05:00",
       "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
+    },
+    {
+      "kind": "daily",
+      "date": "2026-12-22",
+      "player": "SPC",
+      "game_id": "50242",
+      "game": "New Rally-X",
+      "score": 96090,
+      "score_id": "399568",
+      "event_key": "daily:2026-12-22:50242:SPC",
+      "verified_at": "2026-12-23T01:31:17.525718-05:00",
+      "trophy_issued": false,
+      "original_submitted_at_et": "2026-12-22T22:41:27-05:00",
+      "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
     }
   ]
 }
