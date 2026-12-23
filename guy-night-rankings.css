@@ -69,3 +69,17 @@
   #guy-night-rankings-dialog .gn-rank-with-level{grid-template-columns:27px minmax(0,1fr) 63px 21px;gap:6px;padding:5px 6px}
   #guy-night-rankings-dialog .gn-rank-with-level strong{font-size:11px}
 }
+
+/* Red ! is the operator's outstanding level-up reward flag (worksheet row 2382). */
+#guy-night-rankings-dialog .gn-rank-with-level{
+  grid-template-columns:30px minmax(0,1fr) 72px 17px 23px;gap:6px;
+}
+#guy-night-rankings-dialog .gn-rank:not(.gn-rank-with-level){grid-template-columns:34px minmax(0,1fr) 17px 23px;gap:6px}
+.gn-reward-pending{font:900 20px/1 system-ui,sans-serif;color:#ff454f;text-shadow:0 0 7px #ff454f;text-align:center;min-width:0}
+.gn-reward-key{font-weight:900;color:#ff6578}
+@media(max-width:350px){
+  #guy-night-rankings-dialog .gn-rank-with-level{
+    grid-template-columns:25px minmax(0,1fr) 60px 13px 20px;gap:4px;
+  }
+  #guy-night-rankings-dialog .gn-reward-pending{font-size:18px}
+}
