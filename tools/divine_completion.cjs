@@ -1,8 +1,8 @@
 // Trusted scheduled evaluator using the same catalog and ownership rules as the gallery.
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.join(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
-function evaluate(ledger,duels,now=new Date(),trivia=[]){
-  assert.equal(ledger.schema_version,1);assert(Array.isArray(ledger.awards));assert(Array.isArray(duels));assert(Array.isArray(trivia));
+function evaluate(ledger,duels,now=new Date(),trivia=[],heroes=[]){
+  assert.equal(ledger.schema_version,1);assert(Array.isArray(ledger.awards));assert(Array.isArray(duels));assert(Array.isArray(trivia));assert(Array.isArray(heroes));
   const script=read('script.js'),gallery=read('achievement-showcase.js');
   const ctx={window:{},document:{getElementById:()=>({})}};
   vm.createContext(ctx);vm.runInContext(script.split('// Player stat cards:')[0],ctx);
@@ -26,6 +26,10 @@ function evaluate(ledger,duels,now=new Date(),trivia=[]){
     if(!row||!triviaNames.has(row.type)||typeof row.player!=='string'||!/^[A-Z0-9 ]{1,24}$/.test(row.player)||!/^\d{4}-\d{2}-\d{2}$/.test(row.date)||!Number.isFinite(Date.parse(row.verified_at)))throw Error('Invalid Trivia award row');
     const id=row.type+':'+row.player;
     if(!seen.has(id)){merged.push({...row,id,name:triviaNames.get(row.type),game:'Daily Retro Trivia',verification_method:'server_verified_trivia'});seen.add(id);}
+  }
+  for(const row of heroes){
+    if(!row||row.type!=='secret_everyday_hero'||typeof row.player!=='string'||!/^[A-Z0-9 ]{1,24}$/.test(row.player)||row.id!==row.type+':'+row.player||!/^\d{4}-\d{2}-\d{2}$/.test(row.date)||!Number.isFinite(Date.parse(row.verified_at)))throw Error('Invalid Guy Night award row');
+    if(!seen.has(row.id)){const award={...row,name:'Everyday Hero',verification_method:'server_verified_guy_night_hero'};merged.push(award);added.push(award);seen.add(row.id);}
   }
   const one={window:ctx.window,awards:merged,entries:ctx.entries};vm.createContext(one);
   vm.runInContext(gallery.slice(gallery.indexOf('  const uniqueAwards='),gallery.indexOf('  function progress('))+'globalThis.unlocked=unlocked;',one);
@@ -57,9 +61,16 @@ async function main(){
     const rows=await page.json();if(!Array.isArray(rows))throw Error('Invalid Trivia evidence');
     triviaRows.push(...rows);if(rows.length<1000)break;
   }
-  const added=evaluate(ledger,await res.json(),new Date(),triviaRows);
+  const heroEndpoint=endpoint.replace('arcade_duel_permanent_awards','arcade_guy_night_permanent_awards');
+  const heroRows=[];
+  for(let offset=0;;offset+=1000){
+    const response=await fetch(heroEndpoint+'?order=id.asc&limit=1000&offset='+offset,{method:'POST',headers:{apikey,'Content-Type':'application/json'},body:'{}',cache:'no-store',signal:AbortSignal.timeout(20000)});
+    if(!response.ok)throw Error('Guy Night evidence unavailable');
+    const rows=await response.json();if(!Array.isArray(rows))throw Error('Invalid Guy Night evidence');heroRows.push(...rows);if(rows.length<1000)break;
+  }
+  const added=evaluate(ledger,await res.json(),new Date(),triviaRows,heroRows);
   if(added.length){ledger.awards.push(...added);fs.writeFileSync(file+'.divine.tmp',JSON.stringify(ledger,null,2)+'\n');fs.renameSync(file+'.divine.tmp',file);}
-  console.log('New verified Divine completion awards:',added.length);
+  console.log('New verified Divine completion and Guy Night awards:',added.length);
 }
 module.exports={evaluate};
 if(require.main===module)main().catch(e=>{console.error(e);process.exitCode=1});
