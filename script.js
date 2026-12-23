@@ -27,8 +27,15 @@ window.arcadeCountableAwards=function(rows){
 // Guy Night reputation badges are operator-issued and never count as trophies.
 const guyNightBadgeMeta=Object.freeze({
   scumbag:['🗑️','Scumbag of the Week','Guy Night cleanup duty — issued by Big Daddy.'],
-  hero:['🦸','Hero of the Week','Recognized for a considerate or awesome act at Guy Night.']
+  hero:['🦸','Hero of the Week','Recognized for a considerate or awesome act at Guy Night.'],
+  missing:['🥛','Have You Seen Me?','Last seen at Guy Night. Whereabouts unknown. Arcade skills presumed deteriorating.']
 });
+// Optimized transparent pixel-art sprite, embedded to avoid an extra image fetch.
+const missingBadgeSprite='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAE8AAABQCAMAAABvatj6AAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAACQUExURf///wAGMw0QMg0RPQwRQfz35Q4jXwwQQDtBUwBL5AMmhlNYcwIFKvz35gEFMQEFMvDk1/Tv5+fs8Pv139PT1wVF2QFR6wEHNf39+Nvl8s3V6LvD16awyZGZtAEGNAEsldkLCuMEA90CAvOnnvfr2fvby/rJtAYkefR5aBRDzQEGMwI31mJidwk5zwQDAzUyLZ39JOcAAAABdFJOUwBA5thmAAAAAWJLR0QAiAUdSAAAAAd0SU1FB+oMFxcCLR21m2EAAAMDSURBVFjD7ZhrV+IwEIYZYNZFO2goxbrq2kYWV1nq//93O0lamhbIBXqOX3xPLxCah3cyk0I6Gn3rWwMInPpqHncZT2pNJx2pt9FE7oAO/YjnXQ3Mc/r7Gc+bzhy6judNBuYN7W/qGr+beF7S9CWiPo5ieXPw6jbOHiQORU85d/XhXRwPQAgnbwFJGkH0uENa8hXBPDV0bh5fMUYUgUAAQh9PuwzLMfR4VEuw1AmvmnsFJSEOYYyZa6rhFJbLxucAPB42YUXuIfJQw8wpviKKhyJz+MtW3WJyA+/BV3ps3yom8vI8lcf9U7Lf+XhjJ02krX8SCjbz8VSNUd5osVg8PPxiPT4+PT0/qxsLN+gWk7mVd/zCNct0uh2835Acm2t0pCGHl7p8nDzga6mZaH2m1UAE136eym9RSr5eFsQbSilfMecjFnrjfa0a+UtDeBwvllLzZCplXiheWRgeqQ8YxWe55uwG8qTqbXY2huWrfm14msnbq/wTzGN/Uux5hJqdomaVCsZHyjGKV3tU8QosuYVSzZOF8UcYzpMtT2ei5FBLhaZ9+50sNwLe9P0hgEeyNOOUIv2Vhc6O4ZHhrUs1foqXYUC8bMuM00Yyj2Pc89Lc+N7U+XhHP4+/XjvibaMDVOWiU2PqxQyI5mXo4X1of6R5qjtnotAJLrjMVbxodn7P8W4xhLdXejB3zWvSHwj4h3E8txpe4uaZ2+Vu69DO5q3gYt7W4nnqueWdvPWhzfPNj9t6FdPysKpFB7wb8s63KF7A/P3o8z6rVmfw5j0eXcjrx1t1RF1ewO/R3Mm7PN5LeSOYDOxvbPHSqq/zeWrs7y7mjTq89YA89PPeYv1xJxv2eU5+u7z1wDy7Ys65H7Q8MTCPDsu5qsTAPDrkrTy8pI23OqIDHgTy+A/oMZ7o1p932d/yqhMi2x/AvXsJ3Ob3FM+O179e3fsL+P19yfzL35r3vtvtsl1z6CmreSHPTCDJMUhiEbY4t9er+ycHzUbmEQKfKPQJUcTyLYA2GiWX8v4D/GbGxVpbvDsAAAAldEVYdGRhdGU6Y3JlYXRlADIwMjYtMTItMjNUMjM6MDE6MjgrMDA6MDBQ5q+3AAAAJXRFWHRkYXRlOm1vZGlmeQAyMDI2LTEyLTIzVDIzOjAxOjI4KzAwOjAwIbsXCwAAACh0RVh0ZGF0ZTp0aW1lc3RhbXAAMjAyNi0xMi0yM1QyMzowMjo0NSswMDowMDoh5ZAAAAAASUVORK5CYII=';
+function renderBadgeIcon(element,type,icon,size){
+  if(type!=='missing'){element.textContent=icon;return;}
+  const img=document.createElement('img');img.src=missingBadgeSprite;img.alt='';img.setAttribute('aria-hidden','true');img.width=size;img.height=size;img.style.cssText='display:inline-block;vertical-align:middle;object-fit:contain;image-rendering:pixelated';element.append(img);
+}
 async function readGuyNightBadges(){
   const r=await fetch('https://jrqzwlowxofnyqpmjgkg.supabase.co/rest/v1/rpc/arcade_guy_night_badges',{method:'POST',headers:{apikey:'sb_publishable_AYOK3FB6Kw0Oun_Sugq1wQ_brAZ3VRi','Content-Type':'application/json'},body:'{}',cache:'no-store'});
   if(!r.ok)throw Error('Guy Night badges unavailable');
@@ -340,14 +347,14 @@ async function readGuyNightBadges(){
       old.forEach(x=>x.remove());
       for(const b of wanted){
         const [icon,label,description]=guyNightBadgeMeta[b.badge],button=document.createElement('button');
-        button.type='button';button.textContent=icon;button.dataset.guyNightBadge=b.badge;button.dataset.issuedAt=b.issued_at;
+        button.type='button';renderBadgeIcon(button,b.badge,icon,34);button.dataset.guyNightBadge=b.badge;button.dataset.issuedAt=b.issued_at;
         button.setAttribute('aria-label',label);button.setAttribute('aria-expanded','false');
         button.style.cssText='font-size:24px;padding:3px;border:1px solid '+(b.badge==='hero'?'#71ff82':'#ff6464')+';border-radius:8px;background:'+(b.badge==='hero'?'#182c25':'#391525')+';color:white;cursor:pointer;min-width:42px;min-height:42px';
         button.addEventListener('click',()=>{
           const open=button.getAttribute('aria-expanded')==='true';
           badgeGroup.querySelectorAll('button').forEach(x=>x.setAttribute('aria-expanded','false'));
           button.setAttribute('aria-expanded',String(!open));badgeDetails.hidden=open;
-          badgeDetails.textContent=label+' • '+description+' • Issued '+new Date(b.issued_at).toLocaleDateString('en-US',{timeZone:'America/New_York'})+' • Active until Big Daddy removes or reassigns it.';
+          badgeDetails.textContent=label+' • '+description+' • Issued '+new Date(b.issued_at).toLocaleDateString('en-US',{timeZone:'America/New_York'})+(b.badge==='missing'?' • Active until Big Daddy removes it.':' • Active until Big Daddy removes or reassigns it.');
         });
         badgeGroup.append(button);
       }
@@ -652,7 +659,7 @@ function renderLeaderboardBadges(){
     group.replaceChildren();
     for(const type of byPlayer.get(group.dataset.leaderBadgePlayer)||[]){
       const [icon,label]=leaderboardBadgeMeta[type]||window.arcadePerformanceBadgeMeta[type],badge=document.createElement('b');
-      badge.className='leaders-current-badge';badge.textContent=icon;
+      badge.className='leaders-current-badge';renderBadgeIcon(badge,type,icon,26);
       badge.title=label;badge.setAttribute('role','img');badge.setAttribute('aria-label',label);
       group.append(badge);
     }
