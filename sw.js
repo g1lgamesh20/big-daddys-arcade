@@ -1,11 +1,11 @@
 
-const CACHE = 'hall-of-legends-v39-original-frame';
+const CACHE = 'hall-of-legends-v40-divine-intense';
 
 const FILES = [
   './',
   './index.html',
   './style.css',
-  './style.css?v=original-frame-20261223',
+  './style.css?v=divine-intense-20261223',
   './seasonal-effects.css?v=frame-alignment-20261223',
   './seasonal-effects.js?v=ornaments-20261223',
   './script.js',
