@@ -13,3 +13,27 @@
 
 #guy-night-rankings-dialog .gn-workbook-link{display:block;margin:14px 0 0;padding:12px 10px;text-align:center;border:1px solid #d4a7ff;border-radius:10px;background:linear-gradient(155deg,#522582,#25143f);color:#f4e5ff;font-weight:800;font-size:clamp(12px,3.4vw,14px);line-height:1.4;text-decoration:none;box-shadow:0 0 10px #a268ff66;overflow-wrap:anywhere}
 #guy-night-rankings-dialog .gn-workbook-link:hover,#guy-night-rankings-dialog .gn-workbook-link:focus-visible{background:#6a35a3;outline:2px solid #d4a7ff;outline-offset:2px}
+
+/* Pixel leaderboard: same purple panel, medal colors and movement colors. */
+#guy-night-rankings-dialog .gn-heading h2{
+  font-family:"Press Start 2P","Courier New",monospace;
+  font-size:clamp(12px,3.2vw,16px);font-weight:400;line-height:1.65;
+  letter-spacing:0;min-width:0;overflow-wrap:anywhere;
+  text-shadow:0 0 5px #d4a7ffbd,0 0 13px #b66afd99;
+}
+#guy-night-rankings-dialog .gn-rank{
+  font-family:"Press Start 2P","Courier New",monospace;
+  font-size:clamp(13px,3.6vw,18px);line-height:1.5;
+  background:repeating-linear-gradient(0deg,transparent 0 3px,#a268ff09 3px 4px),#120f23;
+  grid-template-columns:42px minmax(0,1fr) 34px;
+}
+#guy-night-rankings-dialog .gn-rank strong{
+  font-weight:400;min-width:0;overflow-wrap:anywhere;
+  text-shadow:0 0 5px #e4caff9c,0 0 12px #b66afd77;
+}
+#guy-night-rankings-dialog .gn-place{font-weight:400;text-shadow:0 0 7px currentColor}
+#guy-night-rankings-dialog .gn-movement{font-family:system-ui,sans-serif;text-shadow:0 0 7px currentColor}
+@media(max-width:350px){
+  #guy-night-rankings-dialog{padding:14px}
+  #guy-night-rankings-dialog .gn-rank{grid-template-columns:36px minmax(0,1fr) 27px;gap:8px}
+}
