@@ -14,7 +14,7 @@ importer = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(importer)
 BASELINE = json.loads((HERE.parent / "guy-night-rankings.json").read_text(encoding="utf-8"))
 NAMES = {initials: name for name, initials in importer.PLAYERS.items()}
-COLUMN_ORDER = ["DON", "SPC", "GPS", "VJG", "BGR", "MAB", "RDG", "FO", "KAK", "POD", "DAY"]
+COLUMN_ORDER = ["DON", "SPC", "BGR", "GPS", "VJG", "MAB", "RDG", "FO", "KAK", "POD", "DAY"]
 
 
 def workbook(rows, mutate=None):
@@ -34,6 +34,15 @@ def workbook(rows, mutate=None):
         sheet.cell(index, 12, arrows[row["movement"]])
         sheet.cell(index, 13, row["rank"])
         sheet.cell(index, 14, NAMES[row["player"]].title())
+    sheet["A2390"] = "LEVELS"
+    for entry in BASELINE["levels"][:-1]:
+        i = 2389 + entry["level"]
+        sheet.cell(i, 1, entry["level"])
+        sheet.cell(i, 2, entry["points"])
+        sheet.cell(i, 3, entry["color"].title())
+    sheet["A2409"] = "20+"
+    sheet["B2409"] = "Plus 200 Each Additional Level"
+    sheet["C2409"] = "White"
     if mutate:
         mutate(sheet)
     result = io.BytesIO()
@@ -45,23 +54,22 @@ def workbook(rows, mutate=None):
 
 class GuyNightTests(unittest.TestCase):
     def test_complete_snapshot(self):
-        rows = importer.read_rows(workbook(BASELINE["rows"]))
+        rows, levels, above = importer.read_rows(workbook(BASELINE["rows"]))
         self.assertEqual(rows, BASELINE["rows"])
-        result = importer.build_snapshot(rows, BASELINE, "2026-12-24")
-        self.assertEqual(result["levels"], BASELINE["levels"])
-        self.assertEqual(result["levelsAbove20"], BASELINE["levelsAbove20"])
-        self.assertEqual(result["updated"], "2026-12-24")
+        self.assertEqual(levels[:-1], BASELINE["levels"][:-1])
+        self.assertEqual(levels[-1], {"level": 20, "color": "white", "pointsRule": "Plus 200 Each Additional Level"})
+        self.assertEqual(above, {"color": "white", "pointsRule": "Plus 200 Each Additional Level"})
 
     def test_reward_flag_clears_and_new_flag_appears(self):
         rows = [dict(row) for row in BASELINE["rows"]]
         rows[0]["rewardPending"] = False
         rows[1]["rewardPending"] = True
         rows[1]["points"] = 801
-        rows[1]["level"] = 8
-        data = importer.build_snapshot(importer.read_rows(workbook(rows)), BASELINE, "2026-12-24")
-        self.assertEqual(data["rows"], rows)
-        self.assertFalse(data["rows"][0]["rewardPending"])
-        self.assertTrue(data["rows"][1]["rewardPending"])
+        # Intentionally keep Excel's stored level. Import must not recalculate.
+        imported, _, _ = importer.read_rows(workbook(rows))
+        self.assertEqual(imported, rows)
+        self.assertFalse(imported[0]["rewardPending"])
+        self.assertTrue(imported[1]["rewardPending"])
 
     def test_incomplete_cached_fields_rejected(self):
         for cell, value in [("D2379", None), ("D2380", None), ("D2", "UNKNOWN"), ("D2382", "unexpected")]:
@@ -69,11 +77,13 @@ class GuyNightTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     importer.read_rows(workbook(BASELINE["rows"], lambda s: setattr(s[cell], "value", value)))
 
-    def test_stale_level_rejected(self):
+    def test_excel_level_and_color_are_authoritative(self):
         rows = [dict(row) for row in BASELINE["rows"]]
         rows[0]["level"] -= 1
-        with self.assertRaises(ValueError):
-            importer.build_snapshot(importer.read_rows(workbook(rows)), BASELINE, "2026-12-24")
+        imported, levels, above = importer.read_rows(workbook(rows, lambda s: setattr(s["C2398"], "value", "Green")))
+        self.assertEqual(imported, rows)
+        self.assertEqual(next(l["color"] for l in levels if l["level"] == 9), "green")
+        self.assertEqual(above["color"], "white")
 
     def test_check_and_failed_validation_never_replace_snapshot(self):
         with tempfile.TemporaryDirectory() as folder:
