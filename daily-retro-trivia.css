@@ -53,3 +53,7 @@
 @media(prefers-reduced-motion:no-preference){.trivia-result{animation:trivia-pop .22s ease-out}@keyframes trivia-pop{from{transform:scale(.93);opacity:.45}to{transform:scale(1);opacity:1}}}
 
 .trivia-review-summary{text-align:left;margin-top:16px;padding:10px 14px;border:1px solid #73569d;border-radius:10px;background:#21173c}.trivia-review-summary p{margin:4px 0;color:#ece3ff;font-size:14px;overflow-wrap:anywhere}.trivia-review-summary strong{color:#cfaaff}
+
+/* Today's resolved official attempts: the name alone lights up. */
+.trivia-table td.trivia-played-today,.trivia-played-legend .trivia-played-today{color:#86ff63;font-weight:900;text-shadow:0 0 5px #86ff6388,0 0 12px #56ff3380}
+.trivia-played-legend{margin:9px 0 0}
