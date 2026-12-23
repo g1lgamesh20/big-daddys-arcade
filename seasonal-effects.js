@@ -39,14 +39,17 @@ const sprites={
  torch:['...Y...','..OYO..','.OOYOO.','..OOO..','..YYY..','...Y...','...Y...','...Y...'],
  pad:['.......','.PPPPP.','PPWPPYP','PWWWYPP','PPWPPPP','PP...PP'],
  comet:['W......','.W.....','..W....','...C...','....CC.','....CCC','.....CC'],
+ father:['..HHHHHHH..','.HHHHHHHHH.','.HHSSSSSHH.','..SSSSSSS..','.SSKSSSKSS.','.SSSSSSSSS.','..SKKKKKS..','..KKSSSKK..','...SSSSS...','....SSS....','..CCCCCCC..','.CCCCCCCCC.','CCCCCCCCCCC'],
+ galleon:['......Y......','.....RYR.....','......B......','...W..B.W....','..WWW.B.WW...','.WWWW.B.WWW..','.WWWWWB.WWWW.','......B......','BBYBBBYBBBYBB','.BBBBBBBBBBB.','..OOOOOOOOO..','...BBBBBBB...','..CC..CCC..CC'],
+ italian_flag:['GGGGWWWWRRRR','GGGGWWWWRRRR','GGGGWWWWRRRR','GGGGWWWWRRRR','GGGGWWWWRRRR','GGGGWWWWRRRR','GGGGWWWWRRRR','GGGGWWWWRRRR'],
  compass:['..YYY..','.YWWCY.','YWRCWWY','YWCRWWY','YWWCWWY','.YWWWY.','..YYY..'],
  gift:['.R...R.','..R.R..','YYYYYYY','GGGRGGG','GGGRGGG','GGGRGGG','GGGRGGG'],
  ghost:['..WWW..','.WWWWW.','WWKWWKW','WWWWWWW','WWWWWWW','WW.W.WW'],
  burst:['Y..Y..Y','.Y.Y.Y.','..YYY..','YYYYYYY','..YYY..','.Y.Y.Y.','Y..Y..Y']
 };
-const colors={W:'#fff5e9',Y:'#ffdb68',G:'#45d87e',R:'#ff4d71',O:'#ff963d',B:'#9e6440',P:'#ff8fdf',C:'#78efff',K:'#2b183b'};
+const colors={W:'#fff5e9',Y:'#ffdb68',G:'#45d87e',R:'#ff4d71',O:'#ff963d',B:'#9e6440',P:'#ff8fdf',C:'#78efff',K:'#2b183b',S:'#ffc499',H:'#5c352b'};
 const config={
- christmas:{items:['tree','bow','gift'],palette:['#fff','#d8f7ff','#b5d7ff','#ff8090'],kind:'snow',accent:'#49df85'},
+ christmas:{items:['tree','bow','gift'],palette:['#fff','#d8f7ff','#b5d7ff'],kind:'snow',accent:'#49df85'},
  new_year:{items:['burst','star'],palette:['#ffe16d','#ff88d1','#7efaff','#b2f77b'],kind:'confetti',accent:'#ffe16d'},
  valentines:{items:['heart'],palette:['#ff7cae','#f9a0d9','#ff446d'],kind:'float',accent:'#ff7cae'},
  mar10:{items:['coin','mushroom','star'],palette:['#ffcf4d','#ff5353','#fff'],kind:'float',accent:'#ffd55d'},
@@ -54,10 +57,10 @@ const config={
  easter:{items:['egg','rabbit'],palette:['#f5c0f7','#a5f8d0','#fff5aa','#b5d8ff'],kind:'float',accent:'#f5c0f7'},
  may_fourth:{items:['comet','star'],palette:['#fff','#b2e5ff','#a0aaff'],kind:'stars',accent:'#a3caff'},
  independence:{items:['burst','star'],palette:['#fa5266','#fff','#6ba9ff'],kind:'fireworks',accent:'#91baff'},
- fathers:{items:['pad','star'],palette:['#ffdf75','#75daf9','#80eab0'],kind:'float',accent:'#75daf9'},
+ fathers:{items:['pad','father'],palette:['#ffdf75','#75daf9','#80eab0'],kind:'float',accent:'#75daf9'},
  star_trek:{items:['comet','star'],palette:['#8feaff','#e6fbff','#ffd46e'],kind:'stars',accent:'#8feaff'},
  video_games:{items:['pad','coin','star'],palette:['#9cfa77','#ff65cb','#80edff','#ffd75c'],kind:'float',accent:'#ff65cb'},
- columbus:{items:['compass','star'],palette:['#ffbf72','#e3c68c','#75d2d6'],kind:'float',accent:'#ffbf72'},
+ columbus:{items:['galleon','italian_flag'],palette:['#69e29a','#fff5e9','#ff4d71','#ffbf72'],kind:'float',accent:'#ffbf72'},
  halloween:{items:['bat','cat','pumpkin'],palette:['#ff9b43','#9b6ed7','#683dac'],kind:'bats',accent:'#ffa45a'},
  thanksgiving:{items:['leaf','turkey','pumpkin'],palette:['#ed8c3d','#f7bf65','#b97548'],kind:'leaf',accent:'#f7bf65'},
  friday_13:{items:['ghost','bat'],palette:['#ab88d7','#8a7a9d','#6d597d'],kind:'bats',accent:'#ab88d7'},
@@ -93,12 +96,14 @@ function start(){
   canvas.width=Math.max(1,Math.floor(w*ratio));canvas.height=Math.max(1,Math.floor(h*ratio));ctx.setTransform(ratio,0,0,ratio,0,0);ctx.imageSmoothingEnabled=false;
  }
  function make(t,initial){
-  const edge=Math.random()<.5,frac=mode?Math.random():edge?Math.random()*.19:.81+Math.random()*.19;
+  const edge=Math.random()<.5,frac=(mode||t.kind==='snow')?Math.random():edge?Math.random()*.19:.81+Math.random()*.19;
   const up=t.kind==='float'||t.kind==='stars';
-  return {x:frac*w,y:initial?Math.random()*h:up?h+24:-24,v:12+Math.random()*(mode?47:23),phase:Math.random()*Math.PI*2,size:2+Math.floor(Math.random()*3),color:pick(t.palette),item:Math.random()<.24?pick(t.items):null,direction:edge?-1:1};
+  return {x:frac*w,y:initial?Math.random()*h:up?h+24:-24,v:12+Math.random()*(mode?47:23),phase:Math.random()*Math.PI*2,size:t.kind==='snow'?1+Math.floor(Math.random()*4):2+Math.floor(Math.random()*3),color:pick(t.palette),item:Math.random()<.24?pick(t.items):null,direction:edge?-1:1};
  }
  function reset(){
-  const t=config[key];particles=t?Array.from({length:mode?(w<600?34:64):(w<600?16:28)},()=>make(t,true)):[];last=0;
+  const t=config[key],snow=t?.kind==='snow';
+  const count=snow?(mode?(w<600?84:128):(w<600?48:76)):(mode?(w<600?34:64):(w<600?16:28));
+  particles=t?Array.from({length:count},()=>make(t,true)):[];last=0;
  }
  function stop(){if(raf)root.cancelAnimationFrame(raf);raf=0;last=0;ctx.clearRect(0,0,w,h);}
  function frame(ts){
@@ -111,11 +116,13 @@ function start(){
    const up=t.kind==='float'||t.kind==='stars';
    p.y+=(up?-1:1)*p.v*dt;p.phase+=dt*(t.kind==='bats'?3:1.2);p.x+=Math.sin(p.phase)*dt*(t.kind==='snow'?13:t.kind==='bats'?24:7);
    if(p.y>h+35||p.y<-35){particles[i]=make(t,false);return;}
-   ctx.globalAlpha=mode?.72:.54;
+   ctx.globalAlpha=t.kind==='snow'?(mode?.80:(p.x>w*.19&&p.x<w*.81?.36:.67)):(mode?.72:.54);
    if(t.kind==='fireworks'||(key==='new_year'&&p.item)){
     // Slow expanding, non-flashing pixel bursts.
     const r=5+(1+Math.sin(p.phase))*10;ctx.fillStyle=p.color;
     for(let n=0;n<8;n++){const a=n*Math.PI/4;ctx.fillRect(Math.round(p.x+Math.cos(a)*r),Math.round(p.y+Math.sin(a)*r),2,2);}
+   }else if(t.kind==='snow'&&p.size===4&&i%4===0){
+    ctx.fillStyle=p.color;const x=Math.round(p.x),y=Math.round(p.y);ctx.fillRect(x-2,y,5,1);ctx.fillRect(x,y-2,1,5);ctx.fillRect(x-1,y-1,3,3);
    }else if(p.item&&t.kind!=='snow'&&t.kind!=='stars'&&i%3===0){sprite(ctx,p.item,p.x,p.y,mode?3:2);}
    else{ctx.fillStyle=p.color;const s=p.size;ctx.fillRect(Math.round(p.x),Math.round(p.y),t.kind==='stars'?s*2:s,t.kind==='confetti'?s*2:s);}
   });
