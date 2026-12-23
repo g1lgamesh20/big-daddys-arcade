@@ -6,77 +6,88 @@
       "player": "DON",
       "movement": "",
       "points": 1288,
-      "level": 10
+      "level": 10,
+      "rewardPending": true
     },
     {
       "rank": 2,
       "player": "SPC",
       "movement": "",
       "points": 694,
-      "level": 7
+      "level": 7,
+      "rewardPending": false
     },
     {
       "rank": 3,
       "player": "RDG",
       "movement": "",
       "points": 275,
-      "level": 5
+      "level": 5,
+      "rewardPending": false
     },
     {
       "rank": 4,
       "player": "DAY",
       "movement": "",
       "points": 274,
-      "level": 5
+      "level": 5,
+      "rewardPending": false
     },
     {
       "rank": 5,
       "player": "FO",
       "movement": "",
       "points": 269,
-      "level": 5
+      "level": 5,
+      "rewardPending": false
     },
     {
       "rank": 6,
       "player": "KAK",
       "movement": "",
       "points": 253,
-      "level": 5
+      "level": 5,
+      "rewardPending": false
     },
     {
       "rank": 7,
       "player": "POD",
       "movement": "",
       "points": 223,
-      "level": 4
+      "level": 4,
+      "rewardPending": false
     },
     {
       "rank": 8,
       "player": "VJG",
       "movement": "up",
       "points": 150,
-      "level": 4
+      "level": 4,
+      "rewardPending": false
     },
     {
       "rank": 9,
       "player": "BGR",
       "movement": "down",
       "points": 135,
-      "level": 4
+      "level": 4,
+      "rewardPending": false
     },
     {
       "rank": 10,
       "player": "MAB",
       "movement": "",
       "points": 96,
-      "level": 3
+      "level": 3,
+      "rewardPending": false
     },
     {
       "rank": 11,
       "player": "GPS",
       "movement": "",
       "points": 85,
-      "level": 3
+      "level": 3,
+      "rewardPending": false
     }
   ],
   "levels": [
