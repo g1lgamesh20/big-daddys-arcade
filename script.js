@@ -522,13 +522,16 @@ async function readGuyNightBadges(){
     }
     return shell;
   }
+  let featuredRenderKey=null;
   function featured(){
-    if(!players.length){spotlight.textContent='AWAITING VERIFIED PLAYER DATA';return;}
+    if(!players.length){featuredRenderKey=null;if(spotlight.textContent!=='AWAITING VERIFIED PLAYER DATA')spotlight.textContent='AWAITING VERIFIED PLAYER DATA';return;}
     // Rotate fairly: every eligible player appears once before the cycle repeats.
     const sorted=[...players].sort((a,b)=>a.player.localeCompare(b.player));
     const day=Math.floor(Date.parse(dateET()+'T12:00:00Z')/86400000);
     const p=sorted[((day%sorted.length)+sorted.length)%sorted.length];
-    spotlight.replaceChildren(makeCard(p));
+    const key=JSON.stringify([p.player,p.rank,players.length,p.gold,p.silver,p.bronze,p.points,victories[p.player]||0,gotmWins[p.player]||0,dailyCounts[p.player]||0,(challengeCounts.thursday||{})[p.player]||0,(challengeCounts.monthly||{})[p.player]||0,(verifiedAwards[p.player]||[]).map(a=>[a.type,a.name,a.game,a.date])]);
+    if(key===featuredRenderKey&&spotlight.firstElementChild)return;
+    spotlight.replaceChildren(makeCard(p));featuredRenderKey=key;
   }
   function showPlayer(name){
     const p=players.find(x=>x.player===String(name).trim().toUpperCase())||players[0];if(!p)return;
@@ -744,6 +747,7 @@ document.addEventListener('keydown',e=>{if(leadersDialog.hidden||!document.query
   window.arcadeVisiblePoll(refreshRecords,10*60*1000);
   function easternDay(){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
   let championSchedule=[], allChampions=[], dailyGoldBaselines={};
+  let championRenderKey=null, championMarqueeKey=null;
   async function refreshChampionSchedule(){
     try{
       const response=await fetch('./daily-champion.json?refresh='+Date.now(),{cache:'no-store'});
@@ -761,9 +765,9 @@ document.addEventListener('keydown',e=>{if(leadersDialog.hidden||!document.query
     updateChampion();
   }
   function updateChampion(){
-    const target=document.querySelector('#champion-spotlight');target.replaceChildren();
+    const target=document.querySelector('#champion-spotlight');if(!target)return;
     const day=championSchedule.find(d=>d.date===easternDay());
-    if(!day){const msg=document.createElement('p');msg.className='legend-detail';msg.textContent='AWAITING TODAY\'S VERIFIED CHALLENGE SYNC';target.append(msg);return;}
+    if(!day){if(championRenderKey==='waiting'&&target.firstElementChild)return;window.arcadeShowGameMarquee?.(target,'','');const msg=document.createElement('p');msg.className='legend-detail';msg.textContent='AWAITING TODAY\'S VERIFIED CHALLENGE SYNC';target.replaceChildren(msg);championRenderKey='waiting';championMarqueeKey=null;return;}
     const champions=allChampions.length?allChampions:entries.filter(e=>e.kind==='champion');
     const matching=champions.filter(c=>String(c.game_id)===day.game_id);
     const chosen=matching[0]; // Server publishes only properly ranked champions, including ties.
@@ -771,8 +775,6 @@ document.addEventListener('keydown',e=>{if(leadersDialog.hidden||!document.query
     // Reuse iScored's own per-game logo, just like Game of the Month.
     // Current Daily selection is already public; never request tomorrow's
     // unrevealed Monthly Challenge or infer artwork from its sealed state.
-    if(window.arcadeShowGameMarquee)
-      window.arcadeShowGameMarquee(target,day.game_id,game);
     const elements=[['p','arcade-showcase-kicker','CURRENT CHAMPION'],['p','legend-detail',String(game).toUpperCase()]];
     if(chosen){elements.push(['p','legend-headline',String(chosen.player).toUpperCase()],['p','legend-score',window.arcadeFormatScore(chosen)]);}
     else elements.push(['p','legend-headline','AWAITING CURRENT VERIFIED SCORE']);
@@ -785,7 +787,17 @@ document.addEventListener('keydown',e=>{if(leadersDialog.hidden||!document.query
     }else{
       elements.push(['p','arcade-showcase-kicker','TAKE THE CHALLENGE • VERIFIED PARTICIPATION COUNTS']);
     }
-    elements.forEach(([tag,cls,value])=>{const el=document.createElement(tag);el.className=cls;el.textContent=value;target.append(el);});
+    const marqueeKey=JSON.stringify([day.game_id,game]);
+    const renderKey=JSON.stringify([day.date,marqueeKey,elements]);
+    const existingMarquee=championMarqueeKey===marqueeKey?target.querySelector('.arcade-game-marquee'):null;
+    if(renderKey===championRenderKey&&target.firstElementChild){
+      if(!existingMarquee)window.arcadeShowGameMarquee?.(target,day.game_id,game);
+      return;
+    }
+    const nodes=elements.map(([tag,cls,value])=>{const el=document.createElement(tag);el.className=cls;el.textContent=value;return el;});
+    target.replaceChildren(...(existingMarquee?[existingMarquee,...nodes]:nodes));
+    championRenderKey=renderKey;championMarqueeKey=marqueeKey;
+    if(!existingMarquee)window.arcadeShowGameMarquee?.(target,day.game_id,game);
   }
   window.arcadeVisiblePoll(refreshChampionSchedule,10*60*1000);
 
