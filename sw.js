@@ -1,5 +1,5 @@
 
-const CACHE = 'hall-of-legends-v45-guy-night-crt-subtitles';
+const CACHE = 'hall-of-legends-v46-trophy-hunters-safe-area';
 
 const FILES = [
   './',
