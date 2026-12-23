@@ -321,7 +321,7 @@ window.arcadeCountableAwards=function(rows){
     tabs.style.cssText='display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:12px 0';
     const panels=document.createElement('div');
     const overview=document.createElement('section'),achievements=document.createElement('section'),history=document.createElement('section'),advanced=document.createElement('section');
-    const sections=[overview,achievements,history,advanced],labels=['OVERVIEW','ACHIEVEMENTS','HISTORY','STATS'];
+    const sections=[overview,achievements,history,advanced],labels=['OVERVIEW','TROPHIES','HISTORY','STATS'];
     let statsStarted=false;
     const stat=card.querySelector('.player-stat-grid');
     if(stat)overview.append(stat);
