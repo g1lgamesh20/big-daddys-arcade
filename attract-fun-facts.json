@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "game_id": "112573",
+      "game": "Pong",
+      "fact": "The first Pong prototype in a tavern used a milk carton to collect coins. It stopped working because the carton was packed with quarters!",
+      "source": "Computer History Museum",
+      "url": "https://www.computerhistory.org/revolution/computer-games/16/183"
+    },
+    {
+      "game_id": "50032",
+      "game": "Donkey Kong",
+      "fact": "Mario was originally called Jumpman. Nintendo of America later named him after the landlord of its warehouse.",
+      "source": "The Strong National Museum of Play",
+      "url": "https://www.museumofplay.org/games/donkey-kong/"
+    },
+    {
+      "game_id": "49999",
+      "game": "Q*bert",
+      "fact": "The original cabinet had a real pinball knocker installed inside it, an idea suggested by technician Rick Tighe.",
+      "source": "American Classic Arcade Museum — Warren Davis interview",
+      "url": "https://www.classicarcademuseum.org/q-bert"
+    },
+    {
+      "game_id": "49994",
+      "game": "Pac-Man",
+      "fact": "Pac-Man was originally known as Puck Man in Japan. Its creator, Toru Iwatani, gave the 1980 maze game its distinctive pizza-shaped hero.",
+      "source": "The Strong National Museum of Play",
+      "url": "https://www.museumofplay.org/games/pac-man/"
+    },
+    {
+      "game_id": "50025",
+      "game": "Centipede",
+      "fact": "Atari's 1981 hit was co-designed by Ed Logg and Dona Bailey, one of the early women working as a video game designer.",
+      "source": "The Strong National Museum of Play",
+      "url": "https://www.museumofplay.org/games/centipede/"
+    },
+    {
+      "game_id": "50009",
+      "game": "Marble Madness",
+      "fact": "Designer Mark Cerny joined Atari at just 17. During Marble Madness development, he even explored touchscreen and motorized trackball controls.",
+      "source": "Game Developer — Mark Cerny postmortem",
+      "url": "https://www.gamedeveloper.com/design/video-the-making-of-1984-s-i-marble-madness-i-"
+    },
+    {
+      "game_id": "50060",
+      "game": "Tempest",
+      "fact": "Tempest belonged to a brief golden age of vector arcade games. Instead of building pictures from a grid of pixels, vector displays drew lines directly on the screen.",
+      "source": "The Strong National Museum of Play",
+      "url": "https://www.museumofplay.org/blog/gone-but-not-forgotten-vector-games/"
+    },
+    {
+      "game_id": "50041",
+      "game": "Galaga",
+      "fact": "The original Galaga manual describes a clever twist: surrender one fighter to a tractor beam, then rescue it so both ships can fight side by side.",
+      "source": "Original Galaga operator's manual",
+      "url": "https://www.arcade-museum.com/manuals-videogames/G/Galaga.pdf#page=6"
+    },
+    {
+      "game_id": "49997",
+      "game": "Tapper",
+      "fact": "The original Tapper cabinet used a beer-tap-style handle to serve drinks. A family-friendly Root Beer Tapper version later swapped the beer for soda.",
+      "source": "Shacknews Arcade Corner",
+      "url": "https://www.shacknews.com/article/99061/shacks-arcade-corner-tapper"
+    },
+    {
+      "game_id": "49991",
+      "game": "Dig Dug",
+      "fact": "Atari's 1982 promotional material called out an unusual twist: Dig Dug lets the player make the maze by digging tunnels instead of following a predetermined path.",
+      "source": "Atari Coin Connection, April 1982",
+      "url": "https://elibrary.arcade-museum.com/Atari-Coin-Connection/1982-April-6-03/1"
+    },
+    {
+      "game_id": "50163",
+      "game": "Space Invaders",
+      "fact": "Tomohiro Nishikado designed the 1978 game for Taito. Its pixelated aliens became some of the world's most recognizable arcade symbols.",
+      "source": "The Strong National Museum of Play",
+      "url": "https://www.museumofplay.org/games/space-invaders/"
+    },
+    {
+      "game_id": "101601",
+      "game": "Food Fight",
+      "fact": "The original 1983 cabinet used a special analog joystick to control Charley Chuck as he raced to reach a melting ice cream cone.",
+      "source": "Museum of the Game",
+      "url": "https://www.arcade-museum.com/Videogame/food-fight"
+    }
+  ]
+}

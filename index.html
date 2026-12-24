@@ -236,7 +236,7 @@
 .arcade-rules-panel h2{color:#ff61c5;font-size:clamp(19px,5vw,26px);margin:0 0 19px}.arcade-rules-panel p{font-size:15px;line-height:1.5;margin:15px 0}.arcade-rules-panel .arcade-rules-first{padding:13px 7px;border:1px solid #ffcf4b;border-radius:9px;background:#36203a;color:#ffdb59;font-size:clamp(15px,4.3vw,19px);font-weight:900}
 .arcade-rules-skip{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;margin:22px 0 16px;color:#e4d8ef}.arcade-rules-skip input{width:18px;height:18px;accent-color:#75ff4c}
 .arcade-rules-buttons{display:flex;flex-direction:column;gap:10px;align-items:center}.arcade-rules-buttons button{cursor:pointer;border-radius:9px;padding:12px 15px;font:800 13px system-ui,sans-serif;min-height:44px}.arcade-rules-buttons #arcade-rules-continue{background:#ee3ab1;color:#fff;border:2px solid #ff8ddf;width:100%}.arcade-rules-buttons #arcade-rules-cancel{background:transparent;color:#aeefff;border:1px solid #6deeff}
-</style><link rel="stylesheet" href="arcade-news.css"><link rel="stylesheet" href="attract-visuals.css?v=trivia-guess-20261222"><link rel="stylesheet" href="player-profile-preview.css?v=profile-design-20261223"><style id="arcade-easter-egg-styles">
+</style><link rel="stylesheet" href="arcade-news.css"><link rel="stylesheet" href="attract-visuals.css?v=attract-facts-wanted-20261223"><link rel="stylesheet" href="player-profile-preview.css?v=profile-design-20261223"><style id="arcade-easter-egg-styles">
 #arcade-egg-backdrop[hidden]{display:none!important}
 #arcade-egg-backdrop{position:fixed;inset:0;z-index:2147483645;background:#05020def;display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box}
 .arcade-egg-panel{width:min(420px,100%);border:2px solid #69ff56;box-shadow:0 0 28px #65ff5777,0 0 50px #ff50b844;border-radius:16px;background:#140a27;color:#fff;text-align:center;padding:22px 18px;font-family:system-ui,sans-serif}
@@ -1054,11 +1054,36 @@ See you on the leaderboard! 🏆`;
     <div id="attract-trivia-fact-box" class="attract-trivia-fact-box" hidden><strong>DID YOU KNOW?</strong><p id="attract-trivia-fact"></p></div>
     <p class="attract-stage-caption">PLAY TODAY'S 25-SECOND QUIZ IN THE ARCADE!</p>
   </section>
+  <section class="attract-stage attract-fact-stage" data-attract-stage="fun-fact" aria-label="Arcade Fun Facts" hidden>
+    <div class="arcade-attract-kicker">★ ARCADE FUN FACTS ★</div>
+    <div class="attract-fact-card">
+      <div id="attract-fact-marquee" class="attract-fact-marquee"></div>
+      <h2 id="attract-fact-game" class="attract-fact-title"></h2>
+      <p id="attract-fact-copy" class="attract-fact-copy"></p>
+      <p id="attract-fact-source" class="attract-fact-source"></p>
+    </div>
+    <p class="attract-stage-caption">FROM THE BIG DADDY'S ARCADE COLLECTION</p>
+  </section>
   <section class="attract-stage attract-duel-stage" data-attract-stage="duel" aria-label="Duel Arena" hidden>
     <div class="arcade-attract-kicker">⚔️ THE DUEL ARENA ⚔️</div>
     <div class="attract-versus"><div class="attract-versus-side"><span>🥊</span><strong>CHALLENGER</strong></div><b>VS</b><div class="attract-versus-side"><span>❔</span><strong>YOUR RIVAL</strong></div></div>
     <div class="arcade-attract-heading">CHALLENGE YOUR RIVAL!</div><p class="attract-stage-caption">ONE GAME. ONE CREDIT. ONE CHANCE.</p>
     <div class="attract-duel-teasers"><span>⚔️ GLADIATOR</span><span>🐔 CHICKEN OUT!</span><span>👻 GHOSTED</span><span>🩸 FATALITY</span></div>
+  </section>
+  <section class="attract-stage attract-wanted-stage" data-attract-stage="wanted" aria-label="Guy Night wanted poster" hidden>
+    <div class="attract-wanted-poster">
+      <div class="attract-wanted-eyebrow">BIG DADDY'S ARCADE • GUY NIGHT</div>
+      <div class="attract-wanted-title">WANTED</div>
+      <strong class="attract-wanted-subtitle">HAVE YOU SEEN ME?</strong>
+      <div class="attract-wanted-mug">
+        <span id="attract-wanted-fallback" class="attract-wanted-fallback" aria-hidden="true">?</span>
+        <img id="attract-wanted-portrait" alt="" hidden>
+        <span id="attract-wanted-badge" class="attract-wanted-badge" aria-hidden="true"></span>
+      </div>
+      <div id="attract-wanted-name" class="attract-wanted-name"></div>
+      <p class="attract-wanted-last">LAST SEEN AT GUY NIGHT</p>
+      <strong class="attract-wanted-stamp">RETURN TO THE ARCADE!</strong>
+    </div>
   </section>
   <section class="attract-stage attract-hunters-stage" data-attract-stage="hunters" aria-label="Trophy Hunters leaderboard" hidden>
     <div class="arcade-attract-kicker">🏆 TROPHY HUNTERS 🏆</div><div class="arcade-attract-heading">CHASE THE GLORY</div>
@@ -1075,7 +1100,7 @@ See you on the leaderboard! 🏆`;
   <div class="arcade-attract-prompt">★ TAP ANYWHERE TO PLAY ★</div>
   <button id="arcade-attract-exit" class="arcade-attract-exit" type="button">BACK TO THE ARCADE</button>
 </div></div>
-<script src="trivia-attract.js?v=performance-20261222" defer></script><script src="attract-mode.js?v=birthday-20261222" defer></script><script>
+<script src="trivia-attract.js?v=attract-facts-wanted-20261223" defer></script><script src="attract-extras.js?v=attract-facts-wanted-20261223" defer></script><script src="attract-mode.js?v=attract-facts-wanted-20261223" defer></script><script>
 /* Thursday Challenge: server-selected game, Thursday-only results and champion. */
 (() => {
  const get=id=>document.getElementById(id);

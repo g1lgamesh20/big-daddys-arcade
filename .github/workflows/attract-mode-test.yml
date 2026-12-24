@@ -1,0 +1,31 @@
+name: Attract Mode browser regression
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/attract-mode-test.yml'
+      - 'scripts/test-attract-mode.py'
+      - 'attract-*.js'
+      - 'attract-*.css'
+      - 'attract-*.json'
+      - 'trivia-attract.js'
+      - 'index.html'
+      - 'sw.js'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser test runner
+        run: python -m pip install playwright==1.57.0
+      - name: Verify passive stages and responsive layout
+        run: python scripts/test-attract-mode.py

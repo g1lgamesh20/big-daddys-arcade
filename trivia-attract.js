@@ -14,7 +14,7 @@
   return ['prompt','answer','fact'].every(k=>typeof data[k]==='string'&&data[k].trim().length>0&&data[k].length<=(k==='prompt'?280:k==='answer'?100:600));
  }
  let data=null,requestedAt=0,pending=null,generation=0,controller=null,revealTimer=null;
- const GUESS_MS=5000;
+ const GUESS_MS=15000;
  function hideReveal(){
   if(revealTimer!==null)clearTimeout(revealTimer);revealTimer=null;
   for(const id of ['attract-trivia-answer','attract-trivia-fact']){const node=document.getElementById(id);if(node)node.textContent='';}

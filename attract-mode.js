@@ -13,7 +13,7 @@
  const medalGame=document.getElementById('attract-medal-game');
  const medalHeading=document.getElementById('attract-medal-heading');
  const storageKey='big-daddys-arcade-attract-enabled-v1';
- const IDLE_MS=60000, STAGE_MS=8500, TRIVIA_STAGE_MS=14000;
+ const IDLE_MS=60000, STAGE_MS=8500, TRIVIA_STAGE_MS=24000, FACT_STAGE_MS=15000, WANTED_STAGE_MS=10000;
  let enabled=true,idleTimer=null,rotation=null,stageIndex=0,medalIndex=0,priorFocus=null;
  try{enabled=localStorage.getItem(storageKey)!=='false';}catch(_){}
  toggle.checked=enabled;
@@ -139,16 +139,20 @@
   window.arcadeTriviaAttract?.hideReveal();
   let stage=null;
   try {
+  // Continue the wanted sequence one poster per player; then resume the rotation.
+  if(overlay.dataset.attractMode==='wanted'&&window.arcadeAttractExtras?.renderWanted())stage=stages.find(s=>s.dataset.attractStage==='wanted');
   // Skip an unavailable trivia stage without displaying a blank screen.
   // The closed-day feed is prepared asynchronously at attract start and refreshed
   // on subsequent cycles. Never read the active quiz or start an attempt.
-  for(let i=0;i<stages.length;i++){
+  for(let i=0;!stage&&i<stages.length;i++){
    const candidate=stages[stageIndex++%stages.length];
    if(candidate.dataset.attractStage==='birthday'&&!window.arcadeBirthdaySpotlight?.renderAttract(STAGE_MS+1000))continue;
    if(candidate.dataset.attractStage==='trivia-yesterday'){
     void window.arcadeTriviaAttract?.prepare();
     if(!window.arcadeTriviaAttract?.render(TRIVIA_STAGE_MS+1000))continue;
    }
+   if(candidate.dataset.attractStage==='fun-fact'&&!window.arcadeAttractExtras?.renderFact()){void window.arcadeAttractExtras?.prepareFacts();continue;}
+   if(candidate.dataset.attractStage==='wanted'&&!window.arcadeAttractExtras?.renderWanted())continue;
    stage=candidate;break;
   }
   if(!stage)return;
@@ -161,13 +165,19 @@
   if(stage.dataset.attractStage==='olympics')refreshOlympics();
   for(const item of stages)item.hidden=item!==stage;
   overlay.dataset.attractMode=stage.dataset.attractStage;
+  // Prefetch the live badge projection during Duel Arena, not while users browse.
+  if(stage.dataset.attractStage!=='wanted'&&stages[stageIndex%stages.length]?.dataset.attractStage==='wanted')void window.arcadeAttractExtras?.prepareWanted();
   } finally {
-   if(!overlay.hidden)rotation=setTimeout(showStage,stage?.dataset.attractStage==='trivia-yesterday'?TRIVIA_STAGE_MS:STAGE_MS);
+   if(!overlay.hidden){
+    const duration={'trivia-yesterday':TRIVIA_STAGE_MS,'fun-fact':FACT_STAGE_MS,wanted:WANTED_STAGE_MS}[stage?.dataset.attractStage]||STAGE_MS;
+    rotation=setTimeout(showStage,duration);
+   }
   }
  }
  function stop(){
   clearTimeout(rotation);rotation=null;
   window.arcadeTriviaAttract?.clear();
+  window.arcadeAttractExtras?.clear();
   if(overlay.hidden)return;
   overlay.hidden=true;
   if(priorFocus?.isConnected)priorFocus.focus({preventScroll:true});
@@ -176,7 +186,7 @@
   if(!enabled||isBlocked()||!overlay.hidden)return;
   priorFocus=document.activeElement;
   stageIndex=0;medalIndex=0;trophyIndex=0;
-  overlay.hidden=false;void window.arcadeTriviaAttract?.prepare();showStage();
+  overlay.hidden=false;void window.arcadeTriviaAttract?.prepare();void window.arcadeAttractExtras?.prepareFacts();showStage();
   exitButton?.focus({preventScroll:true});
 
  }
@@ -214,6 +224,12 @@
   if(lastPointer&&next[0]===lastPointer[0]&&next[1]===lastPointer[1])return;
   lastPointer=next;if(overlay.hidden)resetIdle();
  },{passive:true});
+ window.addEventListener('arcade-guy-night-badges-changed',()=>{
+  window.arcadeAttractExtras?.invalidateWanted();
+  if(overlay.hidden)return;
+  if(overlay.dataset.attractMode==='wanted'){clearTimeout(rotation);showStage();}
+  else if(stages[stageIndex%stages.length]?.dataset.attractStage==='wanted')void window.arcadeAttractExtras?.prepareWanted();
+ });
  document.addEventListener('visibilitychange',()=>{
   if(document.hidden){clearTimeout(idleTimer);stop();}
   else resetIdle();
