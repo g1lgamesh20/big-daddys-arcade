@@ -36,14 +36,29 @@ def whole_number(value, minimum, label):
     return int(value)
 
 
+def unique_row(records, predicate, label, start=0, stop=None):
+    matches = [index for index in range(start, len(records) if stop is None else stop)
+               if predicate(records[index])]
+    if len(matches) != 1:
+        raise SourceValidationError(f"Missing or ambiguous {label} anchor")
+    return matches[0]
+
+
 def read_rows(source):
     workbook = load_workbook(source, read_only=True, data_only=True)
     try:
         sheet = workbook["Achievements"]
-        # Names in row 2 identify the player columns; never infer from rank order.
-        header = next(sheet.iter_rows(min_row=2, max_row=2, min_col=1, max_col=14, values_only=True))
+        # Locate the worksheet's existing labels, not physical row numbers.
+        # Rows inserted above or inside the summary may shift each anchor.
+        records = list(sheet.iter_rows(min_col=1, max_col=14, values_only=True))
+        header_index = unique_row(
+            records,
+            lambda row: tuple(cell_text(v).casefold() for v in row[:3]) == ("award", "achievement", "trophy"),
+            "player header",
+        )
+        header = records[header_index]
         columns = {}
-        for index, value in enumerate(header):
+        for index, value in enumerate(header[3:], 3):
             player = PLAYERS.get(cell_text(value).casefold())
             if player:
                 if player in columns:
@@ -52,8 +67,20 @@ def read_rows(source):
         if set(columns) != set(PLAYERS.values()):
             raise SourceValidationError("Player header changed")
 
-        # Read the saved formula values and the operator's reward flags together.
-        totals, levels, _, flags = tuple(sheet.iter_rows(min_row=2379, max_row=2382, min_col=1, max_col=14, values_only=True))
+        def anchor(label):
+            return unique_row(records, lambda row: cell_text(row[0]).casefold() == label,
+                              label, start=header_index + 1)
+
+        total_index = anchor("total")
+        level_index = anchor("level")
+        flag_index = anchor("trophy")
+        legend_index = anchor("levels")
+        if not header_index < total_index < level_index < flag_index < legend_index:
+            raise SourceValidationError("Summary anchors out of order")
+        rank_index = unique_row(records, lambda row: cell_text(row[12]).casefold() == "rank",
+                                "rank", start=flag_index + 1, stop=legend_index)
+        totals, levels, flags = (records[i] for i in (total_index, level_index, flag_index))
+        # Use Excel's cached formula values and manual reward flags verbatim.
         details = {}
         for player, index in columns.items():
             points = whole_number(totals[index], None, "points")
@@ -63,38 +90,47 @@ def read_rows(source):
                 raise SourceValidationError("Unexpected reward flag")
             details[player] = {"points": points, "level": level, "rewardPending": flag == "!"}
 
-        if cell_text(sheet["M2384"].value).casefold() != "rank":
-            raise SourceValidationError("Rank header moved")
-        rows = []
-        for move, rank, name in sheet.iter_rows(min_row=2385, max_row=2395, min_col=12, max_col=14, values_only=True):
-            if isinstance(rank, bool) or rank != len(rows) + 1 or cell_text(name).casefold() not in PLAYERS or cell_text(move) not in MOVEMENTS:
-                raise SourceValidationError("Unexpected rank, player or arrow")
-            player = PLAYERS[cell_text(name).casefold()]
-            rows.append({"rank": int(rank), "player": player, "movement": MOVEMENTS[cell_text(move)], **details[player]})
-        if len(rows) != len(details) or set(r["player"] for r in rows) != set(details):
-            raise SourceValidationError("Incomplete or duplicate rankings")
-        # The worksheet owns every level and its color. Read the legend itself,
-        # rather than recreating Excel's rules or evaluating any formulas.
-        legend = tuple(sheet.iter_rows(min_row=2390, max_row=2409, min_col=1, max_col=3, values_only=True))
-        if cell_text(legend[0][0]).casefold() != "levels":
-            raise SourceValidationError("Level legend moved")
+        # The worksheet owns every level and its color. Read its legend, even
+        # when its rows move or blank rows are inserted. Do not evaluate formulas.
         valid_colors = {"red", "orange", "black", "green", "blue", "purple", "pink", "grey", "brown", "white"}
         level_data = []
-        for index, (level, points, color) in enumerate(legend[1:-1], 2):
-            row_number = 2389 + index
+        final_index = None
+        for index in range(legend_index + 1, len(records)):
+            level, points, color = records[index][:3]
+            if all(value is None or value == "" for value in (level, points, color)):
+                continue
+            row_number = index + 1
             color = cell_text(color).casefold().replace("gray", "grey")
-            stored_level = whole_number(level, 2, f"legend level A{row_number}")
-            if stored_level != index:
-                raise SourceValidationError(f"Unexpected level at A{row_number}")
             if color not in valid_colors:
                 raise SourceValidationError(f"Unsupported color at C{row_number}")
+            if len(level_data) == 18:
+                if cell_text(level) not in {"20+", "20", "20.0"} or not cell_text(points):
+                    raise SourceValidationError("Invalid final level legend row")
+                high_level_rule = {"color": color, "pointsRule": cell_text(points)}
+                level_data.append({"level": 20, **high_level_rule})
+                final_index = index
+                break
+            stored_level = whole_number(level, 2, f"legend level A{row_number}")
+            if stored_level != len(level_data) + 2:
+                raise SourceValidationError(f"Unexpected level at A{row_number}")
             level_data.append({"level": stored_level, "points": whole_number(points, None, f"legend points B{row_number}"), "color": color})
-        top_level, top_rule, top_color = legend[-1]
-        top_color = cell_text(top_color).casefold().replace("gray", "grey")
-        if cell_text(top_level) not in {"20+", "20", "20.0"} or top_color not in valid_colors or not cell_text(top_rule):
-            raise SourceValidationError("Invalid final level legend row")
-        high_level_rule = {"color": top_color, "pointsRule": cell_text(top_rule)}
-        level_data.append({"level": 20, **high_level_rule})
+        if final_index is None:
+            raise SourceValidationError("Incomplete level legend")
+
+        # The ranking table shares physical rows with the color legend; read
+        # its own columns through the validated end of the summary block.
+        rows = []
+        for record in records[rank_index + 1:final_index + 1]:
+            move, rank, name = record[11:14]
+            if all(value is None or value == "" for value in (move, rank, name)):
+                continue
+            stored_rank = whole_number(rank, 1, "rank")
+            if stored_rank != len(rows) + 1 or cell_text(name).casefold() not in PLAYERS or cell_text(move) not in MOVEMENTS:
+                raise SourceValidationError("Unexpected rank, player or arrow")
+            player = PLAYERS[cell_text(name).casefold()]
+            rows.append({"rank": stored_rank, "player": player, "movement": MOVEMENTS[cell_text(move)], **details[player]})
+        if len(rows) != len(details) or set(r["player"] for r in rows) != set(details):
+            raise SourceValidationError("Incomplete or duplicate rankings")
         return rows, level_data, high_level_rule
     finally:
         workbook.close()

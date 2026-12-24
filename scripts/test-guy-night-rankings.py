@@ -21,6 +21,9 @@ def workbook(rows, mutate=None):
     book = Workbook()
     sheet = book.active
     sheet.title = "Achievements"
+    sheet["A2"], sheet["B2"], sheet["C2"] = "Award", "Achievement", "Trophy"
+    sheet["A2379"], sheet["A2380"], sheet["A2382"] = "TOTAL", "LEVEL", "TROPHY"
+    sheet["D2383"] = "! = Gained a level (Not yet rewarded)"
     sheet["M2384"] = "Rank"
     for index, player in enumerate(COLUMN_ORDER, 4):
         row = next(row for row in rows if row["player"] == player)
@@ -35,9 +38,10 @@ def workbook(rows, mutate=None):
         sheet.cell(index, 13, row["rank"])
         sheet.cell(index, 14, NAMES[row["player"]].title())
     sheet["A2390"] = "LEVELS"
+    sheet["B2390"] = "(See Rewards Tab)"
     for entry in BASELINE["levels"][:-1]:
         i = 2389 + entry["level"]
-        sheet.cell(i, 1, entry["level"])
+        sheet.cell(i, 1, str(entry["level"]) if entry["level"] >= 16 else entry["level"])
         sheet.cell(i, 2, entry["points"])
         sheet.cell(i, 3, entry["color"].title())
     sheet["A2409"] = "20+"
@@ -59,6 +63,25 @@ class GuyNightTests(unittest.TestCase):
         self.assertEqual(levels[:-1], BASELINE["levels"][:-1])
         self.assertEqual(levels[-1], {"level": 20, "color": "white", "pointsRule": "Plus 200 Each Additional Level"})
         self.assertEqual(above, {"color": "white", "pointsRule": "Plus 200 Each Additional Level"})
+
+    def test_inserted_rows_do_not_change_snapshot(self):
+        expected = importer.read_rows(workbook(BASELINE["rows"]))
+        def insert_rows(sheet):
+            # Insert at multiple locations, including within the two tables.
+            for row, count in [(2401, 3), (2393, 2), (2382, 4), (2379, 240), (1, 3)]:
+                sheet.insert_rows(row, count)
+        self.assertEqual(importer.read_rows(workbook(BASELINE["rows"], insert_rows)), expected)
+
+    def test_anchors_missing_or_ambiguous_fail_closed(self):
+        for cell, value in [("A2379", "Total points"), ("A2378", "TOTAL"),
+                            ("M2384", None), ("A2390", None), ("A2382", None)]:
+            with self.subTest(cell=cell):
+                with self.assertRaisesRegex(importer.SourceValidationError, "anchor"):
+                    importer.read_rows(workbook(BASELINE["rows"], lambda s: setattr(s[cell], "value", value)))
+
+    def test_duplicate_rank_player_rejected(self):
+        with self.assertRaisesRegex(importer.SourceValidationError, "Incomplete or duplicate"):
+            importer.read_rows(workbook(BASELINE["rows"], lambda s: setattr(s["N2386"], "value", s["N2385"].value)))
 
     def test_reward_flag_clears_and_new_flag_appears(self):
         rows = [dict(row) for row in BASELINE["rows"]]
