@@ -1,1 +1,10 @@
-{"schema_version":1,"accepted":{}}
+{
+  "schema_version": 1,
+  "accepted": {
+    "5a19b38b-9972-54c8-96a1-dedf0ed4c336": {
+      "date": "2026-12-24",
+      "kind": "christmas",
+      "accepted_at": "2026-12-24T19:26:36.467923+00:00"
+    }
+  }
+}
