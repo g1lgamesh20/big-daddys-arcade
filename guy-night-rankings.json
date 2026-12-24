@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "rows": [
     {
       "rank": 1,
@@ -183,12 +183,12 @@
     },
     {
       "level": 20,
-      "points": 3200,
-      "color": "white"
+      "color": "white",
+      "pointsRule": "Plus 200 Each Additional Level"
     }
   ],
   "levelsAbove20": {
-    "pointsPerLevel": 200,
-    "color": "white"
+    "color": "white",
+    "pointsRule": "Plus 200 Each Additional Level"
   }
 }
