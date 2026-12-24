@@ -4,6 +4,7 @@ import datetime
 import io
 import json
 import pathlib
+import re
 import sys
 import urllib.parse
 from html.parser import HTMLParser
@@ -28,6 +29,8 @@ def cell_text(value):
     return " ".join(str(value or "").strip().split())
 
 def whole_number(value, minimum, label):
+    if isinstance(value, str) and re.fullmatch(r"[+-]?\d+", value.strip()):
+        value = int(value.strip())
     if isinstance(value, bool) or not isinstance(value, (int, float)) or not float(value).is_integer() or (minimum is not None and value < minimum) or abs(value) > 9007199254740991:
         raise SourceValidationError(f"Invalid {label} cell")
     return int(value)
@@ -78,13 +81,17 @@ def read_rows(source):
         valid_colors = {"red", "orange", "black", "green", "blue", "purple", "pink", "grey", "brown", "white"}
         level_data = []
         for index, (level, points, color) in enumerate(legend[1:-1], 2):
-            color = cell_text(color).casefold()
-            if level != index or color not in valid_colors:
-                raise SourceValidationError("Invalid level legend row")
-            level_data.append({"level": index, "points": whole_number(points, None, "legend points"), "color": color})
+            row_number = 2389 + index
+            color = cell_text(color).casefold().replace("gray", "grey")
+            stored_level = whole_number(level, 2, f"legend level A{row_number}")
+            if stored_level != index:
+                raise SourceValidationError(f"Unexpected level at A{row_number}")
+            if color not in valid_colors:
+                raise SourceValidationError(f"Unsupported color at C{row_number}")
+            level_data.append({"level": stored_level, "points": whole_number(points, None, f"legend points B{row_number}"), "color": color})
         top_level, top_rule, top_color = legend[-1]
-        top_color = cell_text(top_color).casefold()
-        if cell_text(top_level) != "20+" or top_color not in valid_colors or not cell_text(top_rule):
+        top_color = cell_text(top_color).casefold().replace("gray", "grey")
+        if cell_text(top_level) not in {"20+", "20", "20.0"} or top_color not in valid_colors or not cell_text(top_rule):
             raise SourceValidationError("Invalid final level legend row")
         high_level_rule = {"color": top_color, "pointsRule": cell_text(top_rule)}
         level_data.append({"level": 20, **high_level_rule})
