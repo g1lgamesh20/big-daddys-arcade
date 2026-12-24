@@ -112,7 +112,7 @@ def workbook_view_url():
 
 def fetch_workbook():
     """Download a temporary copy through Excel's ordinary guest-view interface."""
-    from playwright.sync_api import sync_playwright, expect
+    from playwright.sync_api import sync_playwright, TimeoutError as BrowserTimeout
 
     # Fresh guest session, no account login, cookies from other runs, or credentials.
     # Do not use a hidden file API or try to get past download restrictions.
@@ -129,10 +129,21 @@ def fetch_workbook():
             print("Opened public OneDrive viewer; awaiting Excel.")
             excel = page.frame_locator("iframe#WacFrame_Excel_0")
             mode = excel.locator("#ModeSwitcher")
-            expect(mode).to_be_visible(timeout=60_000)
-            # The link must actually open in Viewing mode. Never request edit access
-            # or sign into an account in this unattended workflow.
-            expect(mode).to_contain_text("Viewing", timeout=20_000)
+            try:
+                mode.wait_for(state="visible", timeout=60_000)
+            except BrowserTimeout:
+                raise SourceValidationError("Excel mode control did not appear")
+            print("Excel mode control reached.")
+            # Accept the visible Viewing label or its accessible name, not a hidden
+            # state or an editing session. No sign-in or permissions changes.
+            viewing = excel.locator('#ModeSwitcher[aria-label*="Viewing"], #ModeSwitcher:has-text("Viewing")')
+            try:
+                viewing.wait_for(state="visible", timeout=30_000)
+            except BrowserTimeout:
+                label = (mode.get_attribute("aria-label") or "") + " " + (mode.inner_text() or "")
+                if "Editing" in label:
+                    raise SourceValidationError("Excel opened Editing mode; import cancelled")
+                raise SourceValidationError("Excel Viewing mode could not be confirmed")
             print("Confirmed Excel Viewing mode.")
             excel.locator("#FileMenuFlyoutLauncher").click()
             excel.get_by_text("Create a Copy", exact=True).click()
