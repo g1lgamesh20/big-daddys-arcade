@@ -109,6 +109,9 @@ def test(browser,url):
     assert stage(page)=='wanted' and page.locator('#attract-wanted-name').inner_text()=='DON'
     page.wait_for_timeout(300)
     assert page.locator('#attract-wanted-portrait').is_visible()
+    portrait_style=page.locator('#attract-wanted-portrait').evaluate("el=>({filter:getComputedStyle(el).filter,blend:getComputedStyle(el).mixBlendMode})")
+    assert 'sepia(1)' in portrait_style['filter'] and portrait_style['blend']=='multiply'
+    assert page.locator('#attract-wanted-badge').evaluate('el=>getComputedStyle(el).filter')=='none'
     dimensions(page,'.attract-wanted-poster')
     page.set_viewport_size({'width':1024,'height':600})
     dimensions(page,'.attract-wanted-poster')
