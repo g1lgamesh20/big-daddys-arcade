@@ -1,5 +1,5 @@
 
-const CACHE = 'hall-of-legends-v55-attract-facts-wanted';
+const CACHE = 'hall-of-legends-v56-wanted-sepia';
 
 const FILES = [
   './',
@@ -38,7 +38,7 @@ const FILES = [
   './attract-extras.js?v=attract-facts-wanted-20261223',
   './attract-fun-facts.json',
   './attract-mode.js?v=attract-facts-wanted-20261223',
-  './attract-visuals.css?v=attract-facts-wanted-20261223',
+  './attract-visuals.css?v=wanted-sepia-20261223',
   './manifest.webmanifest',
   './assets/arcade-logo.png',
   './assets/icon-192.png',
