@@ -1,5 +1,5 @@
 
-const CACHE = 'hall-of-legends-v56-wanted-sepia';
+const CACHE = 'hall-of-legends-v57-fashionably-late';
 
 const FILES = [
   './',
@@ -12,14 +12,14 @@ const FILES = [
   './arcade-scroll-performance.js?v=scroll-performance-20261223',
   './script.js',
   './guy-night-permanent-awards.js?v=everyday-hero-20261223',
-  './player-pass-preview.js?v=missing-badge-20261223',
-  './player-pass-startup.js?v=missing-badge-20261223',
-  './player-pass-integration.js?v=missing-badge-20261223',
+  './player-pass-preview.js?v=fashionably-late-20261224',
+  './player-pass-startup.js?v=fashionably-late-20261224',
+  './player-pass-integration.js?v=fashionably-late-20261224',
   './advanced-player-stats.js?v=20261222',
   './trophy-hunter-trends.js?v=everyday-hero-20261223',
   './fight-club-awards.js?v=fellowship-20261216',
   './performance-badges.js?v=20261222',
-  './script.js?v=missing-badge-20261223',
+  './script.js?v=fashionably-late-20261224',
   './arcade-live.js?v=performance-20261222',
   './guy-night-rankings.css?v=guy-night-reward-flags-20261223',
   './guy-night-rankings.js?v=guy-night-reward-flags-20261223',
