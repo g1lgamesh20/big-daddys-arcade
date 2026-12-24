@@ -20,12 +20,16 @@ MOVEMENTS = {"": "", "↑": "up", "↓": "down"}
 TARGET = pathlib.Path("guy-night-rankings.json")
 MAX_BYTES = 30 * 1024 * 1024
 
+
+class SourceValidationError(ValueError):
+    """Known safe diagnostic: does not contain workbook values or URLs."""
+
 def cell_text(value):
     return " ".join(str(value or "").strip().split())
 
 def whole_number(value, minimum, label):
     if isinstance(value, bool) or not isinstance(value, (int, float)) or not float(value).is_integer() or (minimum is not None and value < minimum) or abs(value) > 9007199254740991:
-        raise ValueError(f"Invalid {label} cell")
+        raise SourceValidationError(f"Invalid {label} cell")
     return int(value)
 
 
@@ -40,10 +44,10 @@ def read_rows(source):
             player = PLAYERS.get(cell_text(value).casefold())
             if player:
                 if player in columns:
-                    raise ValueError("Duplicate player header")
+                    raise SourceValidationError("Duplicate player header")
                 columns[player] = index
         if set(columns) != set(PLAYERS.values()):
-            raise ValueError("Player header changed")
+            raise SourceValidationError("Player header changed")
 
         # Read the saved formula values and the operator's reward flags together.
         totals, levels, _, flags = tuple(sheet.iter_rows(min_row=2379, max_row=2382, min_col=1, max_col=14, values_only=True))
@@ -53,35 +57,35 @@ def read_rows(source):
             level = whole_number(levels[index], 1, "level")
             flag = cell_text(flags[index])
             if flag not in ("", "!"):
-                raise ValueError("Unexpected reward flag")
+                raise SourceValidationError("Unexpected reward flag")
             details[player] = {"points": points, "level": level, "rewardPending": flag == "!"}
 
         if cell_text(sheet["M2384"].value).casefold() != "rank":
-            raise ValueError("Rank header moved")
+            raise SourceValidationError("Rank header moved")
         rows = []
         for move, rank, name in sheet.iter_rows(min_row=2385, max_row=2395, min_col=12, max_col=14, values_only=True):
             if isinstance(rank, bool) or rank != len(rows) + 1 or cell_text(name).casefold() not in PLAYERS or cell_text(move) not in MOVEMENTS:
-                raise ValueError("Unexpected rank, player or arrow")
+                raise SourceValidationError("Unexpected rank, player or arrow")
             player = PLAYERS[cell_text(name).casefold()]
             rows.append({"rank": int(rank), "player": player, "movement": MOVEMENTS[cell_text(move)], **details[player]})
         if len(rows) != len(details) or set(r["player"] for r in rows) != set(details):
-            raise ValueError("Incomplete or duplicate rankings")
+            raise SourceValidationError("Incomplete or duplicate rankings")
         # The worksheet owns every level and its color. Read the legend itself,
         # rather than recreating Excel's rules or evaluating any formulas.
         legend = tuple(sheet.iter_rows(min_row=2390, max_row=2409, min_col=1, max_col=3, values_only=True))
         if cell_text(legend[0][0]).casefold() != "levels":
-            raise ValueError("Level legend moved")
+            raise SourceValidationError("Level legend moved")
         valid_colors = {"red", "orange", "black", "green", "blue", "purple", "pink", "grey", "brown", "white"}
         level_data = []
         for index, (level, points, color) in enumerate(legend[1:-1], 2):
             color = cell_text(color).casefold()
             if level != index or color not in valid_colors:
-                raise ValueError("Invalid level legend row")
+                raise SourceValidationError("Invalid level legend row")
             level_data.append({"level": index, "points": whole_number(points, None, "legend points"), "color": color})
         top_level, top_rule, top_color = legend[-1]
         top_color = cell_text(top_color).casefold()
         if cell_text(top_level) != "20+" or top_color not in valid_colors or not cell_text(top_rule):
-            raise ValueError("Invalid final level legend row")
+            raise SourceValidationError("Invalid final level legend row")
         high_level_rule = {"color": top_color, "pointsRule": cell_text(top_rule)}
         level_data.append({"level": 20, **high_level_rule})
         return rows, level_data, high_level_rule
@@ -102,7 +106,7 @@ def workbook_view_url():
     link.feed(pathlib.Path("index.html").read_text(encoding="utf-8"))
     parsed = urllib.parse.urlsplit(link.url)
     if parsed.scheme != "https" or parsed.hostname != "1drv.ms" or parsed.username or parsed.password:
-        raise ValueError("Missing OneDrive sharing link")
+        raise SourceValidationError("Missing OneDrive sharing link")
     return link.url
 
 
@@ -121,7 +125,7 @@ def fetch_workbook():
             response = page.goto(workbook_view_url(), wait_until="domcontentloaded", timeout=60_000)
             if response is not None and response.status >= 400:
                 print(f"OneDrive viewer HTTP status: {response.status}", file=sys.stderr)
-                raise ValueError("OneDrive viewer unavailable")
+                raise SourceValidationError("OneDrive viewer unavailable")
             print("Opened public OneDrive viewer; awaiting Excel.")
             excel = page.frame_locator("iframe#WacFrame_Excel_0")
             mode = excel.locator("#ModeSwitcher")
@@ -137,13 +141,13 @@ def fetch_workbook():
                 excel.get_by_text("Download a Copy", exact=True).click()
             download = download_event.value
             if pathlib.Path(download.suggested_filename).suffix.casefold() not in {".xlsm", ".xlsx"}:
-                raise ValueError("Unexpected download type")
+                raise SourceValidationError("Unexpected download type")
             path = download.path()
             if path.stat().st_size > MAX_BYTES:
-                raise ValueError("Workbook exceeds size limit")
+                raise SourceValidationError("Workbook exceeds size limit")
             data = path.read_bytes()
             if not data.startswith(b"PK"):
-                raise ValueError("Download was not an Excel workbook")
+                raise SourceValidationError("Download was not an Excel workbook")
             print("Temporary Excel workbook downloaded; validating source cells.")
             return io.BytesIO(data)
         finally:
@@ -173,6 +177,9 @@ def main():
         temporary.replace(TARGET)
         print("Rankings imported")
         return 0
+    except SourceValidationError as exc:
+        print(f'Guy Night source validation: {exc}', file=sys.stderr)
+        return 1
     except Exception as exc:
         print(f'Import error category: {type(exc).__name__}', file=sys.stderr)
         # Do not expose the private download URL or workbook contents in public Actions logs.
