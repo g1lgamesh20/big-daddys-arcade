@@ -44,7 +44,7 @@
           points.textContent=pointsLabel.format(entry.points)+' PTS';
           identity.append(points);
         }
-        const color=validLevel?(entry.level>=20?'white':colors.get(entry.level)||'neutral'):'neutral';
+        const color=validLevel?(colors.get(entry.level>=20?20:entry.level)||'neutral'):'neutral';
         const level=document.createElement('span');level.className='gn-level gn-level-'+color;
         if(validLevel){
           const number=document.createElement('span');number.className='gn-level-number';number.textContent='LV '+entry.level;

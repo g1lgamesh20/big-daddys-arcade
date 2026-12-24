@@ -1,29 +1,63 @@
 name: Guy Night rankings import
 on:
   workflow_dispatch:
-  push:
+  schedule:
+    - cron: '0 5 * * *'
+      timezone: 'America/New_York'
+  pull_request:
     branches: [main]
     paths:
       - '.github/workflows/guy-night-rankings.yml'
       - 'scripts/import-guy-night-rankings.py'
+      - 'scripts/test-guy-night-rankings.py'
+
 permissions:
-  contents: write
+  contents: read
+
 concurrency:
-  group: guy-night-rankings-import
-  cancel-in-progress: false
+  group: guy-night-rankings-import-${{ github.event_name == 'pull_request' && github.ref || 'production' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
-  refresh:
-    runs-on: ubuntu-latest
+  validate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install Excel reader
-        run: python -m pip install openpyxl==3.1.5
-      - name: Import verified cell block
-        env:
-          GUY_NIGHT_WORKBOOK_DOWNLOAD_URL: ${{ secrets.GUY_NIGHT_WORKBOOK_DOWNLOAD_URL }}
+      - name: Install Excel reader and browser automation
+        run: |
+          python -m pip install openpyxl==3.1.5 playwright==1.57.0
+          google-chrome --version
+      - name: Test complete snapshot and failure protection
+        run: python scripts/test-guy-night-rankings.py
+      - name: Verify live view-only workbook without publication
+        run: python scripts/import-guy-night-rankings.py --check
+      - name: Confirm no snapshot was changed
+        run: git diff --exit-code -- guy-night-rankings.json
+  refresh:
+    if: github.event_name != 'pull_request'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Excel reader and browser automation
+        run: |
+          python -m pip install openpyxl==3.1.5 playwright==1.57.0
+          google-chrome --version
+      - name: Import full verified workbook snapshot
         run: python scripts/import-guy-night-rankings.py
       - name: Publish only the rankings snapshot
         run: |
