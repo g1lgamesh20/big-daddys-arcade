@@ -1,0 +1,174 @@
+"""Browser regression for the passive Attract Mode. All live feeds are mocked."""
+from datetime import datetime, timezone, timedelta
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from threading import Thread
+import json
+import shutil
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+NOW = datetime(2026, 12, 23, 18, 0, tzinfo=timezone.utc)
+FIXTURE = """
+<script>
+window.fixtureBadges=[
+ {player:'DON',active:true,badge:'missing'},
+ {player:'SPC',active:true,badge:'missing'},
+ {player:'BGR',active:false,badge:'missing'},
+ {player:'GPS',active:true,badge:'hero'},
+ {player:'DON',active:true,badge:'missing'}
+];
+window.badgeCalls=0;
+window.readGuyNightBadges=async()=>{
+ window.badgeCalls++;
+ if(window.failBadges)throw Error('unavailable');
+ return window.fixtureBadges;
+};
+const originalFetch=window.fetch;
+window.fetch=(path,opts)=>String(path).includes('/trivia-yesterday')?
+ Promise.resolve(new Response(JSON.stringify({
+  state:'yesterday',day:'2026-12-22',valid_until:'2026-12-24T05:00:00Z',
+  prompt:'What character was introduced in Donkey Kong?',
+  answer:'Mario',fact:'The arcade character was initially known as Jumpman.'
+ }),{status:200,headers:{'Content-Type':'application/json'}})):originalFetch(path,opts);
+window.arcadeShowGameMarquee=(...args)=>{window.lastMarquee=args.slice(1,3);};
+</script>
+"""
+
+def make_fixture(directory):
+    html=(ROOT/'index.html').read_text()
+    inline='\n'.join(line for line in html.splitlines() if
+        line.startswith('.arcade-attract') or line.startswith('@keyframes arcade-attract-blink'))
+    start=html.index('<div id="arcade-attract" class="arcade-attract"')
+    end=html.index('<script src="trivia-attract.js?',start)
+    overlay=html[start:end]
+    (directory/'fixture.html').write_text(
+        '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<style>*{box-sizing:border-box}body{margin:0;background:#080509;font-family:system-ui,sans-serif}'
+        +inline+'</style><link rel="stylesheet" href="attract-visuals.css"></head><body>'
+        '<input id="arcade-attract-enabled" type="checkbox"><button id="other">Play</button>'
+        +overlay+FIXTURE+'<script src="trivia-attract.js"></script><script src="attract-extras.js"></script>'
+        '<script src="attract-mode.js"></script></body></html>')
+    for name in ['attract-mode.js','attract-extras.js','trivia-attract.js','attract-visuals.css',
+                 'attract-fun-facts.json','iscored-game-tags.json','arcade-olympics-history.json']:
+        shutil.copy(ROOT/name,directory/name)
+    (directory/'player-portraits').mkdir()
+    shutil.copy(ROOT/'player-portraits/DON.png',directory/'player-portraits/DON.png')
+
+def stage(page):
+    return page.locator('#arcade-attract').get_attribute('data-attract-mode')
+
+def go(page,ms):
+    page.clock.run_for(ms)
+
+def start(page,url):
+    page.clock.install(time=NOW)
+    page.clock.pause_at(NOW+timedelta(seconds=1))
+    page.goto(url)
+    assert page.locator('#arcade-attract').is_hidden()
+    go(page,59999)
+    assert page.locator('#arcade-attract').is_hidden()
+    go(page,1)
+    assert stage(page)=='logo'
+    page.wait_for_timeout(200)
+    for expected in ['crt','medals','player','trophy','intermission','challenge','trivia-yesterday']:
+        go(page,8500)
+        assert stage(page)==expected,(stage(page),expected)
+
+def dimensions(page,selector):
+    bounds=page.locator(selector).bounding_box()
+    exitb=page.locator('#arcade-attract-exit').bounding_box()
+    viewport=page.viewport_size
+    assert bounds['x']>=0 and bounds['y']>=0,(selector,bounds)
+    assert bounds['x']+bounds['width']<=viewport['width']+1,(selector,bounds,viewport)
+    assert exitb['y']+exitb['height']<=viewport['height']+1,(selector,exitb,viewport)
+
+def test(browser,url):
+    page=browser.new_page(viewport={'width':390,'height':844},device_scale_factor=1)
+    errors=[]
+    page.on('pageerror',lambda e:errors.append(str(e)))
+    start(page,url)
+    assert page.locator('#attract-trivia-answer').inner_text()=='' and page.locator('#attract-trivia-answer-box').is_hidden()
+    go(page,14999)
+    assert page.locator('#attract-trivia-answer').inner_text()=='' and stage(page)=='trivia-yesterday'
+    go(page,1)
+    assert page.locator('#attract-trivia-answer').inner_text()=='Mario' and page.locator('#attract-trivia-answer-box').is_visible()
+    go(page,8999)
+    assert stage(page)=='trivia-yesterday'
+    go(page,1)
+    assert stage(page)=='fun-fact'
+    assert page.locator('#attract-fact-game').inner_text()=='Pong'
+    dimensions(page,'.attract-fact-card')
+    go(page,15000)
+    assert stage(page)=='duel'
+    page.wait_for_timeout(150)
+    assert page.evaluate('badgeCalls')==1
+    go(page,8500)
+    assert stage(page)=='wanted' and page.locator('#attract-wanted-name').inner_text()=='DON'
+    page.wait_for_timeout(300)
+    assert page.locator('#attract-wanted-portrait').is_visible()
+    dimensions(page,'.attract-wanted-poster')
+    page.set_viewport_size({'width':1024,'height':600})
+    dimensions(page,'.attract-wanted-poster')
+    go(page,10000)
+    assert stage(page)=='wanted' and page.locator('#attract-wanted-name').inner_text()=='SPC'
+    page.wait_for_timeout(100)
+    assert page.locator('#attract-wanted-fallback').is_visible()
+    assert page.evaluate('badgeCalls')==1
+    page.evaluate("window.fixtureBadges=[];window.dispatchEvent(new Event('arcade-guy-night-badges-changed'))")
+    assert stage(page)=='hunters' and page.locator('#attract-wanted-name').inner_text()==''
+    page.locator('#arcade-attract-exit').click()
+    assert page.locator('#arcade-attract').is_hidden()
+    assert not errors,errors
+    page.close()
+    print('PASS: idle, trivia timing, fact timing, active-only rotating posters, portrait fallback, immediate badge removal and exit')
+
+    page=browser.new_page(viewport={'width':844,'height':390})
+    start(page,url)
+    page.evaluate('window.failBadges=true')
+    go(page,24000)
+    assert stage(page)=='fun-fact'
+    dimensions(page,'.attract-fact-card')
+    go(page,15000)
+    page.wait_for_timeout(100)
+    go(page,8500)
+    assert stage(page)=='hunters',stage(page)
+    page.close()
+    print('PASS: unavailable badge feed skips posters; landscape fact fits')
+
+    # An inactive collection ID is never rendered even when its fact remains in the file.
+    page=browser.new_page(viewport={'width':390,'height':844})
+    original=json.loads((ROOT/'iscored-game-tags.json').read_text())
+    original['active_ids']=[x for x in original['active_ids'] if str(x)!='112573']
+    page.route('**/iscored-game-tags.json',lambda route:route.fulfill(json=original))
+    start(page,url)
+    go(page,24000)
+    assert stage(page)=='fun-fact' and page.locator('#attract-fact-game').inner_text()=='Donkey Kong'
+    page.evaluate('window.fixtureBadges=[]')
+    go(page,15000)
+    page.wait_for_timeout(100)
+    go(page,8500)
+    assert stage(page)=='hunters'
+    page.close()
+    print('PASS: inactive games and empty badge list skipped')
+
+def main():
+    with TemporaryDirectory() as folder:
+        directory=Path(folder)
+        make_fixture(directory)
+        server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=folder))
+        Thread(target=server.serve_forever,daemon=True).start()
+        try:
+            url=f'http://127.0.0.1:{server.server_port}/fixture.html'
+            with sync_playwright() as p:
+                browser=p.chromium.launch(channel='chrome',headless=True)
+                try:
+                    test(browser,url)
+                finally:
+                    browser.close()
+        finally:
+            server.shutdown()
+if __name__=='__main__':
+    main()

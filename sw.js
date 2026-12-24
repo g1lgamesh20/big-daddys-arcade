@@ -1,5 +1,5 @@
 
-const CACHE = 'hall-of-legends-v54-guy-night-rewards';
+const CACHE = 'hall-of-legends-v55-attract-facts-wanted';
 
 const FILES = [
   './',
@@ -32,11 +32,13 @@ const FILES = [
   './daily-retro-trivia.css?v=trivia-today-results-20261223',
   './daily-retro-trivia.js?v=trivia-today-results-20261223',
   './trivia-permanent-awards.js?v=20261222',
-  './trivia-attract.js?v=performance-20261222',
+  './trivia-attract.js?v=attract-facts-wanted-20261223',
   './birthday-spotlight.js?v=badge-week-20261222',
   './birthday-spotlight.css?v=birthday-week-20261222',
-  './attract-mode.js?v=birthday-20261222',
-  './attract-visuals.css?v=trivia-guess-20261222',
+  './attract-extras.js?v=attract-facts-wanted-20261223',
+  './attract-fun-facts.json',
+  './attract-mode.js?v=attract-facts-wanted-20261223',
+  './attract-visuals.css?v=attract-facts-wanted-20261223',
   './manifest.webmanifest',
   './assets/arcade-logo.png',
   './assets/icon-192.png',
