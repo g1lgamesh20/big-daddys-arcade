@@ -29,6 +29,10 @@
       "event": "fight_club",
       "game_id": null,
       "game": null
+    },
+    "2026-12-24": {
+      "game_id": "73962",
+      "game": "Strider"
     }
   },
   "fight_club_history": {

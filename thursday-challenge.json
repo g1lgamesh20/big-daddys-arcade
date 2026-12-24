@@ -1,16 +1,13 @@
 {
-  "week": "2026-12-17",
-  "thursday_date": "2026-12-17",
-  "status": "frozen",
-  "event": "fight_club",
-  "game_id": null,
-  "game": null,
+  "week": "2026-12-24",
+  "game_id": "73962",
+  "game": "Strider",
+  "thursday_date": "2026-12-24",
+  "cutoff": "Thursday 11:59 PM America/New_York",
+  "status": "live",
   "winner": null,
   "standings": [],
   "eligible_scores": 0,
-  "updated_at": "2026-12-24T00:43:47.527669+00:00",
-  "fight_club": {
-    "attendance": null,
-    "event_id": null
-  }
+  "unparseable_game_dates": 0,
+  "updated_at": "2026-12-24T17:25:21.048222+00:00"
 }
