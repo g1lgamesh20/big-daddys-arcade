@@ -113,7 +113,7 @@ def fetch_workbook():
     # Fresh guest session, no account login, cookies from other runs, or credentials.
     # Do not use a hidden file API or try to get past download restrictions.
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(channel="chromium", headless=True)
+        browser = playwright.chromium.launch(channel="chrome", headless=True)
         context = browser.new_context(accept_downloads=True, locale="en-US")
         try:
             page = context.new_page()
