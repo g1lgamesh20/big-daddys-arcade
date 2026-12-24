@@ -3,11 +3,8 @@ import argparse
 import datetime
 import io
 import json
-import os
 import pathlib
 import sys
-import urllib.request
-import urllib.error
 import urllib.parse
 from html.parser import HTMLParser
 from zoneinfo import ZoneInfo
@@ -99,47 +96,61 @@ class WorkbookLink(HTMLParser):
         if tag == "a" and attrs.get("id") == "guy-night-workbook-link":
             self.url = attrs.get("href", "")
 
-def workbook_download_url():
-    override = os.environ.get("GUY_NIGHT_WORKBOOK_DOWNLOAD_URL", "")
-    if override:
-        return override
+def workbook_view_url():
+    """Use only the same read-only sharing link visitors see in the app."""
     link = WorkbookLink()
     link.feed(pathlib.Path("index.html").read_text(encoding="utf-8"))
     parsed = urllib.parse.urlsplit(link.url)
-    if parsed.scheme != "https" or parsed.hostname != "1drv.ms":
-        raise ValueError("Missing OneDrive link")
-    query = urllib.parse.parse_qsl(parsed.query, keep_blank_values=True)
-    query = [(key, value) for key, value in query if key != "download"]
-    query.append(("download", "1"))
-    return urllib.parse.urlunsplit(parsed._replace(query=urllib.parse.urlencode(query)))
+    if parsed.scheme != "https" or parsed.hostname != "1drv.ms" or parsed.username or parsed.password:
+        raise ValueError("Missing OneDrive sharing link")
+    return link.url
+
 
 def fetch_workbook():
-    url = workbook_download_url()
-    if not url.startswith("https://"):
-        raise ValueError("An HTTPS workbook download URL is required")
-    def download(candidate):
-        request = urllib.request.Request(candidate, headers={"User-Agent": "GuyNightRankings/1.0"})
-        with urllib.request.urlopen(request, timeout=45) as response:
-            final_url = response.geturl()
-            if not final_url.startswith("https://"):
-                raise ValueError("Insecure download redirect")
-            return response.read(MAX_BYTES + 1), final_url
-    data, final_url = download(url)
-    # A short OneDrive link can redirect to the viewer and lose its query.
-    # Only try the download parameter on the actual OneDrive viewer redirect.
-    if not data.startswith(b"PK") and not os.environ.get("GUY_NIGHT_WORKBOOK_DOWNLOAD_URL"):
-        parsed = urllib.parse.urlsplit(final_url)
-        if parsed.hostname == "onedrive.live.com":
-            query = urllib.parse.parse_qsl(parsed.query, keep_blank_values=True)
-            if not any(key == "download" and value == "1" for key, value in query):
-                query = [(key, value) for key, value in query if key != "download"]
-                query.append(("download", "1"))
-                data, _ = download(urllib.parse.urlunsplit(parsed._replace(query=urllib.parse.urlencode(query))))
-    if len(data) > MAX_BYTES or not data.startswith(b"PK"):
-        print("Download did not return an Excel workbook.", file=sys.stderr)
-        raise ValueError("Response was not an Excel workbook")
-    print("Excel workbook downloaded; validating rank cells.")
-    return io.BytesIO(data)
+    """Download a temporary copy through Excel's ordinary guest-view interface."""
+    from playwright.sync_api import sync_playwright, expect
+
+    # Fresh guest session, no account login, cookies from other runs, or credentials.
+    # Do not use a hidden file API or try to get past download restrictions.
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(channel="chromium", headless=True)
+        context = browser.new_context(accept_downloads=True, locale="en-US")
+        try:
+            page = context.new_page()
+            page.set_default_timeout(30_000)
+            response = page.goto(workbook_view_url(), wait_until="domcontentloaded", timeout=60_000)
+            if response is not None and response.status >= 400:
+                print(f"OneDrive viewer HTTP status: {response.status}", file=sys.stderr)
+                raise ValueError("OneDrive viewer unavailable")
+            print("Opened public OneDrive viewer; awaiting Excel.")
+            excel = page.frame_locator("iframe#WacFrame_Excel_0")
+            mode = excel.locator("#ModeSwitcher")
+            expect(mode).to_be_visible(timeout=60_000)
+            # The link must actually open in Viewing mode. Never request edit access
+            # or sign into an account in this unattended workflow.
+            expect(mode).to_contain_text("Viewing", timeout=20_000)
+            print("Confirmed Excel Viewing mode.")
+            excel.locator("#FileMenuFlyoutLauncher").click()
+            excel.get_by_text("Create a Copy", exact=True).click()
+            print("Opening the authorized Download a Copy command.")
+            with page.expect_download(timeout=60_000) as download_event:
+                excel.get_by_text("Download a Copy", exact=True).click()
+            download = download_event.value
+            if pathlib.Path(download.suggested_filename).suffix.casefold() not in {".xlsm", ".xlsx"}:
+                raise ValueError("Unexpected download type")
+            path = download.path()
+            if path.stat().st_size > MAX_BYTES:
+                raise ValueError("Workbook exceeds size limit")
+            data = path.read_bytes()
+            if not data.startswith(b"PK"):
+                raise ValueError("Download was not an Excel workbook")
+            print("Temporary Excel workbook downloaded; validating source cells.")
+            return io.BytesIO(data)
+        finally:
+            # Closing the guest context deletes the downloaded file automatically.
+            context.close()
+            browser.close()
+
 
 def main():
     parser = argparse.ArgumentParser()
@@ -162,9 +173,6 @@ def main():
         temporary.replace(TARGET)
         print("Rankings imported")
         return 0
-    except urllib.error.HTTPError as exc:
-        print(f'OneDrive HTTP status: {exc.code}', file=sys.stderr)
-        return 1
     except Exception as exc:
         print(f'Import error category: {type(exc).__name__}', file=sys.stderr)
         # Do not expose the private download URL or workbook contents in public Actions logs.
