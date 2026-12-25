@@ -3549,6 +3549,15 @@
       "starting_champion_evidence": "pre_start_approved_iscored_score_snapshot",
       "gold_level": true,
       "win_rule": "strictly_greater_than_locked_starting_champion_score"
+    },
+    {
+      "id": "social_trash_talk:DON:5",
+      "type": "social_trash_talk",
+      "name": "Trash Talk Regular",
+      "player": "DON",
+      "date": "2026-12-23",
+      "verification_method": "prospective_server_recorded_social_event_self_entered_initials",
+      "milestone": 5
     }
   ],
   "verified_plays": [

@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-23T17:46:18.754727+00:00",
+  "updated_at": "2026-12-25T23:01:17.054845+00:00",
   "timezone": "America/New_York",
   "days": [
-    {
-      "date": "2026-12-22",
-      "game_id": "50242",
-      "game": "New Rally-X"
-    },
-    {
-      "date": "2026-12-23",
-      "game_id": "50220",
-      "game": "Blue Shark"
-    },
     {
       "date": "2026-12-24",
       "game_id": "50226",
       "game": "Crazy Climber 2"
+    },
+    {
+      "date": "2026-12-25",
+      "game_id": "50239",
+      "game": "Mighty Pang"
+    },
+    {
+      "date": "2026-12-26",
+      "game_id": "50333",
+      "game": "Dragster"
     }
   ]
 }
