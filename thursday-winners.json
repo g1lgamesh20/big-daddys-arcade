@@ -57,6 +57,13 @@
         "submitted_at": "2026-12-10T23:53:01-05:00"
       },
       "status": "final"
+    },
+    {
+      "week": "2026-12-24",
+      "game_id": "73962",
+      "game": "Strider",
+      "winner": null,
+      "status": "final"
     }
   ]
 }
