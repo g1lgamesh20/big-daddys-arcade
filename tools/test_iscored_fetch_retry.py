@@ -22,21 +22,21 @@ class Tests(unittest.TestCase):
    calls.append(timeout);return Reply({'scores':[{'score':42}]})
   self.assertEqual(read_scores('request',opener=opener,sleeper=lambda n:None)['scores'][0]['score'],42)
   self.assertEqual(calls,[25])
- def test_transient_403_retries_then_success(self):
+ def test_transient_503_retries_then_success(self):
   delays=[];calls=[]
   def opener(req,timeout):
    calls.append(True)
-   if len(calls)<3:raise http(403)
+   if len(calls)<3:raise http(503)
    return Reply({'scores':[1]})
   self.assertEqual(read_scores('request',opener=opener,sleeper=delays.append)['scores'],[1])
   self.assertEqual(delays,[2,5]);self.assertEqual(len(calls),3)
- def test_persistent_403_fails_without_feed_mutation(self):
+ def test_explicit_403_fails_immediately_without_feed_mutation(self):
   calls=[]
   def opener(req,timeout):
    calls.append(True);raise http(403)
   with self.assertRaises(HTTPError):
    read_scores('request',opener=opener,sleeper=lambda _:None)
-  self.assertEqual(len(calls),3)
+  self.assertEqual(len(calls),1)
  def test_non_retryable_401_fails_immediately(self):
   calls=[]
   def opener(req,timeout):

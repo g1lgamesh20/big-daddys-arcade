@@ -38,26 +38,20 @@ jobs:
       - name: Check scoreboard heartbeat freshness
         id: gate
         run: python tools/refresh_backstop.py --github-output "$GITHUB_OUTPUT"
-      - name: Check for an already-running primary refresh
-        if: steps.gate.outputs.dispatch == 'true'
-        id: running
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          pending=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow update-legends.yml --limit 25 --json status --jq '[.[] | select(.status == "queued" or .status == "in_progress" or .status == "waiting" or .status == "pending" or .status == "requested")] | length')
-          echo "pending=$pending" >> "$GITHUB_OUTPUT"
-          echo "Primary refresh queued/running: $pending"
       - name: Recover stale scoreboard through existing primary workflow
-        if: steps.gate.outputs.dispatch == 'true' && steps.running.outputs.pending == '0'
+        if: steps.gate.outputs.dispatch == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # Re-read current main in case a refresh completed between the gate and run check.
+          # Re-read current main in case a refresh completed after the first gate.
           git fetch origin main
           git show origin/main:refresh-health.json > /tmp/latest-refresh-health.json || rm -f /tmp/latest-refresh-health.json
-          python tools/refresh_backstop.py --heartbeat /tmp/latest-refresh-health.json --github-output /tmp/refresh-gate.txt
+          # A stale heartbeat alone is not enough: don't amplify repeated denied or failed reads.
+          # The regularly scheduled primary workflow and its failure reporting remain unchanged.
+          gh run list --repo "$GITHUB_REPOSITORY" --workflow update-legends.yml --branch main --limit 25 --json status,conclusion,updatedAt > /tmp/primary-refresh-runs.json
+          python tools/refresh_backstop.py --heartbeat /tmp/latest-refresh-health.json --recent-runs /tmp/primary-refresh-runs.json --github-output /tmp/refresh-gate.txt
           if ! grep -qx 'dispatch=true' /tmp/refresh-gate.txt; then
-            echo 'A fresh scoreboard was published while checking; no dispatch needed.'
+            echo 'Extra recovery dispatch deferred; see the gate reason above. The normal primary schedule remains active.'
             exit 0
           fi
           gh workflow run update-legends.yml --repo "$GITHUB_REPOSITORY" --ref main -f refresh_origin=backstop

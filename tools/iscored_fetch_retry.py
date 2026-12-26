@@ -5,7 +5,8 @@ import time
 from urllib.error import HTTPError, URLError
 from urllib.request import urlopen
 
-RETRY_HTTP = {403, 408, 429, 500, 502, 503, 504}
+# Do not immediately retry explicit authentication or permission denials (401/403).
+RETRY_HTTP = {408, 429, 500, 502, 503, 504}
 DELAYS = (2, 5)
 
 def read_scores(request, *, opener=None, sleeper=None):
@@ -23,7 +24,7 @@ def read_scores(request, *, opener=None, sleeper=None):
             return payload
         except HTTPError as err:
             if err.code not in RETRY_HTTP or attempt == len(DELAYS):
-                print(f'iScored read failed HTTP {err.code} (attempt {attempt+1}/{len(DELAYS)+1}); preserving current feed')
+                print(f'iScored read failed HTTP {err.code} (attempt {attempt+1}/{len(DELAYS)+1}); preserving current feed; no immediate retry')
                 raise
             print(f'iScored temporarily rejected read HTTP {err.code}; retry {attempt+2}/{len(DELAYS)+1} after {DELAYS[attempt]} seconds')
         except (URLError, TimeoutError) as err:
