@@ -1,6 +1,12 @@
 {
   "bulletins": [
     {
+      "id": "968c1561-8823-4e4e-9a8a-114da5d71e25",
+      "title": "Long Standing Record Fallls",
+      "message": "Fast O’s longstanding record of 6.01  on Dragster has been beaten by Steve.  Poor Fast O. Will he have his revenge?",
+      "created_at": "2026-12-26T23:26:56.946174+00:00"
+    },
+    {
       "id": "f5d5e9b2-7fe2-4bac-80b4-7b9856e3b7d2",
       "title": "New! Daily Trivia!",
       "message": "Check out the new feature under Games! Daily trivia, 1 question per day. Earn achievements and bragging rights! No cheating!",
