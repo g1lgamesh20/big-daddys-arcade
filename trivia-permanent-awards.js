@@ -6,6 +6,7 @@
  ['trivia_correct_100','🏛️','Gaming Historian','Answer 100 Daily Retro Trivia questions correctly over your lifetime.','epic'],
  ['trivia_correct_250','🧠','Human Encyclopedia','Answer 250 Daily Retro Trivia questions correctly over your lifetime.','legendary'],
  ['trivia_correct_500','💠','The Game Guru','Answer 500 Daily Retro Trivia questions correctly over your lifetime.','divine'],
+ ['trivia_attendance_7','📅','Perfect Attendance','Submit an official Retro Trivia answer on 7 consecutive Eastern calendar days, correct or incorrect. Timeouts do not count.','uncommon'],
  ['trivia_streak_7','🔥','Trivia Hot Streak','Answer correctly on 7 consecutive Eastern calendar days.','uncommon'],
  ['trivia_streak_14','⚡','Two-Week Wonder','Answer correctly on 14 consecutive Eastern calendar days.','rare'],
  ['trivia_streak_30','🎯','Quiz Machine','Answer correctly on 30 consecutive Eastern calendar days.','rare'],

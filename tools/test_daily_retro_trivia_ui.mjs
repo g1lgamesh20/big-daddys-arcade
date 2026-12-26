@@ -42,7 +42,7 @@ class FakeElement extends EventTarget{
  get isConnected(){return true;}
  get lastChild(){return this.children.at(-1);}
 }
-const doc=new EventTarget();doc.createElement=tag=>new FakeElement(tag);doc.body=new FakeElement('body');doc.hidden=false;doc.activeElement=null;
+const doc=new EventTarget();doc.createElement=tag=>new FakeElement(tag);doc.createTextNode=text=>{const n=new FakeElement('#text');n.textContent=text;return n;};doc.body=new FakeElement('body');doc.hidden=false;doc.activeElement=null;
 globalThis.document=doc;
 globalThis.window=new EventTarget();
 const {createTriviaDialog,mountTriviaOperator,mountDailyRetroTrivia}=await import('../daily-retro-trivia.js');
@@ -128,4 +128,21 @@ test('Players leaderboard opens standings directly without starting a quiz and r
  mountDailyRetroTrivia({supabase});await settle();assert.equal(launch.hidden,false);assert.equal(leaders.hidden,false);assert.match(launch.textContent,/DAILY TRIVIA QUESTIONS/);
  calls=[];leaders.click();await settle();const root=doc.body.children.at(-1);assert.match(root.textContent,/TRIVIA LEADERBOARD/);assert.match(root.textContent,/DON/);assert.deepEqual(calls,['leaderboard']);assert.equal(root.querySelectorAll('.trivia-choice').length,0);
  session=null;callback('SIGNED_OUT',null);await settle();assert.equal(root.open,false);assert.equal(launch.hidden,true);assert.equal(leaders.hidden,true);
+});
+
+test('weekly recap displays ties, perfect participation and streak without changing lifetime standings',async()=>{
+ const data={state:'leaderboard',players:[{player:'AAA',correct:14,attempts:20,longest_streak:10}],weekly_recap:{week_start:'2026-12-22',week_end:'2026-12-28',players:[{player:'AAA',rank:1,correct:7,participation:7,active_streak:10},{player:'BBB',rank:1,correct:7,participation:7,active_streak:7},{player:'CCC',rank:3,correct:4,participation:7,active_streak:0}]}};
+ const modal=createTriviaDialog(async()=>data),root=doc.body.children.at(-1);modal.open('leaderboard');await settle();
+ assert.match(root.textContent,/WEEKLY RECAP/);assert.match(root.textContent,/Perfect Week: AAA, BBB/);assert.match(root.textContent,/Perfect Attendance: AAA, BBB, CCC/);assert.match(root.textContent,/LIFETIME STANDINGS/);
+ assert.equal(root.querySelectorAll('table').length,2);assert.match(root.textContent,/14/);modal.close();
+});
+test('weekly notification deep link opens leaderboard after verified status, not a quiz',async()=>{
+ globalThis.window=new EventTarget();window.location={hash:'#trivia-leaderboard',pathname:'/big-daddys-arcade/',search:''};
+ window.history={replaceState:()=>{window.location.hash='';}};
+ const launch=new FakeElement('button'),leaders=new FakeElement('button');doc.getElementById=id=>id==='daily-retro-trivia-open'?launch:id==='trivia-leaderboard-open'?leaders:null;
+ let session=null,callback,calls=[];
+ const supabase={auth:{getSession:async()=>({data:{session}}),onAuthStateChange:fn=>{callback=fn;fn('INITIAL_SESSION',session);}},functions:{invoke:async(_,p)=>{calls.push(p.body.action);return {data:p.body.action==='leaderboard'?{state:'leaderboard',players:[]}:{state:'ready'}};}}};
+ mountDailyRetroTrivia({supabase});await settle();const root=doc.body.children.at(-1);assert.equal(root.open,false);assert.equal(calls.length,0);
+ session={access_token:'mock',user:{id:'pass'}};callback('SIGNED_IN',session);await settle();
+ assert.equal(root.open,true);assert(calls.includes('leaderboard'));assert(!calls.includes('start'));assert.equal(window.location.hash,'');root.close();
 });

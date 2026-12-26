@@ -144,8 +144,28 @@ export function createTriviaDialog(api,{preview=false,onState=()=>{},onClose=()=
     if(busy||paused||current?.state!=='playing'||remainingMs(current,performance.now()-startedAt,rtt)<=0)return;
     request('answer',{day:current.day,choice});
   }
+  function weeklyRecap(data){
+    const r=data.weekly_recap;
+    if(!r||!/^\d{4}-\d{2}-\d{2}$/.test(r.week_start)||!/^\d{4}-\d{2}-\d{2}$/.test(r.week_end)||!Array.isArray(r.players))return;
+    const rows=r.players.filter(p=>typeof p?.player==='string'&&Number.isInteger(p.rank)&&p.rank>0&&Number.isInteger(p.correct)&&p.correct>=0&&p.correct<=7&&Number.isInteger(p.participation)&&p.participation>=p.correct&&p.participation<=7&&Number.isInteger(p.active_streak)&&p.active_streak>=0);
+    if(!rows.length)return;
+    const section=el('section',undefined,'trivia-fact');
+    section.append(el('h3','🕹️ WEEKLY RECAP','trivia-prompt'),el('p',r.week_start+' – '+r.week_end+' (Eastern)','trivia-detail'));
+    const wrap=el('div',undefined,'trivia-table-wrap'),table=el('table',undefined,'trivia-table'),head=el('thead'),hr=el('tr');
+    ['Rank','Player','Correct','Played','🔥 Streak'].forEach(t=>{const th=el('th',t);th.scope='col';hr.append(th);});head.append(hr);
+    const body=el('tbody');
+    rows.forEach(p=>{const tr=el('tr');[(['','🥇','🥈','🥉'][p.rank]||p.rank),p.player,p.correct+'/7',p.participation+'/7',p.active_streak].forEach(v=>tr.append(el('td',String(v))));body.append(tr);});
+    table.append(head,body);wrap.append(table);section.append(wrap);
+    const perfect=rows.filter(p=>p.correct===7).map(p=>p.player),attendance=rows.filter(p=>p.participation===7).map(p=>p.player);
+    if(perfect.length)section.append(el('p','🏆 Perfect Week: '+perfect.join(', ')));
+    if(attendance.length)section.append(el('p','📅 Perfect Attendance: '+attendance.join(', ')));
+    section.append(el('p','Streaks as of Monday night. Equal correct totals share a rank.','trivia-detail'));
+    content.append(section);
+  }
   function leaderboard(data){
     content.replaceChildren(el('h3','TRIVIA LEADERBOARD','trivia-prompt'));
+    weeklyRecap(data);
+    content.append(el('h3','LIFETIME STANDINGS','trivia-prompt'));
     const rows=rankTrivia(data.players);
     if(!rows.length)content.append(el('p','No completed attempts yet.','trivia-detail'));
     else{
@@ -172,7 +192,7 @@ export function createTriviaDialog(api,{preview=false,onState=()=>{},onClose=()=
   }
   function render(data){
     current=data;notice.textContent='';stop();onState(data.state);
-    if(!preview&&data.state==='finished'&&data.correct&&data.day!==lastAwardRefreshDay){
+    if(!preview&&data.state==='finished'&&data.day!==lastAwardRefreshDay){
       lastAwardRefreshDay=data.day;window.arcadeInvalidateTriviaAwards?.();
       window.dispatchEvent(new Event('arcade-trivia-awards-changed'));
     }
@@ -226,6 +246,7 @@ export function mountDailyRetroTrivia({supabase}) {
   const leaders=document.getElementById('trivia-leaderboard-open');
   const showDestinations=visible=>{launch.hidden=!visible;if(leaders)leaders.hidden=!visible;};
   const api=createTriviaAPI(supabase);let discovery=0,userId=null,active=false;
+  let pendingDeepLink=window.location?.hash==='#trivia-leaderboard';
   const setVisible=state=>{
     if(available.has(state)){active=true;showDestinations(true);}
     else if(['disabled','pass_required','forbidden','bank_not_ready','bank_empty'].includes(state)){active=false;showDestinations(false);return;}
@@ -234,10 +255,17 @@ export function mountDailyRetroTrivia({supabase}) {
     launch.title=state==='finished'?'Review today’s result':state==='playing'?'Resume today’s attempt':'Play today’s trivia question';
   };
   const quiz=createTriviaDialog(api,{onState:state=>{if(state!=='leaderboard')setVisible(state);},onClose:()=>void refresh()});
+  function openLinkedLeaderboard(){
+    if(!pendingDeepLink||!active||quiz.isOpen)return;
+    pendingDeepLink=false;
+    if(window.location?.hash==='#trivia-leaderboard')window.history?.replaceState(null,'',window.location.pathname+window.location.search);
+    ++discovery;quiz.open('leaderboard');
+  }
+  window.addEventListener('hashchange',()=>{if(window.location?.hash==='#trivia-leaderboard'){pendingDeepLink=true;openLinkedLeaderboard();if(!active)void refresh();}});
   async function refresh(){
     const id=++discovery;
     if(quiz.isOpen)return;
-    try{const data=await api('status');if(id===discovery&&!quiz.isOpen)setVisible(data.state);}
+    try{const data=await api('status');if(id===discovery&&!quiz.isOpen){setVisible(data.state);openLinkedLeaderboard();}}
     catch{if(id===discovery&&!active)showDestinations(false);}
   }
   launch.addEventListener('click',()=>{++discovery;quiz.open();});

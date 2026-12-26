@@ -400,7 +400,7 @@
 
   add('secret_everyday_hero','special','🦸','Everyday Hero','Not all heroes wear capes.','secret_everyday_hero',0,'live','Verified permanent secret trophy.');
   for(const [id,emoji,name,description] of window.arcadeDuelAchievementCatalog)add(id,'duel',emoji,name,description,id);
-  for(const [id,emoji,name,description,rarity] of (window.arcadeTriviaAchievementCatalog||[]))add(id,rarity==='divine'?'divine':'trivia',emoji,name,description,id,0,'live','Earned trophies are permanent; missed days, wrong answers and timeouts break a correct-answer streak.');
+  for(const [id,emoji,name,description,rarity] of (window.arcadeTriviaAchievementCatalog||[]))add(id,rarity==='divine'?'divine':'trivia',emoji,name,description,id,0,'live',id==='trivia_attendance_7'?'Earned trophies are permanent; wrong answers count for attendance, but missed days and timeouts do not.':'Earned trophies are permanent; missed days, wrong answers and timeouts break a correct-answer streak.');
   // Validate the full catalog after every achievement has been registered.
   add("divine_platinum",'divine',"💠","The Divine Platinum","Unlock every obtainable non-Divine achievement. Legacy trophies excluded.","divine_platinum",0,'live',"Permanent verified Divine Artifact.");
   add("divine_daily_500",'divine',"☀️","The Eternal Challenger","Participate in 500 different verified Daily Challenges.","divine_daily_500",500,'live',"Permanent verified Divine Artifact.");
