@@ -1,12 +1,7 @@
 {
-  "updated_at": "2026-12-26T04:31:17.057975+00:00",
+  "updated_at": "2026-12-26T05:20:55.387363+00:00",
   "timezone": "America/New_York",
   "days": [
-    {
-      "date": "2026-12-24",
-      "game_id": "50226",
-      "game": "Crazy Climber 2"
-    },
     {
       "date": "2026-12-25",
       "game_id": "50239",
@@ -16,6 +11,11 @@
       "date": "2026-12-26",
       "game_id": "50333",
       "game": "Dragster"
+    },
+    {
+      "date": "2026-12-27",
+      "game_id": "50046",
+      "game": "Zookeeper"
     }
   ]
 }

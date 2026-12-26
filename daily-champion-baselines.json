@@ -218,5 +218,12 @@
     "scoring_rule": "time:ascending",
     "observed_at": "2026-12-26T04:31:43.612262+00:00",
     "evidence": "pre_start_approved_iscored_score_snapshot"
+  },
+  "2026-12-27": {
+    "game_id": "50046",
+    "starting_champion_score": 100430,
+    "scoring_rule": "points:descending",
+    "observed_at": "2026-12-26T05:20:55.413700+00:00",
+    "evidence": "pre_start_approved_iscored_score_snapshot"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T04:31:17.057975+00:00",
+  "updated_at": "2026-12-26T05:20:55.387363+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
@@ -6879,6 +6879,23 @@
       "GPS": 100
     },
     "2026-12-25": {
+      "DON": 22100,
+      "VJG": 9442,
+      "SPC": 8920,
+      "DAY": 3610,
+      "KAK": 3024,
+      "RDG": 2785,
+      "POD": 2485,
+      "RPS": 2024,
+      "FO": 1996,
+      "SMS": 1050,
+      "BGR": 863,
+      "BOB": 669,
+      "MAB": 636,
+      "LEY": 259,
+      "GPS": 100
+    },
+    "2026-12-26": {
       "DON": 22100,
       "VJG": 9442,
       "SPC": 8920,
