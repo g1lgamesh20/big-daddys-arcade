@@ -2,7 +2,7 @@
 """Backstop decision tests; no network, medal changes or real dispatch."""
 import unittest
 from datetime import datetime,timezone,timedelta
-from refresh_backstop import should_dispatch
+from refresh_backstop import should_dispatch,recovery_attempt_gate
 
 NOW=datetime(2026,11,20,16,0,tzinfo=timezone.utc)
 def health(minutes):
@@ -33,4 +33,27 @@ class RefreshBackstopTests(unittest.TestCase):
     def test_invalid_threshold(self):
         with self.assertRaisesRegex(ValueError,'positive'):
             should_dispatch(health(30),NOW,0)
+class RecoveryAttemptGateTests(unittest.TestCase):
+    def row(self, minutes, conclusion='failure', status='completed'):
+        return {'status':status,'conclusion':conclusion,
+                'updatedAt':(NOW-timedelta(minutes=minutes)).isoformat()}
+    def test_recent_failure_defers_extra_retry(self):
+        self.assertEqual(recovery_attempt_gate([self.row(15)],NOW),(False,'recent_primary_failure_cooldown'))
+    def test_old_failure_allows_recovery(self):
+        self.assertEqual(recovery_attempt_gate([self.row(30)],NOW),(True,'recovery_allowed'))
+    def test_recent_success_does_not_block_stale_heartbeat_recovery(self):
+        self.assertEqual(recovery_attempt_gate([self.row(5,'success')],NOW),(True,'recovery_allowed'))
+    def test_pending_even_with_old_failure(self):
+        self.assertEqual(recovery_attempt_gate([self.row(45),self.row(1,'','queued')],NOW),(False,'primary_run_pending'))
+    def test_cancelled_and_timed_out_count_as_unsuccessful(self):
+        for conclusion in ('cancelled','timed_out','startup_failure'):
+            self.assertFalse(recovery_attempt_gate([self.row(3,conclusion)],NOW)[0])
+    def test_empty_history_allows_initial_recovery(self):
+        self.assertEqual(recovery_attempt_gate([],NOW),(True,'recovery_allowed'))
+    def test_unavailable_and_invalid_history_fail_closed(self):
+        for rows in (None,{},[None],[{}],[{'status':'completed','conclusion':'failure','updatedAt':'bad'}]):
+            self.assertFalse(recovery_attempt_gate(rows,NOW)[0])
+    def test_future_timestamp_fails_closed(self):
+        self.assertEqual(recovery_attempt_gate([self.row(-20)],NOW),(False,'invalid_run_timestamp'))
+
 if __name__=='__main__':unittest.main()
