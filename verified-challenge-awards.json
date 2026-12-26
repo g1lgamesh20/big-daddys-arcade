@@ -3560,6 +3560,38 @@
       "milestone": 5
     },
     {
+      "id": "daily_champion:2026-12-24:SPC",
+      "event_key": "daily:2026-12-24:50226:SPC",
+      "type": "daily_champion",
+      "name": "Daily Champion",
+      "date": "2026-12-24",
+      "player": "SPC",
+      "game_id": "50226",
+      "game": "Crazy Climber 2",
+      "score": 10550,
+      "score_id": "400247",
+      "verified_at": "2026-12-25T23:31:44.433749-05:00",
+      "original_submitted_at_et": "2026-12-24T23:13:22-05:00",
+      "verification_method": "iscored_postfix_submission_time_and_locked_prestart_baseline",
+      "starting_champion_score": 8700,
+      "starting_champion_observed_at": "2026-12-24T03:01:29.780266+00:00",
+      "starting_champion_evidence": "pre_start_approved_iscored_score_snapshot",
+      "gold_level": true,
+      "win_rule": "strictly_greater_than_locked_starting_champion_score"
+    },
+    {
+      "id": "daily_champion_mastery:SPC:10",
+      "event_key": "daily_champion_mastery:SPC:10",
+      "type": "daily_champion_mastery",
+      "name": "Champion Hunter",
+      "date": "2026-12-24",
+      "player": "SPC",
+      "game": "Beat the Champion",
+      "milestone": 10,
+      "verified_at": "2026-12-25T23:31:44.433749-05:00",
+      "verification_method": "permanent_verified_daily_champion_award_history"
+    },
+    {
       "id": "holiday_christmas:SPC",
       "event_key": "holiday_christmas:2026-12-24:SPC",
       "type": "holiday_christmas",
@@ -4340,6 +4372,48 @@
       "verified_at": "2026-12-23T01:31:17.525718-05:00",
       "trophy_issued": false,
       "original_submitted_at_et": "2026-12-22T22:41:27-05:00",
+      "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
+    },
+    {
+      "kind": "daily",
+      "date": "2026-12-24",
+      "player": "SPC",
+      "game_id": "50226",
+      "game": "Crazy Climber 2",
+      "score": 10550,
+      "score_id": "400247",
+      "event_key": "daily:2026-12-24:50226:SPC",
+      "verified_at": "2026-12-25T23:31:43.718998-05:00",
+      "trophy_issued": false,
+      "original_submitted_at_et": "2026-12-24T23:13:22-05:00",
+      "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
+    },
+    {
+      "kind": "daily",
+      "date": "2026-12-25",
+      "player": "DON",
+      "game_id": "50239",
+      "game": "Mighty Pang",
+      "score": 183500,
+      "score_id": "400494",
+      "event_key": "daily:2026-12-25:50239:DON",
+      "verified_at": "2026-12-25T23:31:43.718998-05:00",
+      "trophy_issued": false,
+      "original_submitted_at_et": "2026-12-25T23:25:21-05:00",
+      "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
+    },
+    {
+      "kind": "daily",
+      "date": "2026-12-25",
+      "player": "SPC",
+      "game_id": "50239",
+      "game": "Mighty Pang",
+      "score": 94710,
+      "score_id": "400455",
+      "event_key": "daily:2026-12-25:50239:SPC",
+      "verified_at": "2026-12-25T23:31:43.718998-05:00",
+      "trophy_issued": false,
+      "original_submitted_at_et": "2026-12-25T22:24:50-05:00",
       "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
     }
   ]
