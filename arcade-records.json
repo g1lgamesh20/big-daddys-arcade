@@ -1,6 +1,17 @@
 {
-  "updated_at": "2026-12-26T03:20:34.280614+00:00",
+  "updated_at": "2026-12-26T04:31:17.057975+00:00",
   "records": [
+    {
+      "id": "400247",
+      "player": "SPC",
+      "game": "Crazy Climber 2",
+      "game_id": "50226",
+      "score": 10550,
+      "date": "2026-12-24 22:13:22",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
     {
       "id": "399568",
       "player": "SPC",

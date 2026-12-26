@@ -1,6 +1,26 @@
 {
-  "updated_at": "2026-12-26T03:20:34.280614+00:00",
+  "updated_at": "2026-12-26T04:31:17.057975+00:00",
   "alerts": [
+    {
+      "id": "400455",
+      "player": "SPC",
+      "game": "Mighty Pang",
+      "game_id": "50239",
+      "score": 94710,
+      "date": "2026-12-25 21:24:50",
+      "rank": 2,
+      "medal": "silver"
+    },
+    {
+      "id": "400247",
+      "player": "SPC",
+      "game": "Crazy Climber 2",
+      "game_id": "50226",
+      "score": 10550,
+      "date": "2026-12-24 22:13:22",
+      "rank": 1,
+      "medal": "gold"
+    },
     {
       "id": "399568",
       "player": "SPC",
@@ -980,26 +1000,6 @@
       "date": "2026-11-26 20:05:40",
       "rank": 2,
       "medal": "silver"
-    },
-    {
-      "id": "390131",
-      "player": "POD",
-      "game": "King Kong",
-      "game_id": "113844",
-      "score": 25025250,
-      "date": "2026-11-26 00:16:51",
-      "rank": 1,
-      "medal": "gold"
-    },
-    {
-      "id": "390130",
-      "player": "POD",
-      "game": "Monster Bash (Williams, 1998)",
-      "game_id": "72616",
-      "score": 2349910,
-      "date": "2026-11-26 00:14:14",
-      "rank": 3,
-      "medal": "bronze"
     }
   ]
 }

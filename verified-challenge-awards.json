@@ -3558,6 +3558,36 @@
       "date": "2026-12-23",
       "verification_method": "prospective_server_recorded_social_event_self_entered_initials",
       "milestone": 5
+    },
+    {
+      "id": "holiday_christmas:SPC",
+      "event_key": "holiday_christmas:2026-12-24:SPC",
+      "type": "holiday_christmas",
+      "name": "SANTA'S HIGH SCORE HELPER",
+      "player": "SPC",
+      "date": "2026-12-24",
+      "game": "Crazy Climber 2",
+      "game_id": "50226",
+      "score": 10550,
+      "score_id": "400247",
+      "original_submitted_at_et": "2026-12-24T23:13:22-05:00",
+      "verified_at": "2026-12-26T04:31:18.152343+00:00",
+      "verification_method": "postfix_approved_iscored_original_submission_time_and_whitelisted_game_id"
+    },
+    {
+      "id": "holiday_christmas:DON",
+      "event_key": "holiday_christmas:2026-12-25:DON",
+      "type": "holiday_christmas",
+      "name": "SANTA'S HIGH SCORE HELPER",
+      "player": "DON",
+      "date": "2026-12-25",
+      "game": "Mighty Pang",
+      "game_id": "50239",
+      "score": 183500,
+      "score_id": "400494",
+      "original_submitted_at_et": "2026-12-25T23:25:21-05:00",
+      "verified_at": "2026-12-26T04:31:18.152343+00:00",
+      "verification_method": "postfix_approved_iscored_original_submission_time_and_whitelisted_game_id"
     }
   ],
   "verified_plays": [

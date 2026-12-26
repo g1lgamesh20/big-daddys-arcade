@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-26T03:20:34.280614+00:00",
+  "updated_at": "2026-12-26T04:31:17.057975+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
     {
       "player": "DON",
-      "points": 22110,
+      "points": 22100,
       "games": 229,
-      "gold": 159,
-      "silver": 53,
+      "gold": 158,
+      "silver": 54,
       "bronze": 13
     },
     {
@@ -21,10 +21,10 @@
     },
     {
       "player": "SPC",
-      "points": 8730,
-      "games": 92,
-      "gold": 53,
-      "silver": 24,
+      "points": 8920,
+      "games": 94,
+      "gold": 54,
+      "silver": 25,
       "bronze": 12
     },
     {
@@ -534,7 +534,7 @@
       "categories": {
         "Pinball": 1,
         "Driving": 5,
-        "Arcade": 81,
+        "Arcade": 83,
         "Console": 5
       },
       "strongest": [
@@ -1470,12 +1470,12 @@
       "rank": 1
     },
     {
-      "player": "DON",
+      "player": "SPC",
       "game": "Crazy Climber 2",
       "game_id": "50226",
-      "score": 8700,
-      "date": "2025-02-20 22:08:15",
-      "score_id": "148658",
+      "score": 10550,
+      "date": "2026-12-24 22:13:22",
+      "score_id": "400247",
       "rank": 1
     },
     {
@@ -4298,12 +4298,12 @@
     },
     {
       "kind": "champion",
-      "player": "DON",
+      "player": "SPC",
       "game": "Crazy Climber 2",
       "game_id": "50226",
-      "score": 8700,
-      "date": "2025-02-20 22:08:15",
-      "score_id": "148658",
+      "score": 10550,
+      "date": "2026-12-24 22:13:22",
+      "score_id": "400247",
       "rank": 1
     },
     {
@@ -6734,6 +6734,33 @@
     },
     {
       "kind": "recent",
+      "player": "DON",
+      "game": "Mighty Pang",
+      "game_id": "50239",
+      "score": 183500,
+      "date": "2026-12-25 22:25:21",
+      "score_id": "400494"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "Mighty Pang",
+      "game_id": "50239",
+      "score": 94710,
+      "date": "2026-12-25 21:24:50",
+      "score_id": "400455"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "Crazy Climber 2",
+      "game_id": "50226",
+      "score": 10550,
+      "date": "2026-12-24 22:13:22",
+      "score_id": "400247"
+    },
+    {
+      "kind": "recent",
       "player": "SPC",
       "game": "New Rally-X",
       "game_id": "50242",
@@ -6812,33 +6839,6 @@
       "score": 168,
       "date": "2026-12-17 21:30:51",
       "score_id": "397659"
-    },
-    {
-      "kind": "recent",
-      "player": "FO",
-      "game": "Joust",
-      "game_id": "50051",
-      "score": 25550,
-      "date": "2026-12-17 21:15:23",
-      "score_id": "397650"
-    },
-    {
-      "kind": "recent",
-      "player": "BGR",
-      "game": "Joust",
-      "game_id": "50051",
-      "score": 16750,
-      "date": "2026-12-17 21:14:53",
-      "score_id": "397649"
-    },
-    {
-      "kind": "recent",
-      "player": "POD",
-      "game": "freeway",
-      "game_id": "50343",
-      "score": 24,
-      "date": "2026-12-17 20:59:48",
-      "score_id": "397640"
     }
   ],
   "total_games": 301,
@@ -6879,9 +6879,9 @@
       "GPS": 100
     },
     "2026-12-25": {
-      "DON": 22110,
+      "DON": 22100,
       "VJG": 9442,
-      "SPC": 8730,
+      "SPC": 8920,
       "DAY": 3610,
       "KAK": 3024,
       "RDG": 2785,

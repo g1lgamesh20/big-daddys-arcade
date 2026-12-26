@@ -3490,17 +3490,17 @@
       ]
     },
     "50226": {
-      "score": 8700,
+      "score": 10550,
       "scoring_rule": "points:descending",
       "holders": [
-        "DON"
+        "SPC"
       ],
       "game": "Crazy Climber 2",
       "winning_scores": [
         {
-          "player": "DON",
-          "score": 8700,
-          "score_id": "148658",
+          "player": "SPC",
+          "score": 10550,
+          "score_id": "400247",
           "game": "Crazy Climber 2"
         }
       ]
