@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {formatWeeklyRecap} from '../supabase/functions/trivia-weekly-worker/message.mjs';
+const p=(player,correct,participation,rank,active_streak)=>({player,correct,participation,rank,active_streak});
+const recap={week_start:'2026-12-22',week_end:'2026-12-28',players:[p('AAA',7,7,1,10),p('BBB',7,7,1,7),p('CCC',5,7,3,0)]};
+let m=formatWeeklyRecap(recap);assert.match(m.body,/AAA 7\/7 🔥10/);assert.match(m.body,/BBB 7\/7 🔥7/);assert.match(m.body,/CCC 5\/7/);assert.match(m.body,/2 perfect weeks/);assert.match(m.body,/3 perfect attendance/);assert(!m.body.includes('🥈'));
+assert.equal(formatWeeklyRecap({...recap,players:[]}),null);
+assert.equal(formatWeeklyRecap({...recap,players:[p('X',8,8,1,8)]}),null);
+assert.equal(formatWeeklyRecap({...recap,players:[p('<script>',5,5,1,2)]}),null);
+let many=formatWeeklyRecap({...recap,players:Array.from({length:15},(_,i)=>p('PLAYER '+String(i),7,7,1,7))});assert.match(many.body,/See full weekly standings/);assert.match(many.body,/tied/);
+console.log('PASS: weekly recap ties, streaks, perfect score, attendance, compact fallback and input validation');

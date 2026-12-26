@@ -1,5 +1,5 @@
 
-const CACHE = 'hall-of-legends-v57-fashionably-late';
+const CACHE = 'hall-of-legends-v58-trivia-weekly';
 
 const FILES = [
   './',
@@ -12,9 +12,9 @@ const FILES = [
   './arcade-scroll-performance.js?v=scroll-performance-20261223',
   './script.js',
   './guy-night-permanent-awards.js?v=everyday-hero-20261223',
-  './player-pass-preview.js?v=fashionably-late-20261224',
-  './player-pass-startup.js?v=fashionably-late-20261224',
-  './player-pass-integration.js?v=fashionably-late-20261224',
+  './player-pass-preview.js?v=trivia-weekly-20261226',
+  './player-pass-startup.js?v=trivia-weekly-20261226',
+  './player-pass-integration.js?v=trivia-weekly-20261226',
   './advanced-player-stats.js?v=20261222',
   './trophy-hunter-trends.js?v=everyday-hero-20261223',
   './fight-club-awards.js?v=fellowship-20261216',
@@ -28,10 +28,10 @@ const FILES = [
   './game-logo-map.json',
   './iscored-game-scoring.json',
   './iscored-game-tags.json',
-  './achievement-showcase.js?v=everyday-hero-20261223',
-  './daily-retro-trivia.css?v=trivia-today-results-20261223',
-  './daily-retro-trivia.js?v=trivia-today-results-20261223',
-  './trivia-permanent-awards.js?v=20261222',
+  './achievement-showcase.js?v=trivia-weekly-20261226',
+  './daily-retro-trivia.css?v=trivia-weekly-20261226',
+  './daily-retro-trivia.js?v=trivia-weekly-20261226',
+  './trivia-permanent-awards.js?v=trivia-weekly-20261226',
   './trivia-attract.js?v=attract-facts-wanted-20261223',
   './birthday-spotlight.js?v=badge-week-20261222',
   './birthday-spotlight.css?v=birthday-week-20261222',

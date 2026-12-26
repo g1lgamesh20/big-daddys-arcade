@@ -7,7 +7,7 @@ vm.createContext(ctx);
 vm.runInContext(read('duel-permanent-awards.js'),ctx);
 vm.runInContext(read('trivia-permanent-awards.js'),ctx);
 const catalog=ctx.window.arcadeTriviaAchievementCatalog;
-assert.equal(catalog.length,12);assert.equal(new Set(catalog.map(a=>a[0])).size,12);
+assert.equal(catalog.length,13);assert.equal(catalog.find(a=>a[0]==='trivia_attendance_7')[2],'Perfect Attendance');assert.equal(new Set(catalog.map(a=>a[0])).size,13);
 const script=read('script.js'),gallery=read('achievement-showcase.js'),index=read('index.html');
 vm.runInContext(script.split('// Player stat cards:')[0],ctx);
 vm.runInContext(gallery.slice(0,gallery.indexOf('  // Public, read-only achievement descriptions'))+'globalThis.entries=entries;globalThis.rarities=APPROVED_RARITY;})();',ctx);
@@ -21,11 +21,11 @@ const one={window:ctx.window,awards:[],entries:ctx.entries};vm.createContext(one
  assert.equal(awards[0].id,'trivia_streak_7:DON');assert.equal(awards[1].name,'Arcade Scholar');
  one.awards=awards;assert(one.unlocked('DON',ctx.entries.find(x=>x.id==='trivia_streak_7')));assert(!one.unlocked('FO',ctx.entries.find(x=>x.id==='trivia_streak_7')));
  await ctx.window.arcadeFetchTriviaAwards();assert.equal(requests,1);ctx.window.arcadeInvalidateTriviaAwards();await ctx.window.arcadeFetchTriviaAwards();assert.equal(requests,2);
- assert.equal((script.match(/arcadeFetchTriviaAwards/g)||[]).length,2);
+ assert(script.includes('window.arcadeFetchTriviaAwards?.()')); // Shared award refresh now serves multiple views.
  assert.equal((index.match(/Array.isArray\(triviaAwards\)/g)||[]).length,2);
  assert(gallery.includes('arcadeFetchTriviaAwards'));
  const rankCode=script.slice(script.indexOf('  function rankPlayers('),script.indexOf('  function playerButton('));
  vm.runInContext(rankCode+'globalThis.rankPlayers=rankPlayers;',ctx);
  const ranks=ctx.rankPlayers(awards);assert.equal(ranks.length,2);assert.equal(ranks[0].rank,1);assert.equal(ranks[1].rank,1);
- console.log('PASS: 12 catalog milestones, rarity consistency, permanent trophy mapping, deduplication, live catalog state, read-only projection, inbox/Hub/profile/Trophy Hunters integration.');
+ console.log('PASS: 13 catalog milestones, rarity consistency, permanent trophy mapping, deduplication, live catalog state, read-only projection, inbox/Hub/profile/Trophy Hunters integration.');
 })().catch(e=>{console.error(e);process.exitCode=1;});
