@@ -4415,6 +4415,20 @@
       "trophy_issued": false,
       "original_submitted_at_et": "2026-12-25T22:24:50-05:00",
       "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
+    },
+    {
+      "kind": "daily",
+      "date": "2026-12-26",
+      "player": "SPC",
+      "game_id": "50333",
+      "game": "Dragster",
+      "score": 5970,
+      "score_id": "400713",
+      "event_key": "daily:2026-12-26:50333:SPC",
+      "verified_at": "2026-12-26T18:41:30.429334-05:00",
+      "trophy_issued": false,
+      "original_submitted_at_et": "2026-12-26T16:21:07-05:00",
+      "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
     }
   ]
 }

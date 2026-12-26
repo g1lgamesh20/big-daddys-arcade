@@ -1449,11 +1449,22 @@
       "game_id": "50333",
       "game": "Dragster",
       "schedule_source": "daily-champion-history.json",
-      "participants": [],
+      "participants": [
+        "SPC"
+      ],
       "champions": [],
-      "verified_results": [],
+      "verified_results": [
+        {
+          "player": "SPC",
+          "role": "participant",
+          "score": 5970,
+          "score_id": "400713",
+          "verified": true,
+          "evidence_source": "verified-challenge-awards.json:verified_plays"
+        }
+      ],
       "unverified_candidates": [],
-      "verified_participant_count": 0,
+      "verified_participant_count": 1,
       "verified_champion_count": 0
     }
   ],
@@ -1579,7 +1590,7 @@
     },
     "SPC": {
       "participation": {
-        "daily": 13,
+        "daily": 14,
         "thursday": 3,
         "monthly": 0
       },
