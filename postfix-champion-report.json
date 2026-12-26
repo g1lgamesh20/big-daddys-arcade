@@ -6,12 +6,12 @@
   "no_monthly_trophies_or_push": true,
   "pending_approval_visibility": "unavailable_from_public_iscored_feed",
   "evaluated_events": 39,
-  "events_waiting_for_9am": 2,
+  "events_waiting_for_9am": 3,
   "events_missing_baseline": 1,
   "events_held_bad_dates": 0,
   "existing_champion_events": 2,
   "thursday_result_conflicts": 0,
-  "new_daily_champions": 1,
+  "new_daily_champions": 0,
   "new_thursday_champions": 0,
-  "new_daily_champion_mastery": 1
+  "new_daily_champion_mastery": 0
 }
