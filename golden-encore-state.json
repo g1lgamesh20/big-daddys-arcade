@@ -2466,17 +2466,17 @@
       ]
     },
     "50037": {
-      "score": 27550,
+      "score": 48760,
       "scoring_rule": "points:descending",
       "holders": [
-        "DON"
+        "SPC"
       ],
       "game": "Flicky",
       "winning_scores": [
         {
-          "player": "DON",
-          "score": 27550,
-          "score_id": "74193",
+          "player": "SPC",
+          "score": 48760,
+          "score_id": "400738",
           "game": "Flicky"
         }
       ]
@@ -3657,17 +3657,17 @@
       ]
     },
     "50333": {
-      "score": 6010,
+      "score": 5970,
       "scoring_rule": "time:ascending",
       "holders": [
-        "FO"
+        "SPC"
       ],
       "game": "Dragster",
       "winning_scores": [
         {
-          "player": "FO",
-          "score": 6010,
-          "score_id": "74505",
+          "player": "SPC",
+          "score": 5970,
+          "score_id": "400713",
           "game": "Dragster"
         }
       ]
@@ -4277,17 +4277,17 @@
       ]
     },
     "113422": {
-      "score": 14020,
+      "score": 20390,
       "scoring_rule": "points:descending",
       "holders": [
-        "DON"
+        "SPC"
       ],
       "game": "Guzzler",
       "winning_scores": [
         {
-          "player": "DON",
-          "score": 14020,
-          "score_id": "388874",
+          "player": "SPC",
+          "score": 20390,
+          "score_id": "400744",
           "game": "Guzzler"
         }
       ]

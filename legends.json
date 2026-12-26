@@ -1,35 +1,35 @@
 {
-  "updated_at": "2026-12-26T22:48:33.285969+00:00",
+  "updated_at": "2026-12-26T23:34:48.148537+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
     {
       "player": "DON",
-      "points": 22100,
+      "points": 22080,
       "games": 229,
-      "gold": 158,
-      "silver": 54,
+      "gold": 156,
+      "silver": 56,
       "bronze": 13
     },
     {
       "player": "VJG",
-      "points": 9442,
+      "points": 9441,
       "games": 103,
       "gold": 33,
       "silver": 41,
-      "bronze": 20
+      "bronze": 19
     },
     {
       "player": "SPC",
-      "points": 8920,
-      "games": 94,
-      "gold": 54,
-      "silver": 25,
+      "points": 9310,
+      "games": 98,
+      "gold": 57,
+      "silver": 26,
       "bronze": 12
     },
     {
       "player": "DAY",
-      "points": 3610,
+      "points": 3608,
       "games": 40,
       "gold": 15,
       "silver": 4,
@@ -37,11 +37,11 @@
     },
     {
       "player": "KAK",
-      "points": 3024,
+      "points": 3019,
       "games": 34,
       "gold": 6,
-      "silver": 13,
-      "bronze": 6
+      "silver": 12,
+      "bronze": 7
     },
     {
       "player": "RDG",
@@ -61,18 +61,18 @@
     },
     {
       "player": "RPS",
-      "points": 2024,
+      "points": 2023,
       "games": 23,
       "gold": 4,
       "silver": 6,
-      "bronze": 5
+      "bronze": 4
     },
     {
       "player": "FO",
-      "points": 1996,
+      "points": 1986,
       "games": 22,
-      "gold": 8,
-      "silver": 3,
+      "gold": 7,
+      "silver": 4,
       "bronze": 4
     },
     {
@@ -101,11 +101,11 @@
     },
     {
       "player": "MAB",
-      "points": 636,
+      "points": 631,
       "games": 7,
       "gold": 2,
-      "silver": 3,
-      "bronze": 0
+      "silver": 2,
+      "bronze": 1
     },
     {
       "player": "LEY",
@@ -315,12 +315,6 @@
           "competitors": 5
         },
         {
-          "game": "Dragster",
-          "game_id": "50333",
-          "rank": 1,
-          "competitors": 3
-        },
-        {
           "game": "Black Hole",
           "game_id": "71993",
           "rank": 1,
@@ -355,6 +349,12 @@
           "game_id": "115018",
           "rank": 1,
           "competitors": 1
+        },
+        {
+          "game": "Joust",
+          "game_id": "50051",
+          "rank": 2,
+          "competitors": 8
         }
       ]
     },
@@ -534,7 +534,7 @@
       "categories": {
         "Pinball": 1,
         "Driving": 5,
-        "Arcade": 83,
+        "Arcade": 87,
         "Console": 5
       },
       "strongest": [
@@ -581,8 +581,8 @@
           "competitors": 5
         },
         {
-          "game": "Galaga",
-          "game_id": "50041",
+          "game": "Flicky",
+          "game_id": "50037",
           "rank": 1,
           "competitors": 5
         }
@@ -671,7 +671,7 @@
           "game": "Gorf",
           "game_id": "50044",
           "rank": 1,
-          "competitors": 4
+          "competitors": 5
         },
         {
           "game": "Gyruss",
@@ -860,16 +860,16 @@
           "competitors": 4
         },
         {
-          "game": "Dragster",
-          "game_id": "50333",
-          "rank": 2,
-          "competitors": 3
-        },
-        {
           "game": "Pac-Land",
           "game_id": "50244",
           "rank": 2,
           "competitors": 2
+        },
+        {
+          "game": "Dragster",
+          "game_id": "50333",
+          "rank": 3,
+          "competitors": 3
         },
         {
           "game": "freeway",
@@ -1659,14 +1659,14 @@
       "rank": 1
     },
     {
-      "player": "FO",
+      "player": "SPC",
       "game": "Dragster",
       "game_id": "50333",
-      "score": 6010,
-      "date": "2024-01-22 13:09:57",
-      "score_id": "74505",
+      "score": 5970,
+      "date": "2026-12-26 15:21:07",
+      "score_id": "400713",
       "scoring_rule": "time:ascending",
-      "display_score": "0:06.01",
+      "display_score": "0:05.97",
       "rank": 1
     },
     {
@@ -1796,12 +1796,12 @@
       "rank": 1
     },
     {
-      "player": "DON",
+      "player": "SPC",
       "game": "Flicky",
       "game_id": "50037",
-      "score": 27550,
-      "date": "2024-01-19 21:44:20",
-      "score_id": "74193",
+      "score": 48760,
+      "date": "2026-12-26 15:59:59",
+      "score_id": "400738",
       "rank": 1
     },
     {
@@ -1996,12 +1996,12 @@
       "rank": 1
     },
     {
-      "player": "DON",
+      "player": "SPC",
       "game": "Guzzler",
       "game_id": "113422",
-      "score": 14020,
-      "date": "2026-11-21 20:30:13",
-      "score_id": "388874",
+      "score": 20390,
+      "date": "2026-12-26 16:18:55",
+      "score_id": "400744",
       "rank": 1
     },
     {
@@ -4508,14 +4508,14 @@
     },
     {
       "kind": "champion",
-      "player": "FO",
+      "player": "SPC",
       "game": "Dragster",
       "game_id": "50333",
-      "score": 6010,
-      "date": "2024-01-22 13:09:57",
-      "score_id": "74505",
+      "score": 5970,
+      "date": "2026-12-26 15:21:07",
+      "score_id": "400713",
       "scoring_rule": "time:ascending",
-      "display_score": "0:06.01",
+      "display_score": "0:05.97",
       "rank": 1
     },
     {
@@ -4660,12 +4660,12 @@
     },
     {
       "kind": "champion",
-      "player": "DON",
+      "player": "SPC",
       "game": "Flicky",
       "game_id": "50037",
-      "score": 27550,
-      "date": "2024-01-19 21:44:20",
-      "score_id": "74193",
+      "score": 48760,
+      "date": "2026-12-26 15:59:59",
+      "score_id": "400738",
       "rank": 1
     },
     {
@@ -4882,12 +4882,12 @@
     },
     {
       "kind": "champion",
-      "player": "DON",
+      "player": "SPC",
       "game": "Guzzler",
       "game_id": "113422",
-      "score": 14020,
-      "date": "2026-11-21 20:30:13",
-      "score_id": "388874",
+      "score": 20390,
+      "date": "2026-12-26 16:18:55",
+      "score_id": "400744",
       "rank": 1
     },
     {
@@ -6735,6 +6735,62 @@
     {
       "kind": "recent",
       "player": "DON",
+      "game": "Strider",
+      "game_id": "73962",
+      "score": 17050,
+      "date": "2026-12-26 17:13:59",
+      "score_id": "400776"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "Guzzler",
+      "game_id": "113422",
+      "score": 20390,
+      "date": "2026-12-26 16:18:55",
+      "score_id": "400744"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "Gorf",
+      "game_id": "50044",
+      "score": 5220,
+      "date": "2026-12-26 16:12:40",
+      "score_id": "400742"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "Flicky",
+      "game_id": "50037",
+      "score": 48760,
+      "date": "2026-12-26 15:59:59",
+      "score_id": "400738"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "Dig Dug II",
+      "game_id": "50007",
+      "score": 23900,
+      "date": "2026-12-26 15:50:05",
+      "score_id": "400731"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "Dragster",
+      "game_id": "50333",
+      "score": 5970,
+      "date": "2026-12-26 15:21:07",
+      "score_id": "400713",
+      "scoring_rule": "time:ascending",
+      "display_score": "0:05.97"
+    },
+    {
+      "kind": "recent",
+      "player": "DON",
       "game": "Mighty Pang",
       "game_id": "50239",
       "score": 183500,
@@ -6785,60 +6841,6 @@
       "score": 5840,
       "date": "2026-12-21 17:08:26",
       "score_id": "399198"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "Food Fight",
-      "game_id": "101601",
-      "score": 13500,
-      "date": "2026-12-21 17:02:30",
-      "score_id": "399195"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "mortal kombat 2",
-      "game_id": "73290",
-      "score": 3,
-      "date": "2026-12-20 16:57:23",
-      "score_id": "398824"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "Donkey Kong",
-      "game_id": "50032",
-      "score": 13700,
-      "date": "2026-12-19 17:05:20",
-      "score_id": "398268"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "Major Havoc",
-      "game_id": "50237",
-      "score": 40000,
-      "date": "2026-12-18 21:13:58",
-      "score_id": "397986"
-    },
-    {
-      "kind": "recent",
-      "player": "POD",
-      "game": "World Class Bowling",
-      "game_id": "50354",
-      "score": 151,
-      "date": "2026-12-17 21:33:50",
-      "score_id": "397661"
-    },
-    {
-      "kind": "recent",
-      "player": "KAK",
-      "game": "World Class Bowling",
-      "game_id": "50354",
-      "score": 168,
-      "date": "2026-12-17 21:30:51",
-      "score_id": "397659"
     }
   ],
   "total_games": 301,
@@ -6896,19 +6898,19 @@
       "GPS": 100
     },
     "2026-12-26": {
-      "DON": 22100,
-      "VJG": 9442,
-      "SPC": 8920,
-      "DAY": 3610,
-      "KAK": 3024,
+      "DON": 22080,
+      "VJG": 9441,
+      "SPC": 9310,
+      "DAY": 3608,
+      "KAK": 3019,
       "RDG": 2785,
       "POD": 2485,
-      "RPS": 2024,
-      "FO": 1996,
+      "RPS": 2023,
+      "FO": 1986,
       "SMS": 1050,
       "BGR": 863,
       "BOB": 669,
-      "MAB": 636,
+      "MAB": 631,
       "LEY": 259,
       "GPS": 100
     }

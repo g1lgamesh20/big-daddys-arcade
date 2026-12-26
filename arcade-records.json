@@ -1,6 +1,41 @@
 {
-  "updated_at": "2026-12-26T22:48:33.285969+00:00",
+  "updated_at": "2026-12-26T23:34:48.148537+00:00",
   "records": [
+    {
+      "id": "400744",
+      "player": "SPC",
+      "game": "Guzzler",
+      "game_id": "113422",
+      "score": 20390,
+      "date": "2026-12-26 16:18:55",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "400738",
+      "player": "SPC",
+      "game": "Flicky",
+      "game_id": "50037",
+      "score": 48760,
+      "date": "2026-12-26 15:59:59",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "400713",
+      "player": "SPC",
+      "game": "Dragster",
+      "game_id": "50333",
+      "score": 5970,
+      "date": "2026-12-26 15:21:07",
+      "scoring_rule": "time:ascending",
+      "display_score": "0:05.97",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
     {
       "id": "400247",
       "player": "SPC",
