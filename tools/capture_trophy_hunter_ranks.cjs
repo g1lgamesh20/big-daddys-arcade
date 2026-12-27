@@ -3,12 +3,13 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),asse
 const trend=require('../trophy-hunter-trends.js');
 const root=path.join(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
 function loadRanker(){
- const script=read('script.js'),ctx={window:{}};
+ const script=read('script.js'),gallery=read('achievement-showcase.js'),ctx={window:{},document:{getElementById:()=>({})}};
  vm.createContext(ctx);
  const count=script.slice(script.indexOf('window.arcadeCountableAwards='),script.indexOf('// Player stat cards:'));
  const rank=script.slice(script.indexOf('  function rankPlayers('),script.indexOf('  function playerButton('));
+ for(const p of ['trophy-points.js','duel-permanent-awards.js','trivia-permanent-awards.js','fight-club-awards.js'])vm.runInContext(read(p),ctx);
+ vm.runInContext(gallery.slice(0,gallery.indexOf('  // These are discovery hints only;'))+'})();',ctx);
  vm.runInContext(count+'\n'+rank+'\nglobalThis.rankPlayers=rankPlayers;',ctx);
- for(const p of ['duel-permanent-awards.js','trivia-permanent-awards.js','fight-club-awards.js'])vm.runInContext(read(p),ctx);
  return ctx;
 }
 async function main(){
@@ -17,11 +18,11 @@ async function main(){
  const ctx=loadRanker();
  const awards=await trend.fetchDynamic(ctx.window);
  const ranks=ctx.rankPlayers([...ledger.awards,...awards]);
- const file=path.join(root,'trophy-hunter-rank-history.json'),now=new Date();
+ const file=path.join(root,'trophy-hunter-point-rank-history.json'),now=new Date();
  const previous=fs.existsSync(file)?JSON.parse(fs.readFileSync(file,'utf8')):trend.initial(now);
  const next=trend.record(previous,ranks,now);
  fs.writeFileSync(file+'.tmp',JSON.stringify(next,null,2)+'\n');fs.renameSync(file+'.tmp',file);
- console.log('Recorded complete Trophy Hunters ranks:',ranks.length,'on',trend.day(now));
+ console.log('Recorded complete Trophy Points ranks:',ranks.length,'on',trend.day(now));
 }
 module.exports={loadRanker};
 if(require.main===module)main().catch(e=>{console.error(e);process.exitCode=1;});

@@ -2,6 +2,12 @@ name: Test Trophy Hunter Comparison
 on:
   pull_request:
     paths:
+      - 'trophy-points.js'
+      - 'trophy-hunter-trends.js'
+      - 'achievement-showcase.js'
+      - 'tools/test_trophy_points.cjs'
+      - 'tools/test_trophy_hunter_trends.cjs'
+      - 'tools/capture_trophy_hunter_ranks.cjs'
       - 'trophy-hunter-compare.js'
       - 'trophy-hunter-compare.css'
       - 'tools/test_trophy_hunter_compare.cjs'
@@ -18,4 +24,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: node tools/test_trophy_hunter_compare.cjs
+      - run: |
+          node tools/test_trophy_hunter_compare.cjs
+          node tools/test_trophy_points.cjs
+          node tools/test_trophy_hunter_trends.cjs
+          node tools/test_achievement_display_audit.cjs
+          node tools/test_trivia_achievements.cjs
+          node tools/test_divine_completion.cjs

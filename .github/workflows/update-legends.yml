@@ -239,7 +239,7 @@ jobs:
       - name: Evaluate Divine completion and Duel milestones
         if: ${{ github.ref == 'refs/heads/main' && steps.score_download.outcome == 'success' }}
         run: node tools/test_divine_completion.cjs && node tools/divine_completion.cjs
-      - name: Record verified Trophy Hunters rank observations
+      - name: Record verified Trophy Points rank observations
         if: ${{ github.ref == 'refs/heads/main' && steps.score_download.outcome == 'success' }}
         continue-on-error: true
         timeout-minutes: 1
@@ -260,7 +260,7 @@ jobs:
           if [ -f pong-standings.json ]; then git add pong-standings.json; fi
           if [ -f daily-champion-baselines.json ]; then git add daily-champion-baselines.json; fi
           if [ -f refresh-health.json ]; then git add refresh-health.json; fi
-          if [ -f trophy-hunter-rank-history.json ]; then git add trophy-hunter-rank-history.json; fi
+          if [ -f trophy-hunter-point-rank-history.json ]; then git add trophy-hunter-point-rank-history.json; fi
           # Only commit the journal when its complete validation and preview succeeded.
           if [ "${{ steps.secret_journal.outcome }}" = 'success' ]; then
             git add secret-score-evidence.json secret-achievement-preview.json

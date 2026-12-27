@@ -4,13 +4,14 @@ const rows=[{type:'trivia_streak_7',player:'DON',date:'2026-12-22',verified_at:'
 let requests=0;
 const ctx={window:{},document:{getElementById:()=>({})},fetch:async(url,opts)=>{if(!url.includes('arcade_trivia_awards'))return {ok:false};requests++;assert(url.includes('select=type,player,date,verified_at'));assert.equal(opts.cache,'no-store');return {ok:true,json:async()=>[...rows,rows[0],{...rows[0],type:'trivia_fake'}]};}};
 vm.createContext(ctx);
+vm.runInContext(read('trophy-points.js'),ctx);
 vm.runInContext(read('duel-permanent-awards.js'),ctx);
 vm.runInContext(read('trivia-permanent-awards.js'),ctx);
 const catalog=ctx.window.arcadeTriviaAchievementCatalog;
 assert.equal(catalog.length,13);assert.equal(catalog.find(a=>a[0]==='trivia_attendance_7')[2],'Perfect Attendance');assert.equal(new Set(catalog.map(a=>a[0])).size,13);
 const script=read('script.js'),gallery=read('achievement-showcase.js'),index=read('index.html');
 vm.runInContext(script.split('// Player stat cards:')[0],ctx);
-vm.runInContext(gallery.slice(0,gallery.indexOf('  // Public, read-only achievement descriptions'))+'globalThis.entries=entries;globalThis.rarities=APPROVED_RARITY;})();',ctx);
+vm.runInContext(gallery.slice(0,gallery.indexOf('  // These are discovery hints only;'))+'globalThis.entries=entries;globalThis.rarities=APPROVED_RARITY;})();',ctx);
 for(const [id,,name,,rarity] of catalog){const e=ctx.entries.find(e=>e.id===id);assert(e);assert.equal(e.name,name);assert.equal(ctx.rarities[id],rarity);assert.equal(e.status,'live');}
 assert.equal(new Set(ctx.entries.map(e=>e.id)).size,ctx.entries.length);
 assert.equal(ctx.entries.length,Object.keys(ctx.rarities).length);
@@ -26,6 +27,6 @@ const one={window:ctx.window,awards:[],entries:ctx.entries};vm.createContext(one
  assert(gallery.includes('arcadeFetchTriviaAwards'));
  const rankCode=script.slice(script.indexOf('  function rankPlayers('),script.indexOf('  function playerButton('));
  vm.runInContext(rankCode+'globalThis.rankPlayers=rankPlayers;',ctx);
- const ranks=ctx.rankPlayers(awards);assert.equal(ranks.length,2);assert.equal(ranks[0].rank,1);assert.equal(ranks[1].rank,1);
+ const ranks=ctx.rankPlayers(awards);assert.equal(ranks.length,2);assert.deepEqual(Array.from(ranks,r=>[r.player,r.points,r.rank]),[['FO',5,1],['DON',2,2]]);
  console.log('PASS: 13 catalog milestones, rarity consistency, permanent trophy mapping, deduplication, live catalog state, read-only projection, inbox/Hub/profile/Trophy Hunters integration.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

@@ -428,9 +428,11 @@
     const secret=entry.kind.startsWith('secret_')||entry.kind==='easter_egg'||entry.kind==='never_give_up';
     return [entry.id,Object.freeze({name:entry.name,description:entry.description,emoji:entry.emoji,
       rarity:APPROVED_RARITY[entry.id]||null,secret,legacy:entry.category==='legacy',
+      points:window.arcadeTrophyPoints?.valueForRarity(entry.id,APPROVED_RARITY[entry.id]),
       // Public clarification only; never expose secret unlock conditions here.
       note:secret?'':entry.note})];
   })));
+  if(typeof window.dispatchEvent==='function'&&typeof Event==='function')window.dispatchEvent(new Event('arcade-trophy-catalog-ready'));
   // These are discovery hints only; no client-side action can award a trophy.
   const SECRET_GOALS={
     secret_everyday_hero:'Receive Hero of the Week from Big Daddy for the first time.',
@@ -600,6 +602,7 @@
     glyph.setAttribute('aria-hidden','true');
     const title=el('span','achievement-tile-name',concealed?'Secret Achievement':entry.name);
     const status=el('span','achievement-tile-status',won?'★ UNLOCKED':planned?'COMING SOON':entry.category==='legacy'?'HISTORICAL EXCLUSIVE':'🔒 LOCKED');
+    if(!concealed&&window.arcadeTrophyPoints)status.append(el('span','achievement-tile-points',window.arcadeTrophyPoints.valueForRarity(entry.id,rarity)+' PTS'));
     const chevron=el('span','achievement-tile-chevron','⌄');
     chevron.setAttribute('aria-hidden','true');
     toggle.append(glyph,title,status,chevron);
