@@ -1,12 +1,7 @@
 {
-  "updated_at": "2026-12-27T04:50:36.533078+00:00",
+  "updated_at": "2026-12-27T06:01:18.320236+00:00",
   "timezone": "America/New_York",
   "days": [
-    {
-      "date": "2026-12-25",
-      "game_id": "50239",
-      "game": "Mighty Pang"
-    },
     {
       "date": "2026-12-26",
       "game_id": "50333",
@@ -16,6 +11,11 @@
       "date": "2026-12-27",
       "game_id": "50046",
       "game": "Zookeeper"
+    },
+    {
+      "date": "2026-12-28",
+      "game_id": "72620",
+      "game": "Gauntlet"
     }
   ]
 }
