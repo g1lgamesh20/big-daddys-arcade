@@ -46,6 +46,21 @@ function compareTrophies(rows,left,right,catalog={},countable=rows=>rows){
  return {left:a,right:b,leftTypes:l.size,rightTypes:r.size,leftTotal:total(l),rightTotal:total(r),
   onlyLeft:sort(onlyLeft),shared:sort(shared),onlyRight:sort(onlyRight)};
 }
+// Public metadata only. The comparison must not surface operator-only secret goals.
+function trophyDetails(key,catalog={}){
+ const meta=Object.hasOwn(catalog,key)?catalog[key]:null;
+ const secret=meta?.secret===true||key.startsWith('secret_')||key==='easter_egg'||key==='never_give_up';
+ if(secret){
+  // Never Give Up's catalog description is its exact hidden goal; keep that
+  // concealed here. Easter Egg's public quote stays unchanged.
+  const flavor=key==='never_give_up'?'A mystery trophy.':typeof meta?.description==='string'?meta.description:'A mystery trophy.';
+  return {heading:'Secret Trophy',description:flavor,note:'The exact unlock condition is intentionally hidden.'};
+ }
+ if(!meta||typeof meta.description!=='string'||!meta.description.trim())
+  return {heading:'Trophy Details',description:'Verified trophy. Its unlock requirements are not currently available in the catalog.',note:''};
+ return {heading:meta.legacy?'How it was earned':'How to earn it',description:meta.description,
+  note:typeof meta.note==='string'?meta.note:''};
+}
 function mount({button,rankView,panel,dialog,readRoster,document:doc=root.document}){
  if(!button||!rankView||!panel||!dialog)return null;
  const left=panel.querySelector('#trophy-compare-left'),right=panel.querySelector('#trophy-compare-right'),
@@ -54,6 +69,7 @@ function mount({button,rankView,panel,dialog,readRoster,document:doc=root.docume
  if(!left||!right||!swap||!results||!filters||!status||!summary)return null;
  const portraits=new Set(['DON','SPC','VJG','POD','DAY','GPS','FO','KAK','RDG','BGR','MAB','RPS','SMS','LEY','BOB']);
  let awards=[],ranked=[],roster=[],selectedLeft='',selectedRight='',mode='all',ready=false,stale=false,active=false,rosterPending=false,rosterRead=false,optionsKey='';
+ const expanded=new Set();
  const el=(tag,cls,text)=>{const n=doc.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
  function verifiedPlayer(){const detail=root.__arcadeVerifiedPlayerPass;
   const p=normalize(detail?.player);return detail?.source==='verified_session_restore'&&validHandle(p)?p:'';}
@@ -95,6 +111,8 @@ function mount({button,rankView,panel,dialog,readRoster,document:doc=root.docume
   const list=el('ul','trophy-compare-items');
   for(const trophy of items){
    const li=el('li','trophy-compare-item');
+   const toggle=el('button','trophy-compare-item-toggle');
+   toggle.type='button';toggle.dataset.trophyKey=trophy.key;
    const glyph=el('span','trophy-compare-glyph',trophy.emoji);glyph.setAttribute('aria-hidden','true');
    const main=el('div','trophy-compare-item-text');
    main.append(el('strong','',trophy.name));
@@ -102,7 +120,24 @@ function mount({button,rankView,panel,dialog,readRoster,document:doc=root.docume
    const tally=kind==='shared'?(result.left+' ×'+trophy.leftCount+' · '+result.right+' ×'+trophy.rightCount):
     (kind==='left'?trophy.leftCount:trophy.rightCount)>1?'×'+(kind==='left'?trophy.leftCount:trophy.rightCount)+' earned':'';
    if(tally)main.append(el('small','trophy-compare-count',tally));
-   li.append(glyph,main);list.append(li);
+   const chevron=el('span','trophy-compare-chevron','⌄');chevron.setAttribute('aria-hidden','true');
+   const details=el('div','trophy-compare-item-details');
+   details.id='trophy-compare-detail-'+encodeURIComponent(trophy.key);
+   toggle.setAttribute('aria-controls',details.id);
+   toggle.append(glyph,main,chevron);
+   function update(){
+    const isOpen=expanded.has(trophy.key);
+    toggle.setAttribute('aria-expanded',String(isOpen));details.hidden=!isOpen;
+    if(isOpen&&!details.dataset.built){
+     const info=trophyDetails(trophy.key,root.arcadePublicAchievementCatalog||{});
+     details.append(el('strong','trophy-compare-detail-heading',info.heading),el('p','trophy-compare-detail-copy',info.description));
+     if(info.note)details.append(el('p','trophy-compare-detail-note',info.note));
+     details.dataset.built='true';
+    }
+   }
+   toggle.addEventListener('click',()=>{if(expanded.has(trophy.key))expanded.delete(trophy.key);else expanded.add(trophy.key);update();});
+   update();
+   li.append(toggle,details);list.append(li);
   }
   section.append(list);return section;
  }
@@ -111,6 +146,7 @@ function mount({button,rankView,panel,dialog,readRoster,document:doc=root.docume
   updateChoices();
   status.textContent=stale?'Last verified snapshot • Live refresh unavailable.':'Public verified trophies only. Repeat awards are counted within each trophy type.';
   const focusedFilter=filters.contains(doc.activeElement)?doc.activeElement.dataset.filter:null;
+  const focusedTrophy=results.contains(doc.activeElement)?doc.activeElement.dataset.trophyKey:null;
   results.replaceChildren();filters.replaceChildren();summary.replaceChildren();
   const result=ready?compareTrophies(awards,selectedLeft,selectedRight,root.arcadePublicAchievementCatalog||{},root.arcadeCountableAwards):null;
   if(!result){results.append(el('p','trophy-compare-empty',ready?'Select two different players.':'Loading verified trophies…'));return;}
@@ -128,6 +164,7 @@ function mount({button,rankView,panel,dialog,readRoster,document:doc=root.docume
   for(const [key,label,items] of groups)if(mode==='all'||mode===key)grid.append(makeList(label,items,key,result));
   results.append(grid);
   if(focusedFilter)Array.from(filters.children).find(x=>x.dataset.filter===focusedFilter)?.focus();
+  if(focusedTrophy)Array.from(results.querySelectorAll('.trophy-compare-item-toggle')).find(x=>x.dataset.trophyKey===focusedTrophy)?.focus();
  }
  async function fetchRoster(){
   if(rosterPending||rosterRead||typeof readRoster!=='function')return;
@@ -141,15 +178,16 @@ function mount({button,rankView,panel,dialog,readRoster,document:doc=root.docume
  }
  function close(restoreFocus=true){
   active=false;panel.hidden=true;rankView.hidden=false;button.textContent='⚔️ COMPARE TROPHIES';button.setAttribute('aria-expanded','false');
+  expanded.clear();
   if(restoreFocus)button.focus();
  }
  button.addEventListener('click',()=>active?close():open());
- function change(){selectedLeft=left.value;selectedRight=right.value;mode='all';draw();}
+ function change(){selectedLeft=left.value;selectedRight=right.value;mode='all';expanded.clear();draw();}
  left.addEventListener('change',change);right.addEventListener('change',change);
  swap.addEventListener('click',()=>{[selectedLeft,selectedRight]=[selectedRight,selectedLeft];mode='all';draw();});
  return {setSnapshot(rows,ranking){awards=Array.isArray(rows)?rows:[];ranked=ranking.map(x=>normalize(x.player)).filter(validHandle);ready=true;stale=false;button.disabled=false;draw();},
  markStale(){if(ready){stale=true;draw();}},close};
 }
-const api={compareTrophies,trophyKey,mount};
+const api={compareTrophies,trophyKey,trophyDetails,mount};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.arcadeTrophyHunterCompare=api;
 })(typeof window==='undefined'?globalThis:window);
