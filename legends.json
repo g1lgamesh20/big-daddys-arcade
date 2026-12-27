@@ -1,22 +1,22 @@
 {
-  "updated_at": "2026-12-27T04:01:22.921710+00:00",
+  "updated_at": "2026-12-27T04:50:36.533078+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
     {
       "player": "DON",
-      "points": 22764,
-      "games": 236,
-      "gold": 162,
+      "points": 22964,
+      "games": 238,
+      "gold": 164,
       "silver": 56,
       "bronze": 13
     },
     {
       "player": "VJG",
-      "points": 9441,
+      "points": 9431,
       "games": 103,
-      "gold": 33,
-      "silver": 41,
+      "gold": 32,
+      "silver": 42,
       "bronze": 19
     },
     {
@@ -129,7 +129,7 @@
       "categories": {
         "Pinball": 41,
         "Driving": 10,
-        "Arcade": 161,
+        "Arcade": 163,
         "Console": 19,
         "Gun": 5
       },
@@ -1299,12 +1299,12 @@
       "rank": 1
     },
     {
-      "player": "VJG",
+      "player": "DON",
       "game": "Bubbles",
       "game_id": "114095",
-      "score": 7280,
-      "date": "2026-11-29 15:44:47",
-      "score_id": "392026",
+      "score": 24320,
+      "date": "2026-12-26 22:04:25",
+      "score_id": "400962",
       "rank": 1
     },
     {
@@ -1566,6 +1566,15 @@
       "score": 181991950,
       "date": "2026-11-12 21:34:55",
       "score_id": "384423",
+      "rank": 1
+    },
+    {
+      "player": "DON",
+      "game": "Depthcharge",
+      "game_id": "115244",
+      "score": 815,
+      "date": "2026-12-26 21:54:52",
+      "score_id": "400952",
       "rank": 1
     },
     {
@@ -4162,12 +4171,12 @@
     },
     {
       "kind": "champion",
-      "player": "VJG",
+      "player": "DON",
       "game": "Bubbles",
       "game_id": "114095",
-      "score": 7280,
-      "date": "2026-11-29 15:44:47",
-      "score_id": "392026",
+      "score": 24320,
+      "date": "2026-12-26 22:04:25",
+      "score_id": "400962",
       "rank": 1
     },
     {
@@ -4458,6 +4467,16 @@
       "score": 181991950,
       "date": "2026-11-12 21:34:55",
       "score_id": "384423",
+      "rank": 1
+    },
+    {
+      "kind": "champion",
+      "player": "DON",
+      "game": "Depthcharge",
+      "game_id": "115244",
+      "score": 815,
+      "date": "2026-12-26 21:54:52",
+      "score_id": "400952",
       "rank": 1
     },
     {
@@ -6849,6 +6868,60 @@
     {
       "kind": "recent",
       "player": "DON",
+      "game": "Bubbles",
+      "game_id": "114095",
+      "score": 24320,
+      "date": "2026-12-26 22:04:25",
+      "score_id": "400962"
+    },
+    {
+      "kind": "recent",
+      "player": "DON",
+      "game": "Bubbles",
+      "game_id": "114095",
+      "score": 19570,
+      "date": "2026-12-26 22:03:33",
+      "score_id": "400961"
+    },
+    {
+      "kind": "recent",
+      "player": "DON",
+      "game": "Bubbles",
+      "game_id": "114095",
+      "score": 18290,
+      "date": "2026-12-26 22:03:02",
+      "score_id": "400960"
+    },
+    {
+      "kind": "recent",
+      "player": "DON",
+      "game": "Bubbles",
+      "game_id": "114095",
+      "score": 13340,
+      "date": "2026-12-26 22:02:25",
+      "score_id": "400959"
+    },
+    {
+      "kind": "recent",
+      "player": "DON",
+      "game": "Bubbles",
+      "game_id": "114095",
+      "score": 13280,
+      "date": "2026-12-26 22:01:50",
+      "score_id": "400958"
+    },
+    {
+      "kind": "recent",
+      "player": "DON",
+      "game": "Depthcharge",
+      "game_id": "115244",
+      "score": 815,
+      "date": "2026-12-26 21:54:52",
+      "score_id": "400952"
+    },
+    {
+      "kind": "recent",
+      "player": "DON",
       "game": "Bank Panic Arcade",
       "game_id": "114605",
       "score": 16100,
@@ -6899,67 +6972,9 @@
       "score": 17230,
       "date": "2026-12-26 21:06:07",
       "score_id": "400922"
-    },
-    {
-      "kind": "recent",
-      "player": "DON",
-      "game": "Super Bagman",
-      "game_id": "114602",
-      "score": 6710,
-      "date": "2026-12-26 21:02:15",
-      "score_id": "400918"
-    },
-    {
-      "kind": "recent",
-      "player": "DON",
-      "game": "Bagman",
-      "game_id": "114601",
-      "score": 6590,
-      "date": "2026-12-26 21:01:34",
-      "score_id": "400917"
-    },
-    {
-      "kind": "recent",
-      "player": "DON",
-      "game": "Dragster",
-      "game_id": "50333",
-      "score": 6910,
-      "date": "2026-12-26 20:44:19",
-      "score_id": "400902",
-      "scoring_rule": "time:ascending",
-      "display_score": "0:06.91"
-    },
-    {
-      "kind": "recent",
-      "player": "DON",
-      "game": "Dragster",
-      "game_id": "50333",
-      "score": 8350,
-      "date": "2026-12-26 19:31:28",
-      "score_id": "400848",
-      "scoring_rule": "time:ascending",
-      "display_score": "0:08.35"
-    },
-    {
-      "kind": "recent",
-      "player": "DON",
-      "game": "Strider",
-      "game_id": "73962",
-      "score": 17050,
-      "date": "2026-12-26 17:13:59",
-      "score_id": "400776"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "Guzzler",
-      "game_id": "113422",
-      "score": 20390,
-      "date": "2026-12-26 16:18:55",
-      "score_id": "400744"
     }
   ],
-  "total_games": 307,
+  "total_games": 308,
   "total_players": 15,
   "points_history": {
     "2026-12-22": {
@@ -7014,8 +7029,8 @@
       "GPS": 100
     },
     "2026-12-26": {
-      "DON": 22764,
-      "VJG": 9441,
+      "DON": 22964,
+      "VJG": 9431,
       "SPC": 9310,
       "DAY": 3608,
       "KAK": 3019,

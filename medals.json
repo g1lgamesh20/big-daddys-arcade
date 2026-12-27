@@ -1,6 +1,26 @@
 {
-  "updated_at": "2026-12-27T04:01:22.921710+00:00",
+  "updated_at": "2026-12-27T04:50:36.533078+00:00",
   "alerts": [
+    {
+      "id": "400962",
+      "player": "DON",
+      "game": "Bubbles",
+      "game_id": "114095",
+      "score": 24320,
+      "date": "2026-12-26 22:04:25",
+      "rank": 1,
+      "medal": "gold"
+    },
+    {
+      "id": "400952",
+      "player": "DON",
+      "game": "Depthcharge",
+      "game_id": "115244",
+      "score": 815,
+      "date": "2026-12-26 21:54:52",
+      "rank": 1,
+      "medal": "gold"
+    },
     {
       "id": "400947",
       "player": "DON",
@@ -980,26 +1000,6 @@
       "game_id": "73290",
       "score": 2,
       "date": "2026-12-02 14:03:16",
-      "rank": 1,
-      "medal": "gold"
-    },
-    {
-      "id": "392558",
-      "player": "DON",
-      "game": "Yie-Ar Kung Fu",
-      "game_id": "50330",
-      "score": 21900,
-      "date": "2026-12-01 21:00:50",
-      "rank": 1,
-      "medal": "gold"
-    },
-    {
-      "id": "392026",
-      "player": "VJG",
-      "game": "Bubbles",
-      "game_id": "114095",
-      "score": 7280,
-      "date": "2026-11-29 15:44:47",
       "rank": 1,
       "medal": "gold"
     }

@@ -4437,17 +4437,17 @@
       ]
     },
     "114095": {
-      "score": 7280,
+      "score": 24320,
       "scoring_rule": "points:descending",
       "holders": [
-        "VJG"
+        "DON"
       ],
       "game": "Bubbles",
       "winning_scores": [
         {
-          "player": "VJG",
-          "score": 7280,
-          "score_id": "392026",
+          "player": "DON",
+          "score": 24320,
+          "score_id": "400962",
           "game": "Bubbles"
         }
       ]
@@ -4960,6 +4960,22 @@
           "score": 7230,
           "score_id": "400930",
           "game": "Double Dragon 2"
+        }
+      ]
+    },
+    "115244": {
+      "score": 815,
+      "scoring_rule": "points:descending",
+      "holders": [
+        "DON"
+      ],
+      "game": "Depthcharge",
+      "winning_scores": [
+        {
+          "player": "DON",
+          "score": 815,
+          "score_id": "400952",
+          "game": "Depthcharge"
         }
       ]
     }

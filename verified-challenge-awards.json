@@ -3622,6 +3622,20 @@
       "verification_method": "postfix_approved_iscored_original_submission_time_and_whitelisted_game_id"
     },
     {
+      "id": "personal_best_milestone:DON:5",
+      "event_key": "personal_best:400959",
+      "type": "personal_best_milestone",
+      "name": "Personal Best! x5",
+      "player": "DON",
+      "date": "2026-12-26",
+      "game": "Personal Best Challenge",
+      "milestone": 5,
+      "score_id": "400959",
+      "original_submitted_at_et": "2026-12-26T23:02:25-05:00",
+      "verified_at": "2026-12-27T04:50:37.463142+00:00",
+      "verification_method": "postcutover_approved_iscored_personal_best_evidence"
+    },
+    {
       "id": "secret_high_five:DON",
       "event_key": "secret:400943",
       "type": "secret_high_five",

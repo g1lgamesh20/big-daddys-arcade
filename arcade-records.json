@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-27T04:01:22.921710+00:00",
+  "updated_at": "2026-12-27T04:50:36.533078+00:00",
   "records": [
+    {
+      "id": "400962",
+      "player": "DON",
+      "game": "Bubbles",
+      "game_id": "114095",
+      "score": 24320,
+      "date": "2026-12-26 22:04:25",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "400952",
+      "player": "DON",
+      "game": "Depthcharge",
+      "game_id": "115244",
+      "score": 815,
+      "date": "2026-12-26 21:54:52",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
     {
       "id": "400947",
       "player": "DON",
