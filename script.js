@@ -1167,6 +1167,14 @@ async function arcadeSubmitTrash(){
   if(!section||!podium||!all||!dialog||!openButton||!closeButton)return;
   let hunters=[],previousFocus=null,rankHistory=null;
   const trendNote=document.querySelector('#trophy-hunters-trend-note');
+  const pointLegend=document.querySelector('#trophy-point-legend');
+  if(pointLegend&&window.arcadeTrophyPoints){
+    for(const key of ['common','uncommon','rare','epic','legendary','divine','legacy','divine_platinum']){
+      const item=document.createElement('span'),label=key==='divine_platinum'?'Divine Platinum':key[0].toUpperCase()+key.slice(1);
+      const value=key==='divine_platinum'?window.arcadeTrophyPoints.PLATINUM:window.arcadeTrophyPoints.VALUES[key];
+      item.textContent=label+' '+value+' PTS';pointLegend.append(item);
+    }
+  }
   const comparison=window.arcadeTrophyHunterCompare?.mount({
     button:document.querySelector('#trophy-compare-toggle'),rankView:document.querySelector('#trophy-hunters-rank-view'),
     panel:document.querySelector('#trophy-hunters-compare'),dialog,
@@ -1175,25 +1183,7 @@ async function arcadeSubmitTrash(){
 
   // Competition ranks: 1, 1, 3, not dense ranks 1, 1, 2.
   function rankPlayers(awards){
-    const seen=new Set(),counts=new Map();
-    for(const award of window.arcadeCountableAwards(awards)){
-      if(!award||typeof award.id!=='string'||!award.id.trim()
-        ||typeof award.player!=='string'||!award.player.trim()
-        )continue;
-      if(seen.has(award.id))continue;
-      seen.add(award.id);
-      const player=award.player.trim().toUpperCase();
-      counts.set(player,(counts.get(player)||0)+1);
-    }
-    const sorted=[...counts.entries()].map(([player,count])=>({player,count}))
-      .filter(x=>x.count>0)
-      .sort((a,b)=>b.count-a.count||a.player.localeCompare(b.player));
-    let previousCount=Infinity,rank=0;
-    return sorted.map((entry,i)=>{
-      if(entry.count!==previousCount)rank=i+1;
-      previousCount=entry.count;
-      return {...entry,rank};
-    });
+    return window.arcadeTrophyPoints.rankPlayers(awards,window.arcadePublicAchievementCatalog,window.arcadeCountableAwards);
   }
   function playerButton(hunter,small=false){
     const button=document.createElement('button');
@@ -1206,7 +1196,9 @@ async function arcadeSubmitTrash(){
     name.textContent=hunter.player;
     const count=document.createElement('span');
     count.className='trophy-hunters-count';
-    count.textContent=hunter.count+' VERIFIED '+(hunter.count===1?'TROPHY':'TROPHIES');
+    const score=document.createElement('span');score.className='trophy-hunters-points';score.textContent=hunter.points.toLocaleString('en-US')+' PTS';
+    const awarded=document.createElement('span');awarded.className='trophy-hunters-earned-count';awarded.textContent=hunter.count+' VERIFIED '+(hunter.count===1?'TROPHY':'TROPHIES');
+    count.append(score,awarded);
     const rankWrap=document.createElement('div');rankWrap.className='trophy-hunters-rank-stack';rankWrap.append(rank);
     const trends=window.arcadeTrophyHunterTrends;
     if(trends){
@@ -1237,9 +1229,9 @@ async function arcadeSubmitTrash(){
     if(trendNote){
       const trends=window.arcadeTrophyHunterTrends;
       const ready=trends&&rankHistory?.snapshots?.[trends.shift(trends.day(),-7)];
-      trendNote.textContent=ready?'7-DAY RANK MOVEMENT • BEST RANK SINCE TRACKING BEGAN '+rankHistory.started_on:
-        rankHistory?.started_on?'RANK TRACKING SINCE '+rankHistory.started_on+' • WEEKLY MOVEMENT REQUIRES A SNAPSHOT FROM 7 DAYS AGO':
-        'WEEKLY RANK MOVEMENT WILL APPEAR AFTER SEVEN DAYS OF VERIFIED TRACKING.';
+      trendNote.textContent=ready?'7-DAY POINT RANK MOVEMENT • BEST POINT RANK SINCE '+rankHistory.started_on:
+        rankHistory?.started_on?'POINT RANK TRACKING SINCE '+rankHistory.started_on+' • WEEKLY MOVEMENT REQUIRES A SNAPSHOT FROM 7 DAYS AGO':
+        'NEW POINT RANK TRACKING WILL BEGIN WITH THE NEXT COMPLETE OBSERVATION.';
     }
     if(!hunters.length){
       const empty=document.createElement('p');
@@ -1256,6 +1248,10 @@ async function arcadeSubmitTrash(){
     hunters.forEach(h=>all.append(playerButton(h)));
   }
   async function refresh(){
+    // The catalog is loaded by the deferred trophy gallery. Never rank with guessed values.
+    if(!window.arcadePublicAchievementCatalog||!window.arcadeTrophyPoints){
+      if(!hunters.length){podium.textContent='LOADING VERIFIED TROPHY VALUES…';openButton.disabled=true;}return;
+    }
     try{
       const response=await window.arcadeReadFeed('verified-challenge-awards.json');
       if(!response.ok)throw Error('Trophy ledger unavailable');
@@ -1265,11 +1261,11 @@ async function arcadeSubmitTrash(){
       if(!trends)throw Error('Trophy rank tracking unavailable');
       const [dynamic,history]=await Promise.all([
         trends.fetchDynamic(window),
-        fetch('./trophy-hunter-rank-history.json?refresh='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)
+        fetch('./trophy-hunter-point-rank-history.json?refresh='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)
       ]);
       const verified=[...data.awards,...dynamic];
       hunters=rankPlayers(verified);
-      rankHistory=history?.schema_version===1?history:null;
+      rankHistory=history?.schema_version===1&&history.metric===window.arcadeTrophyPoints.METRIC?history:null;
       render();comparison?.setSnapshot(verified,hunters);
     }catch(_){
       // Keep the last verified snapshot if temporarily offline; never infer new awards.
@@ -1300,7 +1296,7 @@ async function arcadeSubmitTrash(){
     if(dialog.hidden)return;
     if(e.key==='Escape'){e.preventDefault();e.stopPropagation();dismiss();}
     else if(e.key==='Tab'){
-      const controls=[...dialog.querySelectorAll('button:not([disabled]),select:not([disabled])')].filter(el=>!el.closest('[hidden]'));
+      const controls=[...dialog.querySelectorAll('button:not([disabled]),select:not([disabled]),summary')].filter(el=>!el.closest('[hidden]'));
       if(!controls.length)return;
       if(e.shiftKey&&document.activeElement===controls[0]){
         e.preventDefault();controls[controls.length-1].focus();
@@ -1310,6 +1306,7 @@ async function arcadeSubmitTrash(){
     }
   });
   const huntersPoll=window.arcadeVisiblePoll(refresh,10*60*1000);
+  window.addEventListener('arcade-trophy-catalog-ready',huntersPoll.refresh);
   window.addEventListener('arcade-trivia-awards-changed',huntersPoll.refresh);
   window.addEventListener('arcade-guy-night-badges-changed',huntersPoll.refresh);
 })();

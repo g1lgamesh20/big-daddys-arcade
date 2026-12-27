@@ -3,7 +3,7 @@ const {compareTrophies,trophyKey,trophyDetails,mount}=require('../trophy-hunter-
 const row=(id,type,player,name=type,extra={})=>({id,type,player,name,...extra});
 const catalog={'daily_champion':{name:'Beat the Champion — Gold',emoji:'🥇',rarity:'common',description:'Beat the locked Daily Champion with an approved score.',note:'First place in iScored is separate.'},
  'daily_participation:5':{name:'Getting Started',rarity:'common'},'daily_participation:10':{name:'Dedicated Challenger',rarity:'rare'},
- 'monthly_podium_1':{name:'Monthly Gold',emoji:'🥇'},'secret_example':{name:'Mystery Earned',emoji:'❓',rarity:'rare',secret:true,description:'You found a mystery!',note:'DO NOT EXPOSE SECRET GOAL'},
+ 'monthly_podium_1':{name:'Monthly Gold',emoji:'🥇',rarity:'legendary'},'olympic_champion':{name:'Olympic Champion',rarity:'legendary'},'secret_example':{name:'Mystery Earned',emoji:'❓',rarity:'rare',secret:true,description:'You found a mystery!',note:'DO NOT EXPOSE SECRET GOAL'},
  'trivia_attendance_7':{name:'Perfect Attendance',emoji:'📅',rarity:'uncommon'}};
 const rows=[
  row('daily_champion:1:DON','daily_champion','DON'),row('daily_champion:2:DON','daily_champion','DON'),
@@ -19,16 +19,16 @@ const rows=[
  row('olympic_champion:SPC:2026','olympic_champion','SPC','Olympic Champion')];
 const countable=rows=>{const gold=new Set(rows.filter(a=>a?.type==='gotm_podium_1').map(a=>a.player+':'+String(a.date).slice(0,7)));return rows.filter(a=>a?.type!=='gotm_champion'||!gold.has(a.player+':'+String(a.date).slice(0,7)));};
 const r=compareTrophies(rows,' don ','spc',catalog,countable);
-assert.equal(r.leftTotal,6);assert.equal(r.rightTotal,6);
+assert.equal(r.leftTotal,6);assert.equal(r.rightTotal,6);assert.equal(r.leftPoints,25);assert.equal(r.rightPoints,52);
 assert.deepEqual(r.shared.map(x=>x.key),['daily_champion','daily_participation:5','monthly_podium_1']);
 assert.deepEqual(r.onlyLeft.map(x=>x.key),['daily_participation:10','trivia_attendance_7']);
 assert.deepEqual(r.onlyRight.map(x=>x.key),['secret_example','olympic_champion']);
-assert.equal(r.shared[0].leftCount,2);assert.equal(r.shared[0].rightCount,1);
+assert.equal(r.shared[0].leftCount,2);assert.equal(r.shared[0].rightCount,1);assert.equal(r.shared[0].leftPoints,2);assert.equal(r.shared[0].rightPoints,1);
 assert.equal(r.onlyRight[1].rightCount,2);
 assert.equal(r.leftTypes,5);assert.equal(r.rightTypes,5);
 assert(!JSON.stringify(r).includes('private_other'));
 const zero=compareTrophies(rows,'DON','BOB',catalog,countable);
-assert.equal(zero.rightTotal,0);assert.equal(zero.shared.length,0);assert.equal(zero.onlyLeft.length,5);
+assert.equal(zero.rightTotal,0);assert.equal(zero.rightPoints,0);assert.equal(zero.shared.length,0);assert.equal(zero.onlyLeft.length,5);
 const swapped=compareTrophies(rows,'SPC','DON',catalog,countable);
 assert.equal(swapped.leftTotal,r.rightTotal);assert.deepEqual(swapped.onlyLeft.map(x=>x.key),r.onlyRight.map(x=>x.key));
 assert.equal(compareTrophies(rows,'DON','don',catalog,countable),null);
@@ -74,7 +74,7 @@ globalThis.__arcadeVerifiedPlayerPass={source:'verified_session_restore',player:
  ctl.setSnapshot(rows,[{player:'DON'},{player:'SPC'}]);
  button.fire('click');await Promise.resolve();await Promise.resolve();
  assert.equal(panel.hidden,false);assert.equal(rankView.hidden,true);
- assert.equal(get('left').value,'SPC');assert.equal(get('right').value,'DON');
+ assert.equal(get('left').value,'SPC');assert.equal(get('right').value,'DON');assert.match(get('summary').textContent,/52 PTS/);assert.match(get('summary').textContent,/25 PTS/);
  assert(get('left').options.some(x=>x.value==='BOB'));assert(get('right').options.find(x=>x.value==='SPC').disabled);
  assert.match(get('results').textContent,/SPC only/);assert.match(get('results').textContent,/Shared \(3\)/);assert.match(get('results').textContent,/DON only/);
  const trophy=key=>get('results').querySelectorAll('.trophy-compare-item-toggle').find(x=>x.dataset.trophyKey===key);

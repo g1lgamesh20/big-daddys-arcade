@@ -3,10 +3,11 @@ const {loadRanker}=require('./capture_trophy_hunter_ranks.cjs');
 const now=new Date('2026-12-23T02:30:00Z'),later=new Date('2026-12-30T02:30:00Z');
 assert.equal(trend.day(now),'2026-12-22');
 assert.equal(trend.day(new Date('2027-03-14T04:59:00Z')),'2027-03-13');
-const ctx=loadRanker(),a=ctx.rankPlayers([{id:'1',player:'DON'},{id:'2',player:'DON'},{id:'2',player:'DON'},{id:'3',player:'SPC'},{id:'4',player:'SPC'},{id:'5',player:'FO'}]);
+const ctx=loadRanker(),a=ctx.rankPlayers([{id:'1',type:'duel_issue',player:'DON'},{id:'2',type:'duel_issue',player:'DON'},{id:'2',type:'duel_issue',player:'DON'},{id:'3',type:'duel_issue',player:'SPC'},{id:'4',type:'duel_issue',player:'SPC'},{id:'5',type:'duel_issue',player:'FO'}]);
 assert.deepEqual(Array.from(a,x=>[x.player,x.rank]),[['DON',1],['SPC',1],['FO',3]]);
 let h=trend.record(trend.initial(now),a,now);
-assert.equal(h.started_on,'2026-12-22');
+assert.equal(h.started_on,'2026-12-22');assert.equal(h.metric,'trophy_points_v1');
+const legacy={...h};delete legacy.metric;assert.equal(trend.movement(legacy,'DON',1,now).kind,'pending');assert.equal(trend.bestFor(legacy,'DON'),null);assert.throws(()=>trend.record(legacy,a,now));
 assert.equal(trend.movement(h,'DON',1,now).kind,'pending');
 h=trend.record(h,[{player:'FO',rank:1},{player:'DON',rank:2},{player:'NEW',rank:3},{player:'SPC',rank:4}],later);
 assert.equal(trend.movement(h,'FO',1,later).text,'▲ 2');
@@ -27,5 +28,5 @@ const mock=async url=>{calls.push(url);return {ok:true,json:async()=>url.include
 (async()=>{
  const awards=await trend.fetchDynamic(ctx.window,mock);assert.equal(awards.length,101);assert(awards.some(a=>a.id===hero.id));assert(calls.some(u=>u.includes('offset=100')));
  await assert.rejects(trend.fetchDynamic(ctx.window,async url=>({ok:!url.includes('fight-club'),json:async()=>[]})));
- console.log('Trophy Hunters movement, shared competition ranks, observed bests, paging and failed-source safeguards passed');
+ console.log('Trophy Points movement, shared competition ranks, observed bests, paging and failed-source safeguards passed');
 })().catch(e=>{console.error(e);process.exitCode=1});

@@ -3,47 +3,31 @@
 'use strict';
 const normalize=value=>typeof value==='string'?value.trim().toUpperCase():'';
 const validHandle=value=>/^[A-Z0-9 ]{1,24}$/.test(value);
-const aliases=Object.freeze({gotm_champion:'monthly_podium_1',gotm_podium_1:'monthly_podium_1',
- gotm_podium_2:'monthly_podium_2',gotm_podium_3:'monthly_podium_3',gotm_beat_average:'monthly_benchmark',
- gotm_beat_player_average:'monthly_average'});
-const thresholdKinds=new Set(['daily_participation','thursday_participation','monthly_participation',
- 'daily_streak','thursday_streak','monthly_streak','arcade_olympics_milestone','holiday_milestone',
- 'personal_best_milestone','daily_champion_mastery','golden_encore','social_trash_talk','social_give_props']);
-function trophyKey(award,catalog={}){
- const type=typeof award.type==='string'?award.type:'';
- const parts=award.id.split(':'),prefix=parts[0],tail=parts[parts.length-1];
- if(Object.hasOwn(aliases,type))return aliases[type];
- if(Object.hasOwn(aliases,prefix))return aliases[prefix];
- // The same type may contain several separate milestones, not repeat wins.
- const milestone=prefix+':'+tail;
- if(parts.length===3&&normalize(parts[1])===normalize(award.player)&&/^\d+$/.test(tail)&&
-    (Object.hasOwn(catalog,milestone)||thresholdKinds.has(prefix)))return milestone;
- return type||prefix||award.id;
-}
+const pointsApi=typeof module!=='undefined'&&module.exports?require('./trophy-points.js'):root.arcadeTrophyPoints;
+const trophyKey=pointsApi.trophyKey;
 function compareTrophies(rows,left,right,catalog={},countable=rows=>rows){
  const a=normalize(left),b=normalize(right);
  if(!validHandle(a)||!validHandle(b)||a===b)return null;
- const counts=new Map([[a,new Map()],[b,new Map()]]),seen=new Set();
- for(const row of countable(Array.isArray(rows)?rows:[])){
-  if(!row||typeof row.id!=='string'||!row.id.trim()||typeof row.player!=='string'||!row.player.trim()||seen.has(row.id))continue;
-  // Same global ID deduplication as the leaderboard, even for a third player.
-  seen.add(row.id);
+ const counts=new Map([[a,new Map()],[b,new Map()]]);
+ for(const row of pointsApi.countedAwards(Array.isArray(rows)?rows:[],countable)){
   const p=normalize(row.player);if(!counts.has(p))continue;
   const key=trophyKey(row,catalog),map=counts.get(p),entry=map.get(key);
   if(entry){entry.count++;continue;}
   const meta=Object.hasOwn(catalog,key)?catalog[key]:null;
   const label=typeof meta?.name==='string'?meta.name:typeof row.name==='string'&&row.name.trim()?row.name.trim():'Verified trophy';
-  map.set(key,{key,name:label,emoji:typeof meta?.emoji==='string'?meta.emoji:'🏆',rarity:typeof meta?.rarity==='string'?meta.rarity:'',count:1});
+  map.set(key,{key,name:label,emoji:typeof meta?.emoji==='string'?meta.emoji:'🏆',rarity:typeof meta?.rarity==='string'?meta.rarity:'',value:pointsApi.valueForKey(key,catalog),count:1});
  }
  const l=counts.get(a),r=counts.get(b),onlyLeft=[],shared=[],onlyRight=[];
  for(const key of new Set([...l.keys(),...r.keys()])){
   const x=l.get(key),y=r.get(key),row={...(x||y),leftCount:x?.count||0,rightCount:y?.count||0};
   delete row.count;
+  row.leftPoints=row.leftCount*row.value;row.rightPoints=row.rightCount*row.value;
   (x&&y?shared:x?onlyLeft:onlyRight).push(row);
  }
  const sort=items=>items.sort((x,y)=>x.name.localeCompare(y.name,undefined,{sensitivity:'base'})||x.key.localeCompare(y.key));
  const total=m=>[...m.values()].reduce((sum,t)=>sum+t.count,0);
- return {left:a,right:b,leftTypes:l.size,rightTypes:r.size,leftTotal:total(l),rightTotal:total(r),
+ const points=m=>[...m.values()].reduce((sum,t)=>sum+t.count*t.value,0);
+ return {left:a,right:b,leftTypes:l.size,rightTypes:r.size,leftTotal:total(l),rightTotal:total(r),leftPoints:points(l),rightPoints:points(r),
   onlyLeft:sort(onlyLeft),shared:sort(shared),onlyRight:sort(onlyRight)};
 }
 // Public metadata only. The comparison must not surface operator-only secret goals.
@@ -94,19 +78,22 @@ function mount({button,rankView,panel,dialog,readRoster,document:doc=root.docume
   for(const opt of right.options)opt.disabled=opt.value===selectedLeft;
   left.disabled=right.disabled=swap.disabled=names.length<2;
  }
- function makeProfile(player,types,total,side){
+ function makeProfile(player,types,total,points,side){
   const card=el('div','trophy-compare-profile trophy-compare-'+side);
   if(portraits.has(player)){
    const img=el('img','trophy-compare-portrait');img.src='player-portraits/'+player+'.png';img.alt='';img.loading='lazy';img.decoding='async';
    img.addEventListener('error',()=>img.remove());card.append(img);
   }
   const span=el('div','trophy-compare-profile-text');
-  span.append(el('strong','',player),el('span','',types+' trophy '+(types===1?'type':'types')),el('small','',total+' verified '+(total===1?'award':'awards')));
+  span.append(el('strong','',player),el('span','trophy-compare-profile-points',points.toLocaleString('en-US')+' PTS'),el('span','',types+' trophy '+(types===1?'type':'types')),el('small','',total+' verified '+(total===1?'award':'awards')));
   card.append(span);return card;
  }
  function makeList(label,items,kind,result){
   const section=el('section','trophy-compare-list trophy-compare-'+kind);
   const heading=el('h3','',label+' ('+items.length+')');section.append(heading);
+  const lp=items.reduce((sum,t)=>sum+t.leftPoints,0),rp=items.reduce((sum,t)=>sum+t.rightPoints,0);
+  section.append(el('p','trophy-compare-group-points',kind==='shared'?result.left+' '+lp.toLocaleString('en-US')+' PTS · '+result.right+' '+rp.toLocaleString('en-US')+' PTS':(kind==='left'?lp:rp).toLocaleString('en-US')+' PTS'));
+
   if(!items.length){section.append(el('p','trophy-compare-empty','No trophies in this group.'));return section;}
   const list=el('ul','trophy-compare-items');
   for(const trophy of items){
@@ -116,10 +103,12 @@ function mount({button,rankView,panel,dialog,readRoster,document:doc=root.docume
    const glyph=el('span','trophy-compare-glyph',trophy.emoji);glyph.setAttribute('aria-hidden','true');
    const main=el('div','trophy-compare-item-text');
    main.append(el('strong','',trophy.name));
-   if(trophy.rarity)main.append(el('span','trophy-compare-rarity',trophy.rarity));
+   if(trophy.rarity)main.append(el('span','trophy-compare-rarity',trophy.rarity+' · '+trophy.value+' PTS EACH'));
    const tally=kind==='shared'?(result.left+' ×'+trophy.leftCount+' · '+result.right+' ×'+trophy.rightCount):
     (kind==='left'?trophy.leftCount:trophy.rightCount)>1?'×'+(kind==='left'?trophy.leftCount:trophy.rightCount)+' earned':'';
    if(tally)main.append(el('small','trophy-compare-count',tally));
+   const pointTotal=kind==='shared'?result.left+' '+trophy.leftPoints+' PTS · '+result.right+' '+trophy.rightPoints+' PTS':(kind==='left'?trophy.leftPoints:trophy.rightPoints)+' PTS TOTAL';
+   if(kind==='shared'||trophy.leftCount+trophy.rightCount>1)main.append(el('small','trophy-compare-tally-points',pointTotal));
    const chevron=el('span','trophy-compare-chevron','⌄');chevron.setAttribute('aria-hidden','true');
    const details=el('div','trophy-compare-item-details');
    details.id='trophy-compare-detail-'+encodeURIComponent(trophy.key);
@@ -144,14 +133,14 @@ function mount({button,rankView,panel,dialog,readRoster,document:doc=root.docume
  function draw(){
   if(!active)return;
   updateChoices();
-  status.textContent=stale?'Last verified snapshot • Live refresh unavailable.':'Public verified trophies only. Repeat awards are counted within each trophy type.';
+  status.textContent=stale?'Last verified snapshot • Live refresh unavailable.':'Public verified trophies only. Full points per legitimately earned award; duplicate records excluded.';
   const focusedFilter=filters.contains(doc.activeElement)?doc.activeElement.dataset.filter:null;
   const focusedTrophy=results.contains(doc.activeElement)?doc.activeElement.dataset.trophyKey:null;
   results.replaceChildren();filters.replaceChildren();summary.replaceChildren();
   const result=ready?compareTrophies(awards,selectedLeft,selectedRight,root.arcadePublicAchievementCatalog||{},root.arcadeCountableAwards):null;
   if(!result){results.append(el('p','trophy-compare-empty',ready?'Select two different players.':'Loading verified trophies…'));return;}
   const vs=el('div','trophy-compare-versus');
-  vs.append(makeProfile(result.left,result.leftTypes,result.leftTotal,'left'),el('span','trophy-compare-vs','VS'),makeProfile(result.right,result.rightTypes,result.rightTotal,'right'));
+  vs.append(makeProfile(result.left,result.leftTypes,result.leftTotal,result.leftPoints,'left'),el('span','trophy-compare-vs','VS'),makeProfile(result.right,result.rightTypes,result.rightTotal,result.rightPoints,'right'));
   summary.append(vs);
   const groups=[['left',result.left+' only',result.onlyLeft],['shared','Shared',result.shared],['right',result.right+' only',result.onlyRight]];
   for(const [key,label,count] of [['all','All',null],...groups.map(([k,l,items])=>[k,l,items.length])]){

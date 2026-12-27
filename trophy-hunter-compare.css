@@ -56,3 +56,20 @@
 .trophy-compare-detail-copy{margin:5px 0 0;font-size:13px}
 .trophy-compare-detail-note{margin:7px 0 0;color:#c9b7de;font-size:11px}
 @media(max-width:620px){.trophy-compare-item{padding:0}.trophy-compare-item-toggle{padding:11px 9px}}
+
+/* Trophy Points: value is prominent; counts remain visible. */
+.trophy-hunters-count{display:grid;gap:4px;justify-items:inherit}
+.trophy-hunters-points{display:block;color:#ffe58d;font:950 clamp(16px,3.5vw,23px)/1.25 system-ui,sans-serif;white-space:nowrap;text-shadow:0 0 8px #e4c85866}
+.trophy-hunters-earned-count{display:block;font-size:10px;color:#ffb6eb}
+.trophy-hunters-row .trophy-hunters-count{justify-items:end}
+.trophy-compare-profile-text .trophy-compare-profile-points{font-size:clamp(16px,3.5vw,22px);font-weight:950;color:#ffe58d}
+.trophy-compare-group-points{font:850 12px/1.4 system-ui,sans-serif;color:#ffe58d;margin:0 2px 9px;overflow-wrap:anywhere}
+.trophy-compare-tally-points{font-size:11px;font-weight:800;color:#ffe58d}
+#achievement-showcase-dialog .achievement-tile-points{display:block;color:#ffe58d;font:900 11px/1.35 system-ui,sans-serif;white-space:nowrap;margin-top:3px;letter-spacing:0}
+@media(max-width:620px){.trophy-hunters-row .trophy-hunters-count{justify-items:start}}
+
+.trophy-point-rules{margin:12px 0;padding:10px 12px;border:1px solid #aa82d5;border-radius:10px;background:#291a3c;color:#e6ccff;text-align:left;font:700 12px/1.5 system-ui,sans-serif}
+.trophy-point-rules summary{cursor:pointer;min-height:30px;padding-top:3px}
+.trophy-point-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;margin-top:10px}
+.trophy-point-legend span{padding:5px 7px;background:#1c142c;border-radius:6px;color:#ffe58d}
+.trophy-point-rules p{margin:8px 0 0;font-size:11px;color:#d5c9e5}

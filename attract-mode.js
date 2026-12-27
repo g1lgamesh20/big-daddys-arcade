@@ -114,7 +114,7 @@
  function refreshHunters(){
   const target=document.getElementById('attract-hunters');if(!target)return;
   const rows=[...document.querySelectorAll('#trophy-hunters-podium .trophy-hunters-podium-card')].slice(0,6);
-  target.replaceChildren(...rows.map(row=>podiumItem(row.querySelector('.trophy-hunters-rank')?.textContent||'',row.querySelector('strong')?.textContent||'',row.querySelector('.trophy-hunters-count')?.textContent||'')));
+  target.replaceChildren(...rows.map(row=>podiumItem(row.querySelector('.trophy-hunters-rank')?.textContent||'',row.querySelector('strong')?.textContent||'',row.querySelector('.trophy-hunters-points')?.textContent||row.querySelector('.trophy-hunters-count')?.textContent||'')));
   if(!rows.length)target.textContent='THE HUNT IS ON!';
  }
  let olympicsArchive=null,olympicsRequest=null,olympicsIndex=0;
