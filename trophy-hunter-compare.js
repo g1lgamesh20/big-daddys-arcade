@@ -5,17 +5,17 @@ const normalize=value=>typeof value==='string'?value.trim().toUpperCase():'';
 const validHandle=value=>/^[A-Z0-9 ]{1,24}$/.test(value);
 const pointsApi=typeof module!=='undefined'&&module.exports?require('./trophy-points.js'):root.arcadeTrophyPoints;
 const trophyKey=pointsApi.trophyKey;
-function compareTrophies(rows,left,right,catalog={},countable=rows=>rows){
+function compareTrophies(rows,left,right,catalog={},countable=rows=>rows,rankingMode='legacy',year=pointsApi.seasonYear()){
  const a=normalize(left),b=normalize(right);
  if(!validHandle(a)||!validHandle(b)||a===b)return null;
  const counts=new Map([[a,new Map()],[b,new Map()]]);
- for(const row of pointsApi.countedAwards(Array.isArray(rows)?rows:[],countable)){
+ for(const row of pointsApi.eligibleAwards(Array.isArray(rows)?rows:[],catalog,countable,rankingMode,year)){
   const p=normalize(row.player);if(!counts.has(p))continue;
   const key=trophyKey(row,catalog),map=counts.get(p),entry=map.get(key);
   if(entry){entry.count++;continue;}
   const meta=Object.hasOwn(catalog,key)?catalog[key]:null;
   const label=typeof meta?.name==='string'?meta.name:typeof row.name==='string'&&row.name.trim()?row.name.trim():'Verified trophy';
-  map.set(key,{key,name:label,emoji:typeof meta?.emoji==='string'?meta.emoji:'🏆',rarity:typeof meta?.rarity==='string'?meta.rarity:'',value:pointsApi.valueForKey(key,catalog),count:1});
+  map.set(key,{key,name:label,emoji:typeof meta?.emoji==='string'?meta.emoji:'🏆',rarity:typeof meta?.rarity==='string'?meta.rarity:'',value:rankingMode==='classic'?1:pointsApi.valueForKey(key,catalog),count:1});
  }
  const l=counts.get(a),r=counts.get(b),onlyLeft=[],shared=[],onlyRight=[];
  for(const key of new Set([...l.keys(),...r.keys()])){
@@ -52,7 +52,7 @@ function mount({button,rankView,panel,dialog,readRoster,document:doc=root.docume
   filters=panel.querySelector('#trophy-compare-filters'),status=panel.querySelector('#trophy-compare-status'),summary=panel.querySelector('#trophy-compare-summary');
  if(!left||!right||!swap||!results||!filters||!status||!summary)return null;
  const portraits=new Set(['DON','SPC','VJG','POD','DAY','GPS','FO','KAK','RDG','BGR','MAB','RPS','SMS','LEY','BOB']);
- let awards=[],ranked=[],roster=[],selectedLeft='',selectedRight='',mode='all',ready=false,stale=false,active=false,rosterPending=false,rosterRead=false,optionsKey='';
+ let awards=[],ranked=[],roster=[],selectedLeft='',selectedRight='',rankingMode='legacy',seasonYear=pointsApi.seasonYear(),mode='all',ready=false,stale=false,active=false,rosterPending=false,rosterRead=false,optionsKey='';
  const expanded=new Set();
  const el=(tag,cls,text)=>{const n=doc.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
  function verifiedPlayer(){const detail=root.__arcadeVerifiedPlayerPass;
@@ -78,6 +78,7 @@ function mount({button,rankView,panel,dialog,readRoster,document:doc=root.docume
   for(const opt of right.options)opt.disabled=opt.value===selectedLeft;
   left.disabled=right.disabled=swap.disabled=names.length<2;
  }
+ function scoreText(n){return n.toLocaleString('en-US')+(rankingMode==='classic'?' TROPHIES':' PTS');}
  function makeProfile(player,types,total,points,side){
   const card=el('div','trophy-compare-profile trophy-compare-'+side);
   if(portraits.has(player)){
@@ -85,14 +86,14 @@ function mount({button,rankView,panel,dialog,readRoster,document:doc=root.docume
    img.addEventListener('error',()=>img.remove());card.append(img);
   }
   const span=el('div','trophy-compare-profile-text');
-  span.append(el('strong','',player),el('span','trophy-compare-profile-points',points.toLocaleString('en-US')+' PTS'),el('span','',types+' trophy '+(types===1?'type':'types')),el('small','',total+' verified '+(total===1?'award':'awards')));
+  span.append(el('strong','',player),el('span','trophy-compare-profile-points',scoreText(points)),el('span','',types+' trophy '+(types===1?'type':'types')),el('small','',total+' verified '+(total===1?'award':'awards')));
   card.append(span);return card;
  }
  function makeList(label,items,kind,result){
   const section=el('section','trophy-compare-list trophy-compare-'+kind);
   const heading=el('h3','',label+' ('+items.length+')');section.append(heading);
   const lp=items.reduce((sum,t)=>sum+t.leftPoints,0),rp=items.reduce((sum,t)=>sum+t.rightPoints,0);
-  section.append(el('p','trophy-compare-group-points',kind==='shared'?result.left+' '+lp.toLocaleString('en-US')+' PTS · '+result.right+' '+rp.toLocaleString('en-US')+' PTS':(kind==='left'?lp:rp).toLocaleString('en-US')+' PTS'));
+  section.append(el('p','trophy-compare-group-points',kind==='shared'?result.left+' '+scoreText(lp)+' · '+result.right+' '+scoreText(rp):scoreText(kind==='left'?lp:rp)));
 
   if(!items.length){section.append(el('p','trophy-compare-empty','No trophies in this group.'));return section;}
   const list=el('ul','trophy-compare-items');
@@ -103,11 +104,11 @@ function mount({button,rankView,panel,dialog,readRoster,document:doc=root.docume
    const glyph=el('span','trophy-compare-glyph',trophy.emoji);glyph.setAttribute('aria-hidden','true');
    const main=el('div','trophy-compare-item-text');
    main.append(el('strong','',trophy.name));
-   if(trophy.rarity)main.append(el('span','trophy-compare-rarity',trophy.rarity+' · '+trophy.value+' PTS EACH'));
+   if(trophy.rarity)main.append(el('span','trophy-compare-rarity',trophy.rarity+(rankingMode==='classic'?'':' · '+trophy.value+' PTS EACH')));
    const tally=kind==='shared'?(result.left+' ×'+trophy.leftCount+' · '+result.right+' ×'+trophy.rightCount):
     (kind==='left'?trophy.leftCount:trophy.rightCount)>1?'×'+(kind==='left'?trophy.leftCount:trophy.rightCount)+' earned':'';
    if(tally)main.append(el('small','trophy-compare-count',tally));
-   const pointTotal=kind==='shared'?result.left+' '+trophy.leftPoints+' PTS · '+result.right+' '+trophy.rightPoints+' PTS':(kind==='left'?trophy.leftPoints:trophy.rightPoints)+' PTS TOTAL';
+   const pointTotal=kind==='shared'?result.left+' '+scoreText(trophy.leftPoints)+' · '+result.right+' '+scoreText(trophy.rightPoints):scoreText(kind==='left'?trophy.leftPoints:trophy.rightPoints)+' TOTAL';
    if(kind==='shared'||trophy.leftCount+trophy.rightCount>1)main.append(el('small','trophy-compare-tally-points',pointTotal));
    const chevron=el('span','trophy-compare-chevron','⌄');chevron.setAttribute('aria-hidden','true');
    const details=el('div','trophy-compare-item-details');
@@ -133,11 +134,12 @@ function mount({button,rankView,panel,dialog,readRoster,document:doc=root.docume
  function draw(){
   if(!active)return;
   updateChoices();
-  status.textContent=stale?'Last verified snapshot • Live refresh unavailable.':'Public verified trophies only. Full points per legitimately earned award; duplicate records excluded.';
+  const label=rankingMode==='season'?seasonYear+' Season':pointsApi.MODES[rankingMode];
+  status.textContent=label+' · '+(stale?'Last verified snapshot • Live refresh unavailable.':rankingMode==='competitive'?'Olympic trophies excluded from this comparison.':rankingMode==='classic'?'Verified trophy count, regardless of value.':rankingMode==='season'?'Trophies earned in this calendar year, including Olympics.':'All verified lifetime trophies, including Olympics.');
   const focusedFilter=filters.contains(doc.activeElement)?doc.activeElement.dataset.filter:null;
   const focusedTrophy=results.contains(doc.activeElement)?doc.activeElement.dataset.trophyKey:null;
   results.replaceChildren();filters.replaceChildren();summary.replaceChildren();
-  const result=ready?compareTrophies(awards,selectedLeft,selectedRight,root.arcadePublicAchievementCatalog||{},root.arcadeCountableAwards):null;
+  const result=ready?compareTrophies(awards,selectedLeft,selectedRight,root.arcadePublicAchievementCatalog||{},root.arcadeCountableAwards,rankingMode,seasonYear):null;
   if(!result){results.append(el('p','trophy-compare-empty',ready?'Select two different players.':'Loading verified trophies…'));return;}
   const vs=el('div','trophy-compare-versus');
   vs.append(makeProfile(result.left,result.leftTypes,result.leftTotal,result.leftPoints,'left'),el('span','trophy-compare-vs','VS'),makeProfile(result.right,result.rightTypes,result.rightTotal,result.rightPoints,'right'));
@@ -175,6 +177,7 @@ function mount({button,rankView,panel,dialog,readRoster,document:doc=root.docume
  left.addEventListener('change',change);right.addEventListener('change',change);
  swap.addEventListener('click',()=>{[selectedLeft,selectedRight]=[selectedRight,selectedLeft];mode='all';draw();});
  return {setSnapshot(rows,ranking){awards=Array.isArray(rows)?rows:[];ranked=ranking.map(x=>normalize(x.player)).filter(validHandle);ready=true;stale=false;button.disabled=false;draw();},
+ setRankingMode(next,year=pointsApi.seasonYear()){pointsApi.metricFor(next,year);if(rankingMode===next&&seasonYear===year)return;rankingMode=next;seasonYear=year;expanded.clear();draw();},
  markStale(){if(ready){stale=true;draw();}},close};
 }
 const api={compareTrophies,trophyKey,trophyDetails,mount};

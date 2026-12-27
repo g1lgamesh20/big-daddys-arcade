@@ -198,6 +198,7 @@ jobs:
           STAGE4_AWARDS_ENABLED: '1'
         run: python tools/secret_activate.py
       - name: Verify approved Pong match standings and lifetime perfection awards
+        id: pong_trophy_evidence
         if: ${{ github.ref == 'refs/heads/main' && steps.secret_journal.outcome == 'success' }}
         continue-on-error: true
         run: python tools/pong_perfection.py
@@ -226,10 +227,12 @@ jobs:
           ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
         run: python tools/send_medal_notifications.py
       - name: Sync saved Easter Egg claims into the permanent trophy ledger
+        id: egg_trophy_evidence
         if: ${{ github.ref == 'refs/heads/main' }}
         continue-on-error: true
         run: python tools/easter_egg_sync.py
       - name: Synchronize prospective social milestones (no notifications)
+        id: social_trophy_evidence
         if: ${{ github.ref == 'refs/heads/main' }}
         continue-on-error: true
         run: python tools/social_trophy_sync.py
@@ -239,11 +242,13 @@ jobs:
       - name: Evaluate Divine completion and Duel milestones
         if: ${{ github.ref == 'refs/heads/main' && steps.score_download.outcome == 'success' }}
         run: node tools/test_divine_completion.cjs && node tools/divine_completion.cjs
-      - name: Record verified Trophy Points rank observations
+      - name: Record verified Trophy Hunters modes and finalize eligible Seasons
         if: ${{ github.ref == 'refs/heads/main' && steps.score_download.outcome == 'success' }}
         continue-on-error: true
         timeout-minutes: 1
-        run: node tools/test_trophy_hunter_trends.cjs && node tools/capture_trophy_hunter_ranks.cjs
+        env:
+          ARCADE_SEASON_EVIDENCE_COMPLETE: ${{ steps.secret_journal.outcome == 'success' && steps.pong_trophy_evidence.outcome == 'success' && steps.egg_trophy_evidence.outcome == 'success' && steps.social_trophy_evidence.outcome == 'success' }}
+        run: node tools/test_trophy_hunter_trends.cjs && node tools/test_trophy_modes.cjs && node tools/capture_trophy_hunter_ranks.cjs
       - name: Record successful refresh and scheduler freshness gap
         # Track scoreboard freshness independently of evidence previews and pushes.
         if: ${{ always() && github.ref == 'refs/heads/main' && steps.score_download.outcome == 'success' }}
@@ -260,7 +265,9 @@ jobs:
           if [ -f pong-standings.json ]; then git add pong-standings.json; fi
           if [ -f daily-champion-baselines.json ]; then git add daily-champion-baselines.json; fi
           if [ -f refresh-health.json ]; then git add refresh-health.json; fi
-          if [ -f trophy-hunter-point-rank-history.json ]; then git add trophy-hunter-point-rank-history.json; fi
+          for f in trophy-hunter-point-rank-history.json trophy-hunter-competitive-rank-history.json trophy-hunter-classic-rank-history.json trophy-hunter-season-rank-history.json trophy-hunter-seasons.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
           # Only commit the journal when its complete validation and preview succeeded.
           if [ "${{ steps.secret_journal.outcome }}" = 'success' ]; then
             git add secret-score-evidence.json secret-achievement-preview.json

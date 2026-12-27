@@ -1165,7 +1165,11 @@ async function arcadeSubmitTrash(){
   const openButton=document.querySelector('#trophy-hunters-open');
   const closeButton=document.querySelector('#trophy-hunters-close');
   if(!section||!podium||!all||!dialog||!openButton||!closeButton)return;
-  let hunters=[],previousFocus=null,rankHistory=null;
+  let rankings={},histories={},previousFocus=null,selectedMode='competitive',seasonYear=window.arcadeTrophyPoints.seasonYear(),snapshotReady=false,archive=null;
+  const modes=window.arcadeTrophyPoints,modeButtons=[...dialog.querySelectorAll('[data-trophy-ranking]')];
+  const intro=document.querySelector('#trophy-hunters-mode-description'),archiveBox=document.querySelector('#trophy-season-archive'),archiveList=document.querySelector('#trophy-season-archive-list');
+  const files={competitive:'trophy-hunter-competitive-rank-history.json',legacy:'trophy-hunter-point-rank-history.json',classic:'trophy-hunter-classic-rank-history.json',season:'trophy-hunter-season-rank-history.json'};
+  const descriptions={competitive:'OFFICIAL RANKING • LIFETIME POINTS WITHOUT ARCADE OLYMPICS',legacy:'LIFETIME POINTS • ALL TROPHIES INCLUDING ARCADE OLYMPICS',classic:'LIFETIME TROPHY COUNT • ALL VERIFIED TROPHIES',season:'CALENDAR-YEAR POINTS • INCLUDES THIS YEAR’S ARCADE OLYMPICS'};
   const trendNote=document.querySelector('#trophy-hunters-trend-note');
   const pointLegend=document.querySelector('#trophy-point-legend');
   if(pointLegend&&window.arcadeTrophyPoints){
@@ -1182,10 +1186,11 @@ async function arcadeSubmitTrash(){
   });
 
   // Competition ranks: 1, 1, 3, not dense ranks 1, 1, 2.
-  function rankPlayers(awards){
-    return window.arcadeTrophyPoints.rankPlayers(awards,window.arcadePublicAchievementCatalog,window.arcadeCountableAwards);
+  function rankPlayers(awards,mode='legacy',year=window.arcadeTrophyPoints.seasonYear()){
+    return window.arcadeTrophyPoints.rankPlayers(awards,window.arcadePublicAchievementCatalog,window.arcadeCountableAwards,mode,year);
   }
-  function playerButton(hunter,small=false){
+  function playerButton(hunter,small=false,mode=selectedMode){
+    const rankHistory=histories[mode],metric=modes.metricFor(mode,seasonYear);
     const button=document.createElement('button');
     button.type='button';
     button.className=small?'trophy-hunters-podium-card':'trophy-hunters-row';
@@ -1196,13 +1201,13 @@ async function arcadeSubmitTrash(){
     name.textContent=hunter.player;
     const count=document.createElement('span');
     count.className='trophy-hunters-count';
-    const score=document.createElement('span');score.className='trophy-hunters-points';score.textContent=hunter.points.toLocaleString('en-US')+' PTS';
+    const score=document.createElement('span');score.className='trophy-hunters-points';score.textContent=hunter.points.toLocaleString('en-US')+(mode==='classic'?' TROPHIES':' PTS');
     const awarded=document.createElement('span');awarded.className='trophy-hunters-earned-count';awarded.textContent=hunter.count+' VERIFIED '+(hunter.count===1?'TROPHY':'TROPHIES');
-    count.append(score,awarded);
+    count.append(score);if(mode!=='classic')count.append(awarded);
     const rankWrap=document.createElement('div');rankWrap.className='trophy-hunters-rank-stack';rankWrap.append(rank);
     const trends=window.arcadeTrophyHunterTrends;
     if(trends){
-      const movement=trends.movement(rankHistory,hunter.player,hunter.rank);
+      const movement=trends.movement(rankHistory,hunter.player,hunter.rank,new Date(),metric);
       const delta=document.createElement('span');delta.className='trophy-rank-movement trophy-rank-'+movement.kind;
       delta.textContent=movement.text;delta.title=movement.label;delta.setAttribute('aria-label',movement.label);
       rankWrap.append(delta);
@@ -1210,7 +1215,7 @@ async function arcadeSubmitTrash(){
     if(small){button.append(rankWrap,name,count);}
     else{
       const nameWrap=document.createElement('div');nameWrap.className='trophy-hunters-name-stack';nameWrap.append(name);
-      const best=trends?.bestFor(rankHistory,hunter.player);
+      const best=trends?.bestFor(rankHistory,hunter.player,metric);
       if(best){
         const detail=document.createElement('span');detail.className='trophy-rank-best';
         const date=new Date(best.date+'T12:00:00Z').toLocaleDateString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',year:'numeric'});
@@ -1224,33 +1229,67 @@ async function arcadeSubmitTrash(){
     });
     return button;
   }
-  function render(){
-    podium.replaceChildren();all.replaceChildren();
+  function renderArchive(){
+    if(!archiveBox||!archiveList)return;
+    archiveBox.hidden=selectedMode!=='season';
+    if(archiveBox.hidden)return;
+    archiveList.replaceChildren();
+    const records=archive?.schema_version===1&&archive.first_season===modes.FIRST_SEASON?Object.values(archive.seasons||{}).sort((a,b)=>b.year-a.year):[];
+    if(!records.length){
+      const note=document.createElement('p');note.textContent=archive?'No seasons have been finalized yet.':'Season archive temporarily unavailable.';archiveList.append(note);
+    }
+    for(const record of records){
+      if(!Number.isInteger(record.year)||record.year<modes.FIRST_SEASON||!Array.isArray(record.champions)||!Array.isArray(record.standings))continue;
+      const block=document.createElement('details'),summary=document.createElement('summary');
+      summary.textContent=record.year+' • '+(record.champions.length?'🏆 '+record.champions.join(' & '):'No eligible trophies');block.append(summary);
+      for(const r of record.standings){
+        const row=document.createElement('div');row.className='trophy-season-archive-row';row.textContent='#'+r.rank+' '+r.player+' — '+r.points.toLocaleString('en-US')+' PTS ('+r.count+' trophies)';block.append(row);
+      }
+      archiveList.append(block);
+    }
+  }
+  function renderRankView(){
+    all.replaceChildren();
+    for(const control of modeButtons){
+      const active=control.dataset.trophyRanking===selectedMode;
+      control.setAttribute('aria-pressed',String(active));control.classList.toggle('is-active',active);
+      if(control.dataset.trophyRanking==='season')control.textContent='🔥 '+seasonYear+' SEASON';
+    }
+    if(intro)intro.textContent=descriptions[selectedMode];
+    const rules=dialog.querySelector('.trophy-point-rules');if(rules)rules.hidden=selectedMode==='classic';
+    const rankHistory=histories[selectedMode],hunters=rankings[selectedMode]||[],trends=window.arcadeTrophyHunterTrends;
+    const unit=selectedMode==='classic'?'COUNT':'POINT';
+    const beforeSeason=selectedMode==='season'&&Number(modes.easternDay().slice(0,4))<modes.FIRST_SEASON;
     if(trendNote){
-      const trends=window.arcadeTrophyHunterTrends;
       const ready=trends&&rankHistory?.snapshots?.[trends.shift(trends.day(),-7)];
-      trendNote.textContent=ready?'7-DAY POINT RANK MOVEMENT • BEST POINT RANK SINCE '+rankHistory.started_on:
-        rankHistory?.started_on?'POINT RANK TRACKING SINCE '+rankHistory.started_on+' • WEEKLY MOVEMENT REQUIRES A SNAPSHOT FROM 7 DAYS AGO':
-        'NEW POINT RANK TRACKING WILL BEGIN WITH THE NEXT COMPLETE OBSERVATION.';
+      trendNote.textContent=beforeSeason?'INAUGURAL SEASON OPENS JANUARY 1, 2027 • MIDNIGHT EASTERN':
+        ready?'7-DAY '+unit+' RANK MOVEMENT • BEST RANK SINCE '+rankHistory.started_on:
+        rankHistory?.started_on?unit+' RANK TRACKING SINCE '+rankHistory.started_on+' • WEEKLY MOVEMENT REQUIRES A SNAPSHOT FROM 7 DAYS AGO':
+        'RANK TRACKING BEGINS WITH THE NEXT COMPLETE OBSERVATION.';
     }
     if(!hunters.length){
-      const empty=document.createElement('p');
-      empty.className='trophy-hunters-empty';
-      empty.textContent='THE HUNT IS ON! FIRST VERIFIED TROPHY TAKES THE LEAD.';
-      podium.append(empty);
-      const note=empty.cloneNode(true);all.append(note);
-      openButton.disabled=true;
-      return;
-    }
-    openButton.disabled=false;
-    // Only actual verified leaders get podium positions; never invent placeholders.
-    hunters.filter(h=>h.rank<=3).forEach(h=>podium.append(playerButton(h,true)));
-    hunters.forEach(h=>all.append(playerButton(h)));
+      const empty=document.createElement('p');empty.className='trophy-hunters-empty';
+      empty.textContent=beforeSeason?'EVERYONE STARTS AT ZERO. THE HUNT BEGINS JANUARY 1!':'NO ELIGIBLE TROPHIES YET. THE HUNT IS ON!';
+      all.append(empty);
+    }else hunters.forEach(h=>all.append(playerButton(h,false,selectedMode)));
+    renderArchive();
   }
+  function render(){
+    podium.replaceChildren();
+    const official=rankings.competitive||[];
+    if(!official.length){const empty=document.createElement('p');empty.className='trophy-hunters-empty';empty.textContent='THE HUNT IS ON! FIRST VERIFIED TROPHY TAKES THE LEAD.';podium.append(empty);}
+    else official.filter(h=>h.rank<=3).forEach(h=>podium.append(playerButton(h,true,'competitive')));
+    openButton.disabled=!snapshotReady;
+    renderRankView();
+  }
+  function chooseMode(mode){
+    if(!Object.hasOwn(modes.MODES,mode))return;
+    selectedMode=mode;renderRankView();comparison?.setRankingMode(mode,seasonYear);
+  }
+  for(const control of modeButtons)control.addEventListener('click',()=>chooseMode(control.dataset.trophyRanking));
   async function refresh(){
-    // The catalog is loaded by the deferred trophy gallery. Never rank with guessed values.
     if(!window.arcadePublicAchievementCatalog||!window.arcadeTrophyPoints){
-      if(!hunters.length){podium.textContent='LOADING VERIFIED TROPHY VALUES…';openButton.disabled=true;}return;
+      if(!snapshotReady){podium.textContent='LOADING VERIFIED TROPHY VALUES…';openButton.disabled=true;}return;
     }
     try{
       const response=await window.arcadeReadFeed('verified-challenge-awards.json');
@@ -1259,26 +1298,25 @@ async function arcadeSubmitTrash(){
       if(data.schema_version!==1||!Array.isArray(data.awards))throw Error('Invalid verified trophy ledger');
       const trends=window.arcadeTrophyHunterTrends;
       if(!trends)throw Error('Trophy rank tracking unavailable');
-      const [dynamic,history]=await Promise.all([
-        trends.fetchDynamic(window),
-        fetch('./trophy-hunter-point-rank-history.json?refresh='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)
-      ]);
-      const verified=[...data.awards,...dynamic];
-      hunters=rankPlayers(verified);
-      rankHistory=history?.schema_version===1&&history.metric===window.arcadeTrophyPoints.METRIC?history:null;
-      render();comparison?.setSnapshot(verified,hunters);
-    }catch(_){
-      // Keep the last verified snapshot if temporarily offline; never infer new awards.
-      comparison?.markStale();
-      if(!hunters.length){
-        podium.textContent='VERIFIED TROPHY STANDINGS TEMPORARILY UNAVAILABLE';
-        openButton.disabled=true;
+      const readJSON=file=>fetch('./'+file+'?refresh='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+      const [dynamic,rawArchive,...rawHistories]=await Promise.all([trends.fetchDynamic(window),readJSON('trophy-hunter-seasons.json'),...Object.values(files).map(readJSON)]);
+      const verified=[...data.awards,...dynamic],year=modes.seasonYear(),next={},nextHistories={};
+      for(const [i,mode] of Object.keys(files).entries()){
+        next[mode]=rankPlayers(verified,mode,year);
+        const h=rawHistories[i],metric=modes.metricFor(mode,year);
+        // Never mistake legacy or previous-year observations for this mode's history.
+        nextHistories[mode]=h?.schema_version===1&&h.metric===metric?h:null;
       }
+      rankings=next;histories=nextHistories;seasonYear=year;archive=rawArchive;snapshotReady=true;
+      render();comparison?.setSnapshot(verified,rankings.legacy);comparison?.setRankingMode(selectedMode,seasonYear);
+    }catch(_){
+      comparison?.markStale();
+      if(!snapshotReady){podium.textContent='VERIFIED TROPHY STANDINGS TEMPORARILY UNAVAILABLE';openButton.disabled=true;}
     }
   }
   function open(){
-    if(!hunters.length)return;
-    previousFocus=document.activeElement;
+    if(!snapshotReady)return;
+    previousFocus=document.activeElement;chooseMode('competitive');
     dialog.hidden=false;
     document.body.classList.add('trophy-hunters-dialog-open');
     closeButton.focus();

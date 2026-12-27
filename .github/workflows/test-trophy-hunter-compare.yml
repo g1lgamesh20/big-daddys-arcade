@@ -6,6 +6,10 @@ on:
       - 'trophy-hunter-trends.js'
       - 'achievement-showcase.js'
       - 'tools/test_trophy_points.cjs'
+      - 'tools/test_trophy_modes.cjs'
+      - 'tools/test_trophy_modes_ui.cjs'
+      - 'tools/trophy_seasons.cjs'
+      - 'trophy-hunter-seasons.json'
       - 'tools/test_trophy_hunter_trends.cjs'
       - 'tools/capture_trophy_hunter_ranks.cjs'
       - 'trophy-hunter-compare.js'
@@ -27,6 +31,8 @@ jobs:
       - run: |
           node tools/test_trophy_hunter_compare.cjs
           node tools/test_trophy_points.cjs
+          node tools/test_trophy_modes.cjs
+          node tools/test_trophy_modes_ui.cjs
           node tools/test_trophy_hunter_trends.cjs
           node tools/test_achievement_display_audit.cjs
           node tools/test_trivia_achievements.cjs
