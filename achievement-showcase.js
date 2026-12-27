@@ -424,9 +424,13 @@
 
   // Public, read-only achievement descriptions for the verified Inbox trophy detail view.
   // Never export SECRET_GOALS or operator-only reveal data.
-  window.arcadePublicAchievementCatalog=Object.freeze(Object.fromEntries(entries.map(entry=>[
-    entry.id,Object.freeze({name:entry.name,description:entry.description,emoji:entry.emoji,rarity:APPROVED_RARITY[entry.id]||null})
-  ])));
+  window.arcadePublicAchievementCatalog=Object.freeze(Object.fromEntries(entries.map(entry=>{
+    const secret=entry.kind.startsWith('secret_')||entry.kind==='easter_egg'||entry.kind==='never_give_up';
+    return [entry.id,Object.freeze({name:entry.name,description:entry.description,emoji:entry.emoji,
+      rarity:APPROVED_RARITY[entry.id]||null,secret,legacy:entry.category==='legacy',
+      // Public clarification only; never expose secret unlock conditions here.
+      note:secret?'':entry.note})];
+  })));
   // These are discovery hints only; no client-side action can award a trophy.
   const SECRET_GOALS={
     secret_everyday_hero:'Receive Hero of the Week from Big Daddy for the first time.',

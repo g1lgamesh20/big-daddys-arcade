@@ -1,9 +1,9 @@
 const assert=require('node:assert/strict');
-const {compareTrophies,trophyKey,mount}=require('../trophy-hunter-compare.js');
+const {compareTrophies,trophyKey,trophyDetails,mount}=require('../trophy-hunter-compare.js');
 const row=(id,type,player,name=type,extra={})=>({id,type,player,name,...extra});
-const catalog={'daily_champion':{name:'Beat the Champion — Gold',emoji:'🥇',rarity:'common'},
+const catalog={'daily_champion':{name:'Beat the Champion — Gold',emoji:'🥇',rarity:'common',description:'Beat the locked Daily Champion with an approved score.',note:'First place in iScored is separate.'},
  'daily_participation:5':{name:'Getting Started',rarity:'common'},'daily_participation:10':{name:'Dedicated Challenger',rarity:'rare'},
- 'monthly_podium_1':{name:'Monthly Gold',emoji:'🥇'},'secret_example':{name:'Mystery Earned',emoji:'❓',rarity:'rare'},
+ 'monthly_podium_1':{name:'Monthly Gold',emoji:'🥇'},'secret_example':{name:'Mystery Earned',emoji:'❓',rarity:'rare',secret:true,description:'You found a mystery!',note:'DO NOT EXPOSE SECRET GOAL'},
  'trivia_attendance_7':{name:'Perfect Attendance',emoji:'📅',rarity:'uncommon'}};
 const rows=[
  row('daily_champion:1:DON','daily_champion','DON'),row('daily_champion:2:DON','daily_champion','DON'),
@@ -36,6 +36,14 @@ assert.equal(trophyKey(row('arcade_olympics_milestone:SPC:10','arcade_olympics_m
 assert.equal(trophyKey(row('arcade_olympics_participation:SPC:2025','arcade_olympics_participation','SPC')), 'arcade_olympics_participation');
 assert.equal(trophyKey(row('golden_encore:SPC:5','golden_encore_milestone','SPC')), 'golden_encore:5');
 assert.equal(trophyKey(row('social_trash_talk:SPC:10','social_trash_talk','SPC')), 'social_trash_talk:10');
+
+assert.deepEqual(trophyDetails('daily_champion',catalog),{heading:'How to earn it',description:'Beat the locked Daily Champion with an approved score.',note:'First place in iScored is separate.'});
+assert.equal(trophyDetails('secret_example',catalog).heading,'Secret Trophy');
+assert(!JSON.stringify(trophyDetails('secret_example',catalog)).includes('DO NOT EXPOSE'));
+assert(!JSON.stringify(trophyDetails('never_give_up',{never_give_up:{description:'Hidden actual goal',secret:true}})).includes('Hidden actual goal'));
+assert.equal(trophyDetails('easter_egg',{easter_egg:{description:"It's a Secret to Everybody."}}).description,"It's a Secret to Everybody.");
+assert.equal(trophyDetails('legacy_road_trip_2026',{legacy_road_trip_2026:{legacy:true,description:'Attend the 2026 trip.'}}).heading,'How it was earned');
+assert.match(trophyDetails('unknown',catalog).description,/not currently available/);
 console.log('PASS: distinct trophy ownership, shared repeat counts, deduplication, monthly aliases, milestones, zero-trophy players, swap, secret/public isolation');
 
 // Minimal DOM harness: exercises the real controller, not a separate mock renderer.
@@ -51,6 +59,7 @@ class Node {
  fire(k){for(const fn of this.listeners[k]||[])fn();}
  focus(){doc.activeElement=this;}
  contains(n){return n===this||this.children.some(x=>x.contains(n));}
+ querySelectorAll(q){const match=n=>q.startsWith('.')?(n.className||'').split(' ').includes(q.slice(1)):false;return this.children.flatMap(c=>[...(match(c)?[c]:[]),...c.querySelectorAll(q)]);}
  querySelector(q){const match=n=>q.startsWith('#')?n.id===q.slice(1):q==='[aria-pressed="true"]'?n.attributes['aria-pressed']==='true':false;for(const c of this.children){if(match(c))return c;const child=c.querySelector(q);if(child)return child;}return null;}
 }
 const doc={createElement:tag=>new Node(tag),activeElement:null};
@@ -68,6 +77,15 @@ globalThis.__arcadeVerifiedPlayerPass={source:'verified_session_restore',player:
  assert.equal(get('left').value,'SPC');assert.equal(get('right').value,'DON');
  assert(get('left').options.some(x=>x.value==='BOB'));assert(get('right').options.find(x=>x.value==='SPC').disabled);
  assert.match(get('results').textContent,/SPC only/);assert.match(get('results').textContent,/Shared \(3\)/);assert.match(get('results').textContent,/DON only/);
+ const trophy=key=>get('results').querySelectorAll('.trophy-compare-item-toggle').find(x=>x.dataset.trophyKey===key);
+ let tile=trophy('daily_champion'),details=tile.parent.children[1];
+ assert.equal(tile.attributes['aria-expanded'],'false');assert.equal(details.hidden,true);assert(!details.textContent.includes('Beat the locked'));
+ tile.focus();tile.fire('click');assert.equal(tile.attributes['aria-expanded'],'true');assert.equal(details.hidden,false);
+ assert.match(details.textContent,/How to earn it/);assert.match(details.textContent,/Beat the locked Daily Champion/);assert.match(details.textContent,/First place in iScored is separate/);
+ ctl.markStale();tile=trophy('daily_champion');details=tile.parent.children[1];assert.equal(details.hidden,false);assert.equal(doc.activeElement,tile);
+ tile.fire('click');assert.equal(details.hidden,true);assert.equal(tile.attributes['aria-expanded'],'false');
+ const secret=trophy('secret_example');secret.fire('click');
+ assert.match(secret.parent.children[1].textContent,/The exact unlock condition is intentionally hidden/);assert(!secret.parent.children[1].textContent.includes('DO NOT EXPOSE'));
  get('filters').children.find(x=>x.dataset.filter==='shared').fire('click');
  assert.match(get('results').textContent,/Shared \(3\)/);assert(!get('results').textContent.includes('only'));
  get('swap').fire('click');assert.equal(get('left').value,'DON');assert.equal(get('right').value,'SPC');
@@ -75,5 +93,5 @@ globalThis.__arcadeVerifiedPlayerPass={source:'verified_session_restore',player:
  ctl.markStale();assert.match(get('status').textContent,/Last verified snapshot/);
  ctl.setSnapshot(rows,[{player:'DON'},{player:'SPC'}]);assert.equal(get('right').value,'BOB');
  ctl.close();assert.equal(panel.hidden,true);assert.equal(rankView.hidden,false);
- console.log('PASS: comparison controller, verified-player default, roster, distinct picks, filters, swap, zero trophies, stale snapshot, close');
+ console.log('PASS: comparison controller, verified-player default, roster, distinct picks, filters, swap, zero trophies, stale snapshot, expandable details, focus, secret protection, close');
 })().catch(e=>{console.error(e);process.exitCode=1;});

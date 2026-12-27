@@ -41,3 +41,18 @@
 .trophy-compare-empty{font-size:12px;color:#d7cde7;padding:10px 4px;text-align:center;margin:0}
 @media(max-width:620px){.trophy-compare-groups{grid-template-columns:1fr}.trophy-compare-profile{gap:6px;padding:10px 6px}.trophy-compare-profile-text{width:100%}.trophy-compare-players{gap:6px}.trophy-compare-versus{gap:5px}.trophy-compare-item{padding:10px}.trophy-compare-list{padding:10px}}
 @media(max-width:360px){#trophy-compare-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Inline trophy details: the entire tile header is an accessible disclosure button. */
+.trophy-compare-item{display:block;padding:0;overflow:hidden}
+.trophy-compare-item-toggle{display:flex;align-items:center;gap:7px;width:100%;min-height:44px;box-sizing:border-box;padding:9px 7px;text-align:left;color:inherit;background:transparent;border:none;cursor:pointer}
+.trophy-compare-item-toggle .trophy-compare-item-text{flex:1;min-width:0}
+.trophy-compare-chevron{color:#d5b8fb;flex:0 0 auto;font-size:17px;font-weight:900;line-height:1}
+.trophy-compare-item-toggle[aria-expanded="true"]{background:#352046}
+.trophy-compare-item-toggle[aria-expanded="true"] .trophy-compare-chevron{transform:rotate(180deg)}
+#trophy-hunters-compare .trophy-compare-item-toggle:focus-visible{outline-offset:-3px;border-radius:6px}
+.trophy-compare-item-details[hidden]{display:none!important}
+.trophy-compare-item-details{padding:10px;border-top:1px solid #6d4e85;background:#241732;color:#f3eafb;overflow-wrap:anywhere;font-size:12px;line-height:1.55}
+.trophy-compare-item-details .trophy-compare-detail-heading{display:block;font-size:11px;color:#e4b5ff;letter-spacing:.055em;text-transform:uppercase}
+.trophy-compare-detail-copy{margin:5px 0 0;font-size:13px}
+.trophy-compare-detail-note{margin:7px 0 0;color:#c9b7de;font-size:11px}
+@media(max-width:620px){.trophy-compare-item{padding:0}.trophy-compare-item-toggle{padding:11px 9px}}
