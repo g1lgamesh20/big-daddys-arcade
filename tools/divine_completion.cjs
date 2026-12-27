@@ -9,7 +9,7 @@ function evaluate(ledger,duels,now=new Date(),trivia=[],heroes=[]){
   vm.runInContext(read('duel-permanent-awards.js'),ctx);
   vm.runInContext(read('trivia-permanent-awards.js'),ctx);
   vm.runInContext(gallery.slice(0,gallery.indexOf('  // Public, read-only achievement descriptions'))+'globalThis.entries=entries;globalThis.rarities=APPROVED_RARITY;})();',ctx);
-  const eligible=ctx.entries.filter(e=>e.status==='live'&&e.category!=='legacy'&&e.category!=='divine');
+  const eligible=ctx.entries.filter(e=>e.status==='live'&&e.category!=='legacy'&&e.category!=='divine'&&e.category!=='season');
   const legendary=eligible.filter(e=>ctx.rarities[e.id]==='legendary');
   assert(eligible.length>0&&legendary.length>0);
   const known=new Set(ctx.window.arcadeDuelAchievementCatalog.map(x=>x[0]));known.add('divine_god_of_war');

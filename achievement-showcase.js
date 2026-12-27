@@ -21,6 +21,7 @@
     {id:'social',name:'💬 Social Achievements'},
     {id:'holiday',name:'🗓️ Holiday Legends'},
     {id:'olympics',name:'🏛️ Arcade Olympics'},
+    {id:'season',name:'🔥 Seasonal Achievements'},
     {id:'duel',name:'⚔️ Duel Achievements'},
     {id:'fight_club',name:'🥊 Fight Club'},
     {id:'trivia',name:'🧠 Daily Retro Trivia'},
@@ -82,6 +83,17 @@
     "olympic_founding": "legacy",
     "legacy_road_trip_2026": "legacy",
     "legacy_trophy_hunter_of_the_year":"legacy",
+    "legacy_season_runner_up":"legacy",
+    "legacy_season_bronze":"legacy",
+    "season_hunt_begins":"common",
+    "season_points_25":"uncommon",
+    "season_points_50":"rare",
+    "season_points_100":"epic",
+    "season_points_250":"legendary",
+    "season_all_year_long":"legendary",
+    "season_defending_champion":"legendary",
+    "season_dynasty":"legendary",
+    "divine_season_master_of_ages":"divine",
     "legacy_christmas_fellowship_2026":"legacy",
     "legacy_fight_club_2026":"legacy",
     "fight_club_second_wind":"common",
@@ -403,7 +415,7 @@
   for(const [id,emoji,name,description] of window.arcadeDuelAchievementCatalog)add(id,'duel',emoji,name,description,id);
   for(const [id,emoji,name,description,rarity] of (window.arcadeTriviaAchievementCatalog||[]))add(id,rarity==='divine'?'divine':'trivia',emoji,name,description,id,0,'live',id==='trivia_attendance_7'?'Earned trophies are permanent; wrong answers count for attendance, but missed days and timeouts do not.':'Earned trophies are permanent; missed days, wrong answers and timeouts break a correct-answer streak.');
   // Validate the full catalog after every achievement has been registered.
-  add("divine_platinum",'divine',"💠","The Divine Platinum","Unlock every obtainable non-Divine achievement. Legacy trophies excluded.","divine_platinum",0,'live',"Permanent verified Divine Artifact.");
+  add("divine_platinum",'divine',"💠","The Divine Platinum","Unlock every obtainable non-Divine achievement in the main collection. Legacy and separate Seasonal trophies are excluded.","divine_platinum",0,'live',"Permanent verified Divine Artifact.");
   add("divine_daily_500",'divine',"☀️","The Eternal Challenger","Participate in 500 different verified Daily Challenges.","divine_daily_500",500,'live',"Permanent verified Divine Artifact.");
   add("divine_daily_1000",'divine',"🌌","The Immortal Challenger","Participate in 1,000 different verified Daily Challenges.","divine_daily_1000",1000,'live',"Permanent verified Divine Artifact.");
   add("divine_godslayer",'divine',"⚡","The Godslayer","Defeat 500 Daily Champions.","divine_godslayer",500,'live',"Permanent verified Divine Artifact.");
@@ -415,9 +427,24 @@
   add("divine_eternal_legion",'divine',"🌍","The Eternal Legion","Participate in 250 different Thursday Challenges.","divine_eternal_legion",250,'live',"Permanent verified Divine Artifact.");
   add("divine_father_time",'divine',"🕰️","Father Time","Submit verified scores on 1,000 distinct calendar days.","divine_father_time",1000,'live',"Permanent verified Divine Artifact.");
   add("divine_celestial_calendar",'divine',"🎆","The Celestial Calendar","Earn the Holiday Grand Slam in five different years.","divine_celestial_calendar",5,'live',"Permanent verified Divine Artifact.");
-  add("divine_final_form",'divine',"💎","The Final Form","Unlock every Legendary achievement.","divine_final_form",0,'live',"Permanent verified Divine Artifact.");
+  add("divine_final_form",'divine',"💎","The Final Form","Unlock every Legendary achievement in the main collection. Separate Seasonal trophies are excluded.","divine_final_form",0,'live',"Permanent verified Divine Artifact.");
   add("legacy_road_trip_2026",'legacy',"🚐","Arcade Road Trip 2026","Legends take the show on the road. Attend the 2026 Arcade Road Trip.","legacy_road_trip_2026",0,'live','Historical exclusive. Legacy trophies do not count toward normal achievement completion.');
-  add("legacy_trophy_hunter_of_the_year",'legacy',"🏆","Trophy Hunter of the Year","Finish first in a finalized calendar-year Trophy Hunters Season, starting in 2027. Tied leaders share the title.","legacy_trophy_hunter_of_the_year",0,'live',"Repeatable annual commemorative trophy. Worth 3 lifetime points; never contributes to any Season score.");
+  const seasonNote='Earn once per calendar year from verified Season results, starting in 2027. Counts toward lifetime rankings, never any Season score.';
+  const seasonFinalNote='Awarded after the seven-day verification window. Tied players share competition ranks. '+seasonNote;
+  for(const [id,emoji,name,description,threshold,note] of [
+    ['legacy_trophy_hunter_of_the_year','👑','Trophy Hunter of the Year','Finish first in a finalized calendar-year Trophy Hunters Season.',0,seasonFinalNote],
+    ['legacy_season_runner_up','🥈','So Close!','Finish second in a finalized Trophy Hunters Season.',0,seasonFinalNote],
+    ['legacy_season_bronze','🥉','On the Podium','Finish third in a finalized Trophy Hunters Season.',0,seasonFinalNote],
+    ['season_hunt_begins','🌱','The Hunt Begins','Earn your first qualifying trophy of the Season.',1,seasonNote],
+    ['season_points_25','⚔️','Seasoned Hunter','Earn 25 Season points in one calendar year.',25,seasonNote],
+    ['season_points_50','🔥','The Pursuit','Earn 50 Season points in one calendar year.',50,seasonNote],
+    ['season_points_100','💯','Century Club','Earn 100 Season points in one calendar year.',100,seasonNote],
+    ['season_points_250','👑','Season of Glory','Earn 250 Season points in one calendar year.',250,seasonNote],
+    ['season_all_year_long','📅','All Year Long','Earn at least one qualifying trophy in each of the 12 calendar months of a Season.',12,seasonNote],
+    ['season_defending_champion','🛡️','Defending Champion','Win two consecutive finalized Trophy Hunters Seasons.',0,'Lifetime milestone. Shared championships count. Never contributes to Season points.'],
+    ['season_dynasty','🏛️','The Dynasty','Win three finalized Trophy Hunters Seasons in total.',0,'Lifetime milestone. Wins need not be consecutive. Shared championships count. Never contributes to Season points.'],
+    ['divine_season_master_of_ages','💎','Master of the Ages','Win five finalized Trophy Hunters Seasons in total.',0,'Lifetime Divine milestone. Shared championships count. Never contributes to Season points.']
+  ]) add(id,'season',emoji,name,description,id,threshold,'live',note);
   const unknownRarities=entries.filter(entry=>!Object.prototype.hasOwnProperty.call(APPROVED_RARITY,entry.id));
   const unusedRarities=Object.keys(APPROVED_RARITY).filter(id=>!entries.some(entry=>entry.id===id));
   const duplicateIds=entries.filter((entry,i)=>entries.findIndex(other=>other.id===entry.id)!==i);
@@ -429,7 +456,7 @@
   window.arcadePublicAchievementCatalog=Object.freeze(Object.fromEntries(entries.map(entry=>{
     const secret=entry.kind.startsWith('secret_')||entry.kind==='easter_egg'||entry.kind==='never_give_up';
     return [entry.id,Object.freeze({name:entry.name,description:entry.description,emoji:entry.emoji,
-      rarity:APPROVED_RARITY[entry.id]||null,category:entry.category,secret,legacy:entry.category==='legacy',
+      rarity:APPROVED_RARITY[entry.id]||null,category:entry.category,secret,legacy:APPROVED_RARITY[entry.id]==='legacy',
       points:window.arcadeTrophyPoints?.valueForRarity(entry.id,APPROVED_RARITY[entry.id]),
       // Public clarification only; never expose secret unlock conditions here.
       note:secret?'':entry.note})];
@@ -507,6 +534,7 @@
   }
   function unlocked(player,entry){
     const playerAwards=uniqueAwards(player);
+    if(entry.category==='season')return playerAwards.some(a=>a.type===entry.kind);
     if(entry.kind.startsWith('legacy_')||entry.kind.startsWith('divine_')||entry.kind.startsWith('olympic_'))return playerAwards.some(a=>a.type===entry.kind);
     if(entry.kind.startsWith('fight_club_')||entry.kind.startsWith('trivia_'))return playerAwards.some(a=>a.type===entry.kind);
     if(entry.kind.startsWith('duel_'))return playerAwards.some(a=>a.type===entry.kind);
@@ -541,6 +569,10 @@
     return false;
   }
   function progress(player,entry){
+    if(entry.category==='season'&&window.arcadeTrophyPoints){
+      const api=window.arcadeTrophyPoints,year=api.seasonYear(),p=api.seasonProgress(uniqueAwards(player),window.arcadePublicAchievementCatalog,window.arcadeCountableAwards,year).find(x=>x.player===player);
+      return entry.kind==='season_all_year_long'?(p?.months.length||0):entry.kind==='season_hunt_begins'?(p?.count||0):(p?.points||0);
+    }
     if(entry.kind==='daily_champion_mastery')return new Set(awardsOf(player,'daily_champion').map(a=>String(a.date||'')).filter(Boolean)).size;
     if(entry.kind==='golden_encore')return goldImprovements(player);
     if(entry.kind.endsWith('_participation'))return count(player,entry.kind.split('_')[0]);
@@ -553,12 +585,12 @@
     const old=dialog.querySelector('.achievement-victory');
     if(old)old.remove();
     if(celebrationTimer!==null){clearTimeout(celebrationTimer);celebrationTimer=null;}
-    const overlay=el('div','achievement-victory'+(entry.category==='divine'?' achievement-victory-divine':''));
+    const overlay=el('div','achievement-victory'+(APPROVED_RARITY[entry.id]==='divine'?' achievement-victory-divine':''));
     overlay.setAttribute('role','status');
     overlay.setAttribute('aria-live','polite');
     const inner=el('div','achievement-victory-inner');
     inner.append(el('span','achievement-victory-glyph',entry.emoji));
-    inner.append(el('strong','achievement-victory-heading',entry.category==='divine'?'💠 DIVINE ARTIFACT UNLOCKED!':'🏆 TROPHY CELEBRATION!'));
+    inner.append(el('strong','achievement-victory-heading',APPROVED_RARITY[entry.id]==='divine'?'💠 DIVINE ARTIFACT UNLOCKED!':'🏆 TROPHY CELEBRATION!'));
     inner.append(el('span','achievement-victory-name',entry.name));
     inner.append(el('span','achievement-victory-player',selected+' • VERIFIED ACHIEVEMENT'));
     const dismiss=el('button','achievement-victory-dismiss','CONTINUE ▶');
@@ -580,7 +612,7 @@
       overlay.append(sparks);
     }
     dialog.append(overlay);
-    if(entry.category==='divine')window.arcadeUiSounds?.play('divine-artifact');
+    if(APPROVED_RARITY[entry.id]==='divine')window.arcadeUiSounds?.play('divine-artifact');
     dismiss.focus();
     celebrationTimer=setTimeout(stop,5500);
   }
@@ -604,8 +636,8 @@
     glyph.setAttribute('aria-hidden','true');
     const title=el('span','achievement-tile-name',concealed?'Secret Achievement':entry.name);
     const status=el('span','achievement-tile-status',won?'★ UNLOCKED':planned?'COMING SOON':entry.category==='legacy'&&entry.kind!=='legacy_trophy_hunter_of_the_year'?'HISTORICAL EXCLUSIVE':'🔒 LOCKED');
-    if(won&&entry.kind==='legacy_trophy_hunter_of_the_year'){
-      const years=awardsOf(selected,entry.kind).map(a=>a.event_year||String(a.date||'').slice(0,4)).sort();
+    if(won&&entry.category==='season'){
+      const years=[...new Set(awardsOf(selected,entry.kind).map(a=>a.event_year||String(a.date||'').slice(0,4)))].sort();
       status.append(el('span','achievement-tile-points',years.join(' · ')));
     }
     if(!concealed&&window.arcadeTrophyPoints)status.append(el('span','achievement-tile-points',window.arcadeTrophyPoints.valueForRarity(entry.id,rarity)+' PTS'));
@@ -641,10 +673,10 @@
         detail.append(el('p','achievement-tile-desc',concealed?'A mystery trophy. Its name and unlock condition are hidden until earned.':entry.description));
         if(secret&&!concealed&&entry.kind!=='easter_egg'&&SECRET_GOALS[entry.id])
           detail.append(el('p','achievement-tile-desc',SECRET_GOALS[entry.id]));
-        if(entry.threshold&&!planned&&(entry.kind==='golden_encore'||entry.kind==='daily_champion_mastery'||entry.kind.endsWith('_participation')||entry.kind.endsWith('_streak'))){
+        if(entry.threshold&&!planned&&(entry.category==='season'||entry.kind==='golden_encore'||entry.kind==='daily_champion_mastery'||entry.kind.endsWith('_participation')||entry.kind.endsWith('_streak'))){
           const n=selected?progress(selected,entry):0;
           detail.append(el('p','achievement-tile-progress',
-            selected?'PROGRESS: '+Math.min(n,entry.threshold)+' / '+entry.threshold:'SELECT A PLAYER TO SEE PROGRESS'));
+            selected?(entry.category==='season'?window.arcadeTrophyPoints?.seasonYear()+' SEASON PROGRESS: ':'PROGRESS: ')+Math.min(n,entry.threshold)+' / '+entry.threshold:'SELECT A PLAYER TO SEE PROGRESS'));
           if(selected){
             const bar=el('div','achievement-tile-track');
             bar.setAttribute('role','progressbar');
@@ -660,6 +692,7 @@
         if(won){
           const matches=uniqueAwards(selected).filter(a=>{
             // Duel awards use kind:PLAYER IDs; match the verified award type.
+            if(entry.category==='season')return a.type===entry.kind;
             if(entry.kind.startsWith('legacy_')||entry.kind.startsWith('divine_')||entry.kind.startsWith('duel_')||entry.kind.startsWith('fight_club_')||entry.kind.startsWith('trivia_')||entry.kind.startsWith('olympic_'))return a.type===entry.kind;
             if(entry.kind==='daily_champion'||entry.kind==='thursday_champion'||entry.kind==='gotm_champion')
               return a.type===entry.kind;
@@ -717,7 +750,8 @@
   }
   function draw(){
     gallery.replaceChildren();
-    const available=entries.filter(e=>e.status==='live'&&e.category!=='legacy'&&e.category!=='divine');
+    const available=entries.filter(e=>e.status==='live'&&e.category!=='legacy'&&e.category!=='divine'&&e.category!=='season');
+    const seasonCount=selected?entries.filter(e=>e.category==='season'&&unlocked(selected,e)).length:0;
     const divineCount=selected?entries.filter(e=>e.category==='divine'&&unlocked(selected,e)).length:0;
     const legacyCount=selected?entries.filter(e=>e.category==='legacy'&&unlocked(selected,e)).length:0;
     const total=selected?available.filter(e=>unlocked(selected,e)).length:0;
@@ -729,6 +763,7 @@
       'SELECT A PLAYER TO EXPLORE PERSONAL TROPHY PROGRESS • '+available.length+' ACTIVE ACHIEVEMENTS • '+entries.filter(e=>e.status==='planned').length+' COMING SOON';
     if(selected)summary.textContent+=' • '+divineCount+' DIVINE';
     if(selected&&legacyCount)summary.textContent+=' • '+legacyCount+' LEGACY';
+    if(selected&&seasonCount)summary.textContent+=' • '+seasonCount+' SEASONAL';
     for(const group of CATEGORIES){
       if(category!=='all'&&category!==group.id)continue;
       const list=entries.filter(e=>e.category===group.id && (!roomMode || (selected && unlocked(selected,e))));
@@ -744,7 +779,7 @@
       const toggle=target?.querySelector('.achievement-tile-toggle');
       if(toggle?.getAttribute('aria-expanded')==='false')toggle.click();
     }
-    if(roomMode&&selected&&total===0&&legacyCount===0&&divineCount===0){
+    if(roomMode&&selected&&total===0&&legacyCount===0&&divineCount===0&&seasonCount===0){
       gallery.append(el('p','achievement-room-empty','No verified trophies yet. Play challenges and submit approved scores to start your collection!'));
     }
   }

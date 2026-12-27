@@ -248,7 +248,7 @@ jobs:
         timeout-minutes: 1
         env:
           ARCADE_SEASON_EVIDENCE_COMPLETE: ${{ steps.secret_journal.outcome == 'success' && steps.pong_trophy_evidence.outcome == 'success' && steps.egg_trophy_evidence.outcome == 'success' && steps.social_trophy_evidence.outcome == 'success' }}
-        run: node tools/test_trophy_hunter_trends.cjs && node tools/test_trophy_modes.cjs && node tools/capture_trophy_hunter_ranks.cjs
+        run: node tools/test_trophy_hunter_trends.cjs && node tools/test_trophy_modes.cjs && node tools/test_season_achievements.cjs && node tools/capture_trophy_hunter_ranks.cjs
       - name: Record successful refresh and scheduler freshness gap
         # Track scoreboard freshness independently of evidence previews and pushes.
         if: ${{ always() && github.ref == 'refs/heads/main' && steps.score_download.outcome == 'success' }}
