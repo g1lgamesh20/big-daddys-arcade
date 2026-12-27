@@ -73,3 +73,14 @@
 .trophy-point-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;margin-top:10px}
 .trophy-point-legend span{padding:5px 7px;background:#1c142c;border-radius:6px;color:#ffe58d}
 .trophy-point-rules p{margin:8px 0 0;font-size:11px;color:#d5c9e5}
+
+/* Trophy Hunters mode switcher remains within the arcade's neon UI. */
+.trophy-ranking-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+.trophy-ranking-modes button{min-height:44px;padding:10px 5px;border:1px solid #8463bd;border-radius:10px;background:#21182f;color:#e9d9ff;font:inherit;font-size:clamp(10px,2.6vw,13px);font-weight:bold;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+.trophy-ranking-modes button.is-active{border-color:#aaff82;color:#aaff82;background:#26382b;box-shadow:0 0 10px #96ff7744}
+.trophy-ranking-modes button:focus-visible{outline:2px solid #ffd76c;outline-offset:2px}
+.trophy-season-archive{margin:14px 0;padding:12px;border:1px solid #aa85e5;border-radius:12px;background:#21182b;color:#e6d9ff;font-size:13px;line-height:1.5}
+.trophy-season-archive[hidden]{display:none!important}
+.trophy-season-archive summary{cursor:pointer;color:#ffd978;font-weight:bold;padding:8px 0}
+.trophy-season-archive details{border-top:1px solid #715b87;padding:7px 0}
+.trophy-season-archive-row{padding:5px 0;color:#e8e4fa}

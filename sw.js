@@ -1,5 +1,5 @@
 
-const CACHE = 'hall-of-legends-v61-trophy-points';
+const CACHE = 'hall-of-legends-v62-trophy-modes';
 
 const FILES = [
   './',
@@ -16,13 +16,13 @@ const FILES = [
   './player-pass-startup.js?v=trivia-weekly-20261226',
   './player-pass-integration.js?v=trivia-weekly-20261226',
   './advanced-player-stats.js?v=20261222',
-  './trophy-points.js?v=trophy-points-20261226',
-  './trophy-hunter-trends.js?v=trophy-points-20261226',
+  './trophy-points.js?v=trophy-modes-20261226',
+  './trophy-hunter-trends.js?v=trophy-modes-20261226',
   './fight-club-awards.js?v=fellowship-20261216',
   './performance-badges.js?v=20261222',
-  './trophy-hunter-compare.js?v=trophy-points-20261226',
-  './trophy-hunter-compare.css?v=trophy-points-20261226',
-  './script.js?v=trophy-points-20261226',
+  './trophy-hunter-compare.js?v=trophy-modes-20261226',
+  './trophy-hunter-compare.css?v=trophy-modes-20261226',
+  './script.js?v=trophy-modes-20261226',
   './arcade-live.js?v=performance-20261222',
   './guy-night-rankings.css?v=guy-night-reward-flags-20261223',
   './guy-night-rankings.js?v=guy-night-reward-flags-20261223',
@@ -31,7 +31,7 @@ const FILES = [
   './game-logo-map.json',
   './iscored-game-scoring.json',
   './iscored-game-tags.json',
-  './achievement-showcase.js?v=trophy-points-20261226',
+  './achievement-showcase.js?v=trophy-modes-20261226',
   './daily-retro-trivia.css?v=trivia-weekly-20261226',
   './daily-retro-trivia.js?v=trivia-weekly-20261226',
   './trivia-permanent-awards.js?v=trivia-weekly-20261226',
@@ -40,7 +40,7 @@ const FILES = [
   './birthday-spotlight.css?v=birthday-week-20261222',
   './attract-extras.js?v=attract-facts-wanted-20261223',
   './attract-fun-facts.json',
-  './attract-mode.js?v=trophy-points-20261226',
+  './attract-mode.js?v=trophy-modes-20261226',
   './attract-visuals.css?v=wanted-sepia-20261223',
   './manifest.webmanifest',
   './assets/arcade-logo.png',

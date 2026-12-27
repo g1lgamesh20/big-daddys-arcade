@@ -81,6 +81,7 @@
     "olympic_redemption": "epic",
     "olympic_founding": "legacy",
     "legacy_road_trip_2026": "legacy",
+    "legacy_trophy_hunter_of_the_year":"legacy",
     "legacy_christmas_fellowship_2026":"legacy",
     "legacy_fight_club_2026":"legacy",
     "fight_club_second_wind":"common",
@@ -416,6 +417,7 @@
   add("divine_celestial_calendar",'divine',"🎆","The Celestial Calendar","Earn the Holiday Grand Slam in five different years.","divine_celestial_calendar",5,'live',"Permanent verified Divine Artifact.");
   add("divine_final_form",'divine',"💎","The Final Form","Unlock every Legendary achievement.","divine_final_form",0,'live',"Permanent verified Divine Artifact.");
   add("legacy_road_trip_2026",'legacy',"🚐","Arcade Road Trip 2026","Legends take the show on the road. Attend the 2026 Arcade Road Trip.","legacy_road_trip_2026",0,'live','Historical exclusive. Legacy trophies do not count toward normal achievement completion.');
+  add("legacy_trophy_hunter_of_the_year",'legacy',"🏆","Trophy Hunter of the Year","Finish first in a finalized calendar-year Trophy Hunters Season, starting in 2027. Tied leaders share the title.","legacy_trophy_hunter_of_the_year",0,'live',"Repeatable annual commemorative trophy. Worth 3 lifetime points; never contributes to any Season score.");
   const unknownRarities=entries.filter(entry=>!Object.prototype.hasOwnProperty.call(APPROVED_RARITY,entry.id));
   const unusedRarities=Object.keys(APPROVED_RARITY).filter(id=>!entries.some(entry=>entry.id===id));
   const duplicateIds=entries.filter((entry,i)=>entries.findIndex(other=>other.id===entry.id)!==i);
@@ -427,7 +429,7 @@
   window.arcadePublicAchievementCatalog=Object.freeze(Object.fromEntries(entries.map(entry=>{
     const secret=entry.kind.startsWith('secret_')||entry.kind==='easter_egg'||entry.kind==='never_give_up';
     return [entry.id,Object.freeze({name:entry.name,description:entry.description,emoji:entry.emoji,
-      rarity:APPROVED_RARITY[entry.id]||null,secret,legacy:entry.category==='legacy',
+      rarity:APPROVED_RARITY[entry.id]||null,category:entry.category,secret,legacy:entry.category==='legacy',
       points:window.arcadeTrophyPoints?.valueForRarity(entry.id,APPROVED_RARITY[entry.id]),
       // Public clarification only; never expose secret unlock conditions here.
       note:secret?'':entry.note})];
@@ -601,7 +603,11 @@
     const glyph=el('span','achievement-tile-glyph',concealed&&entry.id!=='easter_egg'?'❓':entry.emoji);
     glyph.setAttribute('aria-hidden','true');
     const title=el('span','achievement-tile-name',concealed?'Secret Achievement':entry.name);
-    const status=el('span','achievement-tile-status',won?'★ UNLOCKED':planned?'COMING SOON':entry.category==='legacy'?'HISTORICAL EXCLUSIVE':'🔒 LOCKED');
+    const status=el('span','achievement-tile-status',won?'★ UNLOCKED':planned?'COMING SOON':entry.category==='legacy'&&entry.kind!=='legacy_trophy_hunter_of_the_year'?'HISTORICAL EXCLUSIVE':'🔒 LOCKED');
+    if(won&&entry.kind==='legacy_trophy_hunter_of_the_year'){
+      const years=awardsOf(selected,entry.kind).map(a=>a.event_year||String(a.date||'').slice(0,4)).sort();
+      status.append(el('span','achievement-tile-points',years.join(' · ')));
+    }
     if(!concealed&&window.arcadeTrophyPoints)status.append(el('span','achievement-tile-points',window.arcadeTrophyPoints.valueForRarity(entry.id,rarity)+' PTS'));
     const chevron=el('span','achievement-tile-chevron','⌄');
     chevron.setAttribute('aria-hidden','true');
