@@ -1,5 +1,5 @@
 
-const CACHE = 'hall-of-legends-v58-trivia-weekly';
+const CACHE = 'hall-of-legends-v59-trophy-compare';
 
 const FILES = [
   './',
@@ -19,7 +19,9 @@ const FILES = [
   './trophy-hunter-trends.js?v=everyday-hero-20261223',
   './fight-club-awards.js?v=fellowship-20261216',
   './performance-badges.js?v=20261222',
-  './script.js?v=fashionably-late-20261224',
+  './trophy-hunter-compare.js?v=20261226',
+  './trophy-hunter-compare.css?v=20261226',
+  './script.js?v=trophy-compare-20261226',
   './arcade-live.js?v=performance-20261222',
   './guy-night-rankings.css?v=guy-night-reward-flags-20261223',
   './guy-night-rankings.js?v=guy-night-reward-flags-20261223',

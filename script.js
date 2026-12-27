@@ -1167,6 +1167,11 @@ async function arcadeSubmitTrash(){
   if(!section||!podium||!all||!dialog||!openButton||!closeButton)return;
   let hunters=[],previousFocus=null,rankHistory=null;
   const trendNote=document.querySelector('#trophy-hunters-trend-note');
+  const comparison=window.arcadeTrophyHunterCompare?.mount({
+    button:document.querySelector('#trophy-compare-toggle'),rankView:document.querySelector('#trophy-hunters-rank-view'),
+    panel:document.querySelector('#trophy-hunters-compare'),dialog,
+    readRoster:async()=>{const r=await window.arcadeReadFeed('legends.json');if(!r.ok)throw Error('Roster unavailable');const data=await r.json();return Array.isArray(data.standings)?data.standings.map(x=>x.player):[];}
+  });
 
   // Competition ranks: 1, 1, 3, not dense ranks 1, 1, 2.
   function rankPlayers(awards){
@@ -1262,11 +1267,13 @@ async function arcadeSubmitTrash(){
         trends.fetchDynamic(window),
         fetch('./trophy-hunter-rank-history.json?refresh='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)
       ]);
-      hunters=rankPlayers([...data.awards,...dynamic]);
+      const verified=[...data.awards,...dynamic];
+      hunters=rankPlayers(verified);
       rankHistory=history?.schema_version===1?history:null;
-      render();
+      render();comparison?.setSnapshot(verified,hunters);
     }catch(_){
       // Keep the last verified snapshot if temporarily offline; never infer new awards.
+      comparison?.markStale();
       if(!hunters.length){
         podium.textContent='VERIFIED TROPHY STANDINGS TEMPORARILY UNAVAILABLE';
         openButton.disabled=true;
@@ -1281,6 +1288,7 @@ async function arcadeSubmitTrash(){
     closeButton.focus();
   }
   function dismiss(){
+    comparison?.close(false);
     dialog.hidden=true;
     document.body.classList.remove('trophy-hunters-dialog-open');
     previousFocus?.focus?.();
@@ -1292,7 +1300,7 @@ async function arcadeSubmitTrash(){
     if(dialog.hidden)return;
     if(e.key==='Escape'){e.preventDefault();e.stopPropagation();dismiss();}
     else if(e.key==='Tab'){
-      const controls=[...dialog.querySelectorAll('button:not([disabled])')];
+      const controls=[...dialog.querySelectorAll('button:not([disabled]),select:not([disabled])')].filter(el=>!el.closest('[hidden]'));
       if(!controls.length)return;
       if(e.shiftKey&&document.activeElement===controls[0]){
         e.preventDefault();controls[controls.length-1].focus();
