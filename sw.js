@@ -1,11 +1,11 @@
 
-const CACHE = 'hall-of-legends-v64-uncommon-pink';
+const CACHE = 'hall-of-legends-v65-divine-platinum-pearl';
 
 const FILES = [
   './',
   './index.html',
   './style.css',
-  './style.css?v=uncommon-pink-20261226',
+  './style.css?v=divine-platinum-pearl-20261226',
   './player-profile-preview.css?v=profile-design-20261223',
   './seasonal-effects.css?v=frame-alignment-20261223',
   './seasonal-effects.js?v=scroll-performance-20261223',
