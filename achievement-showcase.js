@@ -767,6 +767,10 @@
     for(const group of CATEGORIES){
       if(category!=='all'&&category!==group.id)continue;
       const list=entries.filter(e=>e.category===group.id && (!roomMode || (selected && unlocked(selected,e))));
+      // Feature the ultimate trophy first in the actual DOM/tab order, without
+      // modifying the catalog, other trophy ordering, filters or earned-only rooms.
+      const platinumIndex=list.findIndex(e=>e.id==='divine_platinum');
+      if(platinumIndex>0)list.unshift(...list.splice(platinumIndex,1));
       if(roomMode&&!list.length)continue;
       const section=el('section','achievement-gallery-group');
       section.append(el('h3','achievement-gallery-heading',group.name));
