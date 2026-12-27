@@ -5,6 +5,13 @@ assert.deepEqual(points.VALUES,{common:1,uncommon:2,rare:5,epic:10,legendary:15,
 assert.equal(points.valueForKey('divine_golden_god',catalog),25);assert.equal(points.valueForKey('legacy_road_trip_2026',catalog),3);
 assert.equal(points.valueForKey('trivia_attendance_7',catalog),2);
 for(const [key,meta] of Object.entries(catalog)){assert.equal(meta.points,points.valueForKey(key,catalog));}
+// Every scored rarity needs a complete color token, or CSS var() makes trophy borders disappear.
+const trophyCss=fs.readFileSync(path.resolve(__dirname,'../style.css'),'utf8');
+for(const rarity of Object.keys(points.VALUES)){
+ const declarations=[...trophyCss.matchAll(/\.achievement-tile\.achievement-rarity-([\w-]+)\s*\{([^}]+)\}/g)].filter(m=>m[1]===rarity).map(m=>m[2]);
+ assert(declarations.some(d=>/--rarity:\s*#[0-9a-f]{6}\b/i.test(d)&&/--rarity-rgb:\s*\d+\s*,\s*\d+\s*,\s*\d+/.test(d)),`Missing trophy color variables for ${rarity}`);
+}
+assert.match(trophyCss,/\.achievement-tile\.achievement-rarity-uncommon\{--rarity:#ff6ed2;--rarity-rgb:255,110,210\}/);
 const row=(type,player,id)=>({type,player,id});
 const sample=[row('divine_platinum','DON','divine_platinum:DON'),row('divine_golden_god','SPC','divine_golden_god:SPC'),row('divine_daily_500','SPC','divine_daily_500:SPC'),row('duel_issue','FO','duel_issue:FO'),row('duel_issue','FO','duel_issue:FO')];
 const ranks=points.rankPlayers(sample,catalog,countable);
