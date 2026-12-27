@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "warning": "Pending evidence only: not verified trophies. Timestamps assumed Eastern; iScored approval status unconfirmed.",
-  "updated_at": "2026-12-27T00:08:16.394102+00:00",
+  "updated_at": "2026-12-27T06:38:26.201381+00:00",
   "unparseable_feed_dates": 0,
   "candidates": [
     {
@@ -876,6 +876,22 @@
       "submitted_at_assumed_et": "2026-12-25T22:24:50-05:00",
       "first_seen_at": "2026-12-26T09:07:31.390982+00:00",
       "last_seen_at": "2026-12-26T09:07:31.390982+00:00",
+      "verification": "pending_iscored_approval_and_timezone_review",
+      "awarded": false
+    },
+    {
+      "key": "daily:2026-12-26:50333:DON",
+      "kind": "daily",
+      "date": "2026-12-26",
+      "game_id": "50333",
+      "game": "Dragster",
+      "player": "DON",
+      "scoring_rule": "time:ascending",
+      "best_score": 6910,
+      "score_id": "400902",
+      "submitted_at_assumed_et": "2026-12-26T21:44:19-05:00",
+      "first_seen_at": "2026-12-27T06:38:26.201381+00:00",
+      "last_seen_at": "2026-12-27T06:38:26.201381+00:00",
       "verification": "pending_iscored_approval_and_timezone_review",
       "awarded": false
     },
