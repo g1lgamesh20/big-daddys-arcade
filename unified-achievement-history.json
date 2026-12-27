@@ -1482,7 +1482,7 @@
       "date": "2026-12-27",
       "game_id": "50046",
       "game": "Zookeeper",
-      "schedule_source": "daily-champion.json",
+      "schedule_source": "daily-champion-history.json",
       "participants": [],
       "champions": [],
       "verified_results": [],
