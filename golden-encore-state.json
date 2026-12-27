@@ -4866,6 +4866,102 @@
           "game": "Wipe Out"
         }
       ]
+    },
+    "114601": {
+      "score": 17230,
+      "scoring_rule": "points:descending",
+      "holders": [
+        "DON"
+      ],
+      "game": "Bagman",
+      "winning_scores": [
+        {
+          "player": "DON",
+          "score": 17230,
+          "score_id": "400922",
+          "game": "Bagman"
+        }
+      ]
+    },
+    "114602": {
+      "score": 6710,
+      "scoring_rule": "points:descending",
+      "holders": [
+        "DON"
+      ],
+      "game": "Super Bagman",
+      "winning_scores": [
+        {
+          "player": "DON",
+          "score": 6710,
+          "score_id": "400918",
+          "game": "Super Bagman"
+        }
+      ]
+    },
+    "114603": {
+      "score": 282660,
+      "scoring_rule": "points:descending",
+      "holders": [
+        "DON"
+      ],
+      "game": "Blazing Star (Neo-Geo,1998)",
+      "winning_scores": [
+        {
+          "player": "DON",
+          "score": 282660,
+          "score_id": "400943",
+          "game": "Blazing Star (Neo-Geo,1998)"
+        }
+      ]
+    },
+    "114605": {
+      "score": 16100,
+      "scoring_rule": "points:descending",
+      "holders": [
+        "DON"
+      ],
+      "game": "Bank Panic Arcade",
+      "winning_scores": [
+        {
+          "player": "DON",
+          "score": 16100,
+          "score_id": "400947",
+          "game": "Bank Panic Arcade"
+        }
+      ]
+    },
+    "115245": {
+      "score": 3930,
+      "scoring_rule": "points:descending",
+      "holders": [
+        "DON"
+      ],
+      "game": "Double Dragon",
+      "winning_scores": [
+        {
+          "player": "DON",
+          "score": 3930,
+          "score_id": "400929",
+          "game": "Double Dragon"
+        }
+      ]
+    },
+    "115246": {
+      "score": 7230,
+      "scoring_rule": "points:descending",
+      "holders": [
+        "DON"
+      ],
+      "game": "Double Dragon 2",
+      "winning_scores": [
+        {
+          "player": "DON",
+          "score": 7230,
+          "score_id": "400930",
+          "game": "Double Dragon 2"
+        }
+      ]
     }
   },
   "improvements": [

@@ -1,6 +1,72 @@
 {
-  "updated_at": "2026-12-27T02:53:42.713494+00:00",
+  "updated_at": "2026-12-27T04:01:22.921710+00:00",
   "records": [
+    {
+      "id": "400947",
+      "player": "DON",
+      "game": "Bank Panic Arcade",
+      "game_id": "114605",
+      "score": 16100,
+      "date": "2026-12-26 21:46:42",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "400943",
+      "player": "DON",
+      "game": "Blazing Star (Neo-Geo,1998)",
+      "game_id": "114603",
+      "score": 282660,
+      "date": "2026-12-26 21:43:30",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "400930",
+      "player": "DON",
+      "game": "Double Dragon 2",
+      "game_id": "115246",
+      "score": 7230,
+      "date": "2026-12-26 21:17:33",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "400929",
+      "player": "DON",
+      "game": "Double Dragon",
+      "game_id": "115245",
+      "score": 3930,
+      "date": "2026-12-26 21:17:06",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "400922",
+      "player": "DON",
+      "game": "Bagman",
+      "game_id": "114601",
+      "score": 17230,
+      "date": "2026-12-26 21:06:07",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "400918",
+      "player": "DON",
+      "game": "Super Bagman",
+      "game_id": "114602",
+      "score": 6710,
+      "date": "2026-12-26 21:02:15",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
     {
       "id": "400744",
       "player": "SPC",

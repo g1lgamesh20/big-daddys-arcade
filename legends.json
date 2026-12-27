@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-27T02:53:42.713494+00:00",
+  "updated_at": "2026-12-27T04:01:22.921710+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
     {
       "player": "DON",
-      "points": 22164,
-      "games": 230,
-      "gold": 156,
+      "points": 22764,
+      "games": 236,
+      "gold": 162,
       "silver": 56,
       "bronze": 13
     },
@@ -129,7 +129,7 @@
       "categories": {
         "Pinball": 41,
         "Driving": 10,
-        "Arcade": 155,
+        "Arcade": 161,
         "Console": 19,
         "Gun": 5
       },
@@ -1126,6 +1126,24 @@
       "rank": 1
     },
     {
+      "player": "DON",
+      "game": "Bagman",
+      "game_id": "114601",
+      "score": 17230,
+      "date": "2026-12-26 21:06:07",
+      "score_id": "400922",
+      "rank": 1
+    },
+    {
+      "player": "DON",
+      "game": "Bank Panic Arcade",
+      "game_id": "114605",
+      "score": 16100,
+      "date": "2026-12-26 21:46:42",
+      "score_id": "400947",
+      "rank": 1
+    },
+    {
       "player": "VJG",
       "game": "Barnstorming (Atari2600)",
       "game_id": "84683",
@@ -1224,6 +1242,15 @@
       "score": 37750,
       "date": "2026-11-24 16:14:44",
       "score_id": "389547",
+      "rank": 1
+    },
+    {
+      "player": "DON",
+      "game": "Blazing Star (Neo-Geo,1998)",
+      "game_id": "114603",
+      "score": 282660,
+      "date": "2026-12-26 21:43:30",
+      "score_id": "400943",
       "rank": 1
     },
     {
@@ -1629,6 +1656,24 @@
       "score": 5379202,
       "date": "2025-11-24 19:43:02",
       "score_id": "237336",
+      "rank": 1
+    },
+    {
+      "player": "DON",
+      "game": "Double Dragon",
+      "game_id": "115245",
+      "score": 3930,
+      "date": "2026-12-26 21:17:06",
+      "score_id": "400929",
+      "rank": 1
+    },
+    {
+      "player": "DON",
+      "game": "Double Dragon 2",
+      "game_id": "115246",
+      "score": 7230,
+      "date": "2026-12-26 21:17:33",
+      "score_id": "400930",
       "rank": 1
     },
     {
@@ -3181,6 +3226,15 @@
       "score": 89165,
       "date": "2024-01-21 00:21:05",
       "score_id": "74341",
+      "rank": 1
+    },
+    {
+      "player": "DON",
+      "game": "Super Bagman",
+      "game_id": "114602",
+      "score": 6710,
+      "date": "2026-12-26 21:02:15",
+      "score_id": "400918",
       "rank": 1
     },
     {
@@ -3916,6 +3970,26 @@
     },
     {
       "kind": "champion",
+      "player": "DON",
+      "game": "Bagman",
+      "game_id": "114601",
+      "score": 17230,
+      "date": "2026-12-26 21:06:07",
+      "score_id": "400922",
+      "rank": 1
+    },
+    {
+      "kind": "champion",
+      "player": "DON",
+      "game": "Bank Panic Arcade",
+      "game_id": "114605",
+      "score": 16100,
+      "date": "2026-12-26 21:46:42",
+      "score_id": "400947",
+      "rank": 1
+    },
+    {
+      "kind": "champion",
       "player": "VJG",
       "game": "Barnstorming (Atari2600)",
       "game_id": "84683",
@@ -4024,6 +4098,16 @@
       "score": 37750,
       "date": "2026-11-24 16:14:44",
       "score_id": "389547",
+      "rank": 1
+    },
+    {
+      "kind": "champion",
+      "player": "DON",
+      "game": "Blazing Star (Neo-Geo,1998)",
+      "game_id": "114603",
+      "score": 282660,
+      "date": "2026-12-26 21:43:30",
+      "score_id": "400943",
       "rank": 1
     },
     {
@@ -4474,6 +4558,26 @@
       "score": 5379202,
       "date": "2025-11-24 19:43:02",
       "score_id": "237336",
+      "rank": 1
+    },
+    {
+      "kind": "champion",
+      "player": "DON",
+      "game": "Double Dragon",
+      "game_id": "115245",
+      "score": 3930,
+      "date": "2026-12-26 21:17:06",
+      "score_id": "400929",
+      "rank": 1
+    },
+    {
+      "kind": "champion",
+      "player": "DON",
+      "game": "Double Dragon 2",
+      "game_id": "115246",
+      "score": 7230,
+      "date": "2026-12-26 21:17:33",
+      "score_id": "400930",
       "rank": 1
     },
     {
@@ -6202,6 +6306,16 @@
     },
     {
       "kind": "champion",
+      "player": "DON",
+      "game": "Super Bagman",
+      "game_id": "114602",
+      "score": 6710,
+      "date": "2026-12-26 21:02:15",
+      "score_id": "400918",
+      "rank": 1
+    },
+    {
+      "kind": "champion",
       "player": "POD",
       "game": "SUPER BREAKOUT",
       "game_id": "112566",
@@ -6735,6 +6849,89 @@
     {
       "kind": "recent",
       "player": "DON",
+      "game": "Bank Panic Arcade",
+      "game_id": "114605",
+      "score": 16100,
+      "date": "2026-12-26 21:46:42",
+      "score_id": "400947"
+    },
+    {
+      "kind": "recent",
+      "player": "DON",
+      "game": "Blazing Star (Neo-Geo,1998)",
+      "game_id": "114603",
+      "score": 282660,
+      "date": "2026-12-26 21:43:30",
+      "score_id": "400943"
+    },
+    {
+      "kind": "recent",
+      "player": "DON",
+      "game": "Bank Panic Arcade",
+      "game_id": "114605",
+      "score": 4800,
+      "date": "2026-12-26 21:42:42",
+      "score_id": "400942"
+    },
+    {
+      "kind": "recent",
+      "player": "DON",
+      "game": "Double Dragon 2",
+      "game_id": "115246",
+      "score": 7230,
+      "date": "2026-12-26 21:17:33",
+      "score_id": "400930"
+    },
+    {
+      "kind": "recent",
+      "player": "DON",
+      "game": "Double Dragon",
+      "game_id": "115245",
+      "score": 3930,
+      "date": "2026-12-26 21:17:06",
+      "score_id": "400929"
+    },
+    {
+      "kind": "recent",
+      "player": "DON",
+      "game": "Bagman",
+      "game_id": "114601",
+      "score": 17230,
+      "date": "2026-12-26 21:06:07",
+      "score_id": "400922"
+    },
+    {
+      "kind": "recent",
+      "player": "DON",
+      "game": "Super Bagman",
+      "game_id": "114602",
+      "score": 6710,
+      "date": "2026-12-26 21:02:15",
+      "score_id": "400918"
+    },
+    {
+      "kind": "recent",
+      "player": "DON",
+      "game": "Bagman",
+      "game_id": "114601",
+      "score": 6590,
+      "date": "2026-12-26 21:01:34",
+      "score_id": "400917"
+    },
+    {
+      "kind": "recent",
+      "player": "DON",
+      "game": "Dragster",
+      "game_id": "50333",
+      "score": 6910,
+      "date": "2026-12-26 20:44:19",
+      "score_id": "400902",
+      "scoring_rule": "time:ascending",
+      "display_score": "0:06.91"
+    },
+    {
+      "kind": "recent",
+      "player": "DON",
       "game": "Dragster",
       "game_id": "50333",
       "score": 8350,
@@ -6760,92 +6957,9 @@
       "score": 20390,
       "date": "2026-12-26 16:18:55",
       "score_id": "400744"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "Gorf",
-      "game_id": "50044",
-      "score": 5220,
-      "date": "2026-12-26 16:12:40",
-      "score_id": "400742"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "Flicky",
-      "game_id": "50037",
-      "score": 48760,
-      "date": "2026-12-26 15:59:59",
-      "score_id": "400738"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "Dig Dug II",
-      "game_id": "50007",
-      "score": 23900,
-      "date": "2026-12-26 15:50:05",
-      "score_id": "400731"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "Dragster",
-      "game_id": "50333",
-      "score": 5970,
-      "date": "2026-12-26 15:21:07",
-      "score_id": "400713",
-      "scoring_rule": "time:ascending",
-      "display_score": "0:05.97"
-    },
-    {
-      "kind": "recent",
-      "player": "DON",
-      "game": "Mighty Pang",
-      "game_id": "50239",
-      "score": 183500,
-      "date": "2026-12-25 22:25:21",
-      "score_id": "400494"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "Mighty Pang",
-      "game_id": "50239",
-      "score": 94710,
-      "date": "2026-12-25 21:24:50",
-      "score_id": "400455"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "Crazy Climber 2",
-      "game_id": "50226",
-      "score": 10550,
-      "date": "2026-12-24 22:13:22",
-      "score_id": "400247"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "New Rally-X",
-      "game_id": "50242",
-      "score": 96090,
-      "date": "2026-12-22 21:41:27",
-      "score_id": "399568"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "Ghosts 'n Goblins",
-      "game_id": "50042",
-      "score": 22600,
-      "date": "2026-12-21 17:14:20",
-      "score_id": "399201"
     }
   ],
-  "total_games": 301,
+  "total_games": 307,
   "total_players": 15,
   "points_history": {
     "2026-12-22": {
@@ -6900,7 +7014,7 @@
       "GPS": 100
     },
     "2026-12-26": {
-      "DON": 22164,
+      "DON": 22764,
       "VJG": 9441,
       "SPC": 9310,
       "DAY": 3608,

@@ -1,6 +1,66 @@
 {
-  "updated_at": "2026-12-27T02:53:42.713494+00:00",
+  "updated_at": "2026-12-27T04:01:22.921710+00:00",
   "alerts": [
+    {
+      "id": "400947",
+      "player": "DON",
+      "game": "Bank Panic Arcade",
+      "game_id": "114605",
+      "score": 16100,
+      "date": "2026-12-26 21:46:42",
+      "rank": 1,
+      "medal": "gold"
+    },
+    {
+      "id": "400943",
+      "player": "DON",
+      "game": "Blazing Star (Neo-Geo,1998)",
+      "game_id": "114603",
+      "score": 282660,
+      "date": "2026-12-26 21:43:30",
+      "rank": 1,
+      "medal": "gold"
+    },
+    {
+      "id": "400930",
+      "player": "DON",
+      "game": "Double Dragon 2",
+      "game_id": "115246",
+      "score": 7230,
+      "date": "2026-12-26 21:17:33",
+      "rank": 1,
+      "medal": "gold"
+    },
+    {
+      "id": "400929",
+      "player": "DON",
+      "game": "Double Dragon",
+      "game_id": "115245",
+      "score": 3930,
+      "date": "2026-12-26 21:17:06",
+      "rank": 1,
+      "medal": "gold"
+    },
+    {
+      "id": "400922",
+      "player": "DON",
+      "game": "Bagman",
+      "game_id": "114601",
+      "score": 17230,
+      "date": "2026-12-26 21:06:07",
+      "rank": 1,
+      "medal": "gold"
+    },
+    {
+      "id": "400918",
+      "player": "DON",
+      "game": "Super Bagman",
+      "game_id": "114602",
+      "score": 6710,
+      "date": "2026-12-26 21:02:15",
+      "rank": 1,
+      "medal": "gold"
+    },
     {
       "id": "400744",
       "player": "SPC",
@@ -942,66 +1002,6 @@
       "date": "2026-11-29 15:44:47",
       "rank": 1,
       "medal": "gold"
-    },
-    {
-      "id": "392025",
-      "player": "VJG",
-      "game": "Michael Jackson's Moonwalker",
-      "game_id": "114096",
-      "score": 28930,
-      "date": "2026-11-29 15:43:49",
-      "rank": 1,
-      "medal": "gold"
-    },
-    {
-      "id": "391852",
-      "player": "SPC",
-      "game": "Millipede",
-      "game_id": "50052",
-      "score": 42461,
-      "date": "2026-11-28 20:49:02",
-      "rank": 1,
-      "medal": "gold"
-    },
-    {
-      "id": "391617",
-      "player": "VJG",
-      "game": "Carnival",
-      "game_id": "51765",
-      "score": 2170,
-      "date": "2026-11-28 15:14:22",
-      "rank": 2,
-      "medal": "silver"
-    },
-    {
-      "id": "391595",
-      "player": "VJG",
-      "game": "Buck Rogers",
-      "game_id": "50023",
-      "score": 4565,
-      "date": "2026-11-28 14:39:29",
-      "rank": 2,
-      "medal": "silver"
-    },
-    {
-      "id": "391587",
-      "player": "VJG",
-      "game": "Blue Shark",
-      "game_id": "50220",
-      "score": 9000,
-      "date": "2026-11-28 14:31:11",
-      "rank": 2,
-      "medal": "silver"
-    },
-    {
-      "id": "391582",
-      "player": "VJG",
-      "game": "Battlezone",
-      "game_id": "50019",
-      "score": 11000,
-      "date": "2026-11-28 14:24:17",
-      "rank": 2,
-      "medal": "silver"
     }
   ]
 }

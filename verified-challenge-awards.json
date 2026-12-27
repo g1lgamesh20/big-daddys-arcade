@@ -3620,6 +3620,20 @@
       "original_submitted_at_et": "2026-12-25T23:25:21-05:00",
       "verified_at": "2026-12-26T04:31:18.152343+00:00",
       "verification_method": "postfix_approved_iscored_original_submission_time_and_whitelisted_game_id"
+    },
+    {
+      "id": "secret_high_five:DON",
+      "event_key": "secret:400943",
+      "type": "secret_high_five",
+      "name": "HIGH FIVE!",
+      "player": "DON",
+      "date": "2026-12-26",
+      "game": "Blazing Star (Neo-Geo,1998)",
+      "game_id": "114603",
+      "score_id": "400943",
+      "original_submitted_at_et": "2026-12-26T22:43:30-05:00",
+      "verified_at": "2026-12-27T04:01:23.896706+00:00",
+      "verification_method": "postfix_approved_iscored_original_submission_time"
     }
   ],
   "verified_plays": [
