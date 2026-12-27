@@ -9,6 +9,8 @@ on:
       - 'tools/test_trophy_modes.cjs'
       - 'tools/test_trophy_modes_ui.cjs'
       - 'tools/trophy_seasons.cjs'
+      - 'tools/test_season_achievements.cjs'
+      - 'tools/divine_completion.cjs'
       - 'trophy-hunter-seasons.json'
       - 'tools/test_trophy_hunter_trends.cjs'
       - 'tools/capture_trophy_hunter_ranks.cjs'
@@ -33,6 +35,7 @@ jobs:
           node tools/test_trophy_points.cjs
           node tools/test_trophy_modes.cjs
           node tools/test_trophy_modes_ui.cjs
+          node tools/test_season_achievements.cjs
           node tools/test_trophy_hunter_trends.cjs
           node tools/test_achievement_display_audit.cjs
           node tools/test_trivia_achievements.cjs

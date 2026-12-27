@@ -5,6 +5,11 @@
 const METRIC='trophy_points_v1'; // Legacy, preserved for existing history.
 const FIRST_SEASON=2027;
 const SEASON_TROPHY='legacy_trophy_hunter_of_the_year';
+const SEASON_THRESHOLDS=Object.freeze({season_hunt_begins:1,season_points_25:25,season_points_50:50,season_points_100:100,season_points_250:250});
+function isSeasonAchievement(row,catalog={}){
+ const key=typeof row==='string'?row:trophyKey(row,catalog);
+ return key===SEASON_TROPHY||key.startsWith('season_')||key.startsWith('legacy_season_')||key.startsWith('divine_season_')||catalog[key]?.category==='season';
+}
 const MODES=Object.freeze({competitive:'Competitive',legacy:'Legacy',classic:'Classic',season:'Season'});
 function easternDay(now=new Date()){
  const parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).filter(x=>x.type!=='literal').map(x=>[x.type,x.value]));
@@ -37,6 +42,20 @@ function earnedYear(row,catalog={}){
   const t=Date.parse(d);if(Number.isFinite(t))return Number(easternDay(new Date(t)).slice(0,4));
  }
  return null; // No guessing from verified_at or import date.
+}
+// Return only date precision actually supported by the verified event, never its import timestamp.
+function earnedPeriod(row,catalog={}){
+ const year=earnedYear(row,catalog);if(year===null)return null;
+ let d=typeof row.date==='string'?row.date.trim():'';
+ if(/^20\d{2}-\d{2}-\d{2}T.*(?:Z|[+-]\d{2}:\d{2})$/.test(d)){
+  const t=Date.parse(d);d=Number.isFinite(t)?easternDay(new Date(t)):'';
+ }
+ const validDay=/^20\d{2}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+'T00:00:00Z'))&&new Date(Date.parse(d+'T00:00:00Z')).toISOString().slice(0,10)===d;
+ const validMonth=/^20\d{2}-(0[1-9]|1[0-2])$/.test(d);
+ const month=/^20\d{2}-(0[1-9]|1[0-2])$/.test(String(row.event_month||''))&&Number(row.event_month.slice(0,4))===year?row.event_month:null;
+ if(month)return validDay&&d.startsWith(month+'-')?d:month;
+ if((validDay||validMonth)&&Number(d.slice(0,4))===year)return d;
+ return String(year);
 }
 const VALUES=Object.freeze({common:1,uncommon:2,rare:5,epic:10,legendary:15,divine:25,legacy:3});
 const PLATINUM=50;
@@ -78,9 +97,23 @@ function eligibleAwards(rows,catalog,countable,mode='legacy',year=seasonYear()){
  metricFor(mode,year);
  return countedAwards(rows,countable).filter(row=>{
   if(mode==='competitive')return !isOlympic(row,catalog);
-  if(mode==='season')return trophyKey(row,catalog)!==SEASON_TROPHY&&earnedYear(row,catalog)===year;
+  if(mode==='season')return !isSeasonAchievement(row,catalog)&&earnedYear(row,catalog)===year;
   return true;
  });
+}
+function seasonProgress(rows,catalog,countable,year,through=easternDay()){
+ const players=new Map();
+ const dated=eligibleAwards(rows,catalog,countable,'season',year).map(row=>({row,date:earnedPeriod(row,catalog)}))
+  .filter(x=>x.date&&x.date<=through).sort((a,b)=>a.date.localeCompare(b.date)||a.row.id.localeCompare(b.row.id));
+ for(const {row,date} of dated){
+  const player=normalize(row.player),p=players.get(player)||{player,points:0,count:0,months:new Set(),dates:{}};
+  p.points+=valueForKey(trophyKey(row,catalog),catalog);p.count++;
+  for(const [type,target] of Object.entries(SEASON_THRESHOLDS))if(p.points>=target&&!p.dates[type])p.dates[type]=date;
+  if(date.length>=7)p.months.add(date.slice(5,7));
+  if(p.months.size===12&&!p.dates.season_all_year_long)p.dates.season_all_year_long=date;
+  players.set(player,p);
+ }
+ return [...players.values()].map(p=>({...p,months:[...p.months].sort()}));
 }
 function rankPlayers(rows,catalog,countable,mode='legacy',year=seasonYear()){
  if(!catalog||!Object.keys(catalog).length)throw Error('Trophy point catalog unavailable');
@@ -94,6 +127,6 @@ function rankPlayers(rows,catalog,countable,mode='legacy',year=seasonYear()){
  let previous=null,rank=0;
  return sorted.map((p,i)=>{if(p.points!==previous)rank=i+1;previous=p.points;return {...p,rank};});
 }
-const api=Object.freeze({METRIC,VALUES,PLATINUM,FIRST_SEASON,SEASON_TROPHY,MODES,easternDay,seasonYear,metricFor,isOlympic,earnedYear,trophyKey,valueForRarity,valueForKey,countedAwards,eligibleAwards,rankPlayers});
+const api=Object.freeze({METRIC,VALUES,PLATINUM,FIRST_SEASON,SEASON_TROPHY,SEASON_THRESHOLDS,MODES,easternDay,seasonYear,metricFor,isOlympic,isSeasonAchievement,earnedYear,earnedPeriod,seasonProgress,trophyKey,valueForRarity,valueForKey,countedAwards,eligibleAwards,rankPlayers});
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.arcadeTrophyPoints=api;
 })(typeof window==='undefined'?globalThis:window);
