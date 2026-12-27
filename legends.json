@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-27T01:12:34.366227+00:00",
+  "updated_at": "2026-12-27T01:52:44.890078+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
     {
       "player": "DON",
-      "points": 22080,
-      "games": 229,
+      "points": 22164,
+      "games": 230,
       "gold": 156,
       "silver": 56,
       "bronze": 13
@@ -130,7 +130,7 @@
         "Pinball": 41,
         "Driving": 10,
         "Arcade": 155,
-        "Console": 18,
+        "Console": 19,
         "Gun": 5
       },
       "strongest": [
@@ -869,7 +869,7 @@
           "game": "Dragster",
           "game_id": "50333",
           "rank": 3,
-          "competitors": 3
+          "competitors": 4
         },
         {
           "game": "freeway",
@@ -6735,6 +6735,17 @@
     {
       "kind": "recent",
       "player": "DON",
+      "game": "Dragster",
+      "game_id": "50333",
+      "score": 8350,
+      "date": "2026-12-26 19:31:28",
+      "score_id": "400848",
+      "scoring_rule": "time:ascending",
+      "display_score": "0:08.35"
+    },
+    {
+      "kind": "recent",
+      "player": "DON",
       "game": "Strider",
       "game_id": "73962",
       "score": 17050,
@@ -6832,15 +6843,6 @@
       "score": 22600,
       "date": "2026-12-21 17:14:20",
       "score_id": "399201"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "Gauntlet",
-      "game_id": "72620",
-      "score": 5840,
-      "date": "2026-12-21 17:08:26",
-      "score_id": "399198"
     }
   ],
   "total_games": 301,
@@ -6898,7 +6900,7 @@
       "GPS": 100
     },
     "2026-12-26": {
-      "DON": 22080,
+      "DON": 22164,
       "VJG": 9441,
       "SPC": 9310,
       "DAY": 3608,
