@@ -1,6 +1,17 @@
 {
-  "updated_at": "2026-12-27T23:00:37.894668+00:00",
+  "updated_at": "2026-12-27T23:48:42.964048+00:00",
   "records": [
+    {
+      "id": "401274",
+      "player": "SPC",
+      "game": "Zookeeper",
+      "game_id": "50046",
+      "score": 104630,
+      "date": "2026-12-27 13:15:38",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
     {
       "id": "400962",
       "player": "DON",

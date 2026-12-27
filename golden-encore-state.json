@@ -1170,17 +1170,17 @@
       ]
     },
     "50046": {
-      "score": 100430,
+      "score": 104630,
       "scoring_rule": "points:descending",
       "holders": [
-        "DON"
+        "SPC"
       ],
       "game": "Zookeeper",
       "winning_scores": [
         {
-          "player": "DON",
-          "score": 100430,
-          "score_id": "171683",
+          "player": "SPC",
+          "score": 104630,
+          "score_id": "401274",
           "game": "Zookeeper"
         }
       ]

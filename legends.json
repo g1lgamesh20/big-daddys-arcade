@@ -1,31 +1,31 @@
 {
-  "updated_at": "2026-12-27T23:00:37.894668+00:00",
+  "updated_at": "2026-12-27T23:48:42.964048+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
     {
       "player": "DON",
-      "points": 22964,
+      "points": 22954,
       "games": 238,
-      "gold": 164,
-      "silver": 56,
+      "gold": 163,
+      "silver": 57,
       "bronze": 13
     },
     {
       "player": "VJG",
-      "points": 9431,
+      "points": 9426,
       "games": 103,
       "gold": 32,
-      "silver": 42,
-      "bronze": 19
+      "silver": 41,
+      "bronze": 20
     },
     {
       "player": "SPC",
-      "points": 9310,
+      "points": 9325,
       "games": 98,
-      "gold": 57,
+      "gold": 58,
       "silver": 26,
-      "bronze": 12
+      "bronze": 11
     },
     {
       "player": "DAY",
@@ -3717,12 +3717,12 @@
       "rank": 1
     },
     {
-      "player": "DON",
+      "player": "SPC",
       "game": "Zookeeper",
       "game_id": "50046",
-      "score": 100430,
-      "date": "2025-04-04 23:08:21",
-      "score_id": "171683",
+      "score": 104630,
+      "date": "2026-12-27 13:15:38",
+      "score_id": "401274",
       "rank": 1
     }
   ],
@@ -6857,13 +6857,22 @@
     },
     {
       "kind": "champion",
-      "player": "DON",
+      "player": "SPC",
       "game": "Zookeeper",
       "game_id": "50046",
-      "score": 100430,
-      "date": "2025-04-04 23:08:21",
-      "score_id": "171683",
+      "score": 104630,
+      "date": "2026-12-27 13:15:38",
+      "score_id": "401274",
       "rank": 1
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "Zookeeper",
+      "game_id": "50046",
+      "score": 104630,
+      "date": "2026-12-27 13:15:38",
+      "score_id": "401274"
     },
     {
       "kind": "recent",
@@ -6963,15 +6972,6 @@
       "score": 3930,
       "date": "2026-12-26 21:17:06",
       "score_id": "400929"
-    },
-    {
-      "kind": "recent",
-      "player": "DON",
-      "game": "Bagman",
-      "game_id": "114601",
-      "score": 17230,
-      "date": "2026-12-26 21:06:07",
-      "score_id": "400922"
     }
   ],
   "total_games": 308,
@@ -7046,9 +7046,9 @@
       "GPS": 100
     },
     "2026-12-27": {
-      "DON": 22964,
-      "VJG": 9431,
-      "SPC": 9310,
+      "DON": 22954,
+      "VJG": 9426,
+      "SPC": 9325,
       "DAY": 3608,
       "KAK": 3019,
       "RDG": 2785,
