@@ -3697,6 +3697,24 @@
       "date": "2026-12-28",
       "verification_method": "prospective_server_recorded_social_event_self_entered_initials",
       "milestone": 5
+    },
+    {
+      "id": "social_give_props:DAY:1",
+      "type": "social_give_props",
+      "name": "Props Giver",
+      "player": "DAY",
+      "date": "2026-12-03",
+      "verification_method": "prospective_server_recorded_social_event_self_entered_initials",
+      "milestone": 1
+    },
+    {
+      "id": "social_give_props:DON:10",
+      "type": "social_give_props",
+      "name": "Good Sport",
+      "player": "DON",
+      "date": "2026-12-28",
+      "verification_method": "prospective_server_recorded_social_event_self_entered_initials",
+      "milestone": 10
     }
   ],
   "verified_plays": [
