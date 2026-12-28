@@ -1495,12 +1495,21 @@
       "game": "Zookeeper",
       "schedule_source": "daily-champion-history.json",
       "participants": [
+        "DON",
         "SPC"
       ],
       "champions": [
         "SPC"
       ],
       "verified_results": [
+        {
+          "player": "DON",
+          "role": "participant",
+          "score": 37390,
+          "score_id": "401539",
+          "verified": true,
+          "evidence_source": "verified-challenge-awards.json:verified_plays"
+        },
         {
           "player": "SPC",
           "role": "champion",
@@ -1520,7 +1529,7 @@
         }
       ],
       "unverified_candidates": [],
-      "verified_participant_count": 1,
+      "verified_participant_count": 2,
       "verified_champion_count": 1
     },
     {
@@ -1530,11 +1539,22 @@
       "game_id": "72620",
       "game": "Gauntlet",
       "schedule_source": "daily-champion-history.json",
-      "participants": [],
+      "participants": [
+        "DON"
+      ],
       "champions": [],
-      "verified_results": [],
+      "verified_results": [
+        {
+          "player": "DON",
+          "role": "participant",
+          "score": 5250,
+          "score_id": "402053",
+          "verified": true,
+          "evidence_source": "verified-challenge-awards.json:verified_plays"
+        }
+      ],
       "unverified_candidates": [],
-      "verified_participant_count": 0,
+      "verified_participant_count": 1,
       "verified_champion_count": 0
     }
   ],
@@ -1575,7 +1595,7 @@
     },
     "DON": {
       "participation": {
-        "daily": 15,
+        "daily": 17,
         "thursday": 4,
         "monthly": 0
       },

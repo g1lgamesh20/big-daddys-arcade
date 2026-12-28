@@ -4556,6 +4556,20 @@
     {
       "kind": "daily",
       "date": "2026-12-27",
+      "player": "DON",
+      "game_id": "50046",
+      "game": "Zookeeper",
+      "score": 37390,
+      "score_id": "401539",
+      "event_key": "daily:2026-12-27:50046:DON",
+      "verified_at": "2026-12-28T18:01:17.198341-05:00",
+      "trophy_issued": false,
+      "original_submitted_at_et": "2026-12-27T19:10:26-05:00",
+      "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
+    },
+    {
+      "kind": "daily",
+      "date": "2026-12-27",
       "player": "SPC",
       "game_id": "50046",
       "game": "Zookeeper",
@@ -4565,6 +4579,20 @@
       "verified_at": "2026-12-27T19:20:32.753684-05:00",
       "trophy_issued": false,
       "original_submitted_at_et": "2026-12-27T14:15:38-05:00",
+      "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
+    },
+    {
+      "kind": "daily",
+      "date": "2026-12-28",
+      "player": "DON",
+      "game_id": "72620",
+      "game": "Gauntlet",
+      "score": 5250,
+      "score_id": "402053",
+      "event_key": "daily:2026-12-28:72620:DON",
+      "verified_at": "2026-12-28T18:01:17.198341-05:00",
+      "trophy_issued": false,
+      "original_submitted_at_et": "2026-12-28T17:14:41-05:00",
       "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
     }
   ]
