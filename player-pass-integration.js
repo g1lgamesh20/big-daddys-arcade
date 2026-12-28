@@ -4,7 +4,7 @@
  * deployed Edge Function base URL and a real Turnstile token callback.
  * Do not enable until migrations, endpoints, operator bootstrap and tests pass.
  */
-import { mountArcadeNewsOperator } from "./arcade-news-operator.js?v=news-manager-20261228";
+import { mountArcadeNewsOperator } from "./arcade-news-operator.js?v=news-touch-fix-20261228";
 import { mountTriviaOperator } from "./daily-retro-trivia.js?v=trivia-weekly-20261226";
 import { mountPlayerPass } from "./player-pass-ui.js?v=inbox-20261202b";
 import { createPlayerPassTurnstile } from "./player-pass-turnstile.js";

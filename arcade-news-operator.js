@@ -3,16 +3,33 @@
 export function mountArcadeNewsOperator({host,supabase}){
   let active=true,busy=false,loaded=false,items=[],pending=null;
   const triggers=[];
-  const dialog=document.createElement('dialog');
-  dialog.className='arcade-news-manager';
+  // Use the same fixed overlay pattern as the public News window rather
+  // than nesting a native top-layer dialog above an existing mobile overlay.
+  const dialog=document.createElement('div');
+  dialog.className='arcade-news-manager-overlay';
+  dialog.hidden=true;
+  dialog.setAttribute('role','dialog');
+  dialog.setAttribute('aria-modal','true');
   dialog.setAttribute('aria-labelledby','arcade-news-manager-heading');
-  dialog.innerHTML='<div class="news-manager-top"><h2 id="arcade-news-manager-heading">📰 MANAGE ARCADE NEWS</h2><button type="button" data-close aria-label="Close news manager">✕</button></div><form class="news-manager-composer"><h3>New bulletin</h3><label for="news-manager-title">Title</label><input id="news-manager-title" maxlength="80" required placeholder="Bulletin title" autocomplete="off"><label for="news-manager-message">Message</label><textarea id="news-manager-message" maxlength="240" required rows="4" placeholder="What’s happening at the arcade?"></textarea><label class="news-manager-push"><input type="checkbox" checked> Send push notification to players</label><button type="submit" class="news-manager-publish">📣 PUBLISH NEWS</button></form><p class="news-manager-status" role="status" aria-live="polite"></p><div class="news-manager-list-heading"><h3>Published news</h3><button type="button" data-refresh>↻ REFRESH</button></div><div class="news-manager-list"></div>';
+  dialog.innerHTML='<div class="arcade-news-manager"><div class="news-manager-top"><h2 id="arcade-news-manager-heading">📰 MANAGE ARCADE NEWS</h2><button type="button" data-close aria-label="Close news manager">✕</button></div><form class="news-manager-composer"><h3>New bulletin</h3><label for="news-manager-title">Title</label><input id="news-manager-title" type="text" inputmode="text" maxlength="80" required placeholder="Bulletin title" autocomplete="off"><label for="news-manager-message">Message</label><textarea id="news-manager-message" maxlength="240" required rows="4" placeholder="What’s happening at the arcade?"></textarea><label class="news-manager-push"><input type="checkbox" checked> Send push notification to players</label><button type="submit" class="news-manager-publish">📣 PUBLISH NEWS</button></form><p class="news-manager-status" role="status" aria-live="polite"></p><div class="news-manager-list-heading"><h3>Published news</h3><button type="button" data-refresh>↻ REFRESH</button></div><div class="news-manager-list"></div></div>';
   document.body.append(dialog);
-  const form=dialog.querySelector('form'),title=form.querySelector('input[type="text"],input:not([type])'),message=form.querySelector('textarea'),push=form.querySelector('[type="checkbox"]'),status=dialog.querySelector('[role="status"]'),list=dialog.querySelector('.news-manager-list'),refresh=dialog.querySelector('[data-refresh]');
+  const form=dialog.querySelector('form'),title=form.querySelector('#news-manager-title'),message=form.querySelector('textarea'),push=form.querySelector('[type="checkbox"]'),status=dialog.querySelector('[role="status"]'),list=dialog.querySelector('.news-manager-list'),refresh=dialog.querySelector('[data-refresh]');
   const say=t=>{if(active)status.textContent=t;};
+  const publish=form.querySelector('[type="submit"]'),closeButton=dialog.querySelector('[data-close]');
+  let previousOverflow='',opener=null;
+  function close(){
+    if(dialog.hidden)return;
+    dialog.hidden=true;
+    document.body.style.overflow=previousOverflow;
+    if(opener?.isConnected)opener.focus({preventScroll:true});
+    opener=null;
+  }
   function setBusy(v){
     busy=v;
-    for(const field of form.elements)field.disabled=v;
+    // Fetching history, deleting a post, and waiting for a queued workflow
+    // must never disable the keyboard or discard a draft. Lock mutations only.
+    publish.disabled=v;
+    list.setAttribute('aria-busy',String(v));
     refresh.disabled=v;
     for(const btn of list.querySelectorAll('button'))btn.disabled=v;
   }
@@ -105,14 +122,36 @@ export function mountArcadeNewsOperator({host,supabase}){
     void submit({action:'publish',title:title.value.trim(),message:message.value.trim(),send_push:push.checked,bulletin_id:crypto.randomUUID()},'“'+title.value.trim()+'”');
   });
   refresh.addEventListener('click',()=>void reload());
-  dialog.querySelector('[data-close]').addEventListener('click',()=>dialog.close());
-  dialog.addEventListener('keydown',e=>{if(e.key==='Escape')e.stopPropagation();});
-  const open=()=>{if(!active)return;if(!dialog.open)dialog.showModal();if(!busy)void reload();};
+  closeButton.addEventListener('click',close);
+  dialog.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close();return;}
+    if(e.key==='Tab'){
+      const focusable=[...dialog.querySelectorAll('button:not(:disabled),input:not(:disabled),textarea:not(:disabled)')];
+      const first=focusable[0],last=focusable.at(-1);
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}
+    }
+  });
+  // A direct, trusted tap is allowed to focus either input (including iOS PWA).
+  for(const field of [title,message])field.addEventListener('click',()=>{
+    if(document.activeElement!==field)field.focus();
+  });
+  const open=e=>{
+    if(!active)return;
+    if(dialog.hidden){
+      opener=e?.currentTarget||document.activeElement;
+      previousOverflow=document.body.style.overflow;
+      dialog.hidden=false;
+      document.body.style.overflow='hidden';
+      closeButton.focus({preventScroll:true});
+    }
+    if(!busy)void reload();
+  };
   function attach(slot){
     if(!slot||triggers.some(b=>b.parentElement===slot))return;
     const btn=document.createElement('button');btn.type='button';btn.className='arcade-manage-news-button';btn.textContent='📰 MANAGE NEWS';btn.addEventListener('click',open);slot.append(btn);triggers.push(btn);
   }
   const attachNews=()=>attach(document.getElementById('arcade-news-admin-slot'));
   attach(host);attachNews();window.addEventListener('arcade-news-ready',attachNews);
-  return ()=>{active=false;window.removeEventListener('arcade-news-ready',attachNews);triggers.forEach(b=>b.remove());if(dialog.open)dialog.close();dialog.remove();};
+  return ()=>{active=false;window.removeEventListener('arcade-news-ready',attachNews);close();triggers.forEach(b=>b.remove());dialog.remove();};
 }
