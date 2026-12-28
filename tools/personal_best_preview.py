@@ -75,6 +75,7 @@ def preview(journal):
     return {'mode': 'PREVIEW_ONLY_NO_AWARDS', 'milestones':milestones, 'approved_scores': len(journal['scores']),
             'player_game_pairs': len(groups), 'improvement_events': len(improvements),
             'players_with_improvements': len({x['player'] for x in improvements}),
+            'counts_by_player': {player:len(events) for player,events in by_player.items()},
             'examples': improvements[:10]}
 
 def main():
