@@ -57,3 +57,14 @@ fixture.roomMode=true;fixture.owned=new Set([divineIds.find(id=>id!==featuredId)
 fixture.owned.delete(featuredId);fixture.renderGallery();assert.equal(shown().length,1);assert(!shown().includes(featuredId));
 fixture.roomMode=false;fixture.category='daily';fixture.renderGallery();assert(!shown().includes(featuredId));
 console.log('PASS: Divine Platinum first in gallery and earned room; other category and ownership filters unchanged');
+
+// Event-specific participation and streak tiles now belong to their own challenge.
+for(const e of ctx.entries){
+ if(/^(daily|thursday|monthly)_(participation|streak):/.test(e.id))assert.equal(e.category,e.id.split('_')[0],e.id);
+ if(/^social_(give_props|trash_talk):/.test(e.id)){
+  assert.match(e.description,/Up to three qualifying/);
+  if(e.kind==='social_give_props')assert.match(e.description,/positive or negative/);
+ }
+}
+assert(!ctx.entries.some(e=>e.category==='participation'));
+assert.equal(ctx.entries.find(e=>e.id==='divine_season_master_of_ages').category,'divine');
