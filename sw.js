@@ -1,5 +1,5 @@
 
-const CACHE = 'hall-of-legends-v67-social-trophy-refinement';
+const CACHE = 'hall-of-legends-v68-social-trophy-refinement';
 
 const FILES = [
   './',
@@ -18,7 +18,7 @@ const FILES = [
   './advanced-player-stats.js?v=20261222',
   './trophy-points.js?v=season-achievements-20261226',
   './trophy-hunter-trends.js?v=season-achievements-20261226',
-  './fight-club-awards.js?v=fellowship-20261216',
+  './fight-club-awards.js?v=trophy-progress-20261228',
   './performance-badges.js?v=20261222',
   './trophy-hunter-compare.js?v=season-achievements-20261226',
   './trophy-hunter-compare.css?v=season-achievements-20261226',
@@ -31,7 +31,7 @@ const FILES = [
   './game-logo-map.json',
   './iscored-game-scoring.json',
   './iscored-game-tags.json',
-  './achievement-showcase.js?v=social-trophy-refinement-20261228',
+  './achievement-showcase.js?v=trophy-progress-20261228',
   './daily-retro-trivia.css?v=trivia-weekly-20261226',
   './daily-retro-trivia.js?v=trivia-weekly-20261226',
   './trivia-permanent-awards.js?v=trivia-weekly-20261226',
