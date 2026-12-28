@@ -16,8 +16,11 @@ def main():
  payload={'app_id':app_id,'included_segments':['All'],'headings':{'en':title},'contents':{'en':body},'url':'https://g1lgamesh20.github.io/big-daddys-arcade/','idempotency_key':str(uuid.uuid4()),'data':{'kind':'operator_announcement'}}
  if os.environ.get('ARCADE_BULLETIN_PUSH')=='true':
   items=json.loads((Path(__file__).resolve().parents[1]/'arcade-news.json').read_text())['bulletins']
-  item=next((x for x in items if x.get('title')==title and x.get('message')==body),None)
-  if item and item.get('id'): payload['url'] += '#news?bulletin='+str(uuid.UUID(item['id']))
+  bulletin_id=os.environ.get('ARCADE_BULLETIN_ID','').strip()
+  item=next((x for x in items if x.get('title')==title and x.get('message')==body and (not bulletin_id or x.get('id')==bulletin_id)),None)
+  if item and item.get('id'):
+   payload['url'] += '#news?bulletin='+str(uuid.UUID(item['id']))
+   payload['idempotency_key']=str(uuid.UUID(item['id']))
  req=Request('https://api.onesignal.com/notifications',data=json.dumps(payload).encode(),headers={'Authorization':'Key '+key,'Content-Type':'application/json','Accept':'application/json'},method='POST')
  try:
   with urlopen(req,timeout=30) as r:
