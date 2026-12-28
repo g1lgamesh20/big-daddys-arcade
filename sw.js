@@ -1,5 +1,5 @@
 
-const CACHE = 'hall-of-legends-v66-platinum-first';
+const CACHE = 'hall-of-legends-v67-social-trophy-refinement';
 
 const FILES = [
   './',
@@ -31,7 +31,7 @@ const FILES = [
   './game-logo-map.json',
   './iscored-game-scoring.json',
   './iscored-game-tags.json',
-  './achievement-showcase.js?v=platinum-first-20261226',
+  './achievement-showcase.js?v=social-trophy-refinement-20261228',
   './daily-retro-trivia.css?v=trivia-weekly-20261226',
   './daily-retro-trivia.js?v=trivia-weekly-20261226',
   './trivia-permanent-awards.js?v=trivia-weekly-20261226',
