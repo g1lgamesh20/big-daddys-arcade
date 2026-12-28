@@ -14,13 +14,14 @@
    for(const round of event.bonus_rounds||[])if(round?.status==='completed'&&Array.isArray(round.participants))for(const p of round.participants)if(typeof p==='string'&&p.trim()){players.add(p);bonusPlayers.add(p);}
    for(const [p,s] of stats)if(!players.has(p))s.streak=0;
    for(const player of players){
-    const s=stats.get(player)||{participation:0,streak:0,victory:0,bonus:0};stats.set(player,s);
-    s.participation++;s.streak++;if(winners.has(player))s.victory++;if(bonusPlayers.has(player))s.bonus++;
+    const s=stats.get(player)||{participation:0,streak:0,longestStreak:0,victory:0,bonus:0};stats.set(player,s);
+    s.participation++;s.streak++;s.longestStreak=Math.max(s.longestStreak,s.streak);if(winners.has(player))s.victory++;if(bonusPlayers.has(player))s.bonus++;
     for(const a of catalog)if(s[a.kind]>=a.n)award(a.type,a.name,player,date);
     if(date==='2026-12-17')award('legacy_fight_club_2026','The Original Eight-Bit Brawlers',player,date);
    }
-  }return awards;
+  }window.arcadeFightClubProgress=Object.fromEntries([...stats].map(([p,s])=>[p,{fight_club_participation:s.participation,fight_club_streak:s.longestStreak,fight_club_victory:s.victory,fight_club_bonus:s.bonus}]));return awards;
  };
+ window.arcadeFightClubProgress=null;
  window.arcadeFetchFightClubAwards=async()=>{
   try{const r=await fetch('https://jrqzwlowxofnyqpmjgkg.supabase.co/functions/v1/fight-club-event',{cache:'no-store',headers:{apikey:'sb_publishable_AYOK3FB6Kw0Oun_Sugq1wQ_brAZ3VRi'}});if(!r.ok)return [];
    const data=await r.json();return data.ok===true&&Array.isArray(data.events)?window.arcadeDeriveFightClubAwards(data.events):[];

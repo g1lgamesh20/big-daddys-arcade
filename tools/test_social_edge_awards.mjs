@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {evaluateSocialAwards,DAILY_CAP,REACTIONS} from '../supabase/functions/arcade-social-awards/rules.mjs';
+import {evaluateSocialAwards,evaluateSocialActivity,DAILY_CAP,REACTIONS} from '../supabase/functions/arcade-social-awards/rules.mjs';
 const now=new Date('2026-12-28T22:00:00Z'),a='2026-12-27T04:59:59Z',b='2026-12-27T05:00:00Z';
 const score=new Map([['1','RDG'],['2','SPC'],['3','VJG'],['4','RDG'],['5','DON'],['6','RDG'],['7','SPC'],['8','VJG']]);
 const props=(id,score_id,reaction,occurred_at=a,player_initials='DON')=>({source_type:'reaction',source_id:id,kind:'give_props',player_initials,score_id,reaction,occurred_at});
@@ -14,6 +14,8 @@ const day2=evaluateSocialAwards([...first,...firstTalk,props(10,6,'poop',b),talk
 assert(!day2.some(x=>x.milestone===5),'Cap of 3 from day 1 plus 1 on day 2 must total 4.');
 const all=[...first,...firstTalk,props(10,6,'poop',b),props(11,7,'angry',b),talk(5,b),talk(6,b,'community_comment')];
 const due=evaluateSocialAwards(all,score,now);
+assert.deepEqual({...evaluateSocialActivity([...first,...firstTalk,props(10,6,'poop',b),talk(5,b)],score,now).progress.DON},{social_trash_talk:4,social_give_props:4});
+assert.deepEqual({...evaluateSocialActivity([...all,...all],score,now).progress.DON},{social_trash_talk:5,social_give_props:5});
 assert.deepEqual(due.filter(x=>x.milestone===5).map(x=>[x.id,x.date]),[['social_give_props:DON:5','2026-12-27'],['social_trash_talk:DON:5','2026-12-27']]);
 assert.deepEqual(evaluateSocialAwards([...all,...all],score,now),due,'Duplicate source events must not increase progress');
 assert(!evaluateSocialAwards([props(1,5,'angry'),props(2,999,'heart'),props(3,1,'quarter','2027-01-01T05:00:00Z'),props(4,1,null)],score,now).length);
@@ -26,8 +28,9 @@ assert(!evaluateSocialAwards([props(1,1,'poop',dst),props(2,2,'poop',dst),props(
 // Test the actual deployed handler with mock dependencies; no network or DB writes.
 let handler;globalThis.Deno={serve:fn=>handler=fn,env:{get:k=>k==='SUPABASE_URL'?'https://fixture.invalid':'mock-service-key'}};
 const audited=all.map((row,i)=>({...row,id:i+1}));let requests=0;
-const originalFetch=globalThis.fetch;
+const originalFetch=globalThis.fetch;let metricRequests=0,failMetrics=false;
 globalThis.fetch=async url=>{
+ if(url.endsWith('/rpc/arcade_trophy_progress_metrics')){metricRequests++;return failMetrics?new Response(null,{status:503}):Response.json([{player:'DON',duel_wins:3,trivia_correct:4}]);}
  if(url.startsWith('https://fixture.invalid/')){
   requests++;const after=Number(new URL(url).searchParams.get('id').split('.')[1]);
   return Response.json(audited.filter(e=>e.id>after).slice(0,4));
@@ -40,7 +43,16 @@ try{
  assert.equal(response.status,200);const payload=await response.json();
  assert.equal(payload.prospective_only,true);assert.deepEqual(payload.awards,due);assert.equal(payload.award_count,due.length);
  assert(requests>2,'Must continue through every page, even when API returns small pages');
+ assert.equal(payload.progress.DON.social_trash_talk,5);
+ assert.equal(payload.progress.DON.social_give_props,5);
+ assert.equal(metricRequests,0,'Award-only callers must not query supplemental metrics');
+ const withMetrics=await handler(new Request('https://fixture.invalid/functions/v1/arcade-social-awards?progress=1'));
+ const expanded=await withMetrics.json();assert.equal(expanded.competitive_progress[0].duel_wins,3);assert.equal(metricRequests,1);
+ failMetrics=true;
+ const degraded=await handler(new Request('https://fixture.invalid/functions/v1/arcade-social-awards?progress=1'));
+ assert.equal(degraded.status,200);const degradedData=await degraded.json();assert.equal(degradedData.competitive_progress,null);assert.deepEqual(degradedData.awards,due);
  assert.equal((await handler(new Request('https://fixture.invalid/',{method:'POST'}))).status,405);
  assert.equal((await handler(new Request('https://fixture.invalid/',{headers:{origin:'https://untrusted.example'}}))).status,403);
 }finally{globalThis.fetch=originalFetch;delete globalThis.Deno;}
 console.log('PASS: live social evaluator, all 8 reactions, independent caps, Eastern midnight/DST, duplicate protections, secret recipients, endpoint and pagination');
+
