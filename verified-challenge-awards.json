@@ -4491,6 +4491,20 @@
       "trophy_issued": false,
       "original_submitted_at_et": "2026-12-26T16:21:07-05:00",
       "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
+    },
+    {
+      "kind": "daily",
+      "date": "2026-12-27",
+      "player": "SPC",
+      "game_id": "50046",
+      "game": "Zookeeper",
+      "score": 104630,
+      "score_id": "401274",
+      "event_key": "daily:2026-12-27:50046:SPC",
+      "verified_at": "2026-12-27T19:20:32.753684-05:00",
+      "trophy_issued": false,
+      "original_submitted_at_et": "2026-12-27T14:15:38-05:00",
+      "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
     }
   ]
 }
