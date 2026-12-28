@@ -52,3 +52,6 @@ First 5 seconds display only yesterday’s question and “Take a guess…”; t
 ## 25-second timer and daily review — 2026-12-22
 - New attempts use a 25-second server deadline and matching frontend timer; previously completed attempts and any already-issued deadlines remain unchanged. No retries or resets.
 - Games destination uses the shared purple deck theme; completed results stay available through authenticated status throughout the same Eastern day. Review shows question, correct answer, recorded answer (or timeout), fact and tomorrow reminder.
+
+### Career and weekly achievement refinement (2026-12-28)
+The updated server verifier supersedes the original long correct-answer streak rules. See [TRIVIA_WEEKLY_RECAP.md](TRIVIA_WEEKLY_RECAP.md) for the exact current catalog, annual repeat rules and birthday roster maintenance. Official participation trophies count timely wrong answers; missed days and timeouts never count. The original awards remain permanent.

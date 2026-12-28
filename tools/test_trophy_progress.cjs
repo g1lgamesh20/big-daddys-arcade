@@ -22,8 +22,8 @@ assert.equal(p('social_give_props:25').n,11);
 assert.equal(ctx.progress('VJG',entry('social_trash_talk:10')).n,0,'A successful full feed with no activity is zero');
 ctx.awards=[{id:'social_trash_talk:DON:10',type:'social_trash_talk',player:'DON',date:'2026-12-25',milestone:10}];
 assert.equal(p('social_trash_talk:10').n,10,'Permanently earned milestones never fall below completion');
-ctx.competitiveProgress={DON:{duel_wins:3,duel_plays:8,duel_streak:2,trivia_correct:6,trivia_streak:4,trivia_attendance:5}};
-for(const [id,n,target] of [['duel_five_wins',3,5],['duel_seasoned',8,10],['duel_roll',2,3],['divine_god_of_war',3,100],['trivia_correct_25',6,25],['trivia_streak_7',4,7],['trivia_attendance_7',5,7]]){assert.equal(p(id).n,n,id);assert.equal(p(id).target,target,id);}
+ctx.competitiveProgress={DON:{duel_wins:3,duel_plays:8,duel_streak:2,trivia_correct:6,trivia_streak:4,trivia_attendance:5,trivia_attendance_weeks:1,trivia_perfect_weeks:1,trivia_participation:9,trivia_year_days:9,trivia_years:2,trivia_birthday:0}};
+for(const [id,n,target] of [['duel_five_wins',3,5],['duel_seasoned',8,10],['duel_roll',2,3],['divine_god_of_war',3,100],['trivia_correct_25',6,25],['trivia_streak_5',4,5],['trivia_attendance_7',1,1],['trivia_attendance_weeks_12',1,12],['trivia_attendance_180',5,180],['trivia_perfect_weeks_4',1,4],['trivia_participation_100',9,100],['trivia_year_360',9,360],['trivia_year_platinum',2,5],['trivia_birthday',0,1]]){assert.equal(p(id).n,n,id);assert.equal(p(id).target,target,id);}
 ctx.progressSnapshot=JSON.parse(read('trophy-progress.json'));
 assert.equal(p('personal_best_milestone:10').n,ctx.progressSnapshot.players.DON.personal_best_milestone);
 assert.equal(p('divine_father_time').n,ctx.progressSnapshot.players.DON.divine_father_time);

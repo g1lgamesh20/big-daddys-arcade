@@ -1,11 +1,11 @@
 
-const CACHE = 'hall-of-legends-v69-rival-fire';
+const CACHE = 'hall-of-legends-v70-trivia-career';
 
 const FILES = [
   './',
   './index.html',
   './style.css',
-  './style.css?v=divine-platinum-pearl-20261226',
+  './style.css?v=trivia-career-20261228',
   './player-profile-preview.css?v=profile-design-20261223',
   './seasonal-effects.css?v=frame-alignment-20261223',
   './seasonal-effects.js?v=scroll-performance-20261223',
@@ -16,8 +16,8 @@ const FILES = [
   './player-pass-startup.js?v=trivia-weekly-20261226',
   './player-pass-integration.js?v=trivia-weekly-20261226',
   './advanced-player-stats.js?v=20261222',
-  './trophy-points.js?v=season-achievements-20261226',
-  './trophy-hunter-trends.js?v=season-achievements-20261226',
+  './trophy-points.js?v=trivia-career-20261228',
+  './trophy-hunter-trends.js?v=trivia-career-20261228',
   './fight-club-awards.js?v=trophy-progress-20261228',
   './performance-badges.js?v=20261222',
   './trophy-hunter-compare.js?v=season-achievements-20261226',
@@ -31,10 +31,10 @@ const FILES = [
   './game-logo-map.json',
   './iscored-game-scoring.json',
   './iscored-game-tags.json',
-  './achievement-showcase.js?v=trophy-progress-20261228',
+  './achievement-showcase.js?v=trivia-career-20261228',
   './daily-retro-trivia.css?v=trivia-weekly-20261226',
   './daily-retro-trivia.js?v=trivia-weekly-20261226',
-  './trivia-permanent-awards.js?v=trivia-weekly-20261226',
+  './trivia-permanent-awards.js?v=trivia-career-20261228',
   './trivia-attract.js?v=attract-facts-wanted-20261223',
   './birthday-spotlight.js?v=badge-week-20261222',
   './birthday-spotlight.css?v=birthday-week-20261222',

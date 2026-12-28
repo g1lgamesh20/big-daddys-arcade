@@ -78,7 +78,7 @@ function trophyKey(award,catalog={}){
 }
 function valueForRarity(key,rarity){
  if(!Object.hasOwn(VALUES,rarity))throw Error('Unclassified trophy rarity: '+key);
- return key==='divine_platinum'?PLATINUM:VALUES[rarity];
+ return (key==='divine_platinum'||key==='trivia_year_platinum')?PLATINUM:VALUES[rarity];
 }
 function valueForKey(key,catalog){
  if(!catalog||!Object.hasOwn(catalog,key))throw Error('Trophy missing from point catalog: '+key);

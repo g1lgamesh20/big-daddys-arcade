@@ -684,7 +684,7 @@ html, body { max-width: 100%; overflow-x: clip; }
 
 /* Divine Platinum — the ultimate 50-point artifact, set apart from standard Divines.
    The stable trophy ID is already shared by the Hall and Player Trophy Room. */
-#achievement-showcase-dialog .achievement-tile.achievement-rarity-divine[data-achievement-id="divine_platinum"]{
+#achievement-showcase-dialog .achievement-tile.achievement-rarity-divine:is([data-achievement-id="divine_platinum"],[data-achievement-id="trivia_year_platinum"]){
   grid-column:1/-1;
   border:6px solid transparent!important;
   border-radius:17px;
@@ -697,7 +697,7 @@ html, body { max-width: 100%; overflow-x: clip; }
   box-shadow:0 0 0 1px #fff7efd9,0 0 10px #ffddffd9,0 0 23px #a9e8ff9c,0 0 34px #bfdfed4a,
     inset 0 0 12px 2px #fff5f5ad,inset 0 0 26px 5px #d5c0f575,inset 0 0 43px 8px #a6ebff36!important;
 }
-#achievement-showcase-dialog .achievement-tile.achievement-rarity-divine[data-achievement-id="divine_platinum"].achievement-tile-earned{
+#achievement-showcase-dialog .achievement-tile.achievement-rarity-divine:is([data-achievement-id="divine_platinum"],[data-achievement-id="trivia_year_platinum"]).achievement-tile-earned{
   background:
     radial-gradient(ellipse at 10% 4%,#ffe6ff9c 0%,#eeadff4d 30%,transparent 70%) padding-box,
     radial-gradient(ellipse at 92% 96%,#b5ffe3a1 0%,#9bdaff60 34%,transparent 70%) padding-box,
@@ -707,23 +707,23 @@ html, body { max-width: 100%; overflow-x: clip; }
   box-shadow:0 0 0 1px #fffcebf5,0 0 14px #ffe2fff5,0 0 28px #9eeeffcf,0 0 42px #c9ffdc75,
     inset 0 0 15px 3px #fff8eed0,inset 0 0 31px 7px #f3c9ffa0,inset 0 0 47px 10px #a6ebff60!important;
 }
-#achievement-showcase-dialog .achievement-tile[data-achievement-id="divine_platinum"] .achievement-tile-toggle{
+#achievement-showcase-dialog .achievement-tile:is([data-achievement-id="divine_platinum"],[data-achievement-id="trivia_year_platinum"]) .achievement-tile-toggle{
   min-height:88px;padding:13px 18px;gap:12px;flex-wrap:nowrap;
 }
-#achievement-showcase-dialog .achievement-tile[data-achievement-id="divine_platinum"] .achievement-tile-glyph{
+#achievement-showcase-dialog .achievement-tile:is([data-achievement-id="divine_platinum"],[data-achievement-id="trivia_year_platinum"]) .achievement-tile-glyph{
   flex:0 0 46px;font-size:38px;filter:drop-shadow(0 0 7px #e8e1ff);
 }
-#achievement-showcase-dialog .achievement-tile[data-achievement-id="divine_platinum"] .achievement-tile-name{
+#achievement-showcase-dialog .achievement-tile:is([data-achievement-id="divine_platinum"],[data-achievement-id="trivia_year_platinum"]) .achievement-tile-name{
   flex:1 1 auto;min-width:0;font-size:clamp(15px,3.7vw,20px);color:#fff9f4;
   text-shadow:0 1px 4px #241935,0 0 9px #f5dcffd9;
 }
-#achievement-showcase-dialog .achievement-tile[data-achievement-id="divine_platinum"] .achievement-tile-status{
+#achievement-showcase-dialog .achievement-tile:is([data-achievement-id="divine_platinum"],[data-achievement-id="trivia_year_platinum"]) .achievement-tile-status{
   order:0;margin:0;color:#fff7f0;max-width:78px;text-shadow:0 1px 4px #241935;
 }
-#achievement-showcase-dialog .achievement-tile[data-achievement-id="divine_platinum"] .achievement-tile-points{
+#achievement-showcase-dialog .achievement-tile:is([data-achievement-id="divine_platinum"],[data-achievement-id="trivia_year_platinum"]) .achievement-tile-points{
   display:block;color:#fffce8;font-size:13px;font-weight:950;margin-top:4px;text-shadow:0 1px 4px #241935,0 0 8px #d9f6ff;
 }
-#achievement-showcase-dialog .achievement-tile[data-achievement-id="divine_platinum"] .achievement-tile-chevron{
+#achievement-showcase-dialog .achievement-tile:is([data-achievement-id="divine_platinum"],[data-achievement-id="trivia_year_platinum"]) .achievement-tile-chevron{
   order:0;margin:0;color:#fff6ec;
 }
 @keyframes divine-platinum-pearl{
@@ -731,11 +731,11 @@ html, body { max-width: 100%; overflow-x: clip; }
   50%{background-position:0 0,0 0,0 0,100% 50%}
 }
 @media(prefers-reduced-motion:no-preference){
-  #achievement-showcase-dialog .achievement-tile[data-achievement-id="divine_platinum"]{animation:divine-platinum-pearl 5s ease-in-out infinite;}
+  #achievement-showcase-dialog .achievement-tile:is([data-achievement-id="divine_platinum"],[data-achievement-id="trivia_year_platinum"]){animation:divine-platinum-pearl 5s ease-in-out infinite;}
 }
 @media(max-width:380px){
-  #achievement-showcase-dialog .achievement-tile[data-achievement-id="divine_platinum"] .achievement-tile-toggle{padding:10px;gap:7px}
-  #achievement-showcase-dialog .achievement-tile[data-achievement-id="divine_platinum"] .achievement-tile-glyph{flex-basis:35px;font-size:30px}
+  #achievement-showcase-dialog .achievement-tile:is([data-achievement-id="divine_platinum"],[data-achievement-id="trivia_year_platinum"]) .achievement-tile-toggle{padding:10px;gap:7px}
+  #achievement-showcase-dialog .achievement-tile:is([data-achievement-id="divine_platinum"],[data-achievement-id="trivia_year_platinum"]) .achievement-tile-glyph{flex-basis:35px;font-size:30px}
 }
 
 /* Keep the neon art intact; stop decorative animation work outside the viewport.

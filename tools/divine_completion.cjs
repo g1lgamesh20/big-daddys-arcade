@@ -24,8 +24,9 @@ function evaluate(ledger,duels,now=new Date(),trivia=[],heroes=[]){
   const triviaNames=new Map(ctx.window.arcadeTriviaAchievementCatalog.map(x=>[x[0],x[2]]));
   for(const row of trivia){
     if(!row||!triviaNames.has(row.type)||typeof row.player!=='string'||!/^[A-Z0-9 ]{1,24}$/.test(row.player)||!/^\d{4}-\d{2}-\d{2}$/.test(row.date)||!Number.isFinite(Date.parse(row.verified_at)))throw Error('Invalid Trivia award row');
-    const id=row.type+':'+row.player;
-    if(!seen.has(id)){merged.push({...row,id,name:triviaNames.get(row.type),game:'Daily Retro Trivia',verification_method:'server_verified_trivia'});seen.add(id);}
+    const annual=row.type==='trivia_year_360'?Number(row.date.slice(0,4)):null;
+    const id=row.type+':'+row.player+(annual?':'+annual:'');
+    if(!seen.has(id)){merged.push({...row,id,...(annual?{event_year:annual}:{}),name:triviaNames.get(row.type),game:'Daily Retro Trivia',verification_method:'server_verified_trivia'});seen.add(id);}
   }
   for(const row of heroes){
     if(!row||row.type!=='secret_everyday_hero'||typeof row.player!=='string'||!/^[A-Z0-9 ]{1,24}$/.test(row.player)||row.id!==row.type+':'+row.player||!/^\d{4}-\d{2}-\d{2}$/.test(row.date)||!Number.isFinite(Date.parse(row.verified_at)))throw Error('Invalid Guy Night award row');
@@ -56,7 +57,7 @@ async function main(){
   const triviaRows=[];
   // PostgREST caps page size; collect every page, including future years.
   for(let offset=0;;offset+=1000){
-    const page=await fetch(triviaEndpoint.replace(/&order=[^&]+/,'')+'&order=verified_at.desc,type.asc,player.asc&limit=1000&offset='+offset,{headers:{apikey:triviaKey},cache:'no-store',signal:AbortSignal.timeout(20000)});
+    const page=await fetch(triviaEndpoint.replace(/&order=[^&]+/,'')+'&order=verified_at.desc,type.asc,player.asc,date.asc&limit=1000&offset='+offset,{headers:{apikey:triviaKey},cache:'no-store',signal:AbortSignal.timeout(20000)});
     if(!page.ok)throw Error('Trivia evidence unavailable');
     const rows=await page.json();if(!Array.isArray(rows))throw Error('Invalid Trivia evidence');
     triviaRows.push(...rows);if(rows.length<1000)break;
