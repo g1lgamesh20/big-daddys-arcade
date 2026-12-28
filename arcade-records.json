@@ -1,6 +1,39 @@
 {
-  "updated_at": "2026-12-27T23:48:42.964048+00:00",
+  "updated_at": "2026-12-28T00:34:44.582634+00:00",
   "records": [
+    {
+      "id": "401345",
+      "player": "SPC",
+      "game": "up n down",
+      "game_id": "50331",
+      "score": 13670,
+      "date": "2026-12-27 13:52:47",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "401336",
+      "player": "SPC",
+      "game": "Wizard of Wor",
+      "game_id": "50059",
+      "score": 17100,
+      "date": "2026-12-27 13:47:28",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "401311",
+      "player": "SPC",
+      "game": "Yie-Ar Kung Fu",
+      "game_id": "50330",
+      "score": 149300,
+      "date": "2026-12-27 13:32:19",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
     {
       "id": "401274",
       "player": "SPC",

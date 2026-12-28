@@ -3026,17 +3026,17 @@
       ]
     },
     "50059": {
-      "score": 15400,
+      "score": 17100,
       "scoring_rule": "points:descending",
       "holders": [
-        "DON"
+        "SPC"
       ],
       "game": "Wizard of Wor",
       "winning_scores": [
         {
-          "player": "DON",
-          "score": 15400,
-          "score_id": "176853",
+          "player": "SPC",
+          "score": 17100,
+          "score_id": "401336",
           "game": "Wizard of Wor"
         }
       ]
@@ -4469,17 +4469,17 @@
       ]
     },
     "50330": {
-      "score": 21900,
+      "score": 149300,
       "scoring_rule": "points:descending",
       "holders": [
-        "DON"
+        "SPC"
       ],
       "game": "Yie-Ar Kung Fu",
       "winning_scores": [
         {
-          "player": "DON",
-          "score": 21900,
-          "score_id": "392558",
+          "player": "SPC",
+          "score": 149300,
+          "score_id": "401311",
           "game": "Yie-Ar Kung Fu"
         }
       ]
@@ -4976,6 +4976,22 @@
           "score": 815,
           "score_id": "400952",
           "game": "Depthcharge"
+        }
+      ]
+    },
+    "50331": {
+      "score": 13670,
+      "scoring_rule": "points:descending",
+      "holders": [
+        "SPC"
+      ],
+      "game": "up n down",
+      "winning_scores": [
+        {
+          "player": "SPC",
+          "score": 13670,
+          "score_id": "401345",
+          "game": "up n down"
         }
       ]
     }

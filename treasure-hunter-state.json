@@ -56,11 +56,6 @@
       "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
       "confirmed_empty_at": "2026-11-30T01:31:10.143200+00:00"
     },
-    "50331": {
-      "game": "up n down",
-      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
-      "confirmed_empty_at": "2026-11-30T01:31:10.143200+00:00"
-    },
     "50388": {
       "game": "Crazy Taxi",
       "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
@@ -464,6 +459,24 @@
       ],
       "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
       "observed_gold_at": "2026-12-15T03:50:21.732096+00:00"
+    },
+    {
+      "game_id": "50331",
+      "game": "up n down",
+      "score": 13670,
+      "holders": [
+        "SPC"
+      ],
+      "winning_scores": [
+        {
+          "player": "SPC",
+          "score": 13670,
+          "score_id": "401345",
+          "game": "up n down"
+        }
+      ],
+      "observed_empty_at": "2026-11-30T00:24:20.048858+00:00",
+      "observed_gold_at": "2026-12-28T00:34:44.601775+00:00"
     }
   ],
   "seen_scored_games": [
@@ -675,6 +688,7 @@
     "50328",
     "50329",
     "50330",
+    "50331",
     "50333",
     "50336",
     "50339",

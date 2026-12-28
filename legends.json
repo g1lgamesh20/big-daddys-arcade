@@ -1,47 +1,47 @@
 {
-  "updated_at": "2026-12-27T23:48:42.964048+00:00",
+  "updated_at": "2026-12-28T00:34:44.582634+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
     {
       "player": "DON",
-      "points": 22954,
+      "points": 22934,
       "games": 238,
-      "gold": 163,
-      "silver": 57,
+      "gold": 161,
+      "silver": 59,
       "bronze": 13
     },
     {
-      "player": "VJG",
-      "points": 9426,
-      "games": 103,
-      "gold": 32,
-      "silver": 41,
-      "bronze": 20
-    },
-    {
       "player": "SPC",
-      "points": 9325,
-      "games": 98,
-      "gold": 58,
-      "silver": 26,
+      "points": 9805,
+      "games": 103,
+      "gold": 61,
+      "silver": 28,
       "bronze": 11
     },
     {
+      "player": "VJG",
+      "points": 9421,
+      "games": 103,
+      "gold": 32,
+      "silver": 40,
+      "bronze": 21
+    },
+    {
       "player": "DAY",
-      "points": 3608,
+      "points": 3602,
       "games": 40,
       "gold": 15,
-      "silver": 4,
+      "silver": 3,
       "bronze": 4
     },
     {
       "player": "KAK",
-      "points": 3019,
+      "points": 3018,
       "games": 34,
       "gold": 6,
       "silver": 12,
-      "bronze": 7
+      "bronze": 6
     },
     {
       "player": "RDG",
@@ -53,7 +53,7 @@
     },
     {
       "player": "POD",
-      "points": 2485,
+      "points": 2484,
       "games": 28,
       "gold": 7,
       "silver": 5,
@@ -69,7 +69,7 @@
     },
     {
       "player": "FO",
-      "points": 1986,
+      "points": 1985,
       "games": 22,
       "gold": 7,
       "silver": 4,
@@ -177,10 +177,10 @@
           "competitors": 5
         },
         {
-          "game": "Bubble Bobble",
-          "game_id": "50022",
+          "game": "Zaxxon",
+          "game_id": "50176",
           "rank": 1,
-          "competitors": 4
+          "competitors": 5
         }
       ]
     },
@@ -534,7 +534,7 @@
       "categories": {
         "Pinball": 1,
         "Driving": 5,
-        "Arcade": 87,
+        "Arcade": 92,
         "Console": 5
       },
       "strongest": [
@@ -3571,6 +3571,15 @@
       "rank": 1
     },
     {
+      "player": "SPC",
+      "game": "up n down",
+      "game_id": "50331",
+      "score": 13670,
+      "date": "2026-12-27 13:52:47",
+      "score_id": "401345",
+      "rank": 1
+    },
+    {
       "player": "DON",
       "game": "Venom 2025",
       "game_id": "106171",
@@ -3618,12 +3627,12 @@
       "rank": 1
     },
     {
-      "player": "DON",
+      "player": "SPC",
       "game": "Wizard of Wor",
       "game_id": "50059",
-      "score": 15400,
-      "date": "2025-04-17 22:14:31",
-      "score_id": "176853",
+      "score": 17100,
+      "date": "2026-12-27 13:47:28",
+      "score_id": "401336",
       "rank": 1
     },
     {
@@ -3699,12 +3708,12 @@
       "rank": 1
     },
     {
-      "player": "DON",
+      "player": "SPC",
       "game": "Yie-Ar Kung Fu",
       "game_id": "50330",
-      "score": 21900,
-      "date": "2026-12-01 21:00:50",
-      "score_id": "392558",
+      "score": 149300,
+      "date": "2026-12-27 13:32:19",
+      "score_id": "401311",
       "rank": 1
     },
     {
@@ -6695,6 +6704,16 @@
     },
     {
       "kind": "champion",
+      "player": "SPC",
+      "game": "up n down",
+      "game_id": "50331",
+      "score": 13670,
+      "date": "2026-12-27 13:52:47",
+      "score_id": "401345",
+      "rank": 1
+    },
+    {
+      "kind": "champion",
       "player": "DON",
       "game": "Venom 2025",
       "game_id": "106171",
@@ -6747,12 +6766,12 @@
     },
     {
       "kind": "champion",
-      "player": "DON",
+      "player": "SPC",
       "game": "Wizard of Wor",
       "game_id": "50059",
-      "score": 15400,
-      "date": "2025-04-17 22:14:31",
-      "score_id": "176853",
+      "score": 17100,
+      "date": "2026-12-27 13:47:28",
+      "score_id": "401336",
       "rank": 1
     },
     {
@@ -6837,12 +6856,12 @@
     },
     {
       "kind": "champion",
-      "player": "DON",
+      "player": "SPC",
       "game": "Yie-Ar Kung Fu",
       "game_id": "50330",
-      "score": 21900,
-      "date": "2026-12-01 21:00:50",
-      "score_id": "392558",
+      "score": 149300,
+      "date": "2026-12-27 13:32:19",
+      "score_id": "401311",
       "rank": 1
     },
     {
@@ -6864,6 +6883,51 @@
       "date": "2026-12-27 13:15:38",
       "score_id": "401274",
       "rank": 1
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "up n down",
+      "game_id": "50331",
+      "score": 13670,
+      "date": "2026-12-27 13:52:47",
+      "score_id": "401345"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "Wizard of Wor",
+      "game_id": "50059",
+      "score": 17100,
+      "date": "2026-12-27 13:47:28",
+      "score_id": "401336"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "X-Men - Arcade",
+      "game_id": "72621",
+      "score": 34,
+      "date": "2026-12-27 13:39:12",
+      "score_id": "401321"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "Yie-Ar Kung Fu",
+      "game_id": "50330",
+      "score": 149300,
+      "date": "2026-12-27 13:32:19",
+      "score_id": "401311"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "Zaxxon",
+      "game_id": "50176",
+      "score": 6700,
+      "date": "2026-12-27 13:20:53",
+      "score_id": "401284"
     },
     {
       "kind": "recent",
@@ -6927,54 +6991,9 @@
       "score": 815,
       "date": "2026-12-26 21:54:52",
       "score_id": "400952"
-    },
-    {
-      "kind": "recent",
-      "player": "DON",
-      "game": "Bank Panic Arcade",
-      "game_id": "114605",
-      "score": 16100,
-      "date": "2026-12-26 21:46:42",
-      "score_id": "400947"
-    },
-    {
-      "kind": "recent",
-      "player": "DON",
-      "game": "Blazing Star (Neo-Geo,1998)",
-      "game_id": "114603",
-      "score": 282660,
-      "date": "2026-12-26 21:43:30",
-      "score_id": "400943"
-    },
-    {
-      "kind": "recent",
-      "player": "DON",
-      "game": "Bank Panic Arcade",
-      "game_id": "114605",
-      "score": 4800,
-      "date": "2026-12-26 21:42:42",
-      "score_id": "400942"
-    },
-    {
-      "kind": "recent",
-      "player": "DON",
-      "game": "Double Dragon 2",
-      "game_id": "115246",
-      "score": 7230,
-      "date": "2026-12-26 21:17:33",
-      "score_id": "400930"
-    },
-    {
-      "kind": "recent",
-      "player": "DON",
-      "game": "Double Dragon",
-      "game_id": "115245",
-      "score": 3930,
-      "date": "2026-12-26 21:17:06",
-      "score_id": "400929"
     }
   ],
-  "total_games": 308,
+  "total_games": 309,
   "total_players": 15,
   "points_history": {
     "2026-12-22": {
@@ -7046,15 +7065,15 @@
       "GPS": 100
     },
     "2026-12-27": {
-      "DON": 22954,
-      "VJG": 9426,
-      "SPC": 9325,
-      "DAY": 3608,
-      "KAK": 3019,
+      "DON": 22934,
+      "SPC": 9805,
+      "VJG": 9421,
+      "DAY": 3602,
+      "KAK": 3018,
       "RDG": 2785,
-      "POD": 2485,
+      "POD": 2484,
       "RPS": 2023,
-      "FO": 1986,
+      "FO": 1985,
       "SMS": 1050,
       "BGR": 863,
       "BOB": 669,

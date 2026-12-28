@@ -1,6 +1,56 @@
 {
-  "updated_at": "2026-12-27T23:48:42.964048+00:00",
+  "updated_at": "2026-12-28T00:34:44.582634+00:00",
   "alerts": [
+    {
+      "id": "401345",
+      "player": "SPC",
+      "game": "up n down",
+      "game_id": "50331",
+      "score": 13670,
+      "date": "2026-12-27 13:52:47",
+      "rank": 1,
+      "medal": "gold"
+    },
+    {
+      "id": "401336",
+      "player": "SPC",
+      "game": "Wizard of Wor",
+      "game_id": "50059",
+      "score": 17100,
+      "date": "2026-12-27 13:47:28",
+      "rank": 1,
+      "medal": "gold"
+    },
+    {
+      "id": "401321",
+      "player": "SPC",
+      "game": "X-Men - Arcade",
+      "game_id": "72621",
+      "score": 34,
+      "date": "2026-12-27 13:39:12",
+      "rank": 2,
+      "medal": "silver"
+    },
+    {
+      "id": "401311",
+      "player": "SPC",
+      "game": "Yie-Ar Kung Fu",
+      "game_id": "50330",
+      "score": 149300,
+      "date": "2026-12-27 13:32:19",
+      "rank": 1,
+      "medal": "gold"
+    },
+    {
+      "id": "401284",
+      "player": "SPC",
+      "game": "Zaxxon",
+      "game_id": "50176",
+      "score": 6700,
+      "date": "2026-12-27 13:20:53",
+      "rank": 2,
+      "medal": "silver"
+    },
     {
       "id": "401274",
       "player": "SPC",
@@ -952,56 +1002,6 @@
       "date": "2026-12-03 20:50:28",
       "rank": 1,
       "medal": "gold"
-    },
-    {
-      "id": "393104",
-      "player": "SPC",
-      "game": "Angler Dangler",
-      "game_id": "50217",
-      "score": 15000,
-      "date": "2026-12-03 20:31:39",
-      "rank": 1,
-      "medal": "gold"
-    },
-    {
-      "id": "393098",
-      "player": "FO",
-      "game": "Angler Dangler",
-      "game_id": "50217",
-      "score": 11400,
-      "date": "2026-12-03 20:21:57",
-      "rank": 3,
-      "medal": "bronze"
-    },
-    {
-      "id": "393049",
-      "player": "RDG",
-      "game": "NIBBLER",
-      "game_id": "50240",
-      "score": 11210,
-      "date": "2026-12-03 19:37:33",
-      "rank": 3,
-      "medal": "bronze"
-    },
-    {
-      "id": "393046",
-      "player": "KAK",
-      "game": "NIBBLER",
-      "game_id": "50240",
-      "score": 12500,
-      "date": "2026-12-03 19:31:05",
-      "rank": 2,
-      "medal": "silver"
-    },
-    {
-      "id": "393020",
-      "player": "DON",
-      "game": "New Rally-X",
-      "game_id": "50242",
-      "score": 56080,
-      "date": "2026-12-03 18:29:03",
-      "rank": 2,
-      "medal": "silver"
     }
   ]
 }
