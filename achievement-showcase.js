@@ -486,6 +486,7 @@
     if(!dialog.hidden)draw();
   });
   let awards=[],plays=[],history={},goldState={},players=[],selected='',category='all',previousFocus=null,loading=false;
+  let ledgerReady=false,progressSnapshot=null,socialProgress=null,competitiveProgress=null;
   let roomMode=false;
   const roomButton=document.createElement('button');
   roomButton.type='button';roomButton.className='achievement-room-toggle';
@@ -566,16 +567,96 @@
       return playerAwards.some(a=>a.type===entry.kind || a.id===entry.kind+':'+player);
     return false;
   }
+  // A tracker is display-only. The permanent award ledger alone decides ownership.
+  // Keep one explicit mapping so a numeric rank, secret goal or one-off trophy
+  // can never accidentally become a cumulative progress bar.
+  function progressSpec(entry){
+    const k=entry.kind, snapshot=(key,target=entry.threshold)=>({source:'snapshot',key,target});
+    const ledger=(key,target=entry.threshold)=>({source:'ledger',key,target});
+    const dynamic=(source,key,target)=>({source,key,target});
+    if(entry.status!=='live'||k.startsWith('secret_')||k==='easter_egg'||k==='never_give_up')return null;
+    if(/^(daily|thursday|monthly)_(participation|streak)$/.test(k))return dynamic('challenge',k,entry.threshold);
+    if(k==='daily_champion_mastery'||k==='golden_encore')return dynamic('challenge',k,entry.threshold);
+    if(k==='social_trash_talk'||k==='social_give_props')return dynamic('social',k,entry.threshold);
+    if(k==='personal_best_milestone'||k==='holiday_milestone')return snapshot(k);
+    if(k==='arcade_olympics_milestone')return ledger('olympic_years');
+    let m=k.match(/^holiday_birthday_(milestone|streak)_(\d+)$/);
+    if(m)return snapshot('birthday_'+m[1],Number(m[2]));
+    m=k.match(/^fight_club_(participation|streak|victory)(?:_(\d+))?$/);
+    if(m)return dynamic('fight','fight_club_'+m[1],Number(m[2]||1));
+    if(k==='fight_club_second_wind')return dynamic('fight','fight_club_bonus',1);
+    m=k.match(/^trivia_(correct|streak|attendance)_(\d+)$/);
+    if(m)return dynamic('competitive','trivia_'+m[1],Number(m[2]));
+    const duel={duel_roll:['duel_streak',3],duel_undefeated:['duel_streak',5],duel_first_blood:['duel_wins',1],
+      duel_five_wins:['duel_wins',5],duel_25_wins:['duel_wins',25],duel_50_wins:['duel_wins',50],divine_god_of_war:['duel_wins',100],
+      duel_seasoned:['duel_plays',10],duel_25_plays:['duel_plays',25],duel_50_plays:['duel_plays',50]};
+    if(duel[k])return dynamic('competitive',...duel[k]);
+    const olympic={olympic_trifecta:['olympic_trifecta',3],olympic_defender:['olympic_gold_streak',2],olympic_dynasty:['olympic_gold_streak',3],
+      olympic_untouchable:['olympic_untouchable',10],olympic_marksman:['olympic_marksman',5],olympic_ironman:['olympic_participation_streak',10],
+      olympic_eternal:['olympic_participation_streak',15],olympic_bottom_dweller:['olympic_bottom_dweller',2],olympic_clean_sweep:['olympic_clean_sweep',5],olympic_perfectionist:['olympic_perfectionist',5]};
+    if(olympic[k])return snapshot(...olympic[k]);
+    if(k==='holiday_grand_slam')return {...snapshot(k,progressSnapshot?.targets?.[k]),year:progressSnapshot?.holiday_year||Math.max(2027,new Date().getFullYear()),repeat:true};
+    if(k==='season_defending_champion')return ledger('season_win_streak',2);
+    if(k==='season_dynasty'||k==='divine_season_master_of_ages')return ledger('season_wins',k==='season_dynasty'?3:5);
+    if(entry.category==='season'&&/^season_(hunt_begins|points_\d+|all_year_long)$/.test(k))return {...dynamic('season',k,entry.threshold),repeat:true,year:window.arcadeTrophyPoints?.seasonYear()};
+    if(k==='divine_daily_500'||k==='divine_daily_1000')return dynamic('challenge','daily_participation',entry.threshold);
+    if(k==='divine_godslayer')return dynamic('challenge','daily_champion_mastery',entry.threshold);
+    if(k==='divine_unbroken')return dynamic('challenge','daily_streak',entry.threshold);
+    if(k==='divine_eternal_legion')return dynamic('challenge','thursday_participation',entry.threshold);
+    if(k==='divine_golden_god'||k==='divine_father_time')return snapshot(k);
+    if(k==='divine_ascended')return ledger('olympic_gold_years');
+    if(k==='divine_celestial_calendar')return ledger('holiday_slam_years');
+    if(k==='divine_grandmaster')return snapshot(k,progressSnapshot?.targets?.[k]);
+    if(k==='divine_final_form'||k==='divine_platinum')return dynamic('collection',k,null);
+    return null;
+  }
+  const validCount=n=>Number.isSafeInteger(n)&&n>=0;
   function progress(player,entry){
-    if(entry.category==='season'&&window.arcadeTrophyPoints){
-      const api=window.arcadeTrophyPoints,year=api.seasonYear(),p=api.seasonProgress(uniqueAwards(player),window.arcadePublicAchievementCatalog,window.arcadeCountableAwards,year).find(x=>x.player===player);
-      return entry.kind==='season_all_year_long'?(p?.months.length||0):entry.kind==='season_hunt_begins'?(p?.count||0):(p?.points||0);
+    const spec=progressSpec(entry);if(!spec)return null;
+    let {key,target,source,repeat,year}=spec,n=null;
+    const rows=uniqueAwards(player);
+    const won=unlocked(player,entry);
+    const yearSet=(type,filter=()=>true)=>new Set(rows.filter(a=>a.type===type&&filter(a))
+      .map(a=>String(a.event_year||a.holiday_year||a.year||'')).filter(y=>/^20\d{2}$/.test(y)).map(Number));
+    const maxRun=years=>{let best=0,run=0,previous=null;for(const y of [...years].sort((a,b)=>a-b)){run=y===previous+1?run+1:1;best=Math.max(best,run);previous=y;}return best;};
+    const readMetric=(data,key)=>data&&typeof data==='object'?(validCount(data[player]?.[key])?data[player][key]:0):null;
+    if(source==='challenge'){
+      if(key==='daily_champion_mastery')n=history?.players?.[player]?.championships?.daily??(ledgerReady?new Set(awardsOf(player,'daily_champion').map(a=>String(a.date||'')).filter(Boolean)).size:null);
+      else if(key==='golden_encore')n=goldState?.schema_version===1?goldImprovements(player):null;
+      else if(key.endsWith('_participation'))n=history?.schema_version===1||ledgerReady?count(player,key.split('_')[0]):null;
+      else if(key.endsWith('_streak'))n=history?.schema_version===1?streak(player,key.split('_')[0]):null;
     }
-    if(entry.kind==='daily_champion_mastery')return new Set(awardsOf(player,'daily_champion').map(a=>String(a.date||'')).filter(Boolean)).size;
-    if(entry.kind==='golden_encore')return goldImprovements(player);
-    if(entry.kind.endsWith('_participation'))return count(player,entry.kind.split('_')[0]);
-    if(entry.kind.endsWith('_streak'))return streak(player,entry.kind.split('_')[0]);
-    return 0;
+    if(source==='social')n=readMetric(socialProgress,key);
+    if(source==='competitive')n=readMetric(competitiveProgress,key);
+    if(source==='fight')n=readMetric(window.arcadeFightClubProgress,key);
+    if(source==='snapshot'){
+      if(key!=='divine_grandmaster'||validCount(target)&&target>0)n=readMetric(progressSnapshot?.players,key);
+      if(key==='divine_grandmaster'&&won&&!target)target=rows.find(a=>a.type===key)?.milestone;
+    }
+    if(source==='ledger'&&ledgerReady){
+      if(key==='olympic_years')n=yearSet('arcade_olympics_participation').size;
+      if(key==='olympic_gold_years')n=yearSet('olympic_champion',a=>a.verification_method==='operator_confirmed_olympic_archive').size;
+      if(key==='holiday_slam_years')n=yearSet('holiday_grand_slam').size;
+      if(key==='season_wins'||key==='season_win_streak'){
+        const years=yearSet('legacy_trophy_hunter_of_the_year');
+        n=key==='season_wins'?years.size:maxRun(years);
+      }
+    }
+    if(source==='season'&&ledgerReady&&window.arcadeTrophyPoints){
+      const api=window.arcadeTrophyPoints,p=api.seasonProgress(rows,window.arcadePublicAchievementCatalog,window.arcadeCountableAwards,year).find(x=>x.player===player);
+      n=key==='season_all_year_long'?(p?.months.length||0):key==='season_hunt_begins'?(p?.count||0):(p?.points||0);
+    }
+    if(source==='collection'){
+      const required=entries.filter(e=>e.status==='live'&&e.category!=='legacy'&&e.category!=='divine'&&e.category!=='season'&&(key==='divine_platinum'||APPROVED_RARITY[e.id]==='legendary'));
+      target=required.length;if(ledgerReady)n=required.filter(e=>unlocked(player,e)).length;
+    }
+    // If a source is temporarily missing, show an earned milestone as complete;
+    // unknown progress is never fabricated. Repeatable trophies track this year's
+    // progress, even when the player already owns a prior year's trophy.
+    if(!repeat&&won&&validCount(target))n=target;
+    if(!validCount(target)||target===0)target=null;
+    if(!validCount(n))n=null;
+    return {n,target,year};
   }
   let celebrationTimer=null;
   function celebrateTrophy(entry){
@@ -671,19 +752,21 @@
         detail.append(el('p','achievement-tile-desc',concealed?'A mystery trophy. Its name and unlock condition are hidden until earned.':entry.description));
         if(secret&&!concealed&&entry.kind!=='easter_egg'&&SECRET_GOALS[entry.id])
           detail.append(el('p','achievement-tile-desc',SECRET_GOALS[entry.id]));
-        if(entry.threshold&&!planned&&(entry.category==='season'||entry.kind==='golden_encore'||entry.kind==='daily_champion_mastery'||entry.kind.endsWith('_participation')||entry.kind.endsWith('_streak'))){
-          const n=selected?progress(selected,entry):0;
-          detail.append(el('p','achievement-tile-progress',
-            selected?(entry.category==='season'?window.arcadeTrophyPoints?.seasonYear()+' SEASON PROGRESS: ':'PROGRESS: ')+Math.min(n,entry.threshold)+' / '+entry.threshold:'SELECT A PLAYER TO SEE PROGRESS'));
-          if(selected){
+        const tracker=!concealed&&progressSpec(entry);
+        if(tracker){
+          const result=selected?progress(selected,entry):null;
+          const safe=result&&result.n!==null&&result.target!==null;
+          const label=result?.year?result.year+(entry.category==='season'?' SEASON PROGRESS: ':' PROGRESS: '):'PROGRESS: ';
+          detail.append(el('p','achievement-tile-progress',!selected?'SELECT A PLAYER TO SEE PROGRESS':safe?label+Math.min(result.n,result.target)+' / '+result.target:'VERIFIED PROGRESS TEMPORARILY UNAVAILABLE'));
+          if(safe){
             const bar=el('div','achievement-tile-track');
             bar.setAttribute('role','progressbar');
             bar.setAttribute('aria-label',entry.name+' progress');
             bar.setAttribute('aria-valuemin','0');
-            bar.setAttribute('aria-valuemax',String(entry.threshold));
-            bar.setAttribute('aria-valuenow',String(Math.min(n,entry.threshold)));
+            bar.setAttribute('aria-valuemax',String(result.target));
+            bar.setAttribute('aria-valuenow',String(Math.min(result.n,result.target)));
             const fill=el('div','achievement-tile-fill');
-            fill.style.width=(Math.min(100,100*n/entry.threshold))+'%';
+            fill.style.width=(Math.min(100,100*result.n/result.target))+'%';
             bar.append(fill);detail.append(bar);
           }
         }
@@ -790,15 +873,17 @@
     if(loading)return;
     loading=true;
     try{
-      const [rawAwards,rawHistory,rawLegends,rawGold,rawEggs,rawSocial]=await Promise.all([
+      const [rawAwards,rawHistory,rawLegends,rawGold,rawEggs,rawSocial,rawProgress]=await Promise.all([
         fetch('./verified-challenge-awards.json?showcase='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
         fetch('./unified-achievement-history.json?showcase='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({})),
         fetch('./legends.json?showcase='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({})),
         fetch('./golden-encore-state.json?showcase='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({})),
         fetch('https://jrqzwlowxofnyqpmjgkg.supabase.co/functions/v1/arcade-easter-egg',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
-        fetch('https://jrqzwlowxofnyqpmjgkg.supabase.co/functions/v1/arcade-social-awards',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+        fetch('https://jrqzwlowxofnyqpmjgkg.supabase.co/functions/v1/arcade-social-awards?progress=1',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+        fetch('./trophy-progress.json?showcase='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
       ]);
       if(rawAwards?.schema_version===1&&Array.isArray(rawAwards.awards)){
+        ledgerReady=true;
         const seen=new Set();
         awards=rawAwards.awards.filter(a=>{
           if(!a||typeof a.id!=='string'||!a.id||seen.has(a.id))return false;
@@ -818,6 +903,11 @@
           seenIds.add(id);
           awards.push({id,type:'easter_egg',name:'Easter Egg',player,date:String(claim.claimed_at||'').slice(0,10),verification_method:'player_claimed_discovery'});
         }
+      }
+      progressSnapshot=rawProgress?.schema_version===1&&rawProgress.players&&rawProgress.targets?rawProgress:progressSnapshot;
+      if(rawSocial?.schema_version===1&&rawSocial.progress&&typeof rawSocial.progress==='object')socialProgress=rawSocial.progress;
+      if(rawSocial?.schema_version===1&&Array.isArray(rawSocial.competitive_progress)){
+        competitiveProgress=Object.fromEntries(rawSocial.competitive_progress.filter(r=>typeof r?.player==='string').map(r=>[r.player,r]));
       }
       // Server-side social activity audit; never award from browser button clicks.
       if(rawSocial?.schema_version===1 && Array.isArray(rawSocial.awards)){
