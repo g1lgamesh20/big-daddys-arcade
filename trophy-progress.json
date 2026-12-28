@@ -1,0 +1,164 @@
+{
+  "holiday_year": 2027,
+  "players": {
+    "BGR": {
+      "divine_father_time": 1,
+      "divine_golden_god": 1,
+      "olympic_bottom_dweller": 1,
+      "olympic_clean_sweep": 1,
+      "olympic_gold_streak": 0,
+      "olympic_marksman": 3,
+      "olympic_participation_streak": 7,
+      "olympic_perfectionist": 3,
+      "olympic_trifecta": 2,
+      "olympic_untouchable": 1
+    },
+    "BOB": {
+      "olympic_bottom_dweller": 0,
+      "olympic_clean_sweep": 0,
+      "olympic_gold_streak": 0,
+      "olympic_marksman": 0,
+      "olympic_participation_streak": 2,
+      "olympic_perfectionist": 1,
+      "olympic_trifecta": 0,
+      "olympic_untouchable": 0
+    },
+    "DAY": {
+      "divine_father_time": 4,
+      "divine_golden_god": 15,
+      "holiday_milestone": 1,
+      "olympic_bottom_dweller": 1,
+      "olympic_clean_sweep": 0,
+      "olympic_gold_streak": 0,
+      "olympic_marksman": 0,
+      "olympic_participation_streak": 7,
+      "olympic_perfectionist": 2,
+      "olympic_trifecta": 0,
+      "olympic_untouchable": 0
+    },
+    "DON": {
+      "divine_father_time": 19,
+      "divine_golden_god": 161,
+      "holiday_milestone": 2,
+      "olympic_bottom_dweller": 0,
+      "olympic_clean_sweep": 3,
+      "olympic_gold_streak": 2,
+      "olympic_marksman": 11,
+      "olympic_participation_streak": 12,
+      "olympic_perfectionist": 5,
+      "olympic_trifecta": 3,
+      "olympic_untouchable": 12,
+      "personal_best_milestone": 8
+    },
+    "FO": {
+      "divine_father_time": 2,
+      "divine_golden_god": 7,
+      "olympic_bottom_dweller": 0,
+      "olympic_clean_sweep": 1,
+      "olympic_gold_streak": 0,
+      "olympic_marksman": 3,
+      "olympic_participation_streak": 6,
+      "olympic_perfectionist": 2,
+      "olympic_trifecta": 1,
+      "olympic_untouchable": 1
+    },
+    "GPS": {
+      "divine_golden_god": 1,
+      "olympic_bottom_dweller": 1,
+      "olympic_clean_sweep": 2,
+      "olympic_gold_streak": 0,
+      "olympic_marksman": 1,
+      "olympic_participation_streak": 4,
+      "olympic_perfectionist": 3,
+      "olympic_trifecta": 1,
+      "olympic_untouchable": 1
+    },
+    "KAK": {
+      "divine_father_time": 4,
+      "divine_golden_god": 6,
+      "olympic_bottom_dweller": 1,
+      "olympic_clean_sweep": 1,
+      "olympic_gold_streak": 0,
+      "olympic_marksman": 2,
+      "olympic_participation_streak": 10,
+      "olympic_perfectionist": 2,
+      "olympic_trifecta": 1,
+      "olympic_untouchable": 1,
+      "personal_best_milestone": 4
+    },
+    "MAB": {
+      "divine_golden_god": 2,
+      "olympic_bottom_dweller": 1,
+      "olympic_clean_sweep": 1,
+      "olympic_gold_streak": 0,
+      "olympic_marksman": 3,
+      "olympic_participation_streak": 10,
+      "olympic_perfectionist": 4,
+      "olympic_trifecta": 1,
+      "olympic_untouchable": 1
+    },
+    "POD": {
+      "divine_father_time": 4,
+      "divine_golden_god": 7,
+      "holiday_milestone": 1,
+      "olympic_bottom_dweller": 1,
+      "olympic_clean_sweep": 0,
+      "olympic_gold_streak": 0,
+      "olympic_marksman": 0,
+      "olympic_participation_streak": 5,
+      "olympic_perfectionist": 1,
+      "olympic_trifecta": 0,
+      "olympic_untouchable": 0
+    },
+    "RDG": {
+      "divine_father_time": 3,
+      "divine_golden_god": 10,
+      "olympic_bottom_dweller": 0,
+      "olympic_clean_sweep": 1,
+      "olympic_gold_streak": 0,
+      "olympic_marksman": 5,
+      "olympic_participation_streak": 9,
+      "olympic_perfectionist": 2,
+      "olympic_trifecta": 1,
+      "olympic_untouchable": 1
+    },
+    "RPS": {
+      "divine_father_time": 1,
+      "divine_golden_god": 4
+    },
+    "SMS": {
+      "divine_golden_god": 7
+    },
+    "SPC": {
+      "divine_father_time": 22,
+      "divine_golden_god": 61,
+      "holiday_milestone": 1,
+      "olympic_bottom_dweller": 0,
+      "olympic_clean_sweep": 2,
+      "olympic_gold_streak": 1,
+      "olympic_marksman": 10,
+      "olympic_participation_streak": 12,
+      "olympic_perfectionist": 5,
+      "olympic_trifecta": 3,
+      "olympic_untouchable": 8,
+      "personal_best_milestone": 2
+    },
+    "VJG": {
+      "divine_father_time": 17,
+      "divine_golden_god": 32,
+      "olympic_bottom_dweller": 2,
+      "olympic_clean_sweep": 2,
+      "olympic_gold_streak": 0,
+      "olympic_marksman": 8,
+      "olympic_participation_streak": 12,
+      "olympic_perfectionist": 3,
+      "olympic_trifecta": 1,
+      "olympic_untouchable": 1,
+      "personal_best_milestone": 10
+    }
+  },
+  "schema_version": 1,
+  "targets": {
+    "holiday_grand_slam": 15
+  }
+}
