@@ -4,7 +4,7 @@
  * deployed Edge Function base URL and a real Turnstile token callback.
  * Do not enable until migrations, endpoints, operator bootstrap and tests pass.
  */
-import { mountArcadeNewsOperator } from "./arcade-news-operator.js?v=news-manager-20261228";
+import { mountArcadeNewsOperator } from "./arcade-news-operator.js?v=news-touch-fix-20261228";
 import { mountTriviaOperator } from "./daily-retro-trivia.js?v=trivia-weekly-20261226";
 import { mountPlayerPass } from "./player-pass-ui.js?v=inbox-20261202b";
 import { createPlayerPassTurnstile } from "./player-pass-turnstile.js";
@@ -94,6 +94,8 @@ export async function mountArcadePlayerPass({
       if (role?.iscored_handle !== "DON" || role?.is_admin !== true) return;
       if (current !== operatorGeneration || !host.isConnected) return;
       window.dispatchEvent(new CustomEvent('arcade-verified-admin-changed',{detail:{verified:true}}));
+      // Arcade News is now managed only from its own DON-only button.
+      newsCleanup=mountArcadeNewsOperator({supabase});
       // Keep code issuance inside the DON-only Developer Control Room, never in the public panel.
       const developerRoom = document.getElementById("arcade-developer-control");
       if (!developerRoom) return;
@@ -108,7 +110,6 @@ export async function mountArcadePlayerPass({
       }
       if (!inner) return;
       inner.querySelector(".arcade-control-room").append(operatorHost);
-      newsCleanup=mountArcadeNewsOperator({host:inner.querySelector("#arcade-news-operator-slot"),supabase});
       function group(title,description){
         const section=document.createElement('details');section.className='arcade-operator-group';
         const summary=document.createElement('summary');summary.textContent=title;

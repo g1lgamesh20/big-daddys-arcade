@@ -1,0 +1,24 @@
+name: Test Arcade News mobile typing
+on:
+  pull_request:
+    paths:
+      - 'arcade-news-operator.js'
+      - 'arcade-news.css'
+      - 'tests/news_manager_touch_browser.py'
+      - '.github/workflows/news-manager-touch-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser test runner
+        run: |
+          pip install playwright==1.57.0
+      - name: Verify mobile text entry during news refresh
+        run: python tests/news_manager_touch_browser.py
