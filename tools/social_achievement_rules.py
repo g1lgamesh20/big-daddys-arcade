@@ -17,8 +17,9 @@ import re
 TZ = ZoneInfo('America/New_York')
 MILESTONES = (1, 5, 10, 25, 50, 100)
 TRACKS = ('trash_talk', 'give_props')
-# Give Props means supportive reactions, not negative reactions.
-POSITIVE_REACTIONS = frozenset(('heart', 'invader', 'joystick', 'gamepad', 'quarter', 'trophy'))
+# All supported Give Props reactions count, including negative feedback.
+REACTIONS = frozenset(('heart', 'invader', 'joystick', 'gamepad', 'quarter', 'trophy', 'poop', 'angry'))
+DAILY_CAP = 3
 NAMES = {
     'trash_talk': {
         1: 'Trash Talk Rookie', 5: 'Trash Talk Regular', 10: 'Trash Talk Veteran',
@@ -36,14 +37,14 @@ def verified_days(events, now):
     """Build separate daily credits from independently verified immutable records.
 
     Required server-side evidence: identity_verified, trusted_source, event_id,
-    immutable created_at, event_kind, actor_player, target_player for Give Props,
+    immutable created_at, event_kind, actor_player, target_player and score_id for Give Props,
     active/not-deleted status. All must be verified by a secure backend BEFORE
     calling this pure function. No client-side initials assertion is trusted.
     """
     if not isinstance(events, list):
         raise ValueError('Expected list of privileged social audit events')
     end = now.astimezone(TZ).date()
-    days = defaultdict(set)
+    days = defaultdict(lambda: defaultdict(set))
     event_ids = set()
     for item in events:
         if not isinstance(item, dict):
@@ -63,14 +64,19 @@ def verified_days(events, now):
         player = item.get('actor_player')
         if not isinstance(player, str) or not PLAYER.fullmatch(player) or not player.strip():
             continue
+        credit_id = event_id
         if kind == 'give_props':
-            if item.get('reaction') not in POSITIVE_REACTIONS:
+            if item.get('reaction') not in REACTIONS:
                 continue
             target = item.get('target_player')
             if not isinstance(target, str) or not PLAYER.fullmatch(target) or not target.strip():
                 continue
             if target == player:
                 continue  # No self-props, including another of own scores.
+            score_id = item.get('score_id')
+            if not isinstance(score_id, (int, str)) or not str(score_id).strip():
+                continue  # A score identifier is required to prevent reaction farming.
+            credit_id = str(score_id)
         try:
             timestamp = datetime.fromisoformat(item['created_at'].replace('Z', '+00:00'))
             if timestamp.utcoffset() is None:
@@ -81,8 +87,11 @@ def verified_days(events, now):
         except (TypeError, ValueError, KeyError, AttributeError, OverflowError):
             continue
         event_ids.add(event_id)
-        days[(player, kind)].add(day)
-    return days
+        days[(player, kind)][day].add(credit_id)
+    # Each qualifying Eastern date appears once per credited action, capped at 3.
+    return {key: [day for day, credits in sorted(by_day.items())
+                  for _ in range(min(DAILY_CAP, len(credits)))]
+            for key, by_day in days.items()}
 
 def awards_due(ledger, events, now):
     """Preview social awards due; never writes files or issues trophies.

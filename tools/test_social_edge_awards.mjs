@@ -1,0 +1,46 @@
+import assert from 'node:assert/strict';
+import {evaluateSocialAwards,DAILY_CAP,REACTIONS} from '../supabase/functions/arcade-social-awards/rules.mjs';
+const now=new Date('2026-12-28T22:00:00Z'),a='2026-12-27T04:59:59Z',b='2026-12-27T05:00:00Z';
+const score=new Map([['1','RDG'],['2','SPC'],['3','VJG'],['4','RDG'],['5','DON'],['6','RDG'],['7','SPC'],['8','VJG']]);
+const props=(id,score_id,reaction,occurred_at=a,player_initials='DON')=>({source_type:'reaction',source_id:id,kind:'give_props',player_initials,score_id,reaction,occurred_at});
+const talk=(id,occurred_at=a,source_type='score_comment')=>({source_type,source_id:id,kind:'trash_talk',player_initials:'DON',occurred_at});
+assert.equal(DAILY_CAP,3);assert.equal(REACTIONS.size,8);
+for(const reaction of REACTIONS)assert(evaluateSocialAwards([props(1,1,reaction)],score,now).some(x=>x.id==='social_give_props:DON:1'),reaction);
+const first=[props(1,1,'angry'),props(2,2,'poop'),props(3,3,'heart'),props(4,4,'quarter'),props(5,5,'heart'),props(6,999,'poop'),props(7,1,'joystick'),props(8,2,null),props(9,1,'bogus')];
+const firstTalk=[talk(1),talk(2),talk(3,a,'community_comment'),talk(4),talk(4)];
+const day1=evaluateSocialAwards([...first,...firstTalk],score,now);
+assert.deepEqual(day1.map(x=>x.id),['secret_props_machine:DON','social_give_props:DON:1','social_trash_talk:DON:1']);
+const day2=evaluateSocialAwards([...first,...firstTalk,props(10,6,'poop',b),talk(5,b)],score,now);
+assert(!day2.some(x=>x.milestone===5),'Cap of 3 from day 1 plus 1 on day 2 must total 4.');
+const all=[...first,...firstTalk,props(10,6,'poop',b),props(11,7,'angry',b),talk(5,b),talk(6,b,'community_comment')];
+const due=evaluateSocialAwards(all,score,now);
+assert.deepEqual(due.filter(x=>x.milestone===5).map(x=>[x.id,x.date]),[['social_give_props:DON:5','2026-12-27'],['social_trash_talk:DON:5','2026-12-27']]);
+assert.deepEqual(evaluateSocialAwards([...all,...all],score,now),due,'Duplicate source events must not increase progress');
+assert(!evaluateSocialAwards([props(1,5,'angry'),props(2,999,'heart'),props(3,1,'quarter','2027-01-01T05:00:00Z'),props(4,1,null)],score,now).length);
+const switchRows=[props(1,1,'heart'),props(2,1,'angry'),props(3,1,'poop'),props(4,1,'heart'),props(5,2,'angry',b),props(6,3,'poop',b)];
+assert(!evaluateSocialAwards(switchRows,score,now).some(x=>x.milestone===5),'Reaction changes for the same score get one daily credit');
+assert(!evaluateSocialAwards([props(1,1,'heart'),props(2,4,'poop'),props(3,6,'angry')],score,now).some(x=>x.type==='secret_props_machine'),'Secret still requires three recipients');
+assert(evaluateSocialAwards([props(1,1,'angry'),props(2,2,'poop'),props(3,3,'heart')],score,now).some(x=>x.type==='secret_props_machine'));
+const dst='2026-11-01T05:30:00Z',dst2='2026-11-01T06:30:00Z';
+assert(!evaluateSocialAwards([props(1,1,'poop',dst),props(2,2,'poop',dst),props(3,3,'poop',dst),props(4,4,'poop',dst2),props(5,6,'poop',dst2)],score,now).some(x=>x.milestone===5));
+// Test the actual deployed handler with mock dependencies; no network or DB writes.
+let handler;globalThis.Deno={serve:fn=>handler=fn,env:{get:k=>k==='SUPABASE_URL'?'https://fixture.invalid':'mock-service-key'}};
+const audited=all.map((row,i)=>({...row,id:i+1}));let requests=0;
+const originalFetch=globalThis.fetch;
+globalThis.fetch=async url=>{
+ if(url.startsWith('https://fixture.invalid/')){
+  requests++;const after=Number(new URL(url).searchParams.get('id').split('.')[1]);
+  return Response.json(audited.filter(e=>e.id>after).slice(0,4));
+ }
+ assert(url.includes('iScored.info'));return Response.json({scores:[...score].map(([id,name])=>({id,name}))});
+};
+try{
+ await import('../supabase/functions/arcade-social-awards/index.ts');
+ const response=await handler(new Request('https://fixture.invalid/functions/v1/arcade-social-awards'));
+ assert.equal(response.status,200);const payload=await response.json();
+ assert.equal(payload.prospective_only,true);assert.deepEqual(payload.awards,due);assert.equal(payload.award_count,due.length);
+ assert(requests>2,'Must continue through every page, even when API returns small pages');
+ assert.equal((await handler(new Request('https://fixture.invalid/',{method:'POST'}))).status,405);
+ assert.equal((await handler(new Request('https://fixture.invalid/',{headers:{origin:'https://untrusted.example'}}))).status,403);
+}finally{globalThis.fetch=originalFetch;delete globalThis.Deno;}
+console.log('PASS: live social evaluator, all 8 reactions, independent caps, Eastern midnight/DST, duplicate protections, secret recipients, endpoint and pagination');

@@ -6,7 +6,9 @@ const {window:{arcadePublicAchievementCatalog:catalog,arcadeCountableAwards:coun
 const ledger=rows=>({schema_version:1,awards:rows});
 const row=(type,player,date,id,extra={})=>({id:id||type+':'+player+':'+date,type,player,date,...extra});
 const evaluate=(rows,time,archive=emptyArchive(),complete=true,dynamic=[])=>evaluateSeasons(archive,ledger(rows),dynamic,catalog,countable,new Date(time),complete);
-const seasonTypes=Object.keys(catalog).filter(k=>catalog[k].category==='season');
+const seasonTypes=Object.keys(catalog).filter(k=>points.isSeasonAchievement(k,catalog));
+assert.equal(Object.values(catalog).filter(m=>m.category==='season').length,11);
+assert.equal(catalog.divine_season_master_of_ages.category,'divine');
 assert.equal(seasonTypes.length,12);
 const expected={legacy_trophy_hunter_of_the_year:3,legacy_season_runner_up:3,legacy_season_bronze:3,season_hunt_begins:1,season_points_25:2,season_points_50:5,season_points_100:10,season_points_250:15,season_all_year_long:15,season_defending_champion:15,season_dynasty:15,divine_season_master_of_ages:25};
 for(const [key,value] of Object.entries(expected)){assert(points.isSeasonAchievement(key,catalog));assert.equal(points.valueForKey(key,catalog),value);}
@@ -83,5 +85,5 @@ assert.equal(rank(careerAwards,'season',2033).length,0);
 const src=fs.readFileSync(path.join(__dirname,'../achievement-showcase.js'),'utf8');
 const context={window:{arcadeCountableAwards:countable},awards:[]};vm.createContext(context);
 vm.runInContext(src.slice(src.indexOf('  const uniqueAwards='),src.indexOf('  function progress('))+'globalThis.unlocked=unlocked;',context);
-for(const type of seasonTypes){context.awards=[{id:type+':DON',type,player:'DON',date:'2027-01-01'}];assert(context.unlocked('DON',{kind:type,category:'season'}));assert(!context.unlocked('VJG',{kind:type,category:'season'}));}
+for(const type of seasonTypes){context.awards=[{id:type+':DON',type,player:'DON',date:'2027-01-01'}];assert(context.unlocked('DON',{kind:type,category:catalog[type].category}));assert(!context.unlocked('VJG',{kind:type,category:catalog[type].category}));}
 console.log('PASS: 12 seasonal rarities, live threshold awards, 12 distinct months, Eastern time, future award guard, duplicate safety, repeat years, podium ties, career titles, archive repair, no season score feedback, gallery ownership');

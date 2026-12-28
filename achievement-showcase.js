@@ -16,7 +16,6 @@
     {id:'daily',name:'⚔️ Daily Challenge'},
     {id:'thursday',name:'🏆 Thursday Challenge'},
     {id:'monthly',name:'🌟 Game of the Month'},
-    {id:'participation',name:'🎮 Participation & Streaks'},
     {id:'gold',name:'🥇 Gold Mastery'},
     {id:'social',name:'💬 Social Achievements'},
     {id:'holiday',name:'🗓️ Holiday Legends'},
@@ -229,7 +228,7 @@
     ['thursday',thursday,'🏆','different Thursday Challenges'],
     ['monthly',monthly,'🌟','different monthly competitions']]){
     for(const [threshold,name] of items)
-      add(kind+'_participation:'+threshold,'participation',emoji,name,
+      add(kind+'_participation:'+threshold,kind,emoji,name,
           'Participate in '+threshold+' '+label+' with qualifying approved scores. Earlier milestones remain earned.',
           kind+'_participation',threshold);
   }
@@ -238,7 +237,7 @@
     ['thursday',[[3,'Three-Thursday Streak'],[5,'Five-Thursday Streak']],'Thursdays'],
     ['monthly',[[3,'Three-Month Streak'],[6,'Six-Month Streak']],'months']]){
     for(const [threshold,name] of items)
-      add(kind+'_streak:'+threshold,'participation','🔥',name,
+      add(kind+'_streak:'+threshold,kind,'🔥',name,
           'Participate in '+threshold+' consecutive '+label+'. Streaks count verified challenge events, not approval dates.',
           kind+'_streak',threshold);
   }
@@ -277,9 +276,8 @@
       'Make five distinct verified unsuccessful score submissions on the same game, then take Gold (#1) with a new verified score.',
       'never_give_up',0,'live',
       'One trophy per player lifetime. Requires an observed Gold takeover and five earlier approved attempts below the previous Gold score.');
-  // Social trophies are catalogued as planned until an authenticated,
-  // server-verifiable social audit and player identity mapping are deployed.
-  // The existing browser-entered initials and device token are NOT award proof.
+  // Social trophies use the prospective server-recorded social event audit.
+  // Self-entered initials are not authenticated identity; never award in the browser.
   const socialMilestones=[
     [1,'Trash Talk Rookie','Props Giver'],
     [5,'Trash Talk Regular','Hi 5!'],
@@ -288,14 +286,14 @@
     [50,'Master of Banter','Community Champion'],
     [100,'Arcade Mouthpiece','Props Legend']
   ];
-  for(const [days,talkName,propsName] of socialMilestones){
+  for(const [credits,talkName,propsName] of socialMilestones){
     for(const [kind,name,emoji,description] of [
       ['trash_talk',talkName,'💬','Post qualifying Trash Talk (including community-wide posts)'],
-      ['give_props',propsName,'🪙','Give a qualifying positive reaction to another player']
+      ['give_props',propsName,'🪙',"Give any qualifying reaction (positive or negative) to another player's score"]
     ]){
-      add('social_'+kind+':'+days,'social',emoji,name,
-        description+' on '+days+' different Eastern calendar day'+(days===1?'':'s')+'. Only one credit per player per day for this activity; extra posts or reactions that day do not increase progress.',
-        'social_'+kind,days,'live',
+      add('social_'+kind+':'+credits,'social',emoji,name,
+        description+' '+credits+' time'+(credits===1?'':'s')+'. Up to three qualifying '+(kind==='give_props'?'reactions':'posts')+' per player per Eastern calendar day count toward this milestone.'+(kind==='give_props'?' Self-props never count, and each score can count only once per day.':''),
+        'social_'+kind,credits,'live',
         'Prospective server-recorded activity; player initials are self-entered. Historical posts do not automatically unlock trophies.');
     }
   }
@@ -444,7 +442,7 @@
     ['season_defending_champion','🛡️','Defending Champion','Win two consecutive finalized Trophy Hunters Seasons.',0,'Lifetime milestone. Shared championships count. Never contributes to Season points.'],
     ['season_dynasty','🏛️','The Dynasty','Win three finalized Trophy Hunters Seasons in total.',0,'Lifetime milestone. Wins need not be consecutive. Shared championships count. Never contributes to Season points.'],
     ['divine_season_master_of_ages','💎','Master of the Ages','Win five finalized Trophy Hunters Seasons in total.',0,'Lifetime Divine milestone. Shared championships count. Never contributes to Season points.']
-  ]) add(id,'season',emoji,name,description,id,threshold,'live',note);
+  ]) add(id,id==='divine_season_master_of_ages'?'divine':'season',emoji,name,description,id,threshold,'live',note);
   const unknownRarities=entries.filter(entry=>!Object.prototype.hasOwnProperty.call(APPROVED_RARITY,entry.id));
   const unusedRarities=Object.keys(APPROVED_RARITY).filter(id=>!entries.some(entry=>entry.id===id));
   const duplicateIds=entries.filter((entry,i)=>entries.findIndex(other=>other.id===entry.id)!==i);
