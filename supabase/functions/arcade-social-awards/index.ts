@@ -1,4 +1,4 @@
-import {evaluateSocialAwards,validPlayer} from './rules.mjs';
+import {evaluateSocialActivity,validPlayer} from './rules.mjs';
 const origin="https://g1lgamesh20.github.io";
 const cors={"Access-Control-Allow-Origin":origin,"Access-Control-Allow-Methods":"GET, OPTIONS","Access-Control-Allow-Headers":"content-type","Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"};
 const respond=(status:number,payload:unknown)=>new Response(JSON.stringify(payload),{status,headers:cors});
@@ -37,7 +37,16 @@ Deno.serve(async(req:Request)=>{
     if(id&&validPlayer(s?.name))scorer.set(id,s.name.trim().toUpperCase());
    }
   }
-  const awards=evaluateSocialAwards(events,scorer);
-  return respond(200,{schema_version:1,awards,award_count:awards.length,prospective_only:true});
+  const {awards,progress}=evaluateSocialActivity(events,scorer);
+  // Other consumers retain the original awards-only contract. Only the gallery
+  // requests aggregate progress. Failure of the supplemental RPC never blocks awards.
+  let competitive_progress=null;
+  if(new URL(req.url).searchParams.get("progress")==="1"){
+   try{
+    const result=await fetch(url+"/rest/v1/rpc/arcade_trophy_progress_metrics",{method:"POST",headers:{"apikey":key,"Authorization":"Bearer "+key,"Content-Type":"application/json"},body:"{}",signal:AbortSignal.timeout(5000)});
+    if(result.ok){const rows=await result.json();if(Array.isArray(rows))competitive_progress=rows;}
+   }catch(e){console.warn("Supplemental trophy progress unavailable",String(e));}
+  }
+  return respond(200,{schema_version:1,awards,award_count:awards.length,prospective_only:true,progress,competitive_progress});
  }catch(e){console.error("Social award evaluation",String(e));return respond(503,{error:"Social trophies temporarily unavailable"});}
 });
