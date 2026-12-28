@@ -1,0 +1,63 @@
+// Pure, deterministic social milestone evaluator shared by the deployed Edge
+// Function and the offline regression suite. Only server-audited events enter it.
+export const THRESHOLDS=[1,5,10,25,50,100];
+export const DAILY_CAP=3;
+export const REACTIONS=new Set(['heart','invader','joystick','gamepad','quarter','trophy','poop','angry']);
+const talkNames=['Trash Talk Rookie','Trash Talk Regular','Trash Talk Veteran','Trash Talk Legend','Master of Banter','Arcade Mouthpiece'];
+const propsNames=['Props Giver','Hi 5!','Good Sport','Hype Squad','Community Champion','Props Legend'];
+export const validPlayer=s=>typeof s==='string'&&/^[A-Z0-9 ]{1,3}$/.test(s)&&!!s.trim();
+const dateFmt=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'});
+export const eastDay=timestamp=>dateFmt.format(new Date(timestamp));
+export function evaluateSocialAwards(events,scorer,now=new Date()){
+ if(!Array.isArray(events)||!(scorer instanceof Map)||!Number.isFinite(+now))throw Error('Invalid social evidence');
+ const groups=new Map(),machine=new Map(),seen=new Set();
+ const daySet=(map,key,day)=>{
+  if(!map.has(key))map.set(key,new Map());
+  const days=map.get(key);
+  if(!days.has(day))days.set(day,new Set());
+  return days.get(day);
+ };
+ for(const e of events){
+  if(!validPlayer(e?.player_initials)||!['trash_talk','give_props'].includes(e?.kind))continue;
+  if(e.source_id==null||!['reaction','score_comment','community_comment'].includes(e.source_type))continue;
+  const time=Date.parse(e.occurred_at);
+  if(!Number.isFinite(time)||time>+now)continue;
+  const player=e.player_initials.trim(),day=eastDay(time),evidence=e.source_type+':'+String(e.source_id);
+  if(seen.has(evidence))continue;
+  let creditKey=evidence;
+  if(e.kind==='give_props'){
+   if(e.source_type!=='reaction'||!REACTIONS.has(e.reaction)||e.score_id==null)continue;
+   const score=String(e.score_id),rawRecipient=scorer.get(score);
+   if(!validPlayer(rawRecipient)||rawRecipient.trim()===player)continue;
+   const recipient=rawRecipient.trim();
+   // Replacing/removing/re-adding a reaction to the same score cannot farm
+   // multiple credits in one day. Different scores may belong to one recipient.
+   creditKey=score;
+   daySet(machine,player,day).add(recipient);
+  }else if(!['score_comment','community_comment'].includes(e.source_type))continue;
+  seen.add(evidence);
+  daySet(groups,e.kind+':'+player,day).add(creditKey);
+ }
+ const awards=[];
+ for(const [key,days] of groups){
+  const split=key.indexOf(':'),kind=key.slice(0,split),player=key.slice(split+1);
+  // Repeat each Eastern date up to three times; the threshold's actual date
+  // is the date of the nth credited action, not the nth distinct day.
+  const dates=[...days.entries()].sort(([a],[b])=>a.localeCompare(b))
+   .flatMap(([day,credits])=>Array(Math.min(DAILY_CAP,credits.size)).fill(day));
+  THRESHOLDS.forEach((threshold,index)=>{
+   if(dates.length<threshold)return;
+   const type='social_'+kind;
+   awards.push({id:type+':'+player+':'+threshold,type,name:(kind==='trash_talk'?talkNames:propsNames)[index],player,date:dates[threshold-1],
+    milestone:threshold,verification_method:'server_recorded_social_activity_user_supplied_initials'});
+  });
+ }
+ // The secret's requirement remains three DIFFERENT score recipients on one
+ // Eastern day, with every supported reaction now eligible.
+ for(const [player,days] of machine){
+  const dates=[...days.entries()].filter(([,recipients])=>recipients.size>=3).map(([day])=>day).sort();
+  if(dates.length)awards.push({id:'secret_props_machine:'+player,type:'secret_props_machine',name:'PROPS MACHINE!',player,date:dates[0],
+   verification_method:'server_recorded_three_distinct_score_recipients_user_supplied_initials'});
+ }
+ return awards.sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id));
+}
