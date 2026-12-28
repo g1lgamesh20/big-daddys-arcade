@@ -1518,7 +1518,7 @@
       "date": "2026-12-28",
       "game_id": "72620",
       "game": "Gauntlet",
-      "schedule_source": "daily-champion.json",
+      "schedule_source": "daily-champion-history.json",
       "participants": [],
       "champions": [],
       "verified_results": [],
