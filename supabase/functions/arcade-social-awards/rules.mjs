@@ -8,7 +8,7 @@ const propsNames=['Props Giver','Hi 5!','Good Sport','Hype Squad','Community Cha
 export const validPlayer=s=>typeof s==='string'&&/^[A-Z0-9 ]{1,3}$/.test(s)&&!!s.trim();
 const dateFmt=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'});
 export const eastDay=timestamp=>dateFmt.format(new Date(timestamp));
-export function evaluateSocialAwards(events,scorer,now=new Date()){
+export function evaluateSocialActivity(events,scorer,now=new Date()){
  if(!Array.isArray(events)||!(scorer instanceof Map)||!Number.isFinite(+now))throw Error('Invalid social evidence');
  const groups=new Map(),machine=new Map(),seen=new Set();
  const daySet=(map,key,day)=>{
@@ -38,13 +38,14 @@ export function evaluateSocialAwards(events,scorer,now=new Date()){
   seen.add(evidence);
   daySet(groups,e.kind+':'+player,day).add(creditKey);
  }
- const awards=[];
+ const awards=[],progress=Object.create(null);
  for(const [key,days] of groups){
   const split=key.indexOf(':'),kind=key.slice(0,split),player=key.slice(split+1);
   // Repeat each Eastern date up to three times; the threshold's actual date
   // is the date of the nth credited action, not the nth distinct day.
   const dates=[...days.entries()].sort(([a],[b])=>a.localeCompare(b))
    .flatMap(([day,credits])=>Array(Math.min(DAILY_CAP,credits.size)).fill(day));
+  (progress[player]??={social_trash_talk:0,social_give_props:0})['social_'+kind]=dates.length;
   THRESHOLDS.forEach((threshold,index)=>{
    if(dates.length<threshold)return;
    const type='social_'+kind;
@@ -59,5 +60,8 @@ export function evaluateSocialAwards(events,scorer,now=new Date()){
   if(dates.length)awards.push({id:'secret_props_machine:'+player,type:'secret_props_machine',name:'PROPS MACHINE!',player,date:dates[0],
    verification_method:'server_recorded_three_distinct_score_recipients_user_supplied_initials'});
  }
- return awards.sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id));
+ return {awards:awards.sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id)),progress};
 }
+
+// Preserve the original award-only evaluator contract.
+export function evaluateSocialAwards(events,scorer,now=new Date()){return evaluateSocialActivity(events,scorer,now).awards;}
