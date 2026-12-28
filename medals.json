@@ -1,6 +1,16 @@
 {
-  "updated_at": "2026-12-28T21:31:17.666043+00:00",
+  "updated_at": "2026-12-28T22:18:55.021156+00:00",
   "alerts": [
+    {
+      "id": "402053",
+      "player": "DON",
+      "game": "Gauntlet",
+      "game_id": "72620",
+      "score": 5250,
+      "date": "2026-12-28 16:14:41",
+      "rank": 2,
+      "medal": "silver"
+    },
     {
       "id": "401818",
       "player": "SPC",
@@ -990,16 +1000,6 @@
       "game_id": "50241",
       "score": 10650,
       "date": "2026-12-03 22:35:04",
-      "rank": 2,
-      "medal": "silver"
-    },
-    {
-      "id": "393185",
-      "player": "DON",
-      "game": "NIBBLER",
-      "game_id": "50240",
-      "score": 16240,
-      "date": "2026-12-03 22:22:34",
       "rank": 2,
       "medal": "silver"
     }

@@ -3699,6 +3699,20 @@
       "win_rule": "strictly_greater_than_locked_starting_champion_score"
     },
     {
+      "id": "personal_best_milestone:DON:10",
+      "event_key": "personal_best:402053",
+      "type": "personal_best_milestone",
+      "name": "Personal Best! x10",
+      "player": "DON",
+      "date": "2026-12-28",
+      "game": "Personal Best Challenge",
+      "milestone": 10,
+      "score_id": "402053",
+      "original_submitted_at_et": "2026-12-28T17:14:41-05:00",
+      "verified_at": "2026-12-28T22:18:55.932167+00:00",
+      "verification_method": "postcutover_approved_iscored_personal_best_evidence"
+    },
+    {
       "id": "social_give_props:DON:10",
       "type": "social_give_props",
       "name": "Good Sport",
