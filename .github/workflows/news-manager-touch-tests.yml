@@ -19,7 +19,6 @@ jobs:
           python-version: '3.12'
       - name: Install browser test runner
         run: |
-          pip install playwright==1.51.0
-          python -m playwright install --with-deps chromium
+          pip install playwright==1.57.0
       - name: Verify mobile text entry during news refresh
         run: python tests/news_manager_touch_browser.py

@@ -7,7 +7,7 @@ JS = (ROOT / "arcade-news-operator.js").read_text().replace(
     "export function mountArcadeNewsOperator", "function mountArcadeNewsOperator", 1
 )
 with sync_playwright() as pw:
-    browser = pw.chromium.launch()
+    browser = pw.chromium.launch(channel='chrome', headless=True)
     context = browser.new_context(**pw.devices["iPhone 13"])
     page = context.new_page()
     # Layer the manager over the same fixed public News overlay used in production.
