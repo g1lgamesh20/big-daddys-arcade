@@ -232,5 +232,12 @@
     "scoring_rule": "points:descending",
     "observed_at": "2026-12-28T04:42:34.928291+00:00",
     "evidence": "pre_start_approved_iscored_score_snapshot"
+  },
+  "2026-12-29": {
+    "game_id": "50229",
+    "starting_champion_score": 1844,
+    "scoring_rule": "points:descending",
+    "observed_at": "2026-12-28T06:01:18.252642+00:00",
+    "evidence": "pre_start_approved_iscored_score_snapshot"
   }
 }
