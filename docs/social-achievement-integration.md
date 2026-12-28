@@ -1,82 +1,41 @@
-# Social achievements — safe implementation boundary
+# Social trophy rules (updated December 28, 2026)
 
-## Status
-The milestone rules and Hall of Achievements **COMING SOON** catalog are in this
-pull request. **No live social trophies are granted**, no existing awards are
-modified, and no score/medal/push logic is changed.
+The active server-side audit records prospective activity from November 25, 2026
+(19:45:59 UTC). Social initials are self-entered, not authenticated identity;
+browser events cannot write a permanent trophy directly. No changes to social
+posting permissions or personal push notifications.
 
-## Rules
-- Separate tracks: Trash Talk and Give Props.
-- For each track, at most **one credited day per verified player per
-  America/New_York calendar day**. A hundred clicks or comments in one day = 1.
-- Milestones stack permanently at **1, 5, 10, 25, 50 and 100** distinct days;
-  higher milestones never replace lower ones.
-- Trash Talk includes score-specific and arcade-wide comments. Deleting/invalid
-  posts is not evidence; authoritative backend determines whether events remain active.
-- Give Props counts only positive reactions (heart, invader, joystick, gamepad,
-  quarter, trophy), never dislike/angry. No self-reactions. Switching reactions,
-  retries and duplicates do not create additional credits.
-- No new PAPA ranking points or per-award push notifications.
+- Separate Give Props and Trash Talk tracks, each capped at **three qualifying
+  credits per player per America/New_York calendar day**.
+- Milestones remain 1, 5, 10, 25, 50 and 100 cumulative credits; no consecutive-day
+  requirement. Existing trophy IDs, values, dates and awards are permanent.
+- Give Props accepts all eight supported reactions: heart, invader, joystick,
+  gamepad, quarter, trophy, poop and angry. The approved score owner must be
+  known and different from the reacting player. One score per player per day
+  counts once even when an emoji is changed or removed and re-added.
+  Props Machine continues to require three distinct recipients on the same day;
+  positive or negative reactions qualify.
+- Trash Talk includes score-specific and community-wide posts. Distinct
+  server-recorded posts qualify; duplicates do not.
+- After the app update, the server evaluates the retained audit history under
+  the expanded rules. Previously excluded negative reactions since audit
+  launch are copied idempotently from the reaction journal (see
+  `docs/social-trophy-audit-2026-12-28.sql`). No pre-launch events are imported.
+- The public read-only award feed remains schema version 1 with the
+  `prospective_only` marker. `tools/social_trophy_sync.py` appends only missing
+  IDs, never overwrites existing trophies. No pushes are initiated by this sync.
 
-## What the existing app actually does
-The browser sends initials, a device token, and Turnstile verification to
-Supabase Edge Functions. Those mechanisms protect posting but **do not
-authenticate a player identity**. No Edge Function source or authenticated
-social event export is stored in this GitHub repo.
+## Deployment and tests
 
-## Trusted integration required before enabling awards
-1. **Registration codes and sign-in are on hold.** Continue to use the existing
-   three-character arcade initials for social interactions. Browser-supplied
-   initials are not verified player identity, so do not present their activity
-   as verified official awards.
-2. In Supabase server-side code, keep immutable event IDs, authenticated actor,
-   score owner / target, created_at with timezone, event type, server-side active
-   status, and any deletion/reaction replacement history.
-3. Generate an **operator-authenticated or service-authenticated audit** from
-   that backend. Only the trusted server may set `identity_verified` and
-   `trusted_source=authenticated_social_audit`. Never accept these flags from
-   player-submitted JSON or an anonymous endpoint.
-4. Integrate `tools/social_achievement_rules.py:awards_due` into a protected
-   job with reviewable, idempotent award-ledger writes and audit/revocation
-   policy. Do **not** plug it into the current public score refresh Action.
-5. Run end-to-end tests on iOS/Android and Supabase for identity spoofing,
-   duplicate requests, self-props, deleting comments, toggled reactions, ET
-   midnight/DST, pending verification, and trophy correction before enabling.
-6. Historical posts should be credited **only if** actor identity and the
-   individual event can be verified from retained trustworthy records. Never
-   fabricate historical credit.
+The active Supabase Edge Function is versioned in
+`supabase/functions/arcade-social-awards/`. It reads the restricted audit with
+its server-side service role, resolves score ownership using the existing
+approved-score feed, and returns public award rows only. The SQL file preserves
+the existing trigger security context/privileges.
 
-## Example input for **unit testing only**
-```json
-{
-  "event_id": "server-event-id",
-  "event_kind": "give_props",
-  "actor_player": "DON",
-  "target_player": "RDG",
-  "reaction": "quarter",
-  "created_at": "2026-11-19T16:01:00Z",
-  "identity_verified": true,
-  "active": true,
-  "trusted_source": "authenticated_social_audit"
-}
-```
-This JSON shape alone does **not** confer trust and is not a public award API.
-
-## Current small-group decision — initials only
-
-**No registration codes, account creation, device-linking setup, player PINs or
-recurring sign-in.** Keep the arcade accessible to its small group of regulars
-using the same 1–3 character iScored initials already used for Trash Talk and
-Give Props. Do not change the existing social write endpoints or UI.
-
-The social milestone catalogue and pure, fail-closed test engine are staged
-for later use, but the trophies remain **COMING SOON**. Current social initials
-can be imitated, so browser events cannot become permanent VERIFIED trophies
-or influence Trophy Hunters without a separate approved trust model.
-We are **not** imposing registration as a prerequisite on players now.
-
-If revisited in the future, first discuss a low-friction approach with the
-operator; do not automatically implement one-time codes. Continue to observe
-one credited Trash Talk day and one credited positive Give Props day maximum
-per player per America/New_York calendar day when eligible awarding is safely
-introduced. Historical entries must not be treated as verified on initials alone.
+Run `node tools/test_social_edge_awards.mjs` for the actual Edge evaluator and
+mocked endpoint; `python tools/test_social_trophy_sync.py` for safe ledger
+merging; and `python tools/test_social_achievement_rules.py` for the separate
+fail-closed authenticated-audit preview. The preview is not a live award job;
+it requires server-verified actor and score identity, and never trusts browser
+assertions.
