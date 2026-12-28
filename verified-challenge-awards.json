@@ -3688,6 +3688,15 @@
       "starting_champion_evidence": "pre_start_approved_iscored_score_snapshot",
       "gold_level": true,
       "win_rule": "strictly_greater_than_locked_starting_champion_score"
+    },
+    {
+      "id": "social_give_props:DON:5",
+      "type": "social_give_props",
+      "name": "Hi 5!",
+      "player": "DON",
+      "date": "2026-12-28",
+      "verification_method": "prospective_server_recorded_social_event_self_entered_initials",
+      "milestone": 5
     }
   ],
   "verified_plays": [
