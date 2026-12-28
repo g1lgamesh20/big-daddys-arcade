@@ -1,5 +1,5 @@
 
-const CACHE = 'hall-of-legends-v68-social-trophy-refinement';
+const CACHE = 'hall-of-legends-v69-rival-fire';
 
 const FILES = [
   './',
