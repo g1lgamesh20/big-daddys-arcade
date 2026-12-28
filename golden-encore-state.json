@@ -2050,17 +2050,17 @@
       ]
     },
     "71993": {
-      "score": 102650,
+      "score": 104590,
       "scoring_rule": "points:descending",
       "holders": [
-        "FO"
+        "SPC"
       ],
       "game": "Black Hole",
       "winning_scores": [
         {
-          "player": "FO",
-          "score": 102650,
-          "score_id": "397631",
+          "player": "SPC",
+          "score": 104590,
+          "score_id": "401786",
           "game": "Black Hole"
         }
       ]
@@ -4820,49 +4820,49 @@
       ]
     },
     "115016": {
-      "score": 1905630,
+      "score": 2764080,
       "scoring_rule": "points:descending",
       "holders": [
-        "FO"
+        "SPC"
       ],
       "game": "Cactus Jack's",
       "winning_scores": [
         {
-          "player": "FO",
-          "score": 1905630,
-          "score_id": "397634",
+          "player": "SPC",
+          "score": 2764080,
+          "score_id": "401797",
           "game": "Cactus Jack's"
         }
       ]
     },
     "115017": {
-      "score": 136965260,
+      "score": 139487280,
       "scoring_rule": "points:descending",
       "holders": [
-        "FO"
+        "SPC"
       ],
       "game": "Rescue 911 (Gottlieb 1994)",
       "winning_scores": [
         {
-          "player": "FO",
-          "score": 136965260,
-          "score_id": "397633",
+          "player": "SPC",
+          "score": 139487280,
+          "score_id": "401809",
           "game": "Rescue 911 (Gottlieb 1994)"
         }
       ]
     },
     "115018": {
-      "score": 52622720,
+      "score": 59571810,
       "scoring_rule": "points:descending",
       "holders": [
-        "FO"
+        "SPC"
       ],
       "game": "Wipe Out",
       "winning_scores": [
         {
-          "player": "FO",
-          "score": 52622720,
-          "score_id": "397632",
+          "player": "SPC",
+          "score": 59571810,
+          "score_id": "401818",
           "game": "Wipe Out"
         }
       ]

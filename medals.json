@@ -1,6 +1,46 @@
 {
-  "updated_at": "2026-12-28T20:10:44.937553+00:00",
+  "updated_at": "2026-12-28T21:26:38.492850+00:00",
   "alerts": [
+    {
+      "id": "401818",
+      "player": "SPC",
+      "game": "Wipe Out",
+      "game_id": "115018",
+      "score": 59571810,
+      "date": "2026-12-28 11:50:05",
+      "rank": 1,
+      "medal": "gold"
+    },
+    {
+      "id": "401809",
+      "player": "SPC",
+      "game": "Rescue 911 (Gottlieb 1994)",
+      "game_id": "115017",
+      "score": 139487280,
+      "date": "2026-12-28 11:45:35",
+      "rank": 1,
+      "medal": "gold"
+    },
+    {
+      "id": "401797",
+      "player": "SPC",
+      "game": "Cactus Jack's",
+      "game_id": "115016",
+      "score": 2764080,
+      "date": "2026-12-28 11:33:57",
+      "rank": 1,
+      "medal": "gold"
+    },
+    {
+      "id": "401786",
+      "player": "SPC",
+      "game": "Black Hole",
+      "game_id": "71993",
+      "score": 104590,
+      "date": "2026-12-28 11:29:23",
+      "rank": 1,
+      "medal": "gold"
+    },
     {
       "id": "401345",
       "player": "SPC",
@@ -962,46 +1002,6 @@
       "date": "2026-12-03 22:22:34",
       "rank": 2,
       "medal": "silver"
-    },
-    {
-      "id": "393183",
-      "player": "SPC",
-      "game": "NIBBLER",
-      "game_id": "50240",
-      "score": 17580,
-      "date": "2026-12-03 22:18:48",
-      "rank": 1,
-      "medal": "gold"
-    },
-    {
-      "id": "393138",
-      "player": "POD",
-      "game": "Street Fighter II Hyper Fighting",
-      "game_id": "73285",
-      "score": 4400,
-      "date": "2026-12-03 20:51:53",
-      "rank": 1,
-      "medal": "gold"
-    },
-    {
-      "id": "393135",
-      "player": "VJG",
-      "game": "Noahs Ark",
-      "game_id": "50307",
-      "score": 6450,
-      "date": "2026-12-03 20:51:23",
-      "rank": 2,
-      "medal": "silver"
-    },
-    {
-      "id": "393134",
-      "player": "POD",
-      "game": "Super Street Fighter 2 Turbo",
-      "game_id": "73286",
-      "score": 1800,
-      "date": "2026-12-03 20:50:28",
-      "rank": 1,
-      "medal": "gold"
     }
   ]
 }

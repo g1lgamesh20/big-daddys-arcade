@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-28T20:10:44.937553+00:00",
+  "updated_at": "2026-12-28T21:26:38.492850+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
     {
       "player": "DON",
-      "points": 22934,
+      "points": 22929,
       "games": 238,
       "gold": 161,
-      "silver": 59,
-      "bronze": 13
+      "silver": 58,
+      "bronze": 14
     },
     {
       "player": "SPC",
-      "points": 9805,
-      "games": 103,
-      "gold": 61,
+      "points": 10205,
+      "games": 107,
+      "gold": 65,
       "silver": 28,
       "bronze": 11
     },
@@ -69,10 +69,10 @@
     },
     {
       "player": "FO",
-      "points": 1985,
+      "points": 1945,
       "games": 22,
-      "gold": 7,
-      "silver": 4,
+      "gold": 3,
+      "silver": 8,
       "bronze": 4
     },
     {
@@ -300,6 +300,64 @@
         }
       ]
     },
+    "SPC": {
+      "categories": {
+        "Pinball": 5,
+        "Driving": 5,
+        "Arcade": 92,
+        "Console": 5
+      },
+      "strongest": [
+        {
+          "game": "NIBBLER",
+          "game_id": "50240",
+          "rank": 1,
+          "competitors": 8
+        },
+        {
+          "game": "Castlevania",
+          "game_id": "50391",
+          "rank": 1,
+          "competitors": 6
+        },
+        {
+          "game": "Commando",
+          "game_id": "50026",
+          "rank": 1,
+          "competitors": 6
+        },
+        {
+          "game": "Outrun",
+          "game_id": "50101",
+          "rank": 1,
+          "competitors": 6
+        },
+        {
+          "game": "Amidar",
+          "game_id": "50014",
+          "rank": 1,
+          "competitors": 5
+        },
+        {
+          "game": "Angler Dangler",
+          "game_id": "50217",
+          "rank": 1,
+          "competitors": 5
+        },
+        {
+          "game": "Fishing Derby",
+          "game_id": "73125",
+          "rank": 1,
+          "competitors": 5
+        },
+        {
+          "game": "Flicky",
+          "game_id": "50037",
+          "rank": 1,
+          "competitors": 5
+        }
+      ]
+    },
     "FO": {
       "categories": {
         "Pinball": 9,
@@ -315,26 +373,8 @@
           "competitors": 5
         },
         {
-          "game": "Black Hole",
-          "game_id": "71993",
-          "rank": 1,
-          "competitors": 2
-        },
-        {
-          "game": "Cactus Jack's",
-          "game_id": "115016",
-          "rank": 1,
-          "competitors": 1
-        },
-        {
           "game": "E.T.",
           "game_id": "113221",
-          "rank": 1,
-          "competitors": 1
-        },
-        {
-          "game": "Rescue 911 (Gottlieb 1994)",
-          "game_id": "115017",
           "rank": 1,
           "competitors": 1
         },
@@ -345,16 +385,34 @@
           "competitors": 1
         },
         {
-          "game": "Wipe Out",
-          "game_id": "115018",
-          "rank": 1,
-          "competitors": 1
-        },
-        {
           "game": "Joust",
           "game_id": "50051",
           "rank": 2,
           "competitors": 8
+        },
+        {
+          "game": "Back to the Future",
+          "game_id": "86258",
+          "rank": 2,
+          "competitors": 4
+        },
+        {
+          "game": "Dragster",
+          "game_id": "50333",
+          "rank": 2,
+          "competitors": 4
+        },
+        {
+          "game": "Black Hole",
+          "game_id": "71993",
+          "rank": 2,
+          "competitors": 3
+        },
+        {
+          "game": "Aliens",
+          "game_id": "86264",
+          "rank": 2,
+          "competitors": 2
         }
       ]
     },
@@ -526,64 +584,6 @@
           "game": "Ghosts 'n Goblins",
           "game_id": "50042",
           "rank": 2,
-          "competitors": 5
-        }
-      ]
-    },
-    "SPC": {
-      "categories": {
-        "Pinball": 1,
-        "Driving": 5,
-        "Arcade": 92,
-        "Console": 5
-      },
-      "strongest": [
-        {
-          "game": "NIBBLER",
-          "game_id": "50240",
-          "rank": 1,
-          "competitors": 8
-        },
-        {
-          "game": "Castlevania",
-          "game_id": "50391",
-          "rank": 1,
-          "competitors": 6
-        },
-        {
-          "game": "Commando",
-          "game_id": "50026",
-          "rank": 1,
-          "competitors": 6
-        },
-        {
-          "game": "Outrun",
-          "game_id": "50101",
-          "rank": 1,
-          "competitors": 6
-        },
-        {
-          "game": "Amidar",
-          "game_id": "50014",
-          "rank": 1,
-          "competitors": 5
-        },
-        {
-          "game": "Angler Dangler",
-          "game_id": "50217",
-          "rank": 1,
-          "competitors": 5
-        },
-        {
-          "game": "Fishing Derby",
-          "game_id": "73125",
-          "rank": 1,
-          "competitors": 5
-        },
-        {
-          "game": "Flicky",
-          "game_id": "50037",
-          "rank": 1,
           "competitors": 5
         }
       ]
@@ -1209,12 +1209,12 @@
       "rank": 1
     },
     {
-      "player": "FO",
+      "player": "SPC",
       "game": "Black Hole",
       "game_id": "71993",
-      "score": 102650,
-      "date": "2026-12-17 20:25:46",
-      "score_id": "397631",
+      "score": 104590,
+      "date": "2026-12-28 11:29:23",
+      "score_id": "401786",
       "rank": 1
     },
     {
@@ -1344,12 +1344,12 @@
       "rank": 1
     },
     {
-      "player": "FO",
+      "player": "SPC",
       "game": "Cactus Jack's",
       "game_id": "115016",
-      "score": 1905630,
-      "date": "2026-12-17 20:50:20",
-      "score_id": "397634",
+      "score": 2764080,
+      "date": "2026-12-28 11:33:57",
+      "score_id": "401797",
       "rank": 1
     },
     {
@@ -2905,12 +2905,12 @@
       "rank": 1
     },
     {
-      "player": "FO",
+      "player": "SPC",
       "game": "Rescue 911 (Gottlieb 1994)",
       "game_id": "115017",
-      "score": 136965260,
-      "date": "2026-12-17 20:48:58",
-      "score_id": "397633",
+      "score": 139487280,
+      "date": "2026-12-28 11:45:35",
+      "score_id": "401809",
       "rank": 1
     },
     {
@@ -3618,12 +3618,12 @@
       "rank": 1
     },
     {
-      "player": "FO",
+      "player": "SPC",
       "game": "Wipe Out",
       "game_id": "115018",
-      "score": 52622720,
-      "date": "2026-12-17 20:47:51",
-      "score_id": "397632",
+      "score": 59571810,
+      "date": "2026-12-28 11:50:05",
+      "score_id": "401818",
       "rank": 1
     },
     {
@@ -4080,12 +4080,12 @@
     },
     {
       "kind": "champion",
-      "player": "FO",
+      "player": "SPC",
       "game": "Black Hole",
       "game_id": "71993",
-      "score": 102650,
-      "date": "2026-12-17 20:25:46",
-      "score_id": "397631",
+      "score": 104590,
+      "date": "2026-12-28 11:29:23",
+      "score_id": "401786",
       "rank": 1
     },
     {
@@ -4230,12 +4230,12 @@
     },
     {
       "kind": "champion",
-      "player": "FO",
+      "player": "SPC",
       "game": "Cactus Jack's",
       "game_id": "115016",
-      "score": 1905630,
-      "date": "2026-12-17 20:50:20",
-      "score_id": "397634",
+      "score": 2764080,
+      "date": "2026-12-28 11:33:57",
+      "score_id": "401797",
       "rank": 1
     },
     {
@@ -5964,12 +5964,12 @@
     },
     {
       "kind": "champion",
-      "player": "FO",
+      "player": "SPC",
       "game": "Rescue 911 (Gottlieb 1994)",
       "game_id": "115017",
-      "score": 136965260,
-      "date": "2026-12-17 20:48:58",
-      "score_id": "397633",
+      "score": 139487280,
+      "date": "2026-12-28 11:45:35",
+      "score_id": "401809",
       "rank": 1
     },
     {
@@ -6756,12 +6756,12 @@
     },
     {
       "kind": "champion",
-      "player": "FO",
+      "player": "SPC",
       "game": "Wipe Out",
       "game_id": "115018",
-      "score": 52622720,
-      "date": "2026-12-17 20:47:51",
-      "score_id": "397632",
+      "score": 59571810,
+      "date": "2026-12-28 11:50:05",
+      "score_id": "401818",
       "rank": 1
     },
     {
@@ -6887,6 +6887,51 @@
     {
       "kind": "recent",
       "player": "SPC",
+      "game": "Wipe Out",
+      "game_id": "115018",
+      "score": 59571810,
+      "date": "2026-12-28 11:50:05",
+      "score_id": "401818"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "Rescue 911 (Gottlieb 1994)",
+      "game_id": "115017",
+      "score": 139487280,
+      "date": "2026-12-28 11:45:35",
+      "score_id": "401809"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "Cactus Jack's",
+      "game_id": "115016",
+      "score": 2764080,
+      "date": "2026-12-28 11:33:57",
+      "score_id": "401797"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "Black Hole",
+      "game_id": "71993",
+      "score": 104590,
+      "date": "2026-12-28 11:29:23",
+      "score_id": "401786"
+    },
+    {
+      "kind": "recent",
+      "player": "DON",
+      "game": "Zookeeper",
+      "game_id": "50046",
+      "score": 37390,
+      "date": "2026-12-27 18:10:26",
+      "score_id": "401539"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
       "game": "up n down",
       "game_id": "50331",
       "score": 13670,
@@ -6946,51 +6991,6 @@
       "score": 24320,
       "date": "2026-12-26 22:04:25",
       "score_id": "400962"
-    },
-    {
-      "kind": "recent",
-      "player": "DON",
-      "game": "Bubbles",
-      "game_id": "114095",
-      "score": 19570,
-      "date": "2026-12-26 22:03:33",
-      "score_id": "400961"
-    },
-    {
-      "kind": "recent",
-      "player": "DON",
-      "game": "Bubbles",
-      "game_id": "114095",
-      "score": 18290,
-      "date": "2026-12-26 22:03:02",
-      "score_id": "400960"
-    },
-    {
-      "kind": "recent",
-      "player": "DON",
-      "game": "Bubbles",
-      "game_id": "114095",
-      "score": 13340,
-      "date": "2026-12-26 22:02:25",
-      "score_id": "400959"
-    },
-    {
-      "kind": "recent",
-      "player": "DON",
-      "game": "Bubbles",
-      "game_id": "114095",
-      "score": 13280,
-      "date": "2026-12-26 22:01:50",
-      "score_id": "400958"
-    },
-    {
-      "kind": "recent",
-      "player": "DON",
-      "game": "Depthcharge",
-      "game_id": "115244",
-      "score": 815,
-      "date": "2026-12-26 21:54:52",
-      "score_id": "400952"
     }
   ],
   "total_games": 309,
@@ -7082,15 +7082,15 @@
       "GPS": 100
     },
     "2026-12-28": {
-      "DON": 22934,
-      "SPC": 9805,
+      "DON": 22929,
+      "SPC": 10205,
       "VJG": 9421,
       "DAY": 3602,
       "KAK": 3018,
       "RDG": 2785,
       "POD": 2484,
       "RPS": 2023,
-      "FO": 1985,
+      "FO": 1945,
       "SMS": 1050,
       "BGR": 863,
       "BOB": 669,

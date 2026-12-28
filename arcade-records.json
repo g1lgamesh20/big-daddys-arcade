@@ -1,6 +1,50 @@
 {
-  "updated_at": "2026-12-28T20:10:44.937553+00:00",
+  "updated_at": "2026-12-28T21:26:38.492850+00:00",
   "records": [
+    {
+      "id": "401818",
+      "player": "SPC",
+      "game": "Wipe Out",
+      "game_id": "115018",
+      "score": 59571810,
+      "date": "2026-12-28 11:50:05",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "401809",
+      "player": "SPC",
+      "game": "Rescue 911 (Gottlieb 1994)",
+      "game_id": "115017",
+      "score": 139487280,
+      "date": "2026-12-28 11:45:35",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "401797",
+      "player": "SPC",
+      "game": "Cactus Jack's",
+      "game_id": "115016",
+      "score": 2764080,
+      "date": "2026-12-28 11:33:57",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "401786",
+      "player": "SPC",
+      "game": "Black Hole",
+      "game_id": "71993",
+      "score": 104590,
+      "date": "2026-12-28 11:29:23",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
     {
       "id": "401345",
       "player": "SPC",
