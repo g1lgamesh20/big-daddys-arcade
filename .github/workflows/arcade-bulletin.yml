@@ -10,6 +10,10 @@ on:
         description: 'Bulletin text (max 240 characters)'
         required: true
         type: string
+      bulletin_id:
+        description: "Optional request ID for safe in-app publication"
+        required: false
+        type: string
       send_push:
         description: 'Also send OneSignal push notification'
         required: true
@@ -29,20 +33,28 @@ jobs:
           ref: main
           persist-credentials: true
       - name: Save bulletin to archive
+        id: archive
         env:
           ANNOUNCEMENT_TITLE: ${{ inputs.title }}
           ANNOUNCEMENT_MESSAGE: ${{ inputs.message }}
+          BULLETIN_ID: ${{ inputs.bulletin_id }}
         run: |
           python3 tools/save_arcade_bulletin.py
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add arcade-news.json
+          git diff --cached --quiet && { echo "No change to save"; exit 0; }
           git commit -m 'Publish Arcade News bulletin'
-          git push origin HEAD:main
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git pull --rebase origin main
+          done
+          exit 1
       - name: Send push notification
-        if: ${{ inputs.send_push }}
+        if: ${{ inputs.send_push && steps.archive.outputs.created == 'true' }}
         env:
           ARCADE_BULLETIN_PUSH: 'true'
+          ARCADE_BULLETIN_ID: ${{ steps.archive.outputs.bulletin_id }}
           ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
           ANNOUNCEMENT_TITLE: ${{ inputs.title }}
           ANNOUNCEMENT_MESSAGE: ${{ inputs.message }}

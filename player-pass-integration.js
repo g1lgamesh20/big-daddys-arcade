@@ -4,6 +4,7 @@
  * deployed Edge Function base URL and a real Turnstile token callback.
  * Do not enable until migrations, endpoints, operator bootstrap and tests pass.
  */
+import { mountArcadeNewsOperator } from "./arcade-news-operator.js?v=news-manager-20261228";
 import { mountTriviaOperator } from "./daily-retro-trivia.js?v=trivia-weekly-20261226";
 import { mountPlayerPass } from "./player-pass-ui.js?v=inbox-20261202b";
 import { createPlayerPassTurnstile } from "./player-pass-turnstile.js";
@@ -76,8 +77,11 @@ export async function mountArcadePlayerPass({
   let login, pass, shortcut, authSubscription, turnstileWidget;
   let tokenProvider = getTurnstileToken;
   let operatorGeneration = 0;
+  let newsCleanup = null;
+  function clearNewsOperator(){newsCleanup?.();newsCleanup=null;}
   async function refreshOperator() {
     const current = ++operatorGeneration;
+    clearNewsOperator();
     operatorHost.replaceChildren();
     window.dispatchEvent(new CustomEvent('arcade-verified-admin-changed',{detail:{verified:false}}));
     try {
@@ -104,6 +108,7 @@ export async function mountArcadePlayerPass({
       }
       if (!inner) return;
       inner.querySelector(".arcade-control-room").append(operatorHost);
+      newsCleanup=mountArcadeNewsOperator({host:inner.querySelector("#arcade-news-operator-slot"),supabase});
       function group(title,description){
         const section=document.createElement('details');section.className='arcade-operator-group';
         const summary=document.createElement('summary');summary.textContent=title;
@@ -250,7 +255,7 @@ export async function mountArcadePlayerPass({
       weeklyPanel.append(weeklyTitle,weeklyNote,weeklyBadge,weeklyHolder,weeklyLoad,weeklyPlayer,weeklyIssue,weeklyRemove,weeklyStatus);manualBadges.append(weeklyPanel);
 
     } catch (_) {
-      if (current === operatorGeneration) operatorHost.replaceChildren();
+      if (current === operatorGeneration) {clearNewsOperator();operatorHost.replaceChildren();}
     }
   }
   try {
@@ -287,12 +292,14 @@ export async function mountArcadePlayerPass({
     // the current server role outside the synchronous Supabase auth callback.
     authSubscription = supabase.auth.onAuthStateChange?.(() => {
       ++operatorGeneration;
+      clearNewsOperator();
       operatorHost.replaceChildren();
       window.dispatchEvent(new CustomEvent('arcade-verified-admin-changed',{detail:{verified:false}}));
       queueMicrotask(() => { void refreshOperator(); });
     })?.data?.subscription;
   } catch (error) {
     ++operatorGeneration;
+    clearNewsOperator();
     authSubscription?.unsubscribe();
     turnstileWidget?.destroy();
     shortcut?.destroy();
@@ -311,6 +318,7 @@ export async function mountArcadePlayerPass({
     },
     destroy: () => {
       ++operatorGeneration;
+      clearNewsOperator();
       window.dispatchEvent(new CustomEvent('arcade-verified-admin-changed',{detail:{verified:false}}));
       authSubscription?.unsubscribe();
       turnstileWidget?.destroy();

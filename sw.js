@@ -1,5 +1,5 @@
 
-const CACHE = 'hall-of-legends-v70-trivia-career';
+const CACHE = 'hall-of-legends-v71-news-manager';
 
 const FILES = [
   './',
@@ -12,9 +12,12 @@ const FILES = [
   './arcade-scroll-performance.js?v=scroll-performance-20261223',
   './script.js',
   './guy-night-permanent-awards.js?v=everyday-hero-20261223',
-  './player-pass-preview.js?v=trivia-weekly-20261226',
-  './player-pass-startup.js?v=trivia-weekly-20261226',
-  './player-pass-integration.js?v=trivia-weekly-20261226',
+  './player-pass-preview.js?v=news-manager-20261228',
+  './player-pass-startup.js?v=news-manager-20261228',
+  './player-pass-integration.js?v=news-manager-20261228',
+  './arcade-news-operator.js?v=news-manager-20261228',
+  './arcade-news.js?v=news-manager-20261228',
+  './arcade-news.css?v=news-manager-20261228',
   './advanced-player-stats.js?v=20261222',
   './trophy-points.js?v=trivia-career-20261228',
   './trophy-hunter-trends.js?v=trivia-career-20261228',

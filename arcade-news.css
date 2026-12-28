@@ -10,3 +10,27 @@
 .top .arcade-header-actions{display:inline-flex;align-items:center;justify-content:flex-end;gap:8px;margin-left:auto;flex:0 0 auto;white-space:nowrap}
 .top .arcade-header-actions #arcade-notification-bell,.top .arcade-header-actions #arcade-news-open{margin:0;flex:0 0 auto}
 @media(max-width:480px){.top .arcade-header-actions{gap:7px}}
+
+/* Verified operator-only News manager; native dialog sits above the public News overlay. */
+.arcade-manage-news-button{display:inline-block;border:1px solid #ff79c9;border-radius:8px;background:#30163e;color:#fff;font:inherit;font-weight:800;padding:10px 14px;cursor:pointer;box-shadow:0 0 10px #ff79c935;margin:6px 0 12px}
+.arcade-manage-news-button:hover{background:#4b2159;box-shadow:0 0 16px #ff79c965}
+.arcade-news-manager{box-sizing:border-box;width:min(620px,calc(100% - 24px));max-height:90dvh;overflow:auto;padding:20px;border:2px solid #ff79c9;border-radius:16px;background:#160d29;color:#f9edff;box-shadow:0 0 38px #d34caf75;text-align:left}
+.arcade-news-manager::backdrop{background:#080418cf}
+.news-manager-top,.news-manager-list-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.arcade-news-manager h2{font-size:1.2rem;color:#a3ff76;margin:0}.arcade-news-manager h3{color:#ffd878;font-size:1rem;margin:12px 0}
+.arcade-news-manager button{font:inherit;font-weight:700;cursor:pointer;border:1px solid #b874c4;border-radius:8px;background:#30183f;color:white;padding:9px 12px}
+.arcade-news-manager button:disabled{opacity:.5;cursor:wait}
+.news-manager-composer{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.news-manager-composer label{font-size:.88rem;font-weight:700;color:#f3d9f9}
+.news-manager-composer input:not([type=checkbox]),.news-manager-composer textarea{box-sizing:border-box;width:100%;padding:12px;color:white;background:#0e081c;border:1px solid #9762a5;border-radius:8px;font:inherit}
+.news-manager-composer textarea{resize:vertical;min-height:85px}
+.news-manager-push{display:flex;gap:8px;align-items:center;margin:4px 0}
+.arcade-news-manager .news-manager-publish{background:#284b20;color:#c4ffb0;border-color:#9bff72}
+.news-manager-status{min-height:1.4em;color:#e4bffe;font-size:.86rem;margin:14px 0}
+.news-manager-list article{border-top:1px solid #70477c;padding:14px 0}
+.news-manager-list h4{color:#ffd878;margin:0 0 4px;font-size:1rem;overflow-wrap:anywhere}
+.news-manager-list time{color:#c8afd5;font-size:.75rem}
+.news-manager-list p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.92rem;line-height:1.45;margin:8px 0}
+.arcade-news-manager .news-manager-delete{color:#ffc2ca;border-color:#ff778b;background:#431824;font-size:.78rem}
+.arcade-news-manager button:focus-visible,.news-manager-composer input:focus-visible,.news-manager-composer textarea:focus-visible{outline:2px solid #a3ff76;outline-offset:2px}
+@media(max-width:480px){.arcade-news-manager{padding:14px}.arcade-news-manager h2{font-size:1.05rem}}
