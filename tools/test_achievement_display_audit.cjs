@@ -45,7 +45,7 @@ console.log('PASS: catalog IDs, all ledger mappings, optional game, monthly alia
 // featured Platinum ordering and preserve the selected category / ownership filters.
 const featuredDraw=gallery.slice(gallery.indexOf('  function draw(){'),gallery.indexOf("  let verifiedWelcomePlayer="));
 const element=(tag,klass,text)=>({tag,klass,text,children:[],append(...items){this.children.push(...items)},replaceChildren(){this.children=[]}});
-const divineIds=Array.from(ctx.entries.filter(e=>e.category==='divine'),e=>e.id);
+const divineIds=Array.from(ctx.entries.filter(e=>e.category==='divine'&&e.status!=='retired'),e=>e.id);
 const featuredId='divine_platinum';
 const expected=[featuredId,...divineIds.filter(id=>id!==featuredId)];
 const fixture={entries:ctx.entries,CATEGORIES:[{id:'divine',name:'Divine Artifacts'},{id:'daily',name:'Daily Challenge'}],gallery:element('div'),summary:{},selected:null,roomMode:false,category:'all',deepEntryId:null,deepAward:null,uniqueAwards:()=>[],updateRoomButton:()=>{},el:element,createTile:e=>e.id,unlocked:(player,e)=>fixture.owned.has(e.id),owned:new Set()};

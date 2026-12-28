@@ -411,7 +411,11 @@
 
   add('secret_everyday_hero','special','🦸','Everyday Hero','Not all heroes wear capes.','secret_everyday_hero',0,'live','Verified permanent secret trophy.');
   for(const [id,emoji,name,description] of window.arcadeDuelAchievementCatalog)add(id,'duel',emoji,name,description,id);
-  for(const [id,emoji,name,description,rarity] of (window.arcadeTriviaAchievementCatalog||[]))add(id,rarity==='divine'?'divine':'trivia',emoji,name,description,id,0,'live',id==='trivia_attendance_7'?'Earned trophies are permanent; wrong answers count for attendance, but missed days and timeouts do not.':'Earned trophies are permanent; missed days, wrong answers and timeouts break a correct-answer streak.');
+  for(const [id,emoji,name,description,rarity,retired] of (window.arcadeTriviaAchievementCatalog||[])){
+    const participation=/^trivia_(attendance|participation|year|birthday)/.test(id);
+    const note=retired?'Retired requirement; previously verified awards remain permanent.':id==='trivia_year_platinum'?'Earn 5 distinct yearly awards. Each year is credited only once.':participation?'Official submitted answers count, even if incorrect. Missed days and timeouts do not count.':'Incorrect answers, missed days and timeouts break a correct-answer streak.';
+    add(id,rarity==='divine'?'divine':'trivia',emoji,name,description,id,0,retired?'retired':'live',note);
+  }
   // Validate the full catalog after every achievement has been registered.
   add("divine_platinum",'divine',"💠","The Divine Platinum","Unlock every obtainable non-Divine achievement in the main collection. Legacy and separate Seasonal trophies are excluded.","divine_platinum",0,'live',"Permanent verified Divine Artifact.");
   add("divine_daily_500",'divine',"☀️","The Eternal Challenger","Participate in 500 different verified Daily Challenges.","divine_daily_500",500,'live',"Permanent verified Divine Artifact.");
@@ -585,7 +589,11 @@
     m=k.match(/^fight_club_(participation|streak|victory)(?:_(\d+))?$/);
     if(m)return dynamic('fight','fight_club_'+m[1],Number(m[2]||1));
     if(k==='fight_club_second_wind')return dynamic('fight','fight_club_bonus',1);
-    m=k.match(/^trivia_(correct|streak|attendance)_(\d+)$/);
+    if(k==='trivia_attendance_7')return dynamic('competitive','trivia_attendance_weeks',1);
+    if(k==='trivia_year_360')return {...dynamic('competitive','trivia_year_days',360),repeat:true,year:Number(window.arcadeTrophyPoints?.easternDay().slice(0,4)||new Date().getFullYear())};
+    if(k==='trivia_year_platinum')return dynamic('competitive','trivia_years',5);
+    if(k==='trivia_birthday')return dynamic('competitive','trivia_birthday',1);
+    m=k.match(/^trivia_(attendance_weeks|perfect_weeks|participation|correct|streak|attendance)_(\d+)$/);
     if(m)return dynamic('competitive','trivia_'+m[1],Number(m[2]));
     const duel={duel_roll:['duel_streak',3],duel_undefeated:['duel_streak',5],duel_first_blood:['duel_wins',1],
       duel_five_wins:['duel_wins',5],duel_25_wins:['duel_wins',25],duel_50_wins:['duel_wins',50],divine_god_of_war:['duel_wins',100],
@@ -715,7 +723,7 @@
     glyph.setAttribute('aria-hidden','true');
     const title=el('span','achievement-tile-name',concealed?'Secret Achievement':entry.name);
     const status=el('span','achievement-tile-status',won?'★ UNLOCKED':planned?'COMING SOON':entry.category==='legacy'&&entry.kind!=='legacy_trophy_hunter_of_the_year'?'HISTORICAL EXCLUSIVE':'🔒 LOCKED');
-    if(won&&entry.category==='season'){
+    if(won&&(entry.category==='season'||entry.kind==='trivia_year_360')){
       const years=[...new Set(awardsOf(selected,entry.kind).map(a=>a.event_year||String(a.date||'').slice(0,4)))].sort();
       status.append(el('span','achievement-tile-points',years.join(' · ')));
     }
@@ -847,7 +855,7 @@
     if(selected&&seasonCount)summary.textContent+=' • '+seasonCount+' SEASONAL';
     for(const group of CATEGORIES){
       if(category!=='all'&&category!==group.id)continue;
-      const list=entries.filter(e=>e.category===group.id && (!roomMode || (selected && unlocked(selected,e))));
+      const list=entries.filter(e=>e.category===group.id && (e.status!=='retired'||(selected&&unlocked(selected,e))) && (!roomMode || (selected && unlocked(selected,e))));
       // Feature the ultimate trophy first in the actual DOM/tab order, without
       // modifying the catalog, other trophy ordering, filters or earned-only rooms.
       const platinumIndex=list.findIndex(e=>e.id==='divine_platinum');
