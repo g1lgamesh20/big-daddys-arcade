@@ -12,6 +12,7 @@
 @media(max-width:480px){.top .arcade-header-actions{gap:7px}}
 
 /* Verified operator-only News manager; fixed touch-friendly layer above public News. */
+#arcade-news-admin-slot:empty{display:none!important}
 .arcade-manage-news-button{display:inline-block;border:1px solid #ff79c9;border-radius:8px;background:#30163e;color:#fff;font:inherit;font-weight:800;padding:10px 14px;cursor:pointer;box-shadow:0 0 10px #ff79c935;margin:6px 0 12px}
 .arcade-manage-news-button:hover{background:#4b2159;box-shadow:0 0 16px #ff79c965}
 .arcade-news-manager-overlay[hidden]{display:none!important}

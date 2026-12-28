@@ -12,12 +12,12 @@ with sync_playwright() as pw:
     page = context.new_page()
     # Layer the manager over the same fixed public News overlay used in production.
     page.set_content('<html><head><meta name="viewport" content="width=device-width, initial-scale=1"><style>'+CSS+'</style></head><body><div id="room"></div><div class="arcade-news-overlay" role="dialog" aria-modal="true"><div class="arcade-news-panel"><div id="arcade-news-admin-slot"></div></div></div></body></html>')
+    expect(page.locator('.arcade-manage-news-button')).to_have_count(0)
     page.add_script_tag(content=JS)
     page.evaluate("""() => {
       window.requests=[];
       window.resolveArchive=null;
       window.cleanup=mountArcadeNewsOperator({
-        host:document.getElementById('room'),
         supabase:{functions:{invoke:async(name,{body})=>{
           requests.push(body);
           if(body.action==='list')return await new Promise(resolve=>window.resolveArchive=resolve);
@@ -25,6 +25,8 @@ with sync_playwright() as pw:
         }}}
       });
     }""")
+    expect(page.locator("#room button")).to_have_count(0)
+    expect(page.locator(".arcade-manage-news-button")).to_have_count(1)
     page.locator("#arcade-news-admin-slot button").tap()
     title=page.locator("#news-manager-title")
     message=page.locator("#news-manager-message")

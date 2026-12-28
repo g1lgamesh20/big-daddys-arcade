@@ -1,6 +1,6 @@
 // Mounted only after the Player Pass integration verifies the active DON administrator.
 // The Edge Function independently verifies the caller on every request.
-export function mountArcadeNewsOperator({host,supabase}){
+export function mountArcadeNewsOperator({supabase}){
   let active=true,busy=false,loaded=false,items=[],pending=null;
   const triggers=[];
   // Use the same fixed overlay pattern as the public News window rather
@@ -152,6 +152,6 @@ export function mountArcadeNewsOperator({host,supabase}){
     const btn=document.createElement('button');btn.type='button';btn.className='arcade-manage-news-button';btn.textContent='📰 MANAGE NEWS';btn.addEventListener('click',open);slot.append(btn);triggers.push(btn);
   }
   const attachNews=()=>attach(document.getElementById('arcade-news-admin-slot'));
-  attach(host);attachNews();window.addEventListener('arcade-news-ready',attachNews);
+  attachNews();window.addEventListener('arcade-news-ready',attachNews);
   return ()=>{active=false;window.removeEventListener('arcade-news-ready',attachNews);close();triggers.forEach(b=>b.remove());dialog.remove();};
 }
