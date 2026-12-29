@@ -9,6 +9,7 @@ assert.equal(points.valueForKey('trivia_attendance_7',catalog),2);
 for(const [key,meta] of Object.entries(catalog)){assert.equal(meta.points,points.valueForKey(key,catalog));}
 // Every scored rarity needs a complete color token, or CSS var() makes trophy borders disappear.
 const trophyCss=fs.readFileSync(path.resolve(__dirname,'../style.css'),'utf8');
+assert(!trophyCss.includes('[data-achievement-id="trivia_year_platinum"]'),"Only Divine Platinum may use the extra-large Platinum tile styling");
 for(const rarity of Object.keys(points.VALUES)){
  const declarations=[...trophyCss.matchAll(/\.achievement-tile\.achievement-rarity-([\w-]+)\s*\{([^}]+)\}/g)].filter(m=>m[1]===rarity).map(m=>m[2]);
  assert(declarations.some(d=>/--rarity:\s*#[0-9a-f]{6}\b/i.test(d)&&/--rarity-rgb:\s*\d+\s*,\s*\d+\s*,\s*\d+/.test(d)),`Missing trophy color variables for ${rarity}`);

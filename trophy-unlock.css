@@ -27,3 +27,7 @@
 @keyframes arcade-unlock-enter{from{opacity:0;transform:scale(.91)}to{opacity:1;transform:scale(1)}}
 @keyframes arcade-unlock-icon{from{transform:scale(.65) rotate(-8deg);opacity:.3}to{transform:scale(1) rotate(0);opacity:1}}
 @media(prefers-reduced-motion:reduce){.arcade-unlock-card,.arcade-unlock-icon{animation:none}}
+
+#arcade-trophy-unlock .arcade-unlock-continue:disabled{opacity:.55;cursor:wait}
+#arcade-trophy-unlock[data-identity-check=unknown] .arcade-unlock-card>:not(.arcade-unlock-checking){visibility:hidden}
+.arcade-unlock-checking:not([hidden]){position:absolute;inset:0;display:grid;place-items:center;font-weight:800;color:#fff;margin:0}

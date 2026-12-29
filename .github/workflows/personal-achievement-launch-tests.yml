@@ -4,6 +4,10 @@ on:
     paths:
       - 'personal-push-outbox-adapter.js'
       - 'trophy-unlock.js'
+      - 'player-pass-ui.js'
+      - 'player-pass-integration.js'
+      - 'style.css'
+      - 'tools/test_trophy_points.cjs'
       - 'OneSignalSDKWorker.js'
       - 'OneSignalSDKUpdaterWorker.js'
       - 'tests/notification-warm-navigation.test.mjs'
