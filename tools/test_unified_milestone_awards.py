@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 """Milestones only from operator-verified permanent attendance and champions."""
 import copy
+import json
+import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import patch
+import thursday_calendar
 from datetime import datetime,timezone,timedelta
 from unified_milestone_awards import awards_due,issue,activity
 
@@ -14,6 +19,16 @@ def add_day(ledger,kind,day,player='DON',game='101601'):
         'player':player,'game_id':game,'score_id':str(len(ledger['verified_plays'])+1)})
 
 class MilestoneTest(unittest.TestCase):
+ def setUp(self):
+  # An offline fixture must not depend on the real arcade calendar changing.
+  self.calendar_dir=tempfile.TemporaryDirectory()
+  self.addCleanup(self.calendar_dir.cleanup)
+  self.calendar_path=Path(self.calendar_dir.name)/'thursday-state.json'
+  self.calendar_path.write_text(json.dumps({'fight_club_history':{}}))
+  self.calendar_patch=patch.object(thursday_calendar,'STATE',self.calendar_path)
+  self.calendar_patch.start()
+  self.addCleanup(self.calendar_patch.stop)
+
  def test_existing_rdg_champion_implies_one_thursday_play_no_new_trophy(self):
   ledger=empty()
   ledger['awards'].append({'id':'thursday_champion:2026-11-12',
@@ -40,6 +55,15 @@ class MilestoneTest(unittest.TestCase):
    add_day(ledger,'thursday',day)
   due=awards_due(ledger,NOW)
   self.assertEqual([a['milestone'] for a in due if a['type']=='thursday_streak'],[3])
+ def test_fight_club_frozen_week_does_not_count_or_break_streak(self):
+  self.calendar_path.write_text(json.dumps({'fight_club_history':{'2026-12-17':{}}}))
+  ledger=empty()
+  for day in ('2026-12-03','2026-12-10','2026-12-17','2026-12-24'):
+   add_day(ledger,'thursday',day)
+  self.assertEqual(len(activity(ledger)[('DON','thursday')]),3)
+  due=awards_due(ledger,NOW)
+  self.assertEqual([a['milestone'] for a in due if a['type']=='thursday_streak'],[3])
+  self.assertEqual([a['date'] for a in due if a['type']=='thursday_streak'],['2026-12-24'])
  def test_daily_streak_not_based_on_approval_date(self):
   ledger=empty()
   for day in ('2026-11-16','2026-11-17','2026-11-18'):
