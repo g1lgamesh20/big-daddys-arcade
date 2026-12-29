@@ -3817,17 +3817,17 @@
       ]
     },
     "50350": {
-      "score": 3600,
+      "score": 29400,
       "scoring_rule": "points:descending",
       "holders": [
-        "DAY"
+        "SPC"
       ],
       "game": "Dr. Mario",
       "winning_scores": [
         {
-          "player": "DAY",
-          "score": 3600,
-          "score_id": "151688",
+          "player": "SPC",
+          "score": 29400,
+          "score_id": "402076",
           "game": "Dr. Mario"
         }
       ]
@@ -3913,7 +3913,7 @@
       ]
     },
     "72620": {
-      "score": 5840,
+      "score": 6140,
       "scoring_rule": "points:descending",
       "holders": [
         "SPC"
@@ -3922,24 +3922,24 @@
       "winning_scores": [
         {
           "player": "SPC",
-          "score": 5840,
-          "score_id": "399198",
+          "score": 6140,
+          "score_id": "402384",
           "game": "Gauntlet"
         }
       ]
     },
     "86253": {
-      "score": 2020,
+      "score": 7900,
       "scoring_rule": "points:descending",
       "holders": [
-        "DON"
+        "SPC"
       ],
       "game": "720 Degrees",
       "winning_scores": [
         {
-          "player": "DON",
-          "score": 2020,
-          "score_id": "387226",
+          "player": "SPC",
+          "score": 7900,
+          "score_id": "402093",
           "game": "720 Degrees"
         }
       ]
@@ -4932,17 +4932,17 @@
       ]
     },
     "115245": {
-      "score": 3930,
+      "score": 9700,
       "scoring_rule": "points:descending",
       "holders": [
-        "DON"
+        "SPC"
       ],
       "game": "Double Dragon",
       "winning_scores": [
         {
-          "player": "DON",
-          "score": 3930,
-          "score_id": "400929",
+          "player": "SPC",
+          "score": 9700,
+          "score_id": "402386",
           "game": "Double Dragon"
         }
       ]
@@ -5026,6 +5026,16 @@
       "previous_gold_score": 56640,
       "improved_gold_score": 96090,
       "recorded_at": "2026-12-23T05:42:49.993303+00:00"
+    },
+    {
+      "id": "gold_improvement:402384",
+      "player": "SPC",
+      "game": "Gauntlet",
+      "game_id": "72620",
+      "score_id": "402384",
+      "previous_gold_score": 5840,
+      "improved_gold_score": 6140,
+      "recorded_at": "2026-12-29T06:42:51.898455+00:00"
     }
   ],
   "missing_games": [

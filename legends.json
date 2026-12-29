@@ -1,38 +1,38 @@
 {
-  "updated_at": "2026-12-29T05:56:30.110953+00:00",
+  "updated_at": "2026-12-29T06:42:51.885367+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
     {
       "player": "DON",
-      "points": 22934,
+      "points": 22914,
       "games": 238,
-      "gold": 161,
-      "silver": 59,
+      "gold": 159,
+      "silver": 61,
       "bronze": 13
     },
     {
       "player": "SPC",
-      "points": 10205,
-      "games": 107,
-      "gold": 65,
-      "silver": 28,
-      "bronze": 11
+      "points": 10680,
+      "games": 112,
+      "gold": 68,
+      "silver": 29,
+      "bronze": 12
     },
     {
       "player": "VJG",
-      "points": 9416,
+      "points": 9411,
       "games": 103,
       "gold": 32,
-      "silver": 39,
-      "bronze": 22
+      "silver": 38,
+      "bronze": 23
     },
     {
       "player": "DAY",
-      "points": 3602,
+      "points": 3592,
       "games": 40,
-      "gold": 15,
-      "silver": 3,
+      "gold": 14,
+      "silver": 4,
       "bronze": 4
     },
     {
@@ -304,8 +304,8 @@
       "categories": {
         "Pinball": 5,
         "Driving": 5,
-        "Arcade": 92,
-        "Console": 5
+        "Arcade": 96,
+        "Console": 6
       },
       "strongest": [
         {
@@ -919,12 +919,12 @@
       "rank": 1
     },
     {
-      "player": "DON",
+      "player": "SPC",
       "game": "720 Degrees",
       "game_id": "86253",
-      "score": 2020,
-      "date": "2026-11-18 10:20:56",
-      "score_id": "387226",
+      "score": 7900,
+      "date": "2026-12-28 17:48:11",
+      "score_id": "402093",
       "rank": 1
     },
     {
@@ -1668,12 +1668,12 @@
       "rank": 1
     },
     {
-      "player": "DON",
+      "player": "SPC",
       "game": "Double Dragon",
       "game_id": "115245",
-      "score": 3930,
-      "date": "2026-12-26 21:17:06",
-      "score_id": "400929",
+      "score": 9700,
+      "date": "2026-12-28 20:33:04",
+      "score_id": "402386",
       "rank": 1
     },
     {
@@ -1686,12 +1686,12 @@
       "rank": 1
     },
     {
-      "player": "DAY",
+      "player": "SPC",
       "game": "Dr. Mario",
       "game_id": "50350",
-      "score": 3600,
-      "date": "2025-02-27 15:35:42",
-      "score_id": "151688",
+      "score": 29400,
+      "date": "2026-12-28 17:38:31",
+      "score_id": "402076",
       "rank": 1
     },
     {
@@ -1925,9 +1925,9 @@
       "player": "SPC",
       "game": "Gauntlet",
       "game_id": "72620",
-      "score": 5840,
-      "date": "2026-12-21 17:08:26",
-      "score_id": "399198",
+      "score": 6140,
+      "date": "2026-12-28 20:23:52",
+      "score_id": "402384",
       "rank": 1
     },
     {
@@ -3758,12 +3758,12 @@
     },
     {
       "kind": "champion",
-      "player": "DON",
+      "player": "SPC",
       "game": "720 Degrees",
       "game_id": "86253",
-      "score": 2020,
-      "date": "2026-11-18 10:20:56",
-      "score_id": "387226",
+      "score": 7900,
+      "date": "2026-12-28 17:48:11",
+      "score_id": "402093",
       "rank": 1
     },
     {
@@ -4590,12 +4590,12 @@
     },
     {
       "kind": "champion",
-      "player": "DON",
+      "player": "SPC",
       "game": "Double Dragon",
       "game_id": "115245",
-      "score": 3930,
-      "date": "2026-12-26 21:17:06",
-      "score_id": "400929",
+      "score": 9700,
+      "date": "2026-12-28 20:33:04",
+      "score_id": "402386",
       "rank": 1
     },
     {
@@ -4610,12 +4610,12 @@
     },
     {
       "kind": "champion",
-      "player": "DAY",
+      "player": "SPC",
       "game": "Dr. Mario",
       "game_id": "50350",
-      "score": 3600,
-      "date": "2025-02-27 15:35:42",
-      "score_id": "151688",
+      "score": 29400,
+      "date": "2026-12-28 17:38:31",
+      "score_id": "402076",
       "rank": 1
     },
     {
@@ -4875,9 +4875,9 @@
       "player": "SPC",
       "game": "Gauntlet",
       "game_id": "72620",
-      "score": 5840,
-      "date": "2026-12-21 17:08:26",
-      "score_id": "399198",
+      "score": 6140,
+      "date": "2026-12-28 20:23:52",
+      "score_id": "402384",
       "rank": 1
     },
     {
@@ -6886,6 +6886,60 @@
     },
     {
       "kind": "recent",
+      "player": "SPC",
+      "game": "Double Dragon 2",
+      "game_id": "115246",
+      "score": 4900,
+      "date": "2026-12-28 20:43:20",
+      "score_id": "402394"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "Double Dragon",
+      "game_id": "115245",
+      "score": 9700,
+      "date": "2026-12-28 20:33:04",
+      "score_id": "402386"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "Gauntlet",
+      "game_id": "72620",
+      "score": 6140,
+      "date": "2026-12-28 20:23:52",
+      "score_id": "402384"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "720 Degrees",
+      "game_id": "86253",
+      "score": 7900,
+      "date": "2026-12-28 17:48:11",
+      "score_id": "402093"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "Dr. Mario",
+      "game_id": "50350",
+      "score": 29400,
+      "date": "2026-12-28 17:38:31",
+      "score_id": "402076"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "DONKEY KONG JR.",
+      "game_id": "50033",
+      "score": 12600,
+      "date": "2026-12-28 17:13:31",
+      "score_id": "402069"
+    },
+    {
+      "kind": "recent",
       "player": "DON",
       "game": "Gauntlet",
       "game_id": "72620",
@@ -6937,60 +6991,6 @@
       "score": 37390,
       "date": "2026-12-27 18:10:26",
       "score_id": "401539"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "up n down",
-      "game_id": "50331",
-      "score": 13670,
-      "date": "2026-12-27 13:52:47",
-      "score_id": "401345"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "Wizard of Wor",
-      "game_id": "50059",
-      "score": 17100,
-      "date": "2026-12-27 13:47:28",
-      "score_id": "401336"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "X-Men - Arcade",
-      "game_id": "72621",
-      "score": 34,
-      "date": "2026-12-27 13:39:12",
-      "score_id": "401321"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "Yie-Ar Kung Fu",
-      "game_id": "50330",
-      "score": 149300,
-      "date": "2026-12-27 13:32:19",
-      "score_id": "401311"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "Zaxxon",
-      "game_id": "50176",
-      "score": 6700,
-      "date": "2026-12-27 13:20:53",
-      "score_id": "401284"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "Zookeeper",
-      "game_id": "50046",
-      "score": 104630,
-      "date": "2026-12-27 13:15:38",
-      "score_id": "401274"
     }
   ],
   "total_games": 309,
@@ -7099,10 +7099,10 @@
       "GPS": 100
     },
     "2026-12-29": {
-      "DON": 22934,
-      "SPC": 10205,
-      "VJG": 9416,
-      "DAY": 3602,
+      "DON": 22914,
+      "SPC": 10680,
+      "VJG": 9411,
+      "DAY": 3592,
       "KAK": 3018,
       "RDG": 2785,
       "POD": 2484,

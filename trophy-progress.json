@@ -27,7 +27,7 @@
     },
     "DAY": {
       "divine_father_time": 4,
-      "divine_golden_god": 15,
+      "divine_golden_god": 14,
       "divine_grandmaster": 26,
       "holiday_milestone": 1,
       "olympic_bottom_dweller": 1,
@@ -41,7 +41,7 @@
     },
     "DON": {
       "divine_father_time": 21,
-      "divine_golden_god": 161,
+      "divine_golden_god": 159,
       "divine_grandmaster": 202,
       "holiday_milestone": 2,
       "olympic_bottom_dweller": 0,
@@ -146,8 +146,8 @@
     },
     "SPC": {
       "divine_father_time": 23,
-      "divine_golden_god": 65,
-      "divine_grandmaster": 100,
+      "divine_golden_god": 68,
+      "divine_grandmaster": 105,
       "holiday_milestone": 1,
       "olympic_bottom_dweller": 0,
       "olympic_clean_sweep": 2,
@@ -157,7 +157,7 @@
       "olympic_perfectionist": 5,
       "olympic_trifecta": 3,
       "olympic_untouchable": 8,
-      "personal_best_milestone": 2
+      "personal_best_milestone": 3
     },
     "VJG": {
       "divine_father_time": 17,

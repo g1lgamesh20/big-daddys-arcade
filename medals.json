@@ -1,6 +1,66 @@
 {
-  "updated_at": "2026-12-29T05:56:30.110953+00:00",
+  "updated_at": "2026-12-29T06:42:51.885367+00:00",
   "alerts": [
+    {
+      "id": "402394",
+      "player": "SPC",
+      "game": "Double Dragon 2",
+      "game_id": "115246",
+      "score": 4900,
+      "date": "2026-12-28 20:43:20",
+      "rank": 2,
+      "medal": "silver"
+    },
+    {
+      "id": "402386",
+      "player": "SPC",
+      "game": "Double Dragon",
+      "game_id": "115245",
+      "score": 9700,
+      "date": "2026-12-28 20:33:04",
+      "rank": 1,
+      "medal": "gold"
+    },
+    {
+      "id": "402384",
+      "player": "SPC",
+      "game": "Gauntlet",
+      "game_id": "72620",
+      "score": 6140,
+      "date": "2026-12-28 20:23:52",
+      "rank": 1,
+      "medal": "gold"
+    },
+    {
+      "id": "402093",
+      "player": "SPC",
+      "game": "720 Degrees",
+      "game_id": "86253",
+      "score": 7900,
+      "date": "2026-12-28 17:48:11",
+      "rank": 1,
+      "medal": "gold"
+    },
+    {
+      "id": "402076",
+      "player": "SPC",
+      "game": "Dr. Mario",
+      "game_id": "50350",
+      "score": 29400,
+      "date": "2026-12-28 17:38:31",
+      "rank": 1,
+      "medal": "gold"
+    },
+    {
+      "id": "402069",
+      "player": "SPC",
+      "game": "DONKEY KONG JR.",
+      "game_id": "50033",
+      "score": 12600,
+      "date": "2026-12-28 17:13:31",
+      "rank": 3,
+      "medal": "bronze"
+    },
     {
       "id": "402053",
       "player": "DON",
@@ -942,66 +1002,6 @@
       "date": "2026-12-05 20:43:06",
       "rank": 1,
       "medal": "gold"
-    },
-    {
-      "id": "393931",
-      "player": "DON",
-      "game": "Stampede (Atari2600)",
-      "game_id": "84686",
-      "score": 813,
-      "date": "2026-12-05 19:42:22",
-      "rank": 1,
-      "medal": "gold"
-    },
-    {
-      "id": "393930",
-      "player": "DON",
-      "game": "H.E.R.O. (Atari 2600)",
-      "game_id": "84685",
-      "score": 12140,
-      "date": "2026-12-05 19:39:29",
-      "rank": 1,
-      "medal": "gold"
-    },
-    {
-      "id": "393473",
-      "player": "DON",
-      "game": "Clowns",
-      "game_id": "114356",
-      "score": 1850,
-      "date": "2026-12-04 21:27:15",
-      "rank": 1,
-      "medal": "gold"
-    },
-    {
-      "id": "393470",
-      "player": "DON",
-      "game": "Kick",
-      "game_id": "114354",
-      "score": 3785,
-      "date": "2026-12-04 21:24:15",
-      "rank": 1,
-      "medal": "gold"
-    },
-    {
-      "id": "393193",
-      "player": "RDG",
-      "game": "Star Wars",
-      "game_id": "50001",
-      "score": 203520,
-      "date": "2026-12-03 22:41:52",
-      "rank": 1,
-      "medal": "gold"
-    },
-    {
-      "id": "393188",
-      "player": "POD",
-      "game": "RALLY X",
-      "game_id": "50241",
-      "score": 10650,
-      "date": "2026-12-03 22:35:04",
-      "rank": 2,
-      "medal": "silver"
     }
   ]
 }

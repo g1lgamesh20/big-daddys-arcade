@@ -1,6 +1,50 @@
 {
-  "updated_at": "2026-12-29T05:56:30.110953+00:00",
+  "updated_at": "2026-12-29T06:42:51.885367+00:00",
   "records": [
+    {
+      "id": "402386",
+      "player": "SPC",
+      "game": "Double Dragon",
+      "game_id": "115245",
+      "score": 9700,
+      "date": "2026-12-28 20:33:04",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "402384",
+      "player": "SPC",
+      "game": "Gauntlet",
+      "game_id": "72620",
+      "score": 6140,
+      "date": "2026-12-28 20:23:52",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "402093",
+      "player": "SPC",
+      "game": "720 Degrees",
+      "game_id": "86253",
+      "score": 7900,
+      "date": "2026-12-28 17:48:11",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "402076",
+      "player": "SPC",
+      "game": "Dr. Mario",
+      "game_id": "50350",
+      "score": 29400,
+      "date": "2026-12-28 17:38:31",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
     {
       "id": "401818",
       "player": "SPC",
