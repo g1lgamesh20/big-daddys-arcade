@@ -5,7 +5,7 @@
  const get=id=>document.getElementById(id);
  const MAX_WANTED_AGE=180000;
  let facts=null,factIndex=0,factRequest=null,factController=null,factGeneration=0;
- let wanted=[],wantedIndex=0,scumbag=null,wantedAt=0,wantedRequest=null,wantedGeneration=0,portraitGeneration=0;
+ let wanted=[],wantedIndex=0,scumbag=null,hero=null,wantedAt=0,wantedRequest=null,wantedGeneration=0,portraitGeneration=0;
  async function readJSON(path,signal){
   const r=await fetch(path,{cache:'no-store',signal});
   if(!r.ok)throw Error('Attract content unavailable');
@@ -50,9 +50,9 @@
   return true;
  }
  function invalidateWanted(){
-  ++wantedGeneration;wantedRequest=null;wanted=[];wantedIndex=0;scumbag=null;wantedAt=0;
+  ++wantedGeneration;wantedRequest=null;wanted=[];wantedIndex=0;scumbag=null;hero=null;wantedAt=0;
   ++portraitGeneration;
-  for(const prefix of ['wanted','scumbag']){
+  for(const prefix of ['wanted','scumbag','hero']){
    const name=get('attract-'+prefix+'-name'),portrait=get('attract-'+prefix+'-portrait'),fallback=get('attract-'+prefix+'-fallback');
    if(name)name.textContent='';
    if(portrait){portrait.hidden=true;portrait.removeAttribute('src');portrait.alt='';}
@@ -75,9 +75,13 @@
    const activePlayers=badge=>[...new Set(rows.filter(r=>r?.badge===badge&&r.active===true&&typeof r.player==='string')
     .map(r=>r.player.trim().toUpperCase()).filter(p=>/^[A-Z0-9 ]{1,24}$/.test(p)))].sort();
    wanted=activePlayers('missing');
-   const holders=activePlayers('scumbag');
-   // The operator-issued title has one active holder. No arbitrary selection if the projection is inconsistent.
-   scumbag=holders.length===1?holders[0]:null;
+   const singleHolder=badge=>{
+    const holders=activePlayers(badge);
+    // Operator-issued titles have one active holder. Do not pick arbitrarily if the projection is inconsistent.
+    return holders.length===1?holders[0]:null;
+   };
+   scumbag=singleHolder('scumbag');
+   hero=singleHolder('hero');
    wantedAt=Date.now();
    return wanted;
   }).catch(()=>[]).finally(()=>{
@@ -93,6 +97,10 @@
  function renderScumbag(){
   if(!wantedAt||Date.now()-wantedAt>MAX_WANTED_AGE||!scumbag)return false;
   return renderReputation('scumbag',scumbag,'scumbag','🗑️');
+ }
+ function renderHero(){
+  if(!wantedAt||Date.now()-wantedAt>MAX_WANTED_AGE||!hero)return false;
+  return renderReputation('hero',hero,'hero','🦸');
  }
  function renderReputation(prefix,player,badgeKey,emoji){
   const name=get('attract-'+prefix+'-name'),portrait=get('attract-'+prefix+'-portrait'),fallback=get('attract-'+prefix+'-fallback'),badge=get('attract-'+prefix+'-badge');
@@ -120,5 +128,5 @@
   ++factGeneration;factController?.abort();factController=null;factRequest=null;facts=null;
   invalidateWanted();
  }
- window.arcadeAttractExtras=Object.freeze({prepareFacts,renderFact,prepareWanted,renderWanted,renderScumbag,invalidateWanted,clear});
+ window.arcadeAttractExtras=Object.freeze({prepareFacts,renderFact,prepareWanted,renderWanted,renderScumbag,renderHero,invalidateWanted,clear});
 })();

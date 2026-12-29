@@ -18,6 +18,7 @@ window.fixtureBadges=[
  {player:'SPC',active:true,badge:'missing'},
  {player:'BGR',active:false,badge:'missing'},
  {player:'GPS',active:true,badge:'hero'},
+ {player:'BGR',active:false,badge:'hero'},
  {player:'DON',active:true,badge:'scumbag'},
  {player:'BGR',active:false,badge:'scumbag'},
  {player:'DON',active:true,badge:'missing'}
@@ -59,8 +60,11 @@ def make_fixture(directory):
     (directory/'assets').mkdir()
     shutil.copy(ROOT/'assets/scumbag-alley.webp',directory/'assets/scumbag-alley.webp')
     shutil.copy(ROOT/'assets/scumbag-title.webp',directory/'assets/scumbag-title.webp')
+    shutil.copy(ROOT/'assets/hero-plaza.webp',directory/'assets/hero-plaza.webp')
+    shutil.copy(ROOT/'assets/hero-title.webp',directory/'assets/hero-title.webp')
     (directory/'player-portraits').mkdir()
     shutil.copy(ROOT/'player-portraits/DON.png',directory/'player-portraits/DON.png')
+    shutil.copy(ROOT/'player-portraits/GPS.png',directory/'player-portraits/GPS.png')
 
 def stage(page):
     return page.locator('#arcade-attract').get_attribute('data-attract-mode')
@@ -144,10 +148,26 @@ def test(browser,url):
         name=page.locator('#attract-scumbag-name').bounding_box()
         can=page.locator('.attract-scumbag-can').bounding_box()
         assert card['y']<can['y'] and name['y']+name['height']<=can['y']+4,(card,name,can)
-    assert page.evaluate('badgeCalls')==1, 'Both reputation slides must share a single read'
+    go(page,10000)
+    assert stage(page)=='hero' and page.locator('#attract-hero-name').inner_text()=='GPS'
+    page.locator('#attract-hero-portrait').wait_for(state='visible',timeout=5000)
+    assert page.locator('#attract-hero-portrait').evaluate('el=>getComputedStyle(el).filter')=='none'
+    title=page.locator('.attract-hero-title img')
+    assert title.get_attribute('alt')=='HERO OF THE WEEK' and title.evaluate('el=>el.complete && el.naturalWidth>0')
+    assert 'hero-plaza.webp' in page.locator('.attract-hero-plaza').evaluate('el=>getComputedStyle(el).backgroundImage')
+    for vw,vh in [(1024,600),(390,844),(844,390)]:
+        page.set_viewport_size({'width':vw,'height':vh})
+        dimensions(page,'.attract-hero-title')
+        dimensions(page,'.attract-hero-plaza')
+        dimensions(page,'.attract-hero-card')
+        card=page.locator('.attract-hero-card').bounding_box()
+        plaza=page.locator('.attract-hero-plaza').bounding_box()
+        assert card['y']>=plaza['y'] and card['y']+card['height']<=plaza['y']+plaza['height'],(card,plaza)
+    assert page.evaluate('badgeCalls')==1, 'All three reputation slides must share a single read'
     page.evaluate("window.fixtureBadges=[];window.dispatchEvent(new Event('arcade-guy-night-badges-changed'))")
     assert stage(page)=='hunters' and page.locator('#attract-wanted-name').inner_text()==''
     assert page.locator('#attract-scumbag-name').inner_text()=='' and page.locator('#attract-scumbag-portrait').is_hidden()
+    assert page.locator('#attract-hero-name').inner_text()=='' and page.locator('#attract-hero-portrait').is_hidden()
     page.locator('#arcade-attract-exit').click()
     assert page.locator('#arcade-attract').is_hidden()
     assert not errors,errors
@@ -184,6 +204,25 @@ def test(browser,url):
     assert stage(page)=='hunters'
     page.close()
     print('PASS: single active scumbag, no wanted players, portrait fallback, 10s duration')
+
+    # Hero only: skip the other reputation stages; never substitute inactive holders.
+    page=browser.new_page(viewport={'width':390,'height':844})
+    page.add_init_script("window.addEventListener('DOMContentLoaded',()=>{window.fixtureBadges=[{player:'SPC',badge:'hero',active:true},{player:'DON',badge:'hero',active:false}];});")
+    start(page,url)
+    go(page,24000)
+    go(page,15000)
+    page.wait_for_timeout(100)
+    go(page,8500)
+    assert stage(page)=='hero' and page.locator('#attract-hero-name').inner_text()=='SPC'
+    page.wait_for_timeout(100)
+    assert page.locator('#attract-hero-fallback').is_visible()
+    go(page,9999)
+    assert stage(page)=='hero'
+    go(page,1)
+    assert stage(page)=='hunters'
+    assert page.evaluate('badgeCalls')==1
+    page.close()
+    print('PASS: independent hero, active-only badge, fallback and 10s duration')
 
     # An inactive collection ID is never rendered even when its fact remains in the file.
     page=browser.new_page(viewport={'width':390,'height':844})

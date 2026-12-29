@@ -236,7 +236,7 @@
 .arcade-rules-panel h2{color:#ff61c5;font-size:clamp(19px,5vw,26px);margin:0 0 19px}.arcade-rules-panel p{font-size:15px;line-height:1.5;margin:15px 0}.arcade-rules-panel .arcade-rules-first{padding:13px 7px;border:1px solid #ffcf4b;border-radius:9px;background:#36203a;color:#ffdb59;font-size:clamp(15px,4.3vw,19px);font-weight:900}
 .arcade-rules-skip{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;margin:22px 0 16px;color:#e4d8ef}.arcade-rules-skip input{width:18px;height:18px;accent-color:#75ff4c}
 .arcade-rules-buttons{display:flex;flex-direction:column;gap:10px;align-items:center}.arcade-rules-buttons button{cursor:pointer;border-radius:9px;padding:12px 15px;font:800 13px system-ui,sans-serif;min-height:44px}.arcade-rules-buttons #arcade-rules-continue{background:#ee3ab1;color:#fff;border:2px solid #ff8ddf;width:100%}.arcade-rules-buttons #arcade-rules-cancel{background:transparent;color:#aeefff;border:1px solid #6deeff}
-</style><link rel="stylesheet" href="arcade-news.css?v=news-touch-fix-20261228"><link rel="stylesheet" href="attract-visuals.css?v=scumbag-slime-title-20261229"><link rel="stylesheet" href="player-profile-preview.css?v=profile-design-20261223"><style id="arcade-easter-egg-styles">
+</style><link rel="stylesheet" href="arcade-news.css?v=news-touch-fix-20261228"><link rel="stylesheet" href="attract-visuals.css?v=hero-plaza-20261229"><link rel="stylesheet" href="player-profile-preview.css?v=profile-design-20261223"><style id="arcade-easter-egg-styles">
 #arcade-egg-backdrop[hidden]{display:none!important}
 #arcade-egg-backdrop{position:fixed;inset:0;z-index:2147483645;background:#05020def;display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box}
 .arcade-egg-panel{width:min(420px,100%);border:2px solid #69ff56;box-shadow:0 0 28px #65ff5777,0 0 50px #ff50b844;border-radius:16px;background:#140a27;color:#fff;text-align:center;padding:22px 18px;font-family:system-ui,sans-serif}
@@ -1149,6 +1149,21 @@ See you on the leaderboard! 🏆`;
     </div>
     <p class="attract-scumbag-caption">TAKE OUT THE TRASH!</p>
   </section>
+  <section class="attract-stage attract-hero-stage" data-attract-stage="hero" aria-label="Hero of the Week" hidden>
+    <h2 class="attract-hero-title"><img src="assets/hero-title.webp" alt="HERO OF THE WEEK" width="1400" height="251" decoding="async"></h2>
+    <div class="attract-hero-plaza">
+      <div class="attract-hero-sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="attract-hero-card">
+        <div class="attract-hero-photo">
+          <span id="attract-hero-fallback" class="attract-hero-fallback" aria-hidden="true">?</span>
+          <img id="attract-hero-portrait" alt="" hidden>
+          <span id="attract-hero-badge" class="attract-hero-badge" aria-hidden="true"></span>
+        </div>
+        <strong id="attract-hero-name" class="attract-hero-name"></strong>
+      </div>
+    </div>
+    <p class="attract-hero-caption">THE ARCADE SALUTES YOU!</p>
+  </section>
   <section class="attract-stage attract-hunters-stage" data-attract-stage="hunters" aria-label="Trophy Hunters leaderboard" hidden>
     <div class="arcade-attract-kicker">🏆 TROPHY HUNTERS 🏆</div><div class="arcade-attract-heading">CHASE THE GLORY</div>
     <div id="attract-hunters" class="attract-hunters"></div><p class="attract-stage-caption">VERIFIED ACHIEVEMENTS • YOUR LEGACY</p>
@@ -1164,7 +1179,7 @@ See you on the leaderboard! 🏆`;
   <div class="arcade-attract-prompt">★ TAP ANYWHERE TO PLAY ★</div>
   <button id="arcade-attract-exit" class="arcade-attract-exit" type="button">BACK TO THE ARCADE</button>
 </div></div>
-<script src="trivia-attract.js?v=attract-facts-wanted-20261223" defer></script><script src="attract-extras.js?v=scumbag-alley-20261229" defer></script><script src="attract-mode.js?v=scumbag-alley-20261229" defer></script><script>
+<script src="trivia-attract.js?v=attract-facts-wanted-20261223" defer></script><script src="attract-extras.js?v=hero-plaza-20261229" defer></script><script src="attract-mode.js?v=hero-plaza-20261229" defer></script><script>
 /* Thursday Challenge: server-selected game, Thursday-only results and champion. */
 (() => {
  const get=id=>document.getElementById(id);
