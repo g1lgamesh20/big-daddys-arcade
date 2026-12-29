@@ -82,7 +82,7 @@ with sync_playwright() as p:
  # Reproduce the real DON admin mount on the active public Player Pass.
  page.evaluate("""()=>{window.__arcadeVerifiedPlayerPass=null;window.dispatchEvent(new Event('arcade-player-pass-verification-failed'));window.addAward('admin:ABC','Operator Mount Trophy');}""")
  src=(root/'player-pass-ui.js').read_text().replace('export function mountPlayerPass','function mountPlayerPass')
- page.evaluate("""src=>{
+ page.evaluate(r"""src=>{
   const mount=new Function(src+'\nreturn mountPlayerPass;')();
   const publicHost=document.createElement('div'),adminHost=document.createElement('div');
   document.body.append(publicHost,adminHost);
