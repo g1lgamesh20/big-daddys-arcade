@@ -1,31 +1,31 @@
 {
-  "updated_at": "2026-12-29T22:58:34.644553+00:00",
+  "updated_at": "2026-12-29T23:44:32.922576+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
     {
       "player": "DON",
-      "points": 22914,
+      "points": 22892,
       "games": 238,
-      "gold": 159,
-      "silver": 61,
-      "bronze": 13
+      "gold": 157,
+      "silver": 63,
+      "bronze": 11
     },
     {
       "player": "SPC",
-      "points": 10680,
-      "games": 112,
-      "gold": 68,
-      "silver": 29,
+      "points": 11270,
+      "games": 118,
+      "gold": 73,
+      "silver": 30,
       "bronze": 12
     },
     {
       "player": "VJG",
-      "points": 9411,
+      "points": 9381,
       "games": 103,
-      "gold": 32,
-      "silver": 38,
-      "bronze": 23
+      "gold": 31,
+      "silver": 35,
+      "bronze": 27
     },
     {
       "player": "DAY",
@@ -37,10 +37,10 @@
     },
     {
       "player": "KAK",
-      "points": 3018,
+      "points": 3008,
       "games": 34,
-      "gold": 6,
-      "silver": 12,
+      "gold": 5,
+      "silver": 13,
       "bronze": 6
     },
     {
@@ -61,11 +61,11 @@
     },
     {
       "player": "RPS",
-      "points": 2023,
+      "points": 2017,
       "games": 23,
       "gold": 4,
-      "silver": 6,
-      "bronze": 4
+      "silver": 5,
+      "bronze": 5
     },
     {
       "player": "FO",
@@ -101,10 +101,10 @@
     },
     {
       "player": "MAB",
-      "points": 631,
+      "points": 621,
       "games": 7,
-      "gold": 2,
-      "silver": 2,
+      "gold": 1,
+      "silver": 3,
       "bronze": 1
     },
     {
@@ -304,7 +304,7 @@
       "categories": {
         "Pinball": 5,
         "Driving": 5,
-        "Arcade": 96,
+        "Arcade": 102,
         "Console": 6
       },
       "strongest": [
@@ -505,12 +505,6 @@
           "competitors": 1
         },
         {
-          "game": "Hopping Mappy",
-          "game_id": "50229",
-          "rank": 2,
-          "competitors": 2
-        },
-        {
           "game": "Lock n Chase",
           "game_id": "50301",
           "rank": 2,
@@ -525,6 +519,12 @@
         {
           "game": "Super Contra",
           "game_id": "50058",
+          "rank": 2,
+          "competitors": 2
+        },
+        {
+          "game": "Super Pac-Man",
+          "game_id": "101605",
           "rank": 2,
           "competitors": 2
         }
@@ -557,12 +557,6 @@
           "competitors": 4
         },
         {
-          "game": "Marble Madness",
-          "game_id": "50009",
-          "rank": 1,
-          "competitors": 3
-        },
-        {
           "game": "Shinobi",
           "game_id": "50170",
           "rank": 1,
@@ -585,6 +579,12 @@
           "game_id": "50042",
           "rank": 2,
           "competitors": 5
+        },
+        {
+          "game": "Contra (Arcade)",
+          "game_id": "84699",
+          "rank": 2,
+          "competitors": 4
         }
       ]
     },
@@ -850,8 +850,8 @@
         {
           "game": "Mouse Trap",
           "game_id": "50930",
-          "rank": 1,
-          "competitors": 4
+          "rank": 2,
+          "competitors": 5
         },
         {
           "game": "Mr. Do!",
@@ -2104,12 +2104,12 @@
       "rank": 1
     },
     {
-      "player": "DON",
+      "player": "SPC",
       "game": "Hopping Mappy",
       "game_id": "50229",
-      "score": 1844,
-      "date": "2025-04-12 20:11:43",
-      "score_id": "175239",
+      "score": 1929,
+      "date": "2026-12-29 14:37:01",
+      "score_id": "402501",
       "rank": 1
     },
     {
@@ -2410,12 +2410,12 @@
       "rank": 1
     },
     {
-      "player": "KAK",
+      "player": "SPC",
       "game": "Marble Madness",
       "game_id": "50009",
-      "score": 24860,
-      "date": "2024-01-19 17:52:22",
-      "score_id": "74147",
+      "score": 28970,
+      "date": "2026-12-29 14:51:51",
+      "score_id": "402508",
       "rank": 1
     },
     {
@@ -2500,12 +2500,12 @@
       "rank": 1
     },
     {
-      "player": "VJG",
+      "player": "SPC",
       "game": "Michael Jackson's Moonwalker",
       "game_id": "114096",
-      "score": 28930,
-      "date": "2026-11-29 15:43:49",
-      "score_id": "392025",
+      "score": 39290,
+      "date": "2026-12-29 14:57:56",
+      "score_id": "402511",
       "rank": 1
     },
     {
@@ -2527,12 +2527,12 @@
       "rank": 1
     },
     {
-      "player": "DON",
+      "player": "SPC",
       "game": "MISSILE COMMAND",
       "game_id": "50053",
-      "score": 15675,
-      "date": "2024-01-19 21:52:43",
-      "score_id": "74208",
+      "score": 17400,
+      "date": "2026-12-29 15:03:04",
+      "score_id": "402514",
       "rank": 1
     },
     {
@@ -2581,12 +2581,12 @@
       "rank": 1
     },
     {
-      "player": "MAB",
+      "player": "SPC",
       "game": "Mouse Trap",
       "game_id": "50930",
-      "score": 49090,
-      "date": "2024-02-25 16:04:41",
-      "score_id": "76224",
+      "score": 53790,
+      "date": "2026-12-29 15:29:43",
+      "score_id": "402530",
       "rank": 1
     },
     {
@@ -5074,12 +5074,12 @@
     },
     {
       "kind": "champion",
-      "player": "DON",
+      "player": "SPC",
       "game": "Hopping Mappy",
       "game_id": "50229",
-      "score": 1844,
-      "date": "2025-04-12 20:11:43",
-      "score_id": "175239",
+      "score": 1929,
+      "date": "2026-12-29 14:37:01",
+      "score_id": "402501",
       "rank": 1
     },
     {
@@ -5414,12 +5414,12 @@
     },
     {
       "kind": "champion",
-      "player": "KAK",
+      "player": "SPC",
       "game": "Marble Madness",
       "game_id": "50009",
-      "score": 24860,
-      "date": "2024-01-19 17:52:22",
-      "score_id": "74147",
+      "score": 28970,
+      "date": "2026-12-29 14:51:51",
+      "score_id": "402508",
       "rank": 1
     },
     {
@@ -5514,12 +5514,12 @@
     },
     {
       "kind": "champion",
-      "player": "VJG",
+      "player": "SPC",
       "game": "Michael Jackson's Moonwalker",
       "game_id": "114096",
-      "score": 28930,
-      "date": "2026-11-29 15:43:49",
-      "score_id": "392025",
+      "score": 39290,
+      "date": "2026-12-29 14:57:56",
+      "score_id": "402511",
       "rank": 1
     },
     {
@@ -5544,12 +5544,12 @@
     },
     {
       "kind": "champion",
-      "player": "DON",
+      "player": "SPC",
       "game": "MISSILE COMMAND",
       "game_id": "50053",
-      "score": 15675,
-      "date": "2024-01-19 21:52:43",
-      "score_id": "74208",
+      "score": 17400,
+      "date": "2026-12-29 15:03:04",
+      "score_id": "402514",
       "rank": 1
     },
     {
@@ -5604,12 +5604,12 @@
     },
     {
       "kind": "champion",
-      "player": "MAB",
+      "player": "SPC",
       "game": "Mouse Trap",
       "game_id": "50930",
-      "score": 49090,
-      "date": "2024-02-25 16:04:41",
-      "score_id": "76224",
+      "score": 53790,
+      "date": "2026-12-29 15:29:43",
+      "score_id": "402530",
       "rank": 1
     },
     {
@@ -6887,6 +6887,60 @@
     {
       "kind": "recent",
       "player": "SPC",
+      "game": "Mouse Trap",
+      "game_id": "50930",
+      "score": 53790,
+      "date": "2026-12-29 15:29:43",
+      "score_id": "402530"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "Moon Patrol",
+      "game_id": "50054",
+      "score": 12410,
+      "date": "2026-12-29 15:12:14",
+      "score_id": "402520"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "MISSILE COMMAND",
+      "game_id": "50053",
+      "score": 17400,
+      "date": "2026-12-29 15:03:04",
+      "score_id": "402514"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "Michael Jackson's Moonwalker",
+      "game_id": "114096",
+      "score": 39290,
+      "date": "2026-12-29 14:57:56",
+      "score_id": "402511"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "Marble Madness",
+      "game_id": "50009",
+      "score": 28970,
+      "date": "2026-12-29 14:51:51",
+      "score_id": "402508"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "Hopping Mappy",
+      "game_id": "50229",
+      "score": 1929,
+      "date": "2026-12-29 14:37:01",
+      "score_id": "402501"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
       "game": "Double Dragon 2",
       "game_id": "115246",
       "score": 4900,
@@ -6937,60 +6991,6 @@
       "score": 12600,
       "date": "2026-12-28 17:13:31",
       "score_id": "402069"
-    },
-    {
-      "kind": "recent",
-      "player": "DON",
-      "game": "Gauntlet",
-      "game_id": "72620",
-      "score": 5250,
-      "date": "2026-12-28 16:14:41",
-      "score_id": "402053"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "Wipe Out",
-      "game_id": "115018",
-      "score": 59571810,
-      "date": "2026-12-28 11:50:05",
-      "score_id": "401818"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "Rescue 911 (Gottlieb 1994)",
-      "game_id": "115017",
-      "score": 139487280,
-      "date": "2026-12-28 11:45:35",
-      "score_id": "401809"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "Cactus Jack's",
-      "game_id": "115016",
-      "score": 2764080,
-      "date": "2026-12-28 11:33:57",
-      "score_id": "401797"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "Black Hole",
-      "game_id": "71993",
-      "score": 104590,
-      "date": "2026-12-28 11:29:23",
-      "score_id": "401786"
-    },
-    {
-      "kind": "recent",
-      "player": "DON",
-      "game": "Zookeeper",
-      "game_id": "50046",
-      "score": 37390,
-      "date": "2026-12-27 18:10:26",
-      "score_id": "401539"
     }
   ],
   "total_games": 309,
@@ -7099,19 +7099,19 @@
       "GPS": 100
     },
     "2026-12-29": {
-      "DON": 22914,
-      "SPC": 10680,
-      "VJG": 9411,
+      "DON": 22892,
+      "SPC": 11270,
+      "VJG": 9381,
       "DAY": 3592,
-      "KAK": 3018,
+      "KAK": 3008,
       "RDG": 2785,
       "POD": 2484,
-      "RPS": 2023,
+      "RPS": 2017,
       "FO": 1945,
       "SMS": 1050,
       "BGR": 863,
       "BOB": 669,
-      "MAB": 631,
+      "MAB": 621,
       "LEY": 259,
       "GPS": 100
     }

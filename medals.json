@@ -1,6 +1,66 @@
 {
-  "updated_at": "2026-12-29T22:58:34.644553+00:00",
+  "updated_at": "2026-12-29T23:44:32.922576+00:00",
   "alerts": [
+    {
+      "id": "402530",
+      "player": "SPC",
+      "game": "Mouse Trap",
+      "game_id": "50930",
+      "score": 53790,
+      "date": "2026-12-29 15:29:43",
+      "rank": 1,
+      "medal": "gold"
+    },
+    {
+      "id": "402520",
+      "player": "SPC",
+      "game": "Moon Patrol",
+      "game_id": "50054",
+      "score": 12410,
+      "date": "2026-12-29 15:12:14",
+      "rank": 2,
+      "medal": "silver"
+    },
+    {
+      "id": "402514",
+      "player": "SPC",
+      "game": "MISSILE COMMAND",
+      "game_id": "50053",
+      "score": 17400,
+      "date": "2026-12-29 15:03:04",
+      "rank": 1,
+      "medal": "gold"
+    },
+    {
+      "id": "402511",
+      "player": "SPC",
+      "game": "Michael Jackson's Moonwalker",
+      "game_id": "114096",
+      "score": 39290,
+      "date": "2026-12-29 14:57:56",
+      "rank": 1,
+      "medal": "gold"
+    },
+    {
+      "id": "402508",
+      "player": "SPC",
+      "game": "Marble Madness",
+      "game_id": "50009",
+      "score": 28970,
+      "date": "2026-12-29 14:51:51",
+      "rank": 1,
+      "medal": "gold"
+    },
+    {
+      "id": "402501",
+      "player": "SPC",
+      "game": "Hopping Mappy",
+      "game_id": "50229",
+      "score": 1929,
+      "date": "2026-12-29 14:37:01",
+      "rank": 1,
+      "medal": "gold"
+    },
     {
       "id": "402394",
       "player": "SPC",
@@ -940,66 +1000,6 @@
       "game_id": "50342",
       "score": 11650,
       "date": "2026-12-07 22:05:51",
-      "rank": 1,
-      "medal": "gold"
-    },
-    {
-      "id": "394581",
-      "player": "VJG",
-      "game": "Fast Food",
-      "game_id": "84662",
-      "score": 397,
-      "date": "2026-12-07 21:34:23",
-      "rank": 2,
-      "medal": "silver"
-    },
-    {
-      "id": "394580",
-      "player": "VJG",
-      "game": "Cosmic Ark",
-      "game_id": "84714",
-      "score": 8790,
-      "date": "2026-12-07 21:19:24",
-      "rank": 2,
-      "medal": "silver"
-    },
-    {
-      "id": "394577",
-      "player": "VJG",
-      "game": "Barnstorming (Atari2600)",
-      "game_id": "84683",
-      "score": 57890,
-      "date": "2026-12-07 20:52:56",
-      "rank": 1,
-      "medal": "gold"
-    },
-    {
-      "id": "394408",
-      "player": "VJG",
-      "game": "Zookeeper",
-      "game_id": "50046",
-      "score": 40470,
-      "date": "2026-12-06 20:54:11",
-      "rank": 2,
-      "medal": "silver"
-    },
-    {
-      "id": "393967",
-      "player": "SPC",
-      "game": "VENTURE",
-      "game_id": "50254",
-      "score": 6400,
-      "date": "2026-12-05 20:55:41",
-      "rank": 2,
-      "medal": "silver"
-    },
-    {
-      "id": "393959",
-      "player": "SPC",
-      "game": "Xevious",
-      "game_id": "50329",
-      "score": 17210,
-      "date": "2026-12-05 20:43:06",
       "rank": 1,
       "medal": "gold"
     }

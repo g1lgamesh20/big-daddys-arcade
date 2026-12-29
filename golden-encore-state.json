@@ -1794,17 +1794,17 @@
       ]
     },
     "50930": {
-      "score": 49090,
+      "score": 53790,
       "scoring_rule": "points:descending",
       "holders": [
-        "MAB"
+        "SPC"
       ],
       "game": "Mouse Trap",
       "winning_scores": [
         {
-          "player": "MAB",
-          "score": 49090,
-          "score_id": "76224",
+          "player": "SPC",
+          "score": 53790,
+          "score_id": "402530",
           "game": "Mouse Trap"
         }
       ]
@@ -2578,17 +2578,17 @@
       ]
     },
     "50009": {
-      "score": 24860,
+      "score": 28970,
       "scoring_rule": "points:descending",
       "holders": [
-        "KAK"
+        "SPC"
       ],
       "game": "Marble Madness",
       "winning_scores": [
         {
-          "player": "KAK",
-          "score": 24860,
-          "score_id": "74147",
+          "player": "SPC",
+          "score": 28970,
+          "score_id": "402508",
           "game": "Marble Madness"
         }
       ]
@@ -2994,17 +2994,17 @@
       ]
     },
     "50053": {
-      "score": 15675,
+      "score": 17400,
       "scoring_rule": "points:descending",
       "holders": [
-        "DON"
+        "SPC"
       ],
       "game": "MISSILE COMMAND",
       "winning_scores": [
         {
-          "player": "DON",
-          "score": 15675,
-          "score_id": "74208",
+          "player": "SPC",
+          "score": 17400,
+          "score_id": "402514",
           "game": "MISSILE COMMAND"
         }
       ]
@@ -3945,17 +3945,17 @@
       ]
     },
     "50229": {
-      "score": 1844,
+      "score": 1929,
       "scoring_rule": "points:descending",
       "holders": [
-        "DON"
+        "SPC"
       ],
       "game": "Hopping Mappy",
       "winning_scores": [
         {
-          "player": "DON",
-          "score": 1844,
-          "score_id": "175239",
+          "player": "SPC",
+          "score": 1929,
+          "score_id": "402501",
           "game": "Hopping Mappy"
         }
       ]
@@ -4453,17 +4453,17 @@
       ]
     },
     "114096": {
-      "score": 28930,
+      "score": 39290,
       "scoring_rule": "points:descending",
       "holders": [
-        "VJG"
+        "SPC"
       ],
       "game": "Michael Jackson's Moonwalker",
       "winning_scores": [
         {
-          "player": "VJG",
-          "score": 28930,
-          "score_id": "392025",
+          "player": "SPC",
+          "score": 39290,
+          "score_id": "402511",
           "game": "Michael Jackson's Moonwalker"
         }
       ]
