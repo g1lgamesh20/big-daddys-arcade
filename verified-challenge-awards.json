@@ -4594,6 +4594,20 @@
       "trophy_issued": false,
       "original_submitted_at_et": "2026-12-28T17:14:41-05:00",
       "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
+    },
+    {
+      "kind": "daily",
+      "date": "2026-12-28",
+      "player": "SPC",
+      "game_id": "72620",
+      "game": "Gauntlet",
+      "score": 6140,
+      "score_id": "402384",
+      "event_key": "daily:2026-12-28:72620:SPC",
+      "verified_at": "2026-12-29T01:46:16.040168-05:00",
+      "trophy_issued": false,
+      "original_submitted_at_et": "2026-12-28T21:23:52-05:00",
+      "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
     }
   ]
 }
