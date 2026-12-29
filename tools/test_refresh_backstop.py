@@ -40,7 +40,12 @@ class RecoveryAttemptGateTests(unittest.TestCase):
     def test_recent_failure_defers_extra_retry(self):
         self.assertEqual(recovery_attempt_gate([self.row(15)],NOW),(False,'recent_primary_failure_cooldown'))
     def test_old_failure_allows_recovery(self):
-        self.assertEqual(recovery_attempt_gate([self.row(30)],NOW),(True,'recovery_allowed'))
+        self.assertEqual(recovery_attempt_gate([self.row(90)],NOW),(True,'recovery_allowed'))
+    def test_two_failures_extend_cooldown_without_disabling_regular_schedule(self):
+        self.assertFalse(recovery_attempt_gate([self.row(100),self.row(120)],NOW)[0])
+        self.assertTrue(recovery_attempt_gate([self.row(180),self.row(200)],NOW)[0])
+    def test_newer_success_ends_previous_outage(self):
+        self.assertTrue(recovery_attempt_gate([self.row(15),self.row(5,'success')],NOW)[0])
     def test_recent_success_does_not_block_stale_heartbeat_recovery(self):
         self.assertEqual(recovery_attempt_gate([self.row(5,'success')],NOW),(True,'recovery_allowed'))
     def test_pending_even_with_old_failure(self):

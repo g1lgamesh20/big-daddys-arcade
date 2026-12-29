@@ -9,7 +9,7 @@ from datetime import datetime, date, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from urllib.request import Request
-from iscored_fetch_retry import read_scores
+from iscored_fetch_retry import read_scores_or_snapshot as read_scores
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'thursday-challenge.json'

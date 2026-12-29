@@ -5,7 +5,7 @@ on:
     - cron: '21,51 * * * *'
   workflow_run:
     workflows:
-      - 'Refresh Hall of Legends scores'
+      - 'Refresh Hall of Legends Scores'
     types:
       - completed
   workflow_dispatch:
@@ -38,7 +38,7 @@ jobs:
           tmp="$RUNNER_TEMP/award-runs.json.tmp"
           rm -f "$tmp" "$RUNNER_TEMP/award-runs.json"
           for attempt in 1 2 3 4 5; do
-            if gh run list --repo "$GITHUB_REPOSITORY" --workflow auto-challenge-awards.yml --limit 30 --json status,conclusion,createdAt > "$tmp"; then
+            if gh run list --repo "$GITHUB_REPOSITORY" --workflow auto-challenge-awards.yml --limit 30 --branch main --json status,conclusion,createdAt,updatedAt > "$tmp"; then
               python -m json.tool "$tmp" > /dev/null
               mv "$tmp" "$RUNNER_TEMP/award-runs.json"
               echo 'Verified GitHub award-run history; recovery gate may proceed.'

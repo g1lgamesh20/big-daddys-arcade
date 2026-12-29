@@ -9,7 +9,7 @@ import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request
-from iscored_fetch_retry import read_scores
+from iscored_fetch_retry import read_scores_or_snapshot as read_scores
 from zoneinfo import ZoneInfo
 from thursday_challenge import parse_time
 from score_rules import better, numeric, signature, valid_baseline

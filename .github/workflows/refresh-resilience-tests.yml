@@ -2,13 +2,13 @@ name: Test 30-Minute Refresh Resilience
 on:
   pull_request:
     paths:
-      - '.github/workflows/update-legends.yml'
-      - '.github/workflows/refresh-resilience-tests.yml'
-      - 'tools/update_legends.py'
-      - 'tools/iscored_fetch_retry.py'
-      - 'tools/test_iscored_fetch_retry.py'
-      - 'tools/refresh_health.py'
-      - 'tools/test_refresh_health.py'
+      - '*.js'
+      - '*.html'
+      - '*.css'
+      - 'tools/**'
+      - 'scripts/**'
+      - '.github/workflows/**'
+      - 'tests/**'
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,6 +20,22 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Validate every existing refresh prerequisite before release
+        run: bash tools/verify_refresh_prerequisites.sh all
+      - name: Verify award and recovery safeguards (no live API or pushes)
+        run: |
+          python tools/test_auto_challenge_awards.py
+          python tools/test_unified_achievement_history.py
+          python tools/test_generous_approval_credits.py
+          python tools/test_submission_time_participation.py
+          python tools/test_postfix_champion_awards.py
+          python tools/test_unified_milestone_awards.py
+          python tools/test_award_run_backstop.py
+          python tools/test_refresh_backstop.py
+          python tools/test_score_snapshot.py
+          node tools/test_divine_completion.cjs
+          node tools/test_trivia_achievements.cjs
+          node tools/test_trophy_points.cjs
       - name: Compile Python helpers
         run: python -m py_compile tools/iscored_fetch_retry.py tools/test_iscored_fetch_retry.py tools/refresh_health.py tools/test_refresh_health.py tools/update_legends.py
       - name: Run iScored retry tests (no network)

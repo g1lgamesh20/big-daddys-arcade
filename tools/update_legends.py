@@ -216,7 +216,7 @@ def points_history(result, previous):
 
 def main():
     req = Request(URL,headers={'User-Agent':'BigDaddysArcadeLegends/1.7','Accept':'application/json'})
-    from iscored_fetch_retry import read_scores
+    from iscored_fetch_retry import read_scores, write_score_snapshot
     raw = read_scores(req, opener=urlopen)
     try:
         require_known(raw['scores'])
@@ -230,11 +230,7 @@ def main():
     # same Actions job. Store only in runner temp, never in the public repository.
     snapshot = os.environ.get('ARCADE_APPROVED_SCORE_SNAPSHOT')
     if snapshot:
-        target = Path(snapshot)
-        target.parent.mkdir(parents=True, exist_ok=True)
-        temporary = target.with_name(target.name + '.tmp')
-        temporary.write_text(json.dumps(raw), encoding='utf-8')
-        os.replace(temporary, target)
+        write_score_snapshot(snapshot, raw)
     from sync_game_catalog import sync_games
     sync_games(raw['scores'])
     result = build(raw)

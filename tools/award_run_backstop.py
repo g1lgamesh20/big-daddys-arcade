@@ -8,9 +8,10 @@ idempotent issuance workflow.
 """
 import argparse
 import json
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
-MAX_SUCCESS_AGE_MINUTES = 75
+MAX_SUCCESS_AGE_MINUTES = 150
+FAILURE_COOLDOWN_MINUTES = 150
 
 def parse_time(value):
     if not isinstance(value, str):
@@ -26,23 +27,35 @@ def need_recovery(runs, now, max_age_minutes=MAX_SUCCESS_AGE_MINUTES):
         raise ValueError("Need aware time and positive threshold")
     if not isinstance(runs, list):
         raise ValueError("Expected GitHub workflow run list")
+    completed = []
     for run in runs:
         if not isinstance(run, dict):
-            continue
-        if run.get("status") in ("queued", "in_progress", "waiting", "pending", "requested"):
+            return False, "invalid_run_history"
+        if run.get("status") != "completed":
             return False, "award_run_already_pending"
-    succeeded = [
-        parse_time(run.get("createdAt"))
-        for run in runs if isinstance(run, dict)
-        and run.get("status") == "completed"
-        and run.get("conclusion") == "success"
-    ]
-    succeeded = [item for item in succeeded if item is not None]
+        stamp = parse_time(run.get("updatedAt") or run.get("createdAt"))
+        conclusion = run.get("conclusion")
+        if stamp is None or not conclusion or stamp > now.astimezone(timezone.utc) + timedelta(minutes=5):
+            return False, "invalid_run_history"
+        completed.append((stamp, conclusion))
+    completed.sort(reverse=True)
+    # The primary runs every two hours. Recovery is for a missed run, not
+    # repeated retries of a recent failure or iScored permission denial.
+    if completed and completed[0][1] != "success":
+        failures = 0
+        for _, conclusion in completed:
+            if conclusion == "success":
+                break
+            failures += 1
+        cooldown = FAILURE_COOLDOWN_MINUTES * (2 if failures >= 2 else 1)
+        if (now.astimezone(timezone.utc) - completed[0][0]).total_seconds()/60 < cooldown:
+            return False, "recent_award_failure_cooldown"
+    succeeded = [stamp for stamp, conclusion in completed if conclusion == "success"]
     if not succeeded:
         return True, "no_recent_success"
     age = (now.astimezone(timezone.utc) - max(succeeded)).total_seconds() / 60
     if age < -5:
-        return True, "future_success_timestamp"
+        return False, "future_success_timestamp"
     return (age > max_age_minutes), ("stale" if age > max_age_minutes else "recent_success")
 
 def main():

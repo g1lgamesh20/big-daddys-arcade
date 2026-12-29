@@ -15,7 +15,7 @@ from pathlib import Path
 from refresh_health import parse_utc
 
 DEFAULT_MAX_AGE_MINUTES = 35
-RECOVERY_COOLDOWN_MINUTES = 30
+RECOVERY_COOLDOWN_MINUTES = 90
 
 def should_dispatch(heartbeat, now, max_age_minutes=DEFAULT_MAX_AGE_MINUTES):
     if now.tzinfo is None:
@@ -41,6 +41,7 @@ def recovery_attempt_gate(runs, now, cooldown_minutes=RECOVERY_COOLDOWN_MINUTES)
     if not isinstance(runs, list):
         return False, 'run_history_unavailable'
     now = now.astimezone(timezone.utc)
+    completed_runs = []
     for run in runs:
         if not isinstance(run, dict) or not isinstance(run.get('status'), str):
             return False, 'invalid_run_history'
@@ -49,12 +50,21 @@ def recovery_attempt_gate(runs, now, cooldown_minutes=RECOVERY_COOLDOWN_MINUTES)
         conclusion = run.get('conclusion')
         if not isinstance(conclusion, str) or not conclusion:
             return False, 'invalid_run_history'
-        if conclusion == 'success':
-            continue
         completed = parse_utc(run.get('updatedAt'))
         if completed is None or completed > now + timedelta(minutes=5):
             return False, 'invalid_run_timestamp'
-        if now - completed < timedelta(minutes=cooldown_minutes):
+        completed_runs.append((completed, conclusion))
+    # A successful run ends the outage. Do not replay failed runs from a
+    # prior outage, or let extra recovery compete with the regular schedule.
+    consecutive_failures = 0
+    completed_runs.sort(reverse=True)
+    for completed, conclusion in completed_runs:
+        if conclusion == 'success':
+            break
+        consecutive_failures += 1
+    if consecutive_failures:
+        delay = cooldown_minutes * (2 if consecutive_failures >= 2 else 1)
+        if now - completed_runs[0][0] < timedelta(minutes=delay):
             return False, 'recent_primary_failure_cooldown'
     return True, 'recovery_allowed'
 

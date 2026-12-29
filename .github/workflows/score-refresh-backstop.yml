@@ -8,7 +8,6 @@ on:
       - 'Automatic Challenge Awards - Public iScored Approval Feed'
       - 'Thursday Challenge Announcement'
       - 'Monthly Challenge - Safe Launch and Provisional Board'
-      - 'Capture Daily and Thursday Trophy Candidates'
       - 'Personalized Achievement Push Pipeline'
     types:
       - completed
