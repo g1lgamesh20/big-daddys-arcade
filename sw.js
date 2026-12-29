@@ -1,22 +1,23 @@
 
-const CACHE = 'hall-of-legends-v74-foreground-trophies';
+const CACHE = 'hall-of-legends-v75-trophy-stability';
 
 const FILES = [
   './',
   './index.html',
-  './trophy-unlock.js?v=foreground-20261229',
-  './trophy-unlock.css?v=20261228',
+  './trophy-unlock.js?v=trophy-stability-20261229',
+  './trophy-unlock.css?v=trophy-stability-20261229',
   './style.css',
-  './style.css?v=trivia-career-20261228',
+  './style.css?v=trophy-stability-20261229',
   './player-profile-preview.css?v=profile-design-20261223',
   './seasonal-effects.css?v=frame-alignment-20261223',
   './seasonal-effects.js?v=scroll-performance-20261223',
   './arcade-scroll-performance.js?v=scroll-performance-20261223',
   './script.js',
   './guy-night-permanent-awards.js?v=everyday-hero-20261223',
-  './player-pass-preview.js?v=foreground-20261229',
-  './player-pass-startup.js?v=foreground-20261229',
-  './player-pass-integration.js?v=news-touch-fix-20261228',
+  './player-pass-preview.js?v=trophy-stability-20261229',
+  './player-pass-startup.js?v=trophy-stability-20261229',
+  './player-pass-integration.js?v=trophy-stability-20261229',
+  './player-pass-ui.js?v=trophy-stability-20261229',
   './arcade-news-operator.js?v=news-touch-fix-20261228',
   './arcade-news.js?v=news-touch-fix-20261228',
   './arcade-news.css?v=news-touch-fix-20261228',

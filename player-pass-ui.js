@@ -5,7 +5,7 @@
  * authenticated operatorSupabase client for operator controls.
  * No auth secrets are bundled here. Operator UI visibility is NOT authorization.
  */
-export function mountPlayerPass({ host, supabase, handles, endpoint, operatorHost, operatorEnabled = false, operatorSupabase = null, getTurnstileToken }) {
+export function mountPlayerPass({ host, supabase, handles, endpoint, operatorHost, operatorEnabled = false, operatorOnly = false, operatorSupabase = null, getTurnstileToken }) {
   if (!host || !supabase || !endpoint || !Array.isArray(handles) || typeof getTurnstileToken !== "function") throw new Error("Player Pass setup incomplete");
   const cleanHandles = [...new Set(handles.map(x => String(x).trim().toUpperCase()).filter(x => /^[A-Z0-9 ]{1,24}$/.test(x)))].sort();
   const wrapper = document.createElement("section");
@@ -40,14 +40,23 @@ export function mountPlayerPass({ host, supabase, handles, endpoint, operatorHos
 
   // Restore a previously redeemed Player Pass using the server's active-device
   // role lookup. A cached initials string is never proof of ownership.
-  let restoreGeneration = 0;
-  async function restorePlayerPass() {
+  let restoreGeneration = 0, restoreInFlight = null, disposed = false;
+  let confirmedUser = null, confirmedAt = 0, authEventGeneration = 0;
+  function verificationFailed(reason) {
+    confirmedUser = null; confirmedAt = 0;
+    window.__arcadeVerifiedPlayerPass = null;
+    window.dispatchEvent(new CustomEvent("arcade-player-pass-verification-failed", {detail: {reason}}));
+  }
+  function restorePlayerPass({force = false, sameSession = false} = {}) {
+    if (operatorOnly || disposed) return Promise.resolve();
+    if (restoreInFlight && !force) return restoreInFlight;
     const generation = ++restoreGeneration;
     window.__arcadeVerifiedPlayerPass = null;
-    window.dispatchEvent(new CustomEvent("arcade-player-pass-verification-started"));
+    window.dispatchEvent(new CustomEvent("arcade-player-pass-verification-started", {detail: {sameSession}}));
     form.hidden = true; // Fail closed while the session is checked.
     status.textContent = "Checking Player Pass…";
     retry.hidden = true;
+    const task = (async () => {
     let verificationStep = "AUTH_SESSION";
     try {
       const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
@@ -56,6 +65,7 @@ export function mountPlayerPass({ host, supabase, handles, endpoint, operatorHos
       if (!sessionData?.session?.access_token) {
         form.hidden = false;
         status.textContent = "Activate your Player Pass with a private one-time code.";
+        verificationFailed("no_session");
         return;
       }
       verificationStep = "ROLE_RPC";
@@ -68,6 +78,7 @@ export function mountPlayerPass({ host, supabase, handles, endpoint, operatorHos
         form.hidden = true;
         status.textContent = "🏆 " + record.iscored_handle + " — PLAYER PASS ACTIVATED!" +
           (record.is_admin === true ? "\n🛡️ ADMINISTRATOR VERIFIED" : "");
+        confirmedUser = sessionData.session.user?.id || null; confirmedAt = Date.now();
         // In-memory verified role snapshot for consumers that initialize after this event.
         window.__arcadeVerifiedPlayerPass = { player: record.iscored_handle, source: "verified_session_restore" };
         window.dispatchEvent(new CustomEvent("arcade-player-pass-activated", {
@@ -76,6 +87,7 @@ export function mountPlayerPass({ host, supabase, handles, endpoint, operatorHos
       } else {
         form.hidden = false;
         status.textContent = "No active Player Pass on this account. Enter a new, unused code to activate.";
+        verificationFailed("inactive");
       }
     } catch (error) {
       if (generation !== restoreGeneration) return;
@@ -86,7 +98,12 @@ export function mountPlayerPass({ host, supabase, handles, endpoint, operatorHos
       console.error("Player Pass verification step:", verificationStep, error);
       status.textContent = "Player Pass verification failed (" + verificationStep + " / " + code + "). Activation is temporarily disabled to protect one-time codes.";
       retry.hidden = false;
+      verificationFailed("unavailable");
     }
+    })();
+    restoreInFlight = task;
+    void task.finally(() => { if (restoreInFlight === task) restoreInFlight = null; });
+    return task;
   }
   const retry = document.createElement("button");
   retry.type = "button";
@@ -94,14 +111,34 @@ export function mountPlayerPass({ host, supabase, handles, endpoint, operatorHos
   retry.hidden = true;
   retry.addEventListener("click", () => { retry.hidden = true; void restorePlayerPass(); });
   wrapper.append(retry);
-  void restorePlayerPass();
-  // Inbox may mount after verification. Recheck the server role on demand.
+  // The disposable operator-only mount must never touch the public Player
+  // Pass snapshot, start verification, or register another auth listener.
   const onInboxIdentityRequest = () => { void restorePlayerPass(); };
-  window.addEventListener("arcade-inbox-request-verified-player", onInboxIdentityRequest);
-  const restoreSubscription = supabase.auth.onAuthStateChange?.(() => {
-    // Defer Supabase calls until the auth callback releases its internal lock.
-    queueMicrotask(() => { void restorePlayerPass(); });
-  })?.data?.subscription;
+  let restoreSubscription;
+  if (!operatorOnly) {
+    void restorePlayerPass();
+    window.addEventListener("arcade-inbox-request-verified-player", onInboxIdentityRequest);
+    restoreSubscription = supabase.auth.onAuthStateChange?.((event, session) => {
+      if (disposed || event === "INITIAL_SESSION") return;
+      const user = session?.user?.id || null;
+      const sameSession = Boolean(user && user === confirmedUser);
+      // Duplicate SIGNED_IN notifications on focus need not invalidate a
+      // freshly verified role. Actual sign-out/account changes always do.
+      if (sameSession && event === "SIGNED_IN" && window.__arcadeVerifiedPlayerPass &&
+          Date.now() - confirmedAt < 15000) return;
+      const identityChanged = !sameSession && (confirmedUser !== null || event === "SIGNED_OUT" || Boolean(restoreInFlight));
+      const authEvent = ++authEventGeneration;
+      if (identityChanged) {
+        ++restoreGeneration;
+        restoreInFlight = null;
+        window.__arcadeVerifiedPlayerPass = null;
+        window.dispatchEvent(new CustomEvent("arcade-player-pass-verification-started", {detail:{sameSession:false}}));
+        verificationFailed("identity_changed");
+      }
+      // Do not call the auth client while its event callback holds its lock.
+      setTimeout(() => { if (authEvent === authEventGeneration) void restorePlayerPass({sameSession, force: identityChanged}); }, 0);
+    })?.data?.subscription;
+  }
 
   async function authSession(initials) {
     const { data: current } = await supabase.auth.getSession();
@@ -157,7 +194,7 @@ export function mountPlayerPass({ host, supabase, handles, endpoint, operatorHos
       status.textContent = "🏆 " + result.initials + " — PLAYER PASS ACTIVATED!";
       form.hidden = true;
       // Verify ownership with the server role RPC before informing personal Inbox.
-      await restorePlayerPass();
+      await restorePlayerPass({force: true});
     } catch (error) {
       status.textContent = error.message || "Activation unavailable. Ask Big Daddy for help.";
     } finally {
@@ -295,7 +332,9 @@ export function mountPlayerPass({ host, supabase, handles, endpoint, operatorHos
   // Release the auth listener at that point to prevent stale callbacks.
   const originalRemove = wrapper.remove.bind(wrapper);
   wrapper.remove = () => {
+    disposed = true;
     ++restoreGeneration;
+    if (!operatorOnly) verificationFailed("unmounted");
     restoreSubscription?.unsubscribe();
     window.removeEventListener("arcade-inbox-request-verified-player", onInboxIdentityRequest);
     originalRemove();

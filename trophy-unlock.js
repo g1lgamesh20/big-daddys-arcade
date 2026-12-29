@@ -22,12 +22,13 @@
  if(typeof module!=='undefined'&&module.exports)module.exports={collect};
  if(typeof document==='undefined')return;
  const dialog=document.createElement('dialog');
- dialog.id='arcade-trophy-unlock';dialog.setAttribute('aria-labelledby','arcade-unlock-title');
- dialog.innerHTML='<div class="arcade-unlock-card"><div class="arcade-unlock-stars" aria-hidden="true"></div><p class="arcade-unlock-banner">★ ACHIEVEMENT UNLOCKED ★</p><p class="arcade-unlock-player"></p><div class="arcade-unlock-icon" aria-hidden="true">🏆</div><p class="arcade-unlock-rarity"></p><h2 id="arcade-unlock-title"></h2><p class="arcade-unlock-description"></p><p class="arcade-unlock-context"></p><p class="arcade-unlock-points"></p><button class="arcade-unlock-continue" type="button">CONTINUE</button><p class="arcade-unlock-queue" aria-live="polite"></p></div>';
+ dialog.id='arcade-trophy-unlock';dialog.setAttribute('closedby','none');dialog.setAttribute('aria-labelledby','arcade-unlock-title');
+ dialog.innerHTML='<div class="arcade-unlock-card"><div class="arcade-unlock-stars" aria-hidden="true"></div><p class="arcade-unlock-banner">★ ACHIEVEMENT UNLOCKED ★</p><p class="arcade-unlock-player"></p><div class="arcade-unlock-icon" aria-hidden="true">🏆</div><p class="arcade-unlock-rarity"></p><h2 id="arcade-unlock-title"></h2><p class="arcade-unlock-description"></p><p class="arcade-unlock-context"></p><p class="arcade-unlock-points"></p><button class="arcade-unlock-continue" type="button">CONTINUE</button><p class="arcade-unlock-queue" aria-live="polite"></p><p class="arcade-unlock-checking" hidden role="status">Checking Player Pass…</p></div>';
  document.body.append(dialog);
  const field=s=>dialog.querySelector(s);
  const button=field('button');
  let player='',generation=0,state=null,pending=[],current=null,preview=false,sounded=false,closing=false,lastFetch=0,lastFullFetch=0,loading=false,trailing=false,trailingFull=false,signalTimer=null,previousFocus=null;
+ let checking=false,readyAt=0,readyTimer=null;
  const memory=new Map();
  function getState(handle){
   if(memory.has(handle))return memory.get(handle);
@@ -57,11 +58,11 @@
   });
  }
  function sound(event){
-  if(!current||sounded||document.hidden)return;
+  if(!current||sounded||document.hidden||(!preview&&(checking||verified()!==player)))return;
   if(window.arcadeSoundsEnabled===false){sounded=true;return;}
   const a=current;
   const callback=event?.isTrusted?()=>{if(current===a)sounded=true}:undefined;
-  if(window.arcadeUiSounds?.playTrophy?.(callback,callback?()=>current===a&&!sounded&&!document.hidden:undefined))sounded=true;
+  if(window.arcadeUiSounds?.playTrophy?.(callback,callback?()=>current===a&&!sounded&&!document.hidden&&(preview||(!checking&&verified()===player)):undefined))sounded=true;
  }
  function details(a){
   const catalog=window.arcadePublicAchievementCatalog||{};
@@ -75,8 +76,19 @@
   field('.arcade-unlock-queue').textContent=preview?'TEST LAB • SAMPLE ONLY':pending.length?pending.length+' more '+(pending.length===1?'trophy':'trophies')+' waiting':'Added to your trophy collection';
   button.textContent=!preview&&pending.length?'NEXT TROPHY ➜':'CONTINUE';
  }
+ function updateContinue(){
+  clearTimeout(readyTimer);readyTimer=null;
+  const allowed=Boolean(current&&!closing&&(preview||(!checking&&verified()===player)));
+  const remaining=readyAt-performance.now();
+  button.disabled=!allowed||remaining>0;
+  if(allowed&&remaining>0)readyTimer=setTimeout(updateContinue,remaining+10);
+ }
+ function maintain(){
+  if(!current||dialog.open||closing||document.hidden||(!preview&&(checking||verified()!==player))||blocked())return;
+  try{dialog.showModal();updateContinue();}catch{}
+ }
  function render(a,isPreview=false){
-  current=a;preview=isPreview;sounded=false;closing=false;button.disabled=false;
+  current=a;preview=isPreview;sounded=false;closing=false;readyAt=performance.now()+900;updateContinue();
   const d=isPreview?{emoji:'⚡',rarity:'epic',points:10,description:'Sample notification — no trophy is awarded.',platinum:false}:details(a);
   dialog.dataset.rarity=d.platinum?'platinum':d.rarity;
   field('.arcade-unlock-player').textContent=isPreview?'TEST PLAYER':player;
@@ -88,23 +100,23 @@
   field('.arcade-unlock-points').textContent=Number.isFinite(d.points)?d.points+' TROPHY '+(d.points===1?'POINT':'POINTS'):'';
   updateQueue();
   if(!dialog.open){previousFocus=document.activeElement;try{dialog.showModal()}catch{current=null;preview=false;return;}}
-  button.focus({preventScroll:true});sound();
+  dialog.focus({preventScroll:true});sound();
  }
  function next(){
-  if(document.hidden||current||!player||verified()!==player||!pending.length||blocked())return;
+  if(document.hidden||current||checking||!player||verified()!==player||!pending.length||blocked())return;
   // Attract Mode is a passive screensaver, not an interactive dialog.
   // Exit through its own cleanup, leaving the user at the home screen.
   window.dispatchEvent(new Event('arcade-trophy-unlock-ready'));
   render(pending[0]);if(current){pending.shift();updateQueue();}
  }
  function close(){
-  current=null;preview=false;sounded=false;closing=false;button.disabled=false;
+  current=null;preview=false;sounded=false;closing=false;clearTimeout(readyTimer);readyTimer=null;button.disabled=true;
   if(dialog.open)dialog.close();
   if(previousFocus?.isConnected)try{previousFocus.focus({preventScroll:true})}catch{}
   previousFocus=null;
  }
  function acknowledge(event){
-  if(!current||closing)return;
+  if(!current||closing||!event.isTrusted||!dialog.open||button.disabled||performance.now()<readyAt||(!preview&&(checking||verified()!==player)))return;
   const a=current;closing=true;
   sound(event);
   if(!preview&&player&&state&&verified()===player){state.seen.add(current.id);persist();}
@@ -115,18 +127,19 @@
   else finish();
  }
  button.addEventListener('click',acknowledge);
+ dialog.addEventListener('close',()=>{if(current&&!closing)setTimeout(maintain,0);});
  dialog.addEventListener('cancel',e=>{e.preventDefault();}); // Only an explicit acknowledgement marks seen.
  dialog.addEventListener('pointerdown',sound);
  dialog.addEventListener('keydown',sound);
  function acceptRows(rows,ticket,handle){
-  if(ticket!==generation||verified()!==handle||!state||!Array.isArray(rows))return;
+  if(checking||ticket!==generation||verified()!==handle||!state||!Array.isArray(rows))return;
   const merged=new Map(pending.filter(a=>!state.seen.has(a.id)).map(a=>[a.id,a]));
   for(const a of collect(rows,handle,state.floor,state.seen))if(a.id!==current?.id)merged.set(a.id,a);
   pending=[...merged.values()].sort((a,b)=>a.unlockTime-b.unlockTime||a.id.localeCompare(b.id));
   if(current)updateQueue();next();
  }
  async function refresh(force=false,full=false){
-  if(!player||verified()!==player||document.hidden)return;
+  if(checking||!player||verified()!==player||document.hidden)return;
   if(loading){if(force){trailing=true;trailingFull||=full;}return;}
   const now=Date.now();
   if(!force&&now-lastFetch<FAST_POLL)return;
@@ -166,13 +179,30 @@
    }
   }
  }
+ function checkIdentity(event){
+  // A recheck is not an acknowledgement. Keep the current trophy and
+  // queue; disable Continue until the server confirms the same player.
+  checking=true;generation++;loading=false;trailing=trailingFull=false;
+  clearTimeout(signalTimer);signalTimer=null;
+  if(current&&!preview){
+   dialog.dataset.identityCheck=event.detail?.sameSession?'same':'unknown';
+   field('.arcade-unlock-checking').hidden=event.detail?.sameSession===true;
+  }
+  updateContinue();
+ }
+ function clearIdentityCheck(){
+  checking=false;delete dialog.dataset.identityCheck;
+  field('.arcade-unlock-checking').hidden=true;updateContinue();
+ }
  function reset(){
+  clearIdentityCheck();
   generation++;player='';state=null;pending=[];loading=false;trailing=trailingFull=false;lastFetch=lastFullFetch=0;
   clearTimeout(signalTimer);signalTimer=null;if(!preview)close();
  }
  function restore(){
   const handle=verified();if(!handle)return;
   if(player!==handle){reset();player=handle;state=getState(handle);persist();}
+  clearIdentityCheck();maintain();
   void refresh(true,true);
  }
  function wake(full=false){
@@ -185,7 +215,8 @@
    void refresh(true,all);next();
   },100);
  }
- window.addEventListener('arcade-player-pass-verification-started',reset);
+ window.addEventListener('arcade-player-pass-verification-started',checkIdentity);
+ window.addEventListener('arcade-player-pass-verification-failed',reset);
  window.addEventListener('arcade-player-pass-activated',restore);
  window.addEventListener('arcade-trophy-catalog-ready',()=>{next();void refresh();});
  for(const e of ['arcade-trivia-awards-changed','arcade-guy-night-badges-changed'])window.addEventListener(e,()=>wake());
@@ -202,7 +233,7 @@
  // A gesture anywhere in the app also gives iOS/Android an opportunity to
  // release the audio context. No sound until a real pending trophy exists.
  for(const e of ['pointerdown','touchend','click','keydown'])document.addEventListener(e,event=>{if(current)sound(event);},{capture:true,passive:true});
- setInterval(()=>{if(!document.hidden){next();void refresh();}},1000);
+ setInterval(()=>{if(!document.hidden){maintain();next();void refresh();}},1000);
  document.getElementById('arcade-trophy-unlock-preview')?.addEventListener('click',()=>{
   if(!current&&!blocked())render({id:'preview',name:'CHAMPION SLAYER',game:'Hall of Legends'},true);
  });

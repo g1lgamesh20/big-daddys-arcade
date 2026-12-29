@@ -5,8 +5,8 @@
  * Do not enable until migrations, endpoints, operator bootstrap and tests pass.
  */
 import { mountArcadeNewsOperator } from "./arcade-news-operator.js?v=news-touch-fix-20261228";
-import { mountTriviaOperator } from "./daily-retro-trivia.js?v=trivia-weekly-20261226";
-import { mountPlayerPass } from "./player-pass-ui.js?v=inbox-20261202b";
+import { mountTriviaOperator } from "./daily-retro-trivia.js?v=foreground-20261229";
+import { mountPlayerPass } from "./player-pass-ui.js?v=trophy-stability-20261229";
 import { createPlayerPassTurnstile } from "./player-pass-turnstile.js";
 import { mountOperatorGitHubLogin } from "./player-pass-github-operator.js";
 import { installAdminControlRoomShortcut } from "./player-pass-admin-shortcut.js?v=rules-reset-room-20261204";
@@ -121,7 +121,7 @@ export async function mountArcadePlayerPass({
       const players=group('👥 PLAYER PASS & DEVICES','Issue or manage player activation codes and registered push devices.');
       mountPlayerPass({
         host: players, supabase, handles, endpoint, getTurnstileToken: tokenProvider,
-        operatorHost: players, operatorEnabled: true, operatorSupabase: supabase,
+        operatorHost: players, operatorEnabled: true, operatorOnly: true, operatorSupabase: supabase,
       }).remove(); // Operator controls remain inside the guarded room.
       const extras=group('🎂 TRIVIA & BIRTHDAY PREVIEWS','Check trivia stock and preview the displays without awarding real trophies.');
       mountTriviaOperator({host:extras,supabase});
