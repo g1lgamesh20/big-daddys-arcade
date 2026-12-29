@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "warning": "Pending evidence only: not verified trophies. Timestamps assumed Eastern; iScored approval status unconfirmed.",
-  "updated_at": "2026-12-29T21:37:48.851909+00:00",
+  "updated_at": "2026-12-29T23:31:13.313632+00:00",
   "unparseable_feed_dates": 0,
   "candidates": [
     {
@@ -972,6 +972,22 @@
       "submitted_at_assumed_et": "2026-12-28T21:23:52-05:00",
       "first_seen_at": "2026-12-29T08:31:13.846077+00:00",
       "last_seen_at": "2026-12-29T08:31:13.846077+00:00",
+      "verification": "pending_iscored_approval_and_timezone_review",
+      "awarded": false
+    },
+    {
+      "key": "daily:2026-12-29:50229:SPC",
+      "kind": "daily",
+      "date": "2026-12-29",
+      "game_id": "50229",
+      "game": "Hopping Mappy",
+      "player": "SPC",
+      "scoring_rule": "points:descending",
+      "best_score": 1929,
+      "score_id": "402501",
+      "submitted_at_assumed_et": "2026-12-29T15:37:01-05:00",
+      "first_seen_at": "2026-12-29T23:31:13.313632+00:00",
+      "last_seen_at": "2026-12-29T23:31:13.313632+00:00",
       "verification": "pending_iscored_approval_and_timezone_review",
       "awarded": false
     }

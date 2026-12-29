@@ -4628,6 +4628,20 @@
       "trophy_issued": false,
       "original_submitted_at_et": "2026-12-28T21:23:52-05:00",
       "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
+    },
+    {
+      "kind": "daily",
+      "date": "2026-12-29",
+      "player": "SPC",
+      "game_id": "50229",
+      "game": "Hopping Mappy",
+      "score": 1929,
+      "score_id": "402501",
+      "event_key": "daily:2026-12-29:50229:SPC",
+      "verified_at": "2026-12-29T18:31:13.503638-05:00",
+      "trophy_issued": false,
+      "original_submitted_at_et": "2026-12-29T15:37:01-05:00",
+      "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
     }
   ]
 }
