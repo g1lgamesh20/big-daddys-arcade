@@ -3,6 +3,10 @@ on:
   pull_request:
     paths:
       - 'personal-push-outbox-adapter.js'
+      - 'trophy-unlock.js'
+      - 'trophy-unlock.css'
+      - 'tests/trophy-unlock-browser.py'
+      - 'supabase/functions/personal-push-worker/**'
       - 'tools/personal_push_committed_award_enqueue.mjs'
       - 'tests/personal-push-*.test.mjs'
       - '.github/workflows/personal-push-production-*.yml'
@@ -18,5 +22,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
-      - run: node --test tests/personal-push-outbox-adapter.test.mjs tests/personal-push-committed-award-enqueue.test.mjs tests/personal-push-committed-award-integration.test.mjs tests/personal-push-runner-transport.test.mjs
+          node-version: '24'
+      - run: node --test tests/personal-push-outbox-adapter.test.mjs tests/personal-push-committed-award-enqueue.test.mjs tests/personal-push-committed-award-integration.test.mjs tests/personal-push-runner-transport.test.mjs tests/personal-push-trophy-unlock.test.mjs
+      - run: python -m pip install playwright==1.57.0
+      - run: python tests/trophy-unlock-browser.py
