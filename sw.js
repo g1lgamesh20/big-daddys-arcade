@@ -1,5 +1,5 @@
 
-const CACHE = 'hall-of-legends-v76-scumbag-alley';
+const CACHE = 'hall-of-legends-v77-scumbag-slime-title';
 
 const FILES = [
   './',
@@ -47,8 +47,9 @@ const FILES = [
   './attract-extras.js?v=scumbag-alley-20261229',
   './attract-fun-facts.json',
   './assets/scumbag-alley.webp',
+  './assets/scumbag-title.webp',
   './attract-mode.js?v=scumbag-alley-20261229',
-  './attract-visuals.css?v=scumbag-alley-20261229',
+  './attract-visuals.css?v=scumbag-slime-title-20261229',
   './manifest.webmanifest',
   './assets/arcade-logo.png',
   './assets/icon-192.png',
