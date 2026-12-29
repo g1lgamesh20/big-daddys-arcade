@@ -1,0 +1,27 @@
+/* Separate from the medal celebration: an arcade cabinet-style achievement reveal. */
+#arcade-trophy-unlock{--unlock:#5af8ff;--unlock-rgb:90,248,255;box-sizing:border-box;color:#fff;background:transparent;border:0;padding:20px;width:min(94vw,490px);max-width:100%;max-height:100dvh;overflow:auto;overscroll-behavior:contain;text-align:center;font-family:system-ui,sans-serif}
+#arcade-trophy-unlock::backdrop{background:radial-gradient(ellipse at center,rgba(32,12,60,.84),#030107ed 80%);backdrop-filter:blur(5px)}
+#arcade-trophy-unlock[data-rarity=common]{--unlock:#83f6ff;--unlock-rgb:131,246,255}
+#arcade-trophy-unlock[data-rarity=uncommon]{--unlock:#ff74c9;--unlock-rgb:255,116,201}
+#arcade-trophy-unlock[data-rarity=rare]{--unlock:#7da6ff;--unlock-rgb:125,166,255}
+#arcade-trophy-unlock[data-rarity=epic]{--unlock:#c48aff;--unlock-rgb:196,138,255}
+#arcade-trophy-unlock[data-rarity=legendary],#arcade-trophy-unlock[data-rarity=legacy]{--unlock:#ffdf75;--unlock-rgb:255,223,117}
+#arcade-trophy-unlock[data-rarity=divine],#arcade-trophy-unlock[data-rarity=platinum]{--unlock:#e2fff9;--unlock-rgb:226,255,249}
+.arcade-unlock-card{position:relative;isolation:isolate;overflow:hidden;border:2px solid var(--unlock);border-radius:18px;padding:24px 16px 17px;background:radial-gradient(ellipse at 50% 30%,rgba(var(--unlock-rgb),.22),transparent 58%),repeating-linear-gradient(0deg,transparent 0 3px,#04000844 4px 5px),linear-gradient(150deg,#1b0e2c,#070611 75%);box-shadow:0 0 28px rgba(var(--unlock-rgb),.65),inset 0 0 25px rgba(var(--unlock-rgb),.32);animation:arcade-unlock-enter .38s cubic-bezier(.2,.8,.2,1) both}
+.arcade-unlock-card::before,.arcade-unlock-card::after{content:"";position:absolute;inset:6px;border:1px solid rgba(var(--unlock-rgb),.4);border-radius:12px;pointer-events:none;z-index:-1}
+.arcade-unlock-card::after{inset:11px;border-style:dashed;opacity:.45}
+#arcade-trophy-unlock[data-rarity=platinum] .arcade-unlock-card{background:radial-gradient(ellipse at 50% 36%,#f3d9ff66,transparent 56%),linear-gradient(135deg,#253b55,#301a45 33%,#0b2a3a 65%,#392352);box-shadow:0 0 28px #e9e6ff,inset 0 0 46px #e0b3f98c}
+.arcade-unlock-stars{position:absolute;inset:0;z-index:-1;pointer-events:none;background:conic-gradient(from 10deg at 50% 32%,transparent 0deg,rgba(var(--unlock-rgb),.13) 15deg,transparent 30deg,transparent 60deg,rgba(var(--unlock-rgb),.14) 74deg,transparent 90deg,transparent 125deg,rgba(var(--unlock-rgb),.12) 139deg,transparent 155deg,transparent 200deg,rgba(var(--unlock-rgb),.13) 214deg,transparent 230deg,transparent 280deg,rgba(var(--unlock-rgb),.13) 294deg,transparent 312deg)}
+.arcade-unlock-banner{color:var(--unlock);font:900 clamp(13px,4vw,19px)/1.3 system-ui,sans-serif;letter-spacing:.08em;text-shadow:0 0 13px var(--unlock);margin:0 0 9px}
+.arcade-unlock-player{font-size:13px;font-weight:800;letter-spacing:.2em;color:#d9d3ed;margin:0}
+.arcade-unlock-icon{display:grid;place-items:center;margin:19px auto 13px;width:108px;height:108px;border:2px solid var(--unlock);border-radius:22%;background:radial-gradient(circle,#ffffff24,#0a0717 72%);box-shadow:0 0 24px rgba(var(--unlock-rgb),.55),inset 0 0 18px rgba(var(--unlock-rgb),.4);font-size:62px;line-height:1;animation:arcade-unlock-icon .65s ease-out both}
+.arcade-unlock-rarity{font-size:12px;font-weight:900;letter-spacing:.16em;color:var(--unlock);margin:0 0 9px}
+#arcade-unlock-title{font:900 clamp(22px,6vw,34px)/1.12 system-ui,sans-serif;color:#fff;text-shadow:0 0 14px rgba(var(--unlock-rgb),.56);margin:0 0 14px;overflow-wrap:anywhere}
+.arcade-unlock-description{font-size:15px;line-height:1.45;margin:0 auto 9px;max-width:350px;color:#eee8f8;overflow-wrap:anywhere}
+.arcade-unlock-context{font-size:12px;color:#c5bfd6;margin:6px 0;overflow-wrap:anywhere}
+.arcade-unlock-points{font-size:13px;font-weight:900;letter-spacing:.09em;color:var(--unlock);margin:13px 0}
+#arcade-trophy-unlock .arcade-unlock-continue{width:100%;max-width:320px;min-height:48px;margin:4px 0;border:1px solid var(--unlock);border-radius:10px;background:linear-gradient(135deg,#161b26,#251737);box-shadow:inset 0 0 17px rgba(var(--unlock-rgb),.27),0 0 12px rgba(var(--unlock-rgb),.32);color:#fff;font:900 14px system-ui,sans-serif;letter-spacing:.08em;cursor:pointer}
+.arcade-unlock-queue{font-size:12px;color:#cfc9dc;margin:8px 0 0}
+@keyframes arcade-unlock-enter{from{opacity:0;transform:scale(.91)}to{opacity:1;transform:scale(1)}}
+@keyframes arcade-unlock-icon{from{transform:scale(.65) rotate(-8deg);opacity:.3}to{transform:scale(1) rotate(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){.arcade-unlock-card,.arcade-unlock-icon{animation:none}}

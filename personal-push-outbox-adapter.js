@@ -252,3 +252,53 @@ export async function enqueueCommittedVerifiedLedgerAchievements({
     throw new Error("Committed award notification enqueue rejected; retry after review");
   return result;
 }
+
+// New source rollout: recover recent omissions, not a lifetime replay.
+export const SERVER_AWARD_PUSH_START="2026-12-27T00:00:00Z";
+const triviaNames=Object.freeze({
+ trivia_correct_1:"Insert Coin",
+ trivia_correct_25:"Arcade Scholar",
+ trivia_correct_100:"Gaming Historian",
+ trivia_correct_250:"Human Encyclopedia",
+ trivia_correct_500:"The Game Guru",
+ trivia_attendance_7:"Perfect Attendance",
+ trivia_attendance_weeks_2:"Dedicated Player",
+ trivia_attendance_weeks_4:"Arcade Devotee",
+ trivia_attendance_weeks_8:"Creature of Habit",
+ trivia_attendance_weeks_12:"Unwavering Dedication",
+ trivia_attendance_180:"Faithful Legend",
+ trivia_streak_3:"Trivia Hot Streak",
+ trivia_streak_5:"Trivia Lightning",
+ trivia_perfect_weeks_1:"Flawless Victory",
+ trivia_perfect_weeks_2:"Unstoppable Mind",
+ trivia_perfect_weeks_4:"Mastermind",
+ trivia_participation_25:"Frequent Visitor",
+ trivia_participation_100:"Arcade Regular",
+ trivia_participation_250:"Trivia Enthusiast",
+ trivia_participation_500:"Trivia Loyalist",
+ trivia_year_360:"Year of Legends",
+ trivia_year_platinum:"The Trivia Divine Platinum",
+ trivia_birthday:"Birthday Bonus",
+});
+
+export function planVerifiedServerAwards(rows,cutoff,source){
+ if(!Array.isArray(rows)||!validTime(cutoff))throw Error("Verified server award list required");
+ if(source!=="trivia"&&source!=="hero")throw Error("Unknown award source");
+ const floor=Date.parse(cutoff)>Date.parse(SERVER_AWARD_PUSH_START)?cutoff:SERVER_AWARD_PUSH_START;
+ const events=[];
+ for(const a of rows){
+  if(!a||!validHandle(a.player)||!/^\d{4}-\d{2}-\d{2}$/.test(a.date||"")||a.date<"2026-12-26")continue;
+  let id=a.type+":"+a.player;
+  if(a.type==="trivia_year_360"){
+   const year=Number(a.date.slice(0,4));
+   if(Number(a.event_year)!==year)continue;
+   id+=":"+year;
+  }
+  const name=source==="trivia"&&Object.hasOwn(triviaNames,a.type)?triviaNames[a.type]:
+    source==="hero"&&a.type==="secret_everyday_hero"&&a.id===id?"Everyday Hero":null;
+  if(!name)continue;
+  const event=planVerifiedLedgerAchievement({...a,id,name,verification_method:"server_verified_"+source},floor);
+  if(event)events.push(event);
+ }
+ return events;
+}

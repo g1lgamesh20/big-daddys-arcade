@@ -1,9 +1,11 @@
 
-const CACHE = 'hall-of-legends-v72-news-touch-fix';
+const CACHE = 'hall-of-legends-v73-trophy-unlocks';
 
 const FILES = [
   './',
   './index.html',
+  './trophy-unlock.js?v=20261228',
+  './trophy-unlock.css?v=20261228',
   './style.css',
   './style.css?v=trivia-career-20261228',
   './player-profile-preview.css?v=profile-design-20261223',

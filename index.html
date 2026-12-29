@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080509"><meta name="description" content="Big Daddy's Arcade: Hall of Legends — submit arcade high scores with photo proof to iScored."><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Hall of Legends"><link rel="apple-touch-icon" href="assets/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><title>BIG DADDY'S ARCADE — HALL OF LEGENDS</title><link rel="stylesheet" href="style.css?v=trivia-career-20261228"><link rel="stylesheet" href="trophy-hunter-compare.css?v=season-achievements-20261226">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080509"><meta name="description" content="Big Daddy's Arcade: Hall of Legends — submit arcade high scores with photo proof to iScored."><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Hall of Legends"><link rel="apple-touch-icon" href="assets/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><title>BIG DADDY'S ARCADE — HALL OF LEGENDS</title><link rel="stylesheet" href="style.css?v=trivia-career-20261228"><link rel="stylesheet" href="trophy-unlock.css?v=20261228"><link rel="stylesheet" href="trophy-hunter-compare.css?v=season-achievements-20261226">
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
   window.OneSignalDeferred = window.OneSignalDeferred || [];
@@ -637,6 +637,7 @@ body:not(.arcade-deck-modal-open) .thursday-challenge{display:none!important}
 <h3>🎮 MESSAGE &amp; CELEBRATION TEST LAB</h3>
 <p style="font:500 12px/1.5 system-ui,sans-serif;color:#86eaff;margin:3px 0 10px">Operator-only sample previews. No real scores, notifications or championship results are changed.</p>
 <div class="arcade-preview-buttons">
+<button type="button" id="arcade-trophy-unlock-preview" class="arcade-celebrate-test">⚡ TROPHY UNLOCK</button>
 <button type="button" id="arcade-celebrate-test" class="arcade-celebrate-test">🥇 GOLD MEDAL</button>
 <button type="button" data-arcade-medal-preview="silver" class="arcade-celebrate-test">🥈 SILVER MEDAL</button>
 <button type="button" data-arcade-medal-preview="bronze" class="arcade-celebrate-test">🥉 BRONZE MEDAL</button>
@@ -1304,7 +1305,7 @@ See you on the leaderboard! 🏆`;
     const target=event.target.closest('button,summary,a[href],input[type="checkbox"],label[for]');
     if(!target || target.disabled || target.closest('[hidden]'))return;
     // Preserve dedicated quarter-drop, startup fanfare and achievement jingles.
-    if(target.closest('#enter,#arcade-audio-enabled,#arcade-startup-preview,#arcade-celebrate-test,#arcade-celebrate-close,#arcade-thursday-fanfare-preview,#arcade-divine-fanfare-preview,[data-duel-sound-preview]'))return;
+    if(target.closest('#enter,#arcade-audio-enabled,#arcade-startup-preview,#arcade-celebrate-test,#arcade-celebrate-close,#arcade-thursday-fanfare-preview,#arcade-divine-fanfare-preview,#arcade-trophy-unlock,#arcade-trophy-unlock-preview,[data-duel-sound-preview]'))return;
     if(target.closest('#arcade-attract')){
       play('close');return;
     }
@@ -1330,7 +1331,26 @@ See you on the leaderboard! 🏆`;
   },{capture:true});
   // When the global sound toggle mutes audio, don't play any click effects.
   // On iOS/Android audio starts only after a user interaction.
-  window.arcadeUiSounds={play};
+  // Original bit-crush coin/spark effect. Never enqueue latent sound while audio is locked.
+  function playTrophy(onReady,stillCurrent){
+    if(!enabled())return false;
+    const a=audio();if(!a)return false;
+    if(a.state!=='running'){
+      // A gesture may unlock Web Audio asynchronously; don't lose this trophy's sound.
+      if(onReady&&stillCurrent)a.resume().then(()=>{if(stillCurrent()&&playTrophy())onReady();}).catch(()=>{});
+      return false;
+    }
+    try{
+      tone(220,.095,0,'square',.022,830);
+      tone(830,.11,.10,'square',.022);
+      tone(1100,.10,.23,'triangle',.045);
+      tone(1480,.20,.35,'square',.018);
+      tone(740,.34,.35,'triangle',.035);
+      tone(2220,.22,.45,'sine',.028,1850);
+      return true;
+    }catch(_){return false;}
+  }
+  window.arcadeUiSounds={play,playTrophy};
   document.getElementById('arcade-divine-fanfare-preview')?.addEventListener('click',()=>play('divine-artifact'));
   document.getElementById('arcade-thursday-fanfare-preview')?.addEventListener('click',()=>play('thursday-champion'));
   // Only celebrate a NEW final winner on this device, and only on a user gesture.
@@ -1669,7 +1689,7 @@ See you on the leaderboard! 🏆`;
     observer.observe(document.body,{childList:true,subtree:true});
   }
 })();
-</script><script src="monthly-challenge-display.js?v=performance-20261222" defer></script><script src="achievement-showcase.js?v=trivia-career-20261228" defer></script><script src="easter-egg.js?v=player-pass-identity-20261201" defer></script><script type="module" src="player-pass-preview.js?v=news-touch-fix-20261228"></script><dialog id="legends-inbox-trophy-dialog" aria-label="Achievement details"><div class="legends-inbox-trophy-content"><form method="dialog" id="legends-inbox-trophy-close-form"><button type="submit" id="legends-inbox-trophy-close" aria-label="Close trophy details">✕</button></form><div id="legends-inbox-trophy-symbol" aria-hidden="true">🏆</div><h3 id="legends-inbox-trophy-title"></h3><p id="legends-inbox-trophy-description"></p><dl id="legends-inbox-trophy-facts"></dl></div></dialog><script id="legends-hub-stage1b-script">
+</script><script src="monthly-challenge-display.js?v=performance-20261222" defer></script><script src="achievement-showcase.js?v=trivia-career-20261228" defer></script><script src="trophy-unlock.js?v=20261228" defer></script><script src="easter-egg.js?v=player-pass-identity-20261201" defer></script><script type="module" src="player-pass-preview.js?v=news-touch-fix-20261228"></script><dialog id="legends-inbox-trophy-dialog" aria-label="Achievement details"><div class="legends-inbox-trophy-content"><form method="dialog" id="legends-inbox-trophy-close-form"><button type="submit" id="legends-inbox-trophy-close" aria-label="Close trophy details">✕</button></form><div id="legends-inbox-trophy-symbol" aria-hidden="true">🏆</div><h3 id="legends-inbox-trophy-title"></h3><p id="legends-inbox-trophy-description"></p><dl id="legends-inbox-trophy-facts"></dl></div></dialog><script id="legends-hub-stage1b-script">
 (function(){
 function init(){
 const hub=document.getElementById('legends-hub-entry'),feed=document.getElementById('legends-feed-tab'),inbox=document.getElementById('legends-inbox-tab'),feedPanel=document.getElementById('legends-hub-feed-panel'),inboxPanel=document.getElementById('legends-hub-inbox-panel'),news=document.getElementById('arcade-news-open'),openNews=document.getElementById('legends-open-news');
