@@ -2,6 +2,8 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const points=require('../trophy-points.js'),{loadRanker}=require('./capture_trophy_hunter_ranks.cjs');
 const ctx=loadRanker(),catalog=ctx.window.arcadePublicAchievementCatalog,countable=ctx.window.arcadeCountableAwards;
 assert.deepEqual(points.VALUES,{common:1,uncommon:2,rare:5,epic:10,legendary:15,divine:25,legacy:3});assert.equal(points.valueForKey('divine_platinum',catalog),50);
+assert.deepEqual(Object.keys(catalog).filter(k=>points.valueForKey(k,catalog)===50),['divine_platinum']);
+assert.equal(points.valueForKey('trivia_year_platinum',catalog),25);
 assert.equal(points.valueForKey('divine_golden_god',catalog),25);assert.equal(points.valueForKey('legacy_road_trip_2026',catalog),3);
 assert.equal(points.valueForKey('trivia_attendance_7',catalog),2);
 for(const [key,meta] of Object.entries(catalog)){assert.equal(meta.points,points.valueForKey(key,catalog));}

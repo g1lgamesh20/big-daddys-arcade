@@ -22,7 +22,7 @@
  ['trivia_participation_250','📖','Trivia Enthusiast','Submit 250 official trivia answers over your lifetime.','epic'],
  ['trivia_participation_500','👑','Trivia Loyalist','Submit 500 official trivia answers over your lifetime.','legendary'],
  ['trivia_year_360','💎','Year of Legends','Submit 360 official answers within a single Eastern calendar year. Missed days are allowed. Earn once per qualifying year.','divine'],
- ['trivia_year_platinum','💠','The Trivia Divine Platinum','Earn Year of Legends in 5 different calendar years. The years need not be consecutive.','divine'],
+ ['trivia_year_platinum','💠','The Trivia Immortal','Earn Year of Legends in 5 different calendar years. The years need not be consecutive.','divine'],
  ['trivia_birthday','🎂','Birthday Bonus','Submit the official Daily Retro Trivia answer on your registered birthday, right or wrong.','common'],
  ['trivia_streak_7','🔥','Trivia Hot Streak','Answer correctly on 7 consecutive Eastern calendar days.','uncommon','retired'],
  ['trivia_streak_14','⚡','Two-Week Wonder','Answer correctly on 14 consecutive Eastern calendar days.','rare','retired'],

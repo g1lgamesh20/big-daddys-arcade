@@ -1,7 +1,7 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import vm from 'node:vm';import fs from 'node:fs';
 const origin='https://g1lgamesh20.github.io',base=origin+'/big-daddys-arcade/',uid='68412b0d-d5af-4db5-9032-a35b978c3ad9';
 const helper=fs.readFileSync(new URL('../notification-target.js',import.meta.url),'utf8'),worker=fs.readFileSync(new URL('../OneSignalSDKWorker.js',import.meta.url),'utf8');
-function setup(clients=[]){const listeners={},ctx={URL,location:{origin},clients:{matchAll:async()=>clients},addEventListener:(k,f)=>listeners[k]=f,skipWaiting:async()=>{},importScripts:()=>{}};ctx.self=ctx;vm.createContext(ctx);vm.runInContext(helper,ctx);vm.runInContext(worker,ctx);return {ctx,async click(data){let pending;listeners.notificationclick({notification:{data},waitUntil:p=>pending=p});await pending}}}
+function setup(clients=[]){const listeners={},ctx={URL,location:{origin},clients:{matchAll:async()=>clients},addEventListener:(k,f)=>listeners[k]=f,skipWaiting:async()=>{},importScripts:()=>{}};ctx.self=ctx;vm.createContext(ctx);vm.runInContext(helper,ctx);vm.runInContext(worker,ctx);return {ctx,async push(){let pending;listeners.push({waitUntil:p=>pending=p});await pending},async click(data){let pending;listeners.notificationclick({notification:{data},waitUntil:p=>pending=p});await pending}}}
 test('all supported home routes and private Duel URLs',()=>{const {ctx}=setup();for(const name of ['achievements','medals','daily','monthly','thursday','news','community','legends-inbox'])assert.equal(ctx.arcadeNotificationTarget.resolve({notification:{data:{url:base+'#'+name}}},origin).href,base+'#'+name);assert.equal(ctx.arcadeNotificationTarget.resolve({custom:JSON.stringify({u:base+'duel.html?challenge='+uid})},origin).href,base+'duel.html?challenge='+uid);assert.equal(ctx.arcadeNotificationTarget.resolve({url:'https://evil.example/#news'},origin),null)});
 test('warm window navigates and focuses without relying on page handler',async()=>{let calls=[];const client={url:base,focused:true,navigate:async u=>(calls.push(u),{focus:async()=>calls.push('focus')}),postMessage:()=>calls.push('post')};await setup([client]).click({launchURL:base+'#medals?score=123'});assert.deepEqual(calls,[base+'#medals?score=123','focus'])});
 test('message fallback when navigation fails; cold start left to SDK',async()=>{let calls=[];const client={url:base,navigate:async()=>{throw Error('unsupported')},postMessage:m=>calls.push(m.click.result.url),focus:async()=>{}};await setup([client]).click({data:{url:base+'duel.html?result='+uid}});assert.deepEqual(calls,[base+'duel.html?result='+uid]);await setup([]).click({url:base+'#news'})});
@@ -34,4 +34,14 @@ test('resume does not reopen an already handled hash without a new click',()=>{
 test('nested SDK notification data and action destinations remain restricted to the arcade',()=>{
  const {ctx}=setup();assert.equal(ctx.arcadeNotificationTarget.resolve({os_data:JSON.stringify({url:base+'#news?bulletin=1'})},origin).href,base+'#news?bulletin=1');
  assert.equal(ctx.arcadeNotificationTarget.resolve({result:{actionId:'view'},notification:{actionButtons:[{id:'view',url:base+'#medals'}],url:base+'#news'}},origin).href,base+'#medals');
+});
+
+test('push receipt wakes only visible arcade home clients without reading notification contents or navigating',async()=>{
+ const got=[];
+ const visible={url:base,visibilityState:'visible',postMessage:m=>got.push(m.type),navigate:()=>assert.fail(),focus:()=>assert.fail()};
+ const ignored={visibilityState:'hidden',url:base,postMessage:()=>assert.fail()};
+ const elsewhere={url:origin+'/other/',postMessage:()=>assert.fail()};
+ const duel={url:base+'duel.html',postMessage:()=>assert.fail()};
+ await setup([visible,ignored,elsewhere,duel]).push();
+ assert.deepEqual(got,['arcade-notification-received']);
 });
