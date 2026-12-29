@@ -5,7 +5,7 @@
  const get=id=>document.getElementById(id);
  const MAX_WANTED_AGE=180000;
  let facts=null,factIndex=0,factRequest=null,factController=null,factGeneration=0;
- let wanted=[],wantedIndex=0,wantedAt=0,wantedRequest=null,wantedGeneration=0,portraitGeneration=0;
+ let wanted=[],wantedIndex=0,scumbag=null,wantedAt=0,wantedRequest=null,wantedGeneration=0,portraitGeneration=0;
  async function readJSON(path,signal){
   const r=await fetch(path,{cache:'no-store',signal});
   if(!r.ok)throw Error('Attract content unavailable');
@@ -50,12 +50,14 @@
   return true;
  }
  function invalidateWanted(){
-  ++wantedGeneration;wantedRequest=null;wanted=[];wantedIndex=0;wantedAt=0;
+  ++wantedGeneration;wantedRequest=null;wanted=[];wantedIndex=0;scumbag=null;wantedAt=0;
   ++portraitGeneration;
-  const name=get('attract-wanted-name'),portrait=get('attract-wanted-portrait'),fallback=get('attract-wanted-fallback');
-  if(name)name.textContent='';
-  if(portrait){portrait.hidden=true;portrait.removeAttribute('src');portrait.alt='';}
-  if(fallback)fallback.hidden=false;
+  for(const prefix of ['wanted','scumbag']){
+   const name=get('attract-'+prefix+'-name'),portrait=get('attract-'+prefix+'-portrait'),fallback=get('attract-'+prefix+'-fallback');
+   if(name)name.textContent='';
+   if(portrait){portrait.hidden=true;portrait.removeAttribute('src');portrait.alt='';}
+   if(fallback)fallback.hidden=false;
+  }
  }
  function prepareWanted(){
   if(wantedRequest)return wantedRequest;
@@ -70,8 +72,12 @@
    return window.readGuyNightBadges();
   }),limit]).then(rows=>{
    if(token!==wantedGeneration||!Array.isArray(rows))return [];
-   wanted=[...new Set(rows.filter(r=>r?.badge==='missing'&&r.active===true&&typeof r.player==='string')
+   const activePlayers=badge=>[...new Set(rows.filter(r=>r?.badge===badge&&r.active===true&&typeof r.player==='string')
     .map(r=>r.player.trim().toUpperCase()).filter(p=>/^[A-Z0-9 ]{1,24}$/.test(p)))].sort();
+   wanted=activePlayers('missing');
+   const holders=activePlayers('scumbag');
+   // The operator-issued title has one active holder. No arbitrary selection if the projection is inconsistent.
+   scumbag=holders.length===1?holders[0]:null;
    wantedAt=Date.now();
    return wanted;
   }).catch(()=>[]).finally(()=>{
@@ -82,13 +88,20 @@
  }
  function renderWanted(){
   if(!wantedAt||Date.now()-wantedAt>MAX_WANTED_AGE||wantedIndex>=wanted.length)return false;
-  const name=get('attract-wanted-name'),portrait=get('attract-wanted-portrait'),fallback=get('attract-wanted-fallback'),badge=get('attract-wanted-badge');
+  return renderReputation('wanted',wanted[wantedIndex++],'missing','🥛');
+ }
+ function renderScumbag(){
+  if(!wantedAt||Date.now()-wantedAt>MAX_WANTED_AGE||!scumbag)return false;
+  return renderReputation('scumbag',scumbag,'scumbag','🗑️');
+ }
+ function renderReputation(prefix,player,badgeKey,emoji){
+  const name=get('attract-'+prefix+'-name'),portrait=get('attract-'+prefix+'-portrait'),fallback=get('attract-'+prefix+'-fallback'),badge=get('attract-'+prefix+'-badge');
   if(!name||!portrait||!fallback||!badge)return false;
-  const player=wanted[wantedIndex++],token=++portraitGeneration;
+  const token=++portraitGeneration;
   name.textContent=player;
   badge.replaceChildren();
-  if(typeof window.renderBadgeIcon==='function')window.renderBadgeIcon(badge,'missing','🥛',44);
-  else badge.textContent='🥛';
+  if(typeof window.renderBadgeIcon==='function')window.renderBadgeIcon(badge,badgeKey,emoji,44);
+  else badge.textContent=emoji;
   portrait.hidden=true;portrait.removeAttribute('src');portrait.alt='';fallback.hidden=false;
   // Use the very same authorized pixel portraits as the player cards.
   // Unknown or unavailable portraits use a neutral question-mark silhouette.
@@ -107,5 +120,5 @@
   ++factGeneration;factController?.abort();factController=null;factRequest=null;facts=null;
   invalidateWanted();
  }
- window.arcadeAttractExtras=Object.freeze({prepareFacts,renderFact,prepareWanted,renderWanted,invalidateWanted,clear});
+ window.arcadeAttractExtras=Object.freeze({prepareFacts,renderFact,prepareWanted,renderWanted,renderScumbag,invalidateWanted,clear});
 })();
