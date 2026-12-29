@@ -9,7 +9,7 @@
   for(const a of rows){
    if(!a||normalize(a.player)!==player||a.historical_backfill===true||a.type==='gotm_champion'||
       typeof a.id!=='string'||!a.id||a.id.length>MAX_ID||seen.has(a.id)||typeof a.name!=='string'||!a.name.trim())continue;
-   const date=typeof a.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(a.date)?Date.parse(a.date+'T23:59:59-05:00'):NaN;
+   const date=typeof a.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(a.date)?Date.parse(a.date+'T12:00:00Z'):NaN;
    const time=Date.parse(a.verified_at||'')||date;
    // Date-only official event records may use today's Eastern calendar date.
    if(!Number.isFinite(time)||time<floor||time>now+(a.verified_at?60000:DAY))continue;
@@ -110,6 +110,16 @@
   if(!player||verified()!==player||document.hidden||loading||(!force&&Date.now()-lastFetch<120000))return;
   loading=true;lastFetch=Date.now();const ticket=generation,handle=player;
   const tasks=[async()=>{const r=await window.arcadeReadFeed('verified-challenge-awards.json');if(!r.ok)throw Error();const d=await r.json();return d.schema_version===1&&Array.isArray(d.awards)?d.awards:[];}];
+  // Match the live read-only gallery projections while its committed ledger catches up.
+  tasks.push(async()=>{
+   const response=await fetch('https://jrqzwlowxofnyqpmjgkg.supabase.co/functions/v1/arcade-social-awards?progress=1',{cache:'no-store',signal:AbortSignal.timeout(7000)});
+   if(!response.ok)return [];const d=await response.json();
+   return d.schema_version===1&&Array.isArray(d.awards)?d.awards.filter(a=>/^(social_(trash_talk|give_props):[A-Z0-9 ]{1,3}:(1|5|10|25|50|100)|secret_props_machine:[A-Z0-9 ]{1,3})$/.test(a?.id||'')):[];
+  },async()=>{
+   const response=await fetch('https://jrqzwlowxofnyqpmjgkg.supabase.co/functions/v1/arcade-easter-egg',{cache:'no-store',signal:AbortSignal.timeout(7000)});
+   if(!response.ok)return [];const d=await response.json();
+   return d.schema_version===1&&Array.isArray(d.claims)?d.claims.filter(c=>normalize(c?.player_initials)===handle).map(c=>({id:'easter_egg:'+handle,type:'easter_egg',name:'Easter Egg',player:handle,date:String(c.claimed_at||'').slice(0,10)})):[];
+  });
   for(const fn of ['arcadeFetchDuelAwards','arcadeFetchFightClubAwards','arcadeFetchTriviaAwards','arcadeFetchGuyNightAwards','arcadeFetchPrivateAwards'])
    if(typeof window[fn]==='function')tasks.push(()=>window[fn](handle));
   try{

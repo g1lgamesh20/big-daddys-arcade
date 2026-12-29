@@ -6,6 +6,7 @@ with sync_playwright() as p:
  b=p.chromium.launch(channel='chrome',headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
  page=b.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
  page.route('http://arcade.test/**',lambda r:r.fulfill(body='<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><button id="arcade-trophy-unlock-preview">Preview</button><div id="existing" role="dialog" aria-modal="true" hidden>Another dialog</div></body></html>',content_type='text/html'))
+ page.route('https://jrqzwlowxofnyqpmjgkg.supabase.co/**',lambda r:r.fulfill(body='{}',content_type='application/json',headers={'Access-Control-Allow-Origin':'*'}))
  page.goto('http://arcade.test/')
  page.add_style_tag(path=str(root/'trophy-unlock.css'))
  page.evaluate("""()=>{
