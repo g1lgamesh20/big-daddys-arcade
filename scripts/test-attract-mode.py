@@ -18,6 +18,8 @@ window.fixtureBadges=[
  {player:'SPC',active:true,badge:'missing'},
  {player:'BGR',active:false,badge:'missing'},
  {player:'GPS',active:true,badge:'hero'},
+ {player:'DON',active:true,badge:'scumbag'},
+ {player:'BGR',active:false,badge:'scumbag'},
  {player:'DON',active:true,badge:'missing'}
 ];
 window.badgeCalls=0;
@@ -54,6 +56,8 @@ def make_fixture(directory):
     for name in ['attract-mode.js','attract-extras.js','trivia-attract.js','attract-visuals.css',
                  'attract-fun-facts.json','iscored-game-tags.json','arcade-olympics-history.json']:
         shutil.copy(ROOT/name,directory/name)
+    (directory/'assets').mkdir()
+    shutil.copy(ROOT/'assets/scumbag-alley.webp',directory/'assets/scumbag-alley.webp')
     (directory/'player-portraits').mkdir()
     shutil.copy(ROOT/'player-portraits/DON.png',directory/'player-portraits/DON.png')
 
@@ -120,8 +124,24 @@ def test(browser,url):
     page.wait_for_timeout(100)
     assert page.locator('#attract-wanted-fallback').is_visible()
     assert page.evaluate('badgeCalls')==1
+    go(page,10000)
+    assert stage(page)=='scumbag' and page.locator('#attract-scumbag-name').inner_text()=='DON'
+    page.wait_for_timeout(300)
+    assert page.locator('#attract-scumbag-portrait').is_visible()
+    assert page.locator('#attract-scumbag-portrait').evaluate('el=>getComputedStyle(el).filter')!='none'
+    assert 'scumbag-alley.webp' in page.locator('.attract-scumbag-alley').evaluate('el=>getComputedStyle(el).backgroundImage')
+    dimensions(page,'.attract-scumbag-alley')
+    for vw,vh in [(390,844),(844,390)]:
+        page.set_viewport_size({'width':vw,'height':vh})
+        dimensions(page,'.attract-scumbag-alley')
+        card=page.locator('.attract-scumbag-card').bounding_box()
+        name=page.locator('#attract-scumbag-name').bounding_box()
+        can=page.locator('.attract-scumbag-can').bounding_box()
+        assert card['y']<can['y'] and name['y']+name['height']<=can['y']+4,(card,name,can)
+    assert page.evaluate('badgeCalls')==1, 'Both reputation slides must share a single read'
     page.evaluate("window.fixtureBadges=[];window.dispatchEvent(new Event('arcade-guy-night-badges-changed'))")
     assert stage(page)=='hunters' and page.locator('#attract-wanted-name').inner_text()==''
+    assert page.locator('#attract-scumbag-name').inner_text()=='' and page.locator('#attract-scumbag-portrait').is_hidden()
     page.locator('#arcade-attract-exit').click()
     assert page.locator('#arcade-attract').is_hidden()
     assert not errors,errors
@@ -140,6 +160,24 @@ def test(browser,url):
     assert stage(page)=='hunters',stage(page)
     page.close()
     print('PASS: unavailable badge feed skips posters; landscape fact fits')
+
+    # A single scumbag may appear even without any wanted posters; use fallback if no portrait.
+    page=browser.new_page(viewport={'width':390,'height':844})
+    page.add_init_script("window.addEventListener('DOMContentLoaded',()=>{window.fixtureBadges=[{player:'SPC',badge:'scumbag',active:true},{player:'DON',badge:'scumbag',active:false}];});")
+    start(page,url)
+    go(page,24000)
+    go(page,15000)
+    page.wait_for_timeout(100)
+    go(page,8500)
+    assert stage(page)=='scumbag' and page.locator('#attract-scumbag-name').inner_text()=='SPC'
+    page.wait_for_timeout(100)
+    assert page.locator('#attract-scumbag-fallback').is_visible()
+    go(page,9999)
+    assert stage(page)=='scumbag'
+    go(page,1)
+    assert stage(page)=='hunters'
+    page.close()
+    print('PASS: single active scumbag, no wanted players, portrait fallback, 10s duration')
 
     # An inactive collection ID is never rendered even when its fact remains in the file.
     page=browser.new_page(viewport={'width':390,'height':844})

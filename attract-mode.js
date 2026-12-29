@@ -13,7 +13,7 @@
  const medalGame=document.getElementById('attract-medal-game');
  const medalHeading=document.getElementById('attract-medal-heading');
  const storageKey='big-daddys-arcade-attract-enabled-v1';
- const IDLE_MS=60000, STAGE_MS=8500, TRIVIA_STAGE_MS=24000, FACT_STAGE_MS=15000, WANTED_STAGE_MS=10000;
+ const IDLE_MS=60000, STAGE_MS=8500, TRIVIA_STAGE_MS=24000, FACT_STAGE_MS=15000, WANTED_STAGE_MS=10000, SCUMBAG_STAGE_MS=10000;
  let enabled=true,idleTimer=null,rotation=null,stageIndex=0,medalIndex=0,priorFocus=null;
  try{enabled=localStorage.getItem(storageKey)!=='false';}catch(_){}
  toggle.checked=enabled;
@@ -153,6 +153,7 @@
    }
    if(candidate.dataset.attractStage==='fun-fact'&&!window.arcadeAttractExtras?.renderFact()){void window.arcadeAttractExtras?.prepareFacts();continue;}
    if(candidate.dataset.attractStage==='wanted'&&!window.arcadeAttractExtras?.renderWanted())continue;
+   if(candidate.dataset.attractStage==='scumbag'&&!window.arcadeAttractExtras?.renderScumbag())continue;
    stage=candidate;break;
   }
   if(!stage)return;
@@ -169,7 +170,7 @@
   if(stage.dataset.attractStage!=='wanted'&&stages[stageIndex%stages.length]?.dataset.attractStage==='wanted')void window.arcadeAttractExtras?.prepareWanted();
   } finally {
    if(!overlay.hidden){
-    const duration={'trivia-yesterday':TRIVIA_STAGE_MS,'fun-fact':FACT_STAGE_MS,wanted:WANTED_STAGE_MS}[stage?.dataset.attractStage]||STAGE_MS;
+    const duration={'trivia-yesterday':TRIVIA_STAGE_MS,'fun-fact':FACT_STAGE_MS,wanted:WANTED_STAGE_MS,scumbag:SCUMBAG_STAGE_MS}[stage?.dataset.attractStage]||STAGE_MS;
     rotation=setTimeout(showStage,duration);
    }
   }
@@ -228,7 +229,7 @@
  window.addEventListener('arcade-guy-night-badges-changed',()=>{
   window.arcadeAttractExtras?.invalidateWanted();
   if(overlay.hidden)return;
-  if(overlay.dataset.attractMode==='wanted'){clearTimeout(rotation);showStage();}
+  if(['wanted','scumbag'].includes(overlay.dataset.attractMode)){clearTimeout(rotation);showStage();}
   else if(stages[stageIndex%stages.length]?.dataset.attractStage==='wanted')void window.arcadeAttractExtras?.prepareWanted();
  });
  document.addEventListener('visibilitychange',()=>{

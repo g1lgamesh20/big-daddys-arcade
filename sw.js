@@ -1,5 +1,5 @@
 
-const CACHE = 'hall-of-legends-v75-trophy-stability';
+const CACHE = 'hall-of-legends-v76-scumbag-alley';
 
 const FILES = [
   './',
@@ -44,10 +44,11 @@ const FILES = [
   './trivia-attract.js?v=attract-facts-wanted-20261223',
   './birthday-spotlight.js?v=badge-week-20261222',
   './birthday-spotlight.css?v=birthday-week-20261222',
-  './attract-extras.js?v=attract-facts-wanted-20261223',
+  './attract-extras.js?v=scumbag-alley-20261229',
   './attract-fun-facts.json',
-  './attract-mode.js?v=foreground-20261229',
-  './attract-visuals.css?v=wanted-sepia-20261223',
+  './assets/scumbag-alley.webp',
+  './attract-mode.js?v=scumbag-alley-20261229',
+  './attract-visuals.css?v=scumbag-alley-20261229',
   './manifest.webmanifest',
   './assets/arcade-logo.png',
   './assets/icon-192.png',
