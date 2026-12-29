@@ -18,9 +18,10 @@ test('popup excludes other identities, historical imports, prior acknowledgments
 test('server trivia source validates names, cutoff and annual ID; no old replay',()=>{
  const older={...award,verified_at:'2026-12-26T12:00:00Z'};
  const annual={...award,type:'trivia_year_360',event_year:2026};
- const rows=[award,older,annual,{...annual,event_year:2027},{...award,type:'made_up'},{...award,type:'trivia_streak_365'}];
+ const retro={...award,type:'trivia_streak_3',date:'2026-12-25'};
+ const rows=[award,older,annual,retro,{...annual,event_year:2027},{...award,type:'made_up'},{...award,type:'trivia_streak_365'}];
  const events=planner.planVerifiedServerAwards(rows,floor,'trivia');
- assert.deepEqual(events.map(e=>e.event_key),['achievement:trivia_correct_1:ABC','achievement:trivia_year_360:ABC:2026']);
+ assert.deepEqual(events.map(e=>e.event_key),['achievement:trivia_correct_1:ABC','achievement:trivia_year_360:ABC:2026','achievement:trivia_streak_3:ABC']);
  assert.equal(events[0].body,'You earned Insert Coin in the Hall of Legends!');
  assert.equal(planner.planVerifiedServerAwards([award],'2026-12-29T00:00:00Z','trivia').length,0);
 });

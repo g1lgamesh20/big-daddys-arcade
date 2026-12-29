@@ -287,7 +287,7 @@ export function planVerifiedServerAwards(rows,cutoff,source){
  const floor=Date.parse(cutoff)>Date.parse(SERVER_AWARD_PUSH_START)?cutoff:SERVER_AWARD_PUSH_START;
  const events=[];
  for(const a of rows){
-  if(!a||!validHandle(a.player)||!/^\d{4}-\d{2}-\d{2}$/.test(a.date||"")||a.date<"2026-12-26")continue;
+  if(!a||!validHandle(a.player)||!/^\d{4}-\d{2}-\d{2}$/.test(a.date||""))continue;
   let id=a.type+":"+a.player;
   if(a.type==="trivia_year_360"){
    const year=Number(a.date.slice(0,4));

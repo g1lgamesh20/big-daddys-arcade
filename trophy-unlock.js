@@ -27,7 +27,7 @@
  document.body.append(dialog);
  const field=s=>dialog.querySelector(s);
  const button=field('button');
- let player='',generation=0,state=null,pending=[],current=null,preview=false,sounded=false,lastFetch=0,loading=false,previousFocus=null;
+ let player='',generation=0,state=null,pending=[],current=null,preview=false,sounded=false,closing=false,lastFetch=0,loading=false,previousFocus=null;
  const memory=new Map();
  function getState(handle){
   if(memory.has(handle))return memory.get(handle);
@@ -67,7 +67,7 @@
   button.textContent=!preview&&pending.length?'NEXT TROPHY ➜':'CONTINUE';
  }
  function render(a,isPreview=false){
-  current=a;preview=isPreview;sounded=false;
+  current=a;preview=isPreview;sounded=false;closing=false;button.disabled=false;
   const d=isPreview?{emoji:'⚡',rarity:'epic',points:10,description:'Sample notification — no trophy is awarded.',platinum:false}:details(a);
   dialog.dataset.rarity=d.platinum?'platinum':d.rarity;
   field('.arcade-unlock-player').textContent=isPreview?'TEST PLAYER':player;
@@ -86,16 +86,21 @@
   render(pending[0]);if(current){pending.shift();updateQueue();}
  }
  function close(){
-  current=null;preview=false;sounded=false;
+  current=null;preview=false;sounded=false;closing=false;button.disabled=false;
   if(dialog.open)dialog.close();
   if(previousFocus?.isConnected)try{previousFocus.focus({preventScroll:true})}catch{}
   previousFocus=null;
  }
- function acknowledge(){
-  if(!current)return;
-  sound();
+ function acknowledge(event){
+  if(!current||closing)return;
+  const a=current;closing=true;
+  sound(event);
   if(!preview&&player&&state&&verified()===player){state.seen.add(current.id);persist();}
-  close();setTimeout(next,120);
+  const finish=()=>{if(current===a){close();setTimeout(next,120);}};
+  // Some phones only release the audio context after the first trusted click.
+  // Give that unlock time to resolve before advancing from the current trophy.
+  if(!sounded&&window.arcadeSoundsEnabled!==false){button.disabled=true;setTimeout(finish,450);}
+  else finish();
  }
  button.addEventListener('click',acknowledge);
  dialog.addEventListener('cancel',e=>{e.preventDefault();}); // Only an explicit acknowledgement marks seen.
@@ -108,7 +113,10 @@
   for(const fn of ['arcadeFetchDuelAwards','arcadeFetchFightClubAwards','arcadeFetchTriviaAwards','arcadeFetchGuyNightAwards','arcadeFetchPrivateAwards'])
    if(typeof window[fn]==='function')tasks.push(()=>window[fn](handle));
   try{
-   const results=await Promise.allSettled(tasks.map(fn=>Promise.resolve().then(fn)));
+   const results=await Promise.allSettled(tasks.map(async fn=>{
+    let timer;try{return await Promise.race([Promise.resolve().then(fn),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Award source timed out')),10000);})]);}
+    finally{clearTimeout(timer);}
+   }));
    if(ticket!==generation||verified()!==handle)return;
    const rows=results.flatMap(r=>r.status==='fulfilled'&&Array.isArray(r.value)?r.value:[]);
    const merged=new Map(pending.map(a=>[a.id,a]));
