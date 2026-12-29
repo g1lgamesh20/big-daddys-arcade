@@ -58,6 +58,7 @@ def make_fixture(directory):
         shutil.copy(ROOT/name,directory/name)
     (directory/'assets').mkdir()
     shutil.copy(ROOT/'assets/scumbag-alley.webp',directory/'assets/scumbag-alley.webp')
+    shutil.copy(ROOT/'assets/scumbag-title.webp',directory/'assets/scumbag-title.webp')
     (directory/'player-portraits').mkdir()
     shutil.copy(ROOT/'player-portraits/DON.png',directory/'player-portraits/DON.png')
 
@@ -128,12 +129,17 @@ def test(browser,url):
     assert stage(page)=='scumbag' and page.locator('#attract-scumbag-name').inner_text()=='DON'
     page.wait_for_timeout(300)
     assert page.locator('#attract-scumbag-portrait').is_visible()
+    title=page.locator('.attract-scumbag-title img')
+    assert title.get_attribute('alt')=='SCUMBAG OF THE WEEK'
+    assert title.evaluate('el=>el.complete && el.naturalWidth>0')
+    dimensions(page,'.attract-scumbag-title')
     assert page.locator('#attract-scumbag-portrait').evaluate('el=>getComputedStyle(el).filter')!='none'
     assert 'scumbag-alley.webp' in page.locator('.attract-scumbag-alley').evaluate('el=>getComputedStyle(el).backgroundImage')
     dimensions(page,'.attract-scumbag-alley')
     for vw,vh in [(390,844),(844,390)]:
         page.set_viewport_size({'width':vw,'height':vh})
         dimensions(page,'.attract-scumbag-alley')
+        dimensions(page,'.attract-scumbag-title')
         card=page.locator('.attract-scumbag-card').bounding_box()
         name=page.locator('#attract-scumbag-name').bounding_box()
         can=page.locator('.attract-scumbag-can').bounding_box()

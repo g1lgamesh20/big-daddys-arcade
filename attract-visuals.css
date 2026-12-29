@@ -172,7 +172,9 @@
 .arcade-attract[data-attract-mode="scumbag"] .arcade-attract-inner{border-color:#8c9a36;background:#191b0b;box-shadow:0 0 22px #82932c80,inset 0 0 32px #484511}
 .arcade-attract[data-attract-mode="scumbag"] .arcade-attract-inner::before{border-color:#a7ad4233}
 .attract-scumbag-stage{gap:clamp(4px,1vh,10px);--card-w:clamp(78px,min(19vh,30vw),158px)}
-.attract-scumbag-title{margin:0;color:#d4e14d;text-shadow:3px 3px #24240e,0 0 15px #9da32f80;font:900 clamp(20px,4.8vw,43px)/1.05 Impact,'Arial Black',sans-serif;letter-spacing:.045em}
+.attract-scumbag-title{width:min(100%,660px);margin:0;color:#d4e14d;text-shadow:3px 3px #24240e,0 0 15px #9da32f80;font:900 clamp(20px,4.8vw,43px)/1.05 Impact,'Arial Black',sans-serif;letter-spacing:.045em}
+/* Bespoke original pixel lettering; the image's text alternative is the heading and fallback. */
+.attract-scumbag-title img{display:block;width:100%;height:auto;max-height:clamp(42px,11vh,90px);object-fit:contain;margin:0 auto;filter:drop-shadow(0 2px 4px #171609);image-rendering:pixelated}
 .attract-scumbag-alley{position:relative;isolation:isolate;overflow:hidden;width:100%;height:clamp(210px,min(54vh,58vw),420px);border:3px solid #796a30;background:#342614 url('assets/scumbag-alley.webp') center/100% 100% no-repeat;box-shadow:inset 0 0 25px #0009,0 0 14px #7a6d3d70;image-rendering:pixelated}
 .attract-scumbag-bin{position:absolute;z-index:1;left:50%;bottom:12%;width:calc(var(--card-w)*1.5);height:calc(var(--card-w)*.67);transform:translateX(-50%);border-radius:16% 16% 10% 10%;background:#19160b;border:5px solid #4a4731;box-shadow:0 9px 12px #0d0b08c9}
 .attract-scumbag-card{position:absolute;z-index:2;left:50%;bottom:calc(12% + var(--card-w)*.43);width:var(--card-w);padding:6px 6px 10px;transform:translateX(-52%) rotate(-8deg);border:3px solid #493f20;outline:2px solid #75613a;background:repeating-linear-gradient(0deg,#533e1712 0 1px,transparent 1px 5px),#c9ac72;box-shadow:5px 5px #211e12b0;display:grid;justify-items:center;gap:3px;color:#251d10}
@@ -195,5 +197,5 @@
 @keyframes attract-stink-rise{0%{opacity:0;transform:translate(0,10px) rotate(15deg)}30%{opacity:.85}100%{opacity:0;transform:translate(-8px,-48px) rotate(-20deg)}}
 .attract-scumbag-caption{margin:0;color:#e9c37d;font:900 clamp(11px,2.4vw,19px)/1.1 'Courier New',monospace;letter-spacing:.12em}
 @media(max-width:540px){.attract-scumbag-alley{height:clamp(215px,70vw,305px)}.attract-scumbag-stage{--card-w:clamp(85px,30vw,130px)}}
-@media(max-height:480px){.attract-scumbag-stage{--card-w:clamp(62px,18vh,85px)}.attract-scumbag-alley{height:clamp(155px,48vh,220px)}.attract-scumbag-title{font-size:clamp(17px,5.8vh,29px)}.attract-scumbag-caption{font-size:11px}}
+@media(max-height:480px){.attract-scumbag-stage{--card-w:clamp(62px,18vh,85px)}.attract-scumbag-alley{height:clamp(155px,48vh,220px)}.attract-scumbag-title{font-size:clamp(17px,5.8vh,29px)}.attract-scumbag-title img{max-height:10vh}.attract-scumbag-caption{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.attract-scumbag-stink i{animation:none;opacity:.55}}
