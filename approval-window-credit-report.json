@@ -5,30 +5,9 @@
   "approval_timezone_assumption": "America/Chicago for naive iScored API timestamps; verify with source",
   "caveat": "Approval timestamp is NOT original submission time. Grace policy can include scores not originally played during event.",
   "matches": 63,
-  "new_participation_credits": 2,
+  "new_participation_credits": 0,
   "unparseable_dates": 0,
-  "proposed_credits": [
-    {
-      "kind": "daily",
-      "date": "2026-12-27",
-      "player": "DON",
-      "game_id": "50046",
-      "game": "Zookeeper",
-      "score": 37390,
-      "score_id": "401539",
-      "approved_at_policy_et": "2026-12-27T19:10:26-05:00"
-    },
-    {
-      "kind": "daily",
-      "date": "2026-12-28",
-      "player": "DON",
-      "game_id": "72620",
-      "game": "Gauntlet",
-      "score": 5250,
-      "score_id": "402053",
-      "approved_at_policy_et": "2026-12-28T17:14:41-05:00"
-    }
-  ],
+  "proposed_credits": [],
   "new_championships": [],
   "no_push_notifications": true
 }
