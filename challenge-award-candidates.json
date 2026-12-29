@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "warning": "Pending evidence only: not verified trophies. Timestamps assumed Eastern; iScored approval status unconfirmed.",
-  "updated_at": "2026-12-28T19:27:51.364734+00:00",
+  "updated_at": "2026-12-29T08:31:13.846077+00:00",
   "unparseable_feed_dates": 0,
   "candidates": [
     {
@@ -912,6 +912,22 @@
       "awarded": false
     },
     {
+      "key": "daily:2026-12-27:50046:DON",
+      "kind": "daily",
+      "date": "2026-12-27",
+      "game_id": "50046",
+      "game": "Zookeeper",
+      "player": "DON",
+      "scoring_rule": "points:descending",
+      "best_score": 37390,
+      "score_id": "401539",
+      "submitted_at_assumed_et": "2026-12-27T19:10:26-05:00",
+      "first_seen_at": "2026-12-29T08:31:13.846077+00:00",
+      "last_seen_at": "2026-12-29T08:31:13.846077+00:00",
+      "verification": "pending_iscored_approval_and_timezone_review",
+      "awarded": false
+    },
+    {
       "key": "daily:2026-12-27:50046:SPC",
       "kind": "daily",
       "date": "2026-12-27",
@@ -924,6 +940,38 @@
       "submitted_at_assumed_et": "2026-12-27T14:15:38-05:00",
       "first_seen_at": "2026-12-28T00:19:08.715636+00:00",
       "last_seen_at": "2026-12-28T00:19:08.715636+00:00",
+      "verification": "pending_iscored_approval_and_timezone_review",
+      "awarded": false
+    },
+    {
+      "key": "daily:2026-12-28:72620:DON",
+      "kind": "daily",
+      "date": "2026-12-28",
+      "game_id": "72620",
+      "game": "Gauntlet",
+      "player": "DON",
+      "scoring_rule": "points:descending",
+      "best_score": 5250,
+      "score_id": "402053",
+      "submitted_at_assumed_et": "2026-12-28T17:14:41-05:00",
+      "first_seen_at": "2026-12-29T08:31:13.846077+00:00",
+      "last_seen_at": "2026-12-29T08:31:13.846077+00:00",
+      "verification": "pending_iscored_approval_and_timezone_review",
+      "awarded": false
+    },
+    {
+      "key": "daily:2026-12-28:72620:SPC",
+      "kind": "daily",
+      "date": "2026-12-28",
+      "game_id": "72620",
+      "game": "Gauntlet",
+      "player": "SPC",
+      "scoring_rule": "points:descending",
+      "best_score": 6140,
+      "score_id": "402384",
+      "submitted_at_assumed_et": "2026-12-28T21:23:52-05:00",
+      "first_seen_at": "2026-12-29T08:31:13.846077+00:00",
+      "last_seen_at": "2026-12-29T08:31:13.846077+00:00",
       "verification": "pending_iscored_approval_and_timezone_review",
       "awarded": false
     }
