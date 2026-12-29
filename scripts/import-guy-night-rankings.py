@@ -6,6 +6,7 @@ import json
 import pathlib
 import re
 import sys
+import time
 import urllib.parse
 from html.parser import HTMLParser
 from zoneinfo import ZoneInfo
@@ -153,7 +154,7 @@ def workbook_view_url():
     return link.url
 
 
-def fetch_workbook():
+def fetch_workbook_once():
     """Download a temporary copy through Excel's ordinary guest-view interface."""
     from playwright.sync_api import sync_playwright, TimeoutError as BrowserTimeout
 
@@ -208,6 +209,40 @@ def fetch_workbook():
             # Closing the guest context deletes the downloaded file automatically.
             context.close()
             browser.close()
+
+
+def viewer_error_kind(exc):
+    """Safe diagnostic categories; never emit the sharing URL or workbook contents."""
+    message = str(exc).casefold()
+    if any(marker in message for marker in ("403", "401", "forbidden", "unauthorized", "access denied", "permission", "sign in", "login", "captcha")):
+        return "viewer_access_denied"
+    # A frame may be replaced while the Excel web application initializes.
+    # Retry only specific transport/navigation errors, never permission denial,
+    # sign-in, editing mode, an unknown viewer error, or download restrictions.
+    for label, markers in (
+        ("frame_replaced", ("frame was detached", "frame detached", "execution context was destroyed", "navigation was interrupted")),
+        ("connection_interrupted", ("net::err_connection_reset", "net::err_connection_closed", "net::err_timed_out")),
+    ):
+        if any(marker in message for marker in markers):
+            return label
+    return "viewer_error"
+
+def fetch_with_retry(operation, browser_error, sleeper=time.sleep):
+    for attempt in range(2):
+        try:
+            return operation()
+        except browser_error as exc:
+            kind = viewer_error_kind(exc)
+            print(f"OneDrive viewer diagnostic: {kind}", file=sys.stderr)
+            if attempt == 0 and kind in ("frame_replaced", "connection_interrupted"):
+                print("Temporary viewer interruption; retrying the same permitted read once.", file=sys.stderr)
+                sleeper(10)
+                continue
+            raise SourceValidationError(f"OneDrive browser read failed ({kind}); last published rankings preserved") from None
+
+def fetch_workbook():
+    from playwright.sync_api import Error as BrowserError
+    return fetch_with_retry(fetch_workbook_once, BrowserError)
 
 
 def main():

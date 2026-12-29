@@ -1,12 +1,12 @@
 name: Capture Daily and Thursday Trophy Candidates
 on:
-  schedule:
-    - cron: '47 */2 * * *'
+  # Automatic capture now runs inside auto-challenge-awards.yml with its
+  # already-verified snapshot; keep independent manual diagnostics available.
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
-  group: arcade-trophy-candidate-capture
+  group: arcade-verified-trophy-issuance
   cancel-in-progress: false
 jobs:
   capture:

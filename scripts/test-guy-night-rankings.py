@@ -121,5 +121,29 @@ class GuyNightTests(unittest.TestCase):
             self.assertEqual(path.read_text(encoding="utf-8"), saved)
 
 
+    def test_ordinary_frame_replacement_retries_once(self):
+        class BrowserError(Exception): pass
+        calls, delays = [], []
+        def operation():
+            calls.append(1)
+            if len(calls) == 1:
+                raise BrowserError("Frame was detached")
+            return "downloaded"
+        self.assertEqual(importer.fetch_with_retry(operation, BrowserError, delays.append), "downloaded")
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(delays, [10])
+
+    def test_unknown_or_denied_viewer_errors_never_retry(self):
+        class BrowserError(Exception): pass
+        for exc in (BrowserError("HTTP 403 Forbidden"), BrowserError("Unknown Chrome error"), importer.SourceValidationError("Excel opened Editing mode")):
+            calls=[]
+            def operation():
+                calls.append(1)
+                raise exc
+            with self.assertRaises(importer.SourceValidationError):
+                importer.fetch_with_retry(operation, BrowserError, lambda _: self.fail("unexpected retry"))
+            self.assertEqual(calls, [1])
+
+
 if __name__ == "__main__":
     unittest.main()
