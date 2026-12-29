@@ -201,6 +201,7 @@
   if(enabled)idleTimer=setTimeout(checkIdle,IDLE_MS);
  }
  function exit(){stop();resetIdle();}
+ window.addEventListener('arcade-trophy-unlock-ready',()=>{if(!overlay.hidden)exit();});
  toggle.addEventListener('change',()=>{
   enabled=toggle.checked;
   try{localStorage.setItem(storageKey,String(enabled));}catch(_){}

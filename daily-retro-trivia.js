@@ -65,7 +65,7 @@ export function createTriviaDialog(api,{preview=false,onState=()=>{},onClose=()=
   let generation=0,busy=false,timer=null,current=null,startedAt=0,rtt=0,lastSecond=null,returnFocus=null;
   let paused=false,disposed=false,lastAwardRefreshDay=null;
   function stop(){if(timer!==null){clearInterval(timer);timer=null;}}
-  function clear(){stop();current=null;lastAwardRefreshDay=null;busy=false;content.replaceChildren();notice.textContent='';}
+  function clear(){stop();delete dialog.dataset.triviaState;current=null;lastAwardRefreshDay=null;busy=false;content.replaceChildren();notice.textContent='';}
   function controls(){return [...content.querySelectorAll('button')];}
   function disable(){controls().forEach(b=>b.disabled=true);}
   function focus(node){if(dialog.open&&!document.hidden)node?.focus({preventScroll:true});}
@@ -191,7 +191,7 @@ export function createTriviaDialog(api,{preview=false,onState=()=>{},onClose=()=
     focus(content.querySelector('button'));
   }
   function render(data){
-    current=data;notice.textContent='';stop();onState(data.state);
+    current=data;dialog.dataset.triviaState=data.state;notice.textContent='';stop();onState(data.state);
     if(!preview&&data.state==='finished'&&data.day!==lastAwardRefreshDay){
       lastAwardRefreshDay=data.day;window.arcadeInvalidateTriviaAwards?.();
       window.dispatchEvent(new Event('arcade-trivia-awards-changed'));

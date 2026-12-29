@@ -31,10 +31,11 @@ const one={window:ctx.window,awards:[],entries:ctx.entries};vm.createContext(one
  const annuals=[2027,2028,2030,2031,2032].map(y=>ctx.window.arcadeProjectTriviaAward({type:'trivia_year_360',player:'DON',date:y+'-12-26',verified_at:y+'-12-26T12:00:00Z'}));
  const platinum=ctx.window.arcadeProjectTriviaAward({type:'trivia_year_platinum',player:'DON',date:'2032-12-26',verified_at:'2032-12-26T12:00:00Z'});
  assert.equal(new Set(annuals.map(a=>a.id)).size,5);assert.equal(annuals[0].event_year,2027);
- assert.equal(ctx.window.arcadeTrophyPoints.valueForKey('trivia_year_platinum',ctx.window.arcadePublicAchievementCatalog),50);
+ assert.equal(ctx.window.arcadeTrophyPoints.valueForKey('trivia_year_platinum',ctx.window.arcadePublicAchievementCatalog),25);
  assert.equal(ctx.window.arcadeTrophyPoints.valueForKey('divine_platinum',ctx.window.arcadePublicAchievementCatalog),50);
- assert.equal(ctx.rankPlayers([...annuals,platinum])[0].points,175);
+ assert.equal(platinum.name,'The Trivia Immortal');
+ assert.equal(ctx.rankPlayers([...annuals,platinum])[0].points,150);
  assert.equal(ctx.window.arcadeTrophyPoints.rankPlayers([...annuals,platinum],ctx.window.arcadePublicAchievementCatalog,ctx.window.arcadeCountableAwards,'season',2028)[0].points,25);
- assert.equal(ctx.window.arcadeTrophyPoints.rankPlayers([...annuals,platinum],ctx.window.arcadePublicAchievementCatalog,ctx.window.arcadeCountableAwards,'season',2032)[0].points,75);
+ assert.equal(ctx.window.arcadeTrophyPoints.rankPlayers([...annuals,platinum],ctx.window.arcadePublicAchievementCatalog,ctx.window.arcadeCountableAwards,'season',2032)[0].points,50);
  console.log('PASS: 23 active catalog milestones, rarity consistency, permanent trophy mapping, deduplication, live catalog state, read-only projection, inbox/Hub/profile/Trophy Hunters integration.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

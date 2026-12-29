@@ -277,7 +277,7 @@ const triviaNames=Object.freeze({
  trivia_participation_250:"Trivia Enthusiast",
  trivia_participation_500:"Trivia Loyalist",
  trivia_year_360:"Year of Legends",
- trivia_year_platinum:"The Trivia Divine Platinum",
+ trivia_year_platinum:"The Trivia Immortal",
  trivia_birthday:"Birthday Bonus",
 });
 

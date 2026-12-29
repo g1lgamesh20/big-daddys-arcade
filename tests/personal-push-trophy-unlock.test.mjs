@@ -25,6 +25,11 @@ test('server trivia source validates names, cutoff and annual ID; no old replay'
  assert.equal(events[0].body,'You earned Insert Coin in the Hall of Legends!');
  assert.equal(planner.planVerifiedServerAwards([award],'2026-12-29T00:00:00Z','trivia').length,0);
 });
+test('five-year trivia award retains its stable ID but uses the regular Divine Artifact name',()=>{
+ const event=planner.planVerifiedServerAwards([{...award,type:'trivia_year_platinum'}],floor,'trivia')[0];
+ assert.equal(event.event_key,'achievement:trivia_year_platinum:ABC');
+ assert.match(event.body,/The Trivia Immortal/);
+});
 test('verified hero source checks permanent id and rejects arbitrary trophy names',()=>{
  const hero={...award,type:'secret_everyday_hero',id:'secret_everyday_hero:ABC',name:'Fake'};
  assert.match(planner.planVerifiedServerAwards([hero],floor,'hero')[0].body,/Everyday Hero/);

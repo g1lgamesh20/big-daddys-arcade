@@ -4,6 +4,11 @@ on:
     paths:
       - 'personal-push-outbox-adapter.js'
       - 'trophy-unlock.js'
+      - 'OneSignalSDKWorker.js'
+      - 'OneSignalSDKUpdaterWorker.js'
+      - 'tests/notification-warm-navigation.test.mjs'
+      - 'trophy-points.js'
+      - 'trivia-permanent-awards.js'
       - 'trophy-unlock.css'
       - 'tests/trophy-unlock-browser.py'
       - 'supabase/functions/personal-push-worker/**'
@@ -23,6 +28,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: node --test tests/personal-push-outbox-adapter.test.mjs tests/personal-push-committed-award-enqueue.test.mjs tests/personal-push-committed-award-integration.test.mjs tests/personal-push-runner-transport.test.mjs tests/personal-push-trophy-unlock.test.mjs
+      - run: node --test tests/personal-push-outbox-adapter.test.mjs tests/personal-push-committed-award-enqueue.test.mjs tests/personal-push-committed-award-integration.test.mjs tests/personal-push-runner-transport.test.mjs tests/personal-push-trophy-unlock.test.mjs tests/notification-warm-navigation.test.mjs
+      - run: node tools/test_trivia_achievements.cjs && node tools/test_trophy_points.cjs
       - run: python -m pip install playwright==1.57.0
       - run: python tests/trophy-unlock-browser.py
