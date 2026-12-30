@@ -491,7 +491,7 @@ def test_private_moments(browser,url):
             if(a==='status')return {data:{ok:true,player:'DON'}};
             if(a==='header')return {data:{ok:true,image:'UklGRgAAAAA='}};
             if(a==='alerts')return {data:{ok:true,items:[]}};
-            if(a==='list')return {data:{ok:true,items:window.saved.filter(x=>!p.id||x.id===p.id).slice(p.offset,p.offset+25).map(x=>({...x,discussion:getThread('moment:'+x.id),photo_discussions:x.photos.map((_,i)=>getThread('moment_photo:'+x.id+':'+i))}))}};
+            if(a==='list'){window.lastList={...p};return {data:{ok:true,items:window.saved.filter(x=>!p.id||x.id===p.id).slice(p.offset,p.offset+25).map(x=>({...x,discussion:getThread('moment:'+x.id),photo_discussions:x.photos.map((_,i)=>getThread('moment_photo:'+x.id+':'+i))}))}};}
             if(a==='post'){window.saved.push({...p,player:'DON',created_at:new Date().toISOString(),can_edit:true,pixelated_indices:p.pixelate_all?p.photos.map((_,i)=>i):[]});return {data:{ok:true,id:p.id}};}
             if(a==='edit'){Object.assign(window.saved.find(x=>x.id===p.id),p);return {data:{ok:true}};}
             if(a==='delete'){window.saved=window.saved.filter(x=>x.id!==p.id);return {data:{ok:true,photos:[]}};}
@@ -524,7 +524,45 @@ def test_private_moments(browser,url):
         page.locator('#epic-moments-page .mom-close').click()
         page.evaluate('window.allowed=true')
         page.locator('#arcade-moments-open').click()
-        page.locator('#moments-composer').wait_for()
+        post_toggle=page.locator('.mom-compose-toggle')
+        archive_toggle=page.locator('.mom-archive-toggle')
+        view_all=page.locator('.mom-view-all')
+        composer=page.locator('#moments-composer')
+        filters=page.locator('#moments-archive-filters')
+        post_toggle.wait_for()
+        assert composer.is_hidden() and filters.is_hidden()
+        assert post_toggle.get_attribute('aria-expanded')=='false'
+        assert archive_toggle.get_attribute('aria-expanded')=='false'
+        assert archive_toggle.get_attribute('aria-controls')=='moments-archive-filters'
+        for width in [390,320]:
+            page.set_viewport_size({'width':width,'height':844})
+            a,b=archive_toggle.bounding_box(),view_all.bounding_box()
+            panel=page.locator('.mom-page').bounding_box()
+            assert abs(a['y']-b['y'])<1 and a['x']+a['width']<=b['x']+1
+            assert a['x']>=panel['x'] and b['x']+b['width']<=panel['x']+panel['width']+1
+        page.set_viewport_size({'width':390,'height':844})
+        archive_toggle.click()
+        filters.wait_for()
+        assert archive_toggle.get_attribute('aria-expanded')=='true'
+        filters.locator('[name="search"]').fill('cabinet')
+        filters.locator('[name="year"]').select_option('2020')
+        filters.get_by_role('button',name='SEARCH',exact=True).click()
+        page.wait_for_function("window.lastList?.search==='cabinet' && window.lastList?.year==='2020'")
+        view_all.click()
+        assert filters.is_hidden()
+        page.wait_for_function("window.lastList?.year==='' && window.lastList?.search==='' && !window.lastList?.id")
+        archive_toggle.click()
+        assert filters.locator('[name="search"]').input_value()==''
+        assert filters.locator('[name="year"]').input_value()==''
+        archive_toggle.click()
+        post_toggle.click()
+        composer.wait_for()
+        assert post_toggle.get_attribute('aria-expanded')=='true'
+        composer.locator('[name="story"]').fill('Keep my draft')
+        post_toggle.click()
+        assert composer.is_hidden()
+        post_toggle.click()
+        assert composer.locator('[name="story"]').input_value()=='Keep my draft'
         for width in [390,320]:
             page.set_viewport_size({'width':width,'height':844})
             form=page.locator('#moments-composer').bounding_box()
@@ -539,6 +577,7 @@ def test_private_moments(browser,url):
         page.locator('#moments-composer input[name="pixelate_all"]').check()
         page.locator('#moments-composer button[type="submit"]').click()
         page.locator('.mom-post').get_by_text('A hilarious night').wait_for()
+        assert composer.is_hidden() and post_toggle.get_attribute('aria-expanded')=='false'
         assert page.evaluate('window.saved[0].event_day')=='2020-01-02'
         assert page.evaluate('window.uploads.length===1 && window.uploads[0].type==="image/jpeg" && window.uploads[0].size<2097152')
         try:
@@ -602,9 +641,11 @@ def test_private_moments(browser,url):
         page.locator('.mom-thread .mom-close').click()
         page.locator('.mom-photo-wrap .mom-thread-preview').get_by_text('Funny photo!').wait_for()
         page.locator('.mom-post').get_by_role('button',name='EDIT',exact=True).click()
+        assert composer.is_visible() and post_toggle.get_attribute('aria-expanded')=='true'
         page.locator('#moments-composer input[name="title"]').fill('Edited title')
         page.locator('#moments-composer button[type="submit"]').click()
         page.locator('.mom-post').get_by_text('Edited title').wait_for()
+        assert composer.is_hidden()
         assert page.evaluate('window.saved.length')==1
         page.locator('.mom-photo-visual canvas').wait_for()
         assert page.evaluate('window.uploads.length')==1
@@ -614,6 +655,7 @@ def test_private_moments(browser,url):
         page.evaluate('window.saved[0].can_edit=false')
         page.locator('#arcade-moments-open').click()
         page.locator('.mom-photo-visual canvas').wait_for()
+        assert composer.is_hidden() and filters.is_hidden()
         assert page.locator('.mom-style-toggle').is_hidden()
         assert page.locator('.mom-photo-wrap .mom-view-toggle').is_visible()
         page.locator('.mom-photo-wrap .mom-view-toggle').click()
@@ -639,7 +681,7 @@ def test_private_moments(browser,url):
         page.evaluate("window.allowed=false;window.authChange('SIGNED_OUT')")
         assert not page.locator('#epic-moments-page').is_visible()
         assert page.locator('.mom-post').count()==0
-        print('PASS: verified private Moments, preserved original, illustrated palette, private viewer-only alternate view, authorized saved default, independent photo/post threads and emoji palette, editing, signout clears private content')
+        print('PASS: compact disclosure defaults, mobile archive controls, draft preservation, filter reset, automatic edit expansion, verified private Moments, preserved original, illustrated palette, private viewer-only alternate view, authorized saved default, independent photo/post threads and emoji palette, editing, signout clears private content')
     finally:
         page.close()
 
