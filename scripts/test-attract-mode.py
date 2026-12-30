@@ -446,7 +446,10 @@ def test_private_moments(browser,url):
         page.locator('.mom-post').get_by_text('A hilarious night').wait_for()
         assert page.evaluate('window.saved[0].event_day')=='2020-01-02'
         assert page.evaluate('window.uploads.length===1 && window.uploads[0].type==="image/jpeg" && window.uploads[0].size<2097152')
-        page.locator('.mom-photo-visual canvas').wait_for()
+        try:
+            page.locator('.mom-photo-visual canvas').wait_for(timeout=10000)
+        except Exception as e:
+            raise AssertionError('Photo state: '+page.locator('.mom-photo-wrap').inner_text()+' • saved style='+str(page.evaluate('window.saved[0].pixelated_indices'))+' • image='+str(page.locator('.mom-photo-visual').inner_html())) from e
         assert page.locator('.mom-photo-visual img').is_hidden()
         page.locator('.mom-style-toggle').click()
         page.locator('.mom-photo-visual img').wait_for()

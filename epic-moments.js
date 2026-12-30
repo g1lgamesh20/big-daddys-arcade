@@ -143,7 +143,7 @@ export function mountArcadeMoments({supabase}){
   catch(e){if(current(gen))status.textContent=e.message;}
  }
  function photoCard(item,index,gen,epoch){
-  const path=item.photos[index],img=el('img','mom-photo');img.alt='Photo '+(index+1)+' from this Man Cave Moment';img.loading='lazy';
+  const path=item.photos[index],img=el('img','mom-photo');img.alt='Photo '+(index+1)+' from this Man Cave Moment';img.loading='eager';
   const wrap=el('div','mom-photo-wrap'),visual=el('div','mom-photo-visual','Loading photo…');
   const title=el('div','mom-photo-label','PHOTO '+(index+1));wrap.append(title,visual);
   let pixelated=(item.pixelated_indices||[]).includes(index),retro=null,ready=false,styleBusy=false;
@@ -177,8 +177,13 @@ export function mountArcadeMoments({supabase}){
    try{
     const {data,error}=await storage.download(path);if(error||!data)throw Error('Photo unavailable');
     if(!current(gen)||epoch!==postEpoch||!wrap.isConnected)return;
-    img.src=makeURL(data);await img.decode();if(!current(gen)||epoch!==postEpoch||!wrap.isConnected)return;
-    ready=true;img.addEventListener('click',openViewer);display();toggle.disabled=false;
+    // An image must be attached and loaded eagerly before decode; otherwise
+    // some mobile browsers defer a detached lazy image indefinitely.
+    img.src=makeURL(data);img.hidden=pixelated;visual.replaceChildren(img);await img.decode();
+    if(!current(gen)||epoch!==postEpoch||!wrap.isConnected)return;
+    ready=true;img.addEventListener('click',openViewer);
+    try{display();}catch{img.hidden=false;visual.replaceChildren(img);status.textContent='8-bit display unavailable on this device; original preserved.';}
+    toggle.disabled=false;
    }catch{if(current(gen)&&epoch===postEpoch)visual.textContent='Photo temporarily unavailable.';}
   })();
   return wrap;
