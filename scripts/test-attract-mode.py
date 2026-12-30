@@ -58,7 +58,7 @@ def make_fixture(directory):
     end=html.index('<script src="trivia-attract.js?',start)
     overlay=html[start:end]
     (directory/'fixture.html').write_text(
-        '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         '<style>*{box-sizing:border-box}body{margin:0;background:#080509;font-family:system-ui,sans-serif}'
         +inline+'</style><link rel="stylesheet" href="attract-visuals.css"></head><body>'
         '<input id="arcade-attract-enabled" type="checkbox"><button id="other">Play</button>'
@@ -974,7 +974,8 @@ def test_legends_attract_expansion(browser,url):
         assert stage(page)=='weekly-trivia'
         assert page.locator('#attract-weekly-rows .attract-legends-rank').all_text_contents()==['#1','#1','#3','#4']
         assert 'PERFECT ATTENDANCE: 3' in page.locator('#attract-weekly-perfect').inner_text()
-        assert page.locator('#attract-weekly-rows .attract-quiz-streak').all_text_contents()==['🔥 10','🔥 7','🔥 2','0']
+        streaks=page.locator('#attract-weekly-rows .attract-quiz-streak').all_text_contents()
+        assert streaks==['🔥 10','🔥 7','🔥 2','0'],streaks
         assert page.evaluate('weeklyReads')==1
         fits(['#attract-weekly-rows','#attract-weekly-perfect','#attract-weekly-meta'])
         page.evaluate("window.__arcadeVerifiedPlayerPass=null;window.dispatchEvent(new Event('arcade-attract-weekly-invalidated'))")
