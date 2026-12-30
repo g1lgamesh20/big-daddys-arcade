@@ -342,7 +342,7 @@ def test_unified_legends_hub(browser, url):
     window.turnstile={render:(el,options)=>{options.callback('mock-turnstile');return 1},remove:()=>{},reset:()=>{}};
     window.fetch=async (path,opts={})=>{
       path=String(path);
-      if(opts.method==='POST'){window.testWrites.push({path,body:JSON.parse(opts.body)});return {ok:true,json:async()=>({success:true,comment_id:99})};}
+      if(opts.method==='POST'&&path.includes('/functions/v1/social-arcade')){window.testWrites.push({path,body:JSON.parse(opts.body)});return {ok:true,json:async()=>({success:true,comment_id:99})};}
       if(path.includes('/social-arcade?'))return {ok:true,json:async()=>({reactions:{heart:2},comments:[{id:1,player_initials:'DON',message:'Nice score!'}]})};
       if(path.includes('/social-arcade-community'))return {ok:true,json:async()=>({comments:[{id:3,player_initials:'SPC',message:'Hello arcade!',created_at:'2026-12-29T12:00:00Z'}]})};
       return {ok:true,json:async()=>[]};
@@ -376,7 +376,7 @@ def test_unified_legends_hub(browser, url):
         page.locator('#arcade-trash-initials').fill('DON')
         page.locator('#arcade-trash-message').fill('Great game!')
         page.locator('#arcade-trash-submit').click()
-        page.wait_for_function('window.testWrites.length===2')
+        page.wait_for_function('window.testWrites.length===2',timeout=5000)
         assert page.evaluate('window.testWrites[1].body.score_id')==456
         page.locator('#arcade-trash-overlay').wait_for(state='hidden')
         page.locator('[data-inbox-filter="social"]').click()
@@ -385,7 +385,7 @@ def test_unified_legends_hub(browser, url):
         page.locator('.arcade-community-dialog input').fill('DON')
         page.locator('.arcade-community-dialog textarea').fill('Test community')
         page.locator('.arcade-community-dialog button').filter(has_text='POST MESSAGE').click()
-        page.wait_for_function('window.testWrites.length===3')
+        page.wait_for_function('window.testWrites.length===3',timeout=5000)
         assert page.evaluate('window.testWrites[2].path.endsWith("/social-arcade-community-write")')
         page.locator('[data-activity-scope="mine"]').click()
         assert not page.locator('#arcade-community').is_visible()
