@@ -349,6 +349,7 @@ def test_unified_legends_hub(browser, url):
     };
     """
     page=browser.new_page(viewport={'width':390,'height':844})
+    page.on('pageerror',lambda error: print('HUB BROWSER ERROR:',error))
     try:
         page.goto(url.rsplit('/',1)[0]+'/')
         page.set_content('<style>[hidden]{display:none!important}.arcade-social-overlay,.arcade-community-dialog{position:fixed;inset:0;background:#fff;z-index:1000;overflow:auto}</style>'+markup+'<script>'+mock+'</script><script>'+social+'</script><script>'+unified+'</script>')
@@ -365,7 +366,10 @@ def test_unified_legends_hub(browser, url):
         assert page.locator('#arcade-social-choices button').count()==8
         page.locator('#arcade-social-initials').fill('DON')
         page.locator('#arcade-social-save').click()
-        page.wait_for_function('window.testWrites.length===1')
+        try:
+            page.wait_for_function('window.testWrites.length===1',timeout=5000)
+        except Exception as e:
+            raise AssertionError(page.locator('#arcade-social-status').text_content()+' • writes='+str(page.evaluate('window.testWrites'))+' • url='+page.url) from e
         assert page.evaluate('window.testWrites[0].body.score_id')==456
         page.locator('#arcade-social-overlay').wait_for(state='hidden')
         medal.locator('.arcade-trash-add').click()
