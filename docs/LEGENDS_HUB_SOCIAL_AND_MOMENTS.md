@@ -8,6 +8,7 @@ One destination with Everyone / Just Me, existing news and category filters, int
 
 ## Phase 2 — Universal social interactions
 
+- Rename the per-entry comment action to **Say Something** (keep the community destination **Trash Talk All**). Comments retain existing Trash Talk alerts, trophy tracking and limits.
 - Comments and all eight Give Props reactions on public activity: Arcade News, achievements, duel announcements/results and community Trash Talk posts in addition to medals. Preserve historical medal comments, reactions, ownership and notifications.
 - Make threads use stable, namespaced identifiers for original source objects, not synthetic score IDs. Keep private personal notifications out of shared threads; do not expose secret trophy details.
 - Use server-side validation, existing verified Player Pass identity where supported, Turnstile/rate limits, ownership-based deletion and admin moderation. Validate that target posts exist; use immutable audit events and deduplicate Props by actor/target/day according to existing rules.
@@ -20,11 +21,23 @@ One destination with Everyone / Just Me, existing news and category filters, int
 An enduring, searchable photo/story archive for hilarious Guy Night memories. **Verified Player Pass members only** for reading and posting, enforced server-side; images must not be publicly accessible via GitHub Pages or a public bucket.
 
 Proposed experience:
-- New Moments filter and distinct archive/gallery destination accessible from Legends Hub, with a prominent "Post a Moment" action.
+- Under the existing 2×3 filter grid, add a divider and two equal-width destination bars: neon orange **Trash Talk All** and electric blue **Epic Man Cave Moments**. Moments opens the archive/gallery with a prominent "Post a Moment" action.
 - Optional photo(s) and text/story, event date (can be backdated), author attribution; optional title and featured moment. Display recent moments in activity while storing history independently of the rolling feed limit.
 - Browse by year/date, search memorable words/players, and optionally "On This Night" anniversaries. Support full-size viewing, comments and Give Props through the shared social system. Make archive accessible years later regardless of the activity feed's retention window.
 - Allow author edit/delete and operator moderation. Enforce image type/size limits, compression, remove location/EXIF metadata, and store in private Storage with strictly authorized retrieval. Do not include private photos in push notifications or public feeds.
 - Use durable database records and private Storage for media, with a backup/export plan including comments and photos. No automatic purging of memories. Backdated posts retain both event date and actual creation date.
 - Keep the photo/story feature separate from transient Trash Talk All so it remains a genuine scrapbook.
+
+## Approved Moments trophy collection
+
+Trophy credit: up to **five distinct qualifying Moment submissions per player per Eastern calendar day**, based on submission time. This is a trophy-credit limit, not a posting limit; players can share more photos and stories. Count each distinct post once, preserve existing credits, and avoid duplicate credit from edits/reposts. The displayed event date may be backdated without changing the submission-day credit.
+
+| Trophy | Credited Moments | Rarity | Points |
+| --- | ---: | --- | ---: |
+| For the Record | 1 | Common | 1 |
+| Remember When? | 5 | Uncommon | 2 |
+| The Storyteller | 15 | Rare | 5 |
+| Keeper of the Lore | 30 | Epic | 10 |
+| Man Cave Historian | 60 | Legendary | 15 |
 
 Phase 2 and Moments are planned; this document does not assert that they have been implemented.
