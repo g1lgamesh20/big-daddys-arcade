@@ -33,8 +33,9 @@
 .mom-photo-wrap{min-width:0;overflow:hidden;border-radius:8px;background:#0a1024;color:#9bc8ff}
 .mom-photo{display:block;width:100%;height:auto;cursor:zoom-in;object-fit:contain;max-height:400px}
 .mom-viewer{max-width:min(96vw,950px);width:950px}.mom-viewer img{display:block;width:100%;height:auto;max-height:78dvh;object-fit:contain}
-.mom-edit-row,.mom-thread-actions{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 0}
-.mom-thread-actions button{flex:1;white-space:normal;padding:8px;font-size:12px}
+.mom-edit-row{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 0}
+.mom-thread-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 0;align-items:stretch;width:100%;min-width:0;box-sizing:border-box}
+.mom-thread-actions>button{width:100%;min-width:0;min-height:38px;box-sizing:border-box;white-space:normal;padding:7px 4px;font-size:12px;line-height:1.2;overflow-wrap:anywhere}
 .mom-thread-actions .mom-props{color:#ffb1eb;border-color:#ff64c4;background:#311032}
 .mom-thread-actions .mom-say{color:#8feaff;border-color:#39cfed;background:#102536}
 .mom-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}
@@ -59,11 +60,39 @@
 .mom-pixel-option{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:8px;color:#a7ceff}
 .mom-pixel-option input[type=checkbox]{width:20px;height:20px;flex:0 0 20px;margin:0;accent-color:#3c8aff}
 .mom-photo-wrap .mom-thread-actions,.mom-post-discussion .mom-thread-actions{gap:4px}
-.mom-photo-wrap .mom-thread-actions button{flex:1 1 100%;min-height:36px;font-size:11px;overflow-wrap:anywhere}
+.mom-photo-wrap .mom-thread-actions button{min-height:38px;font-size:11px;overflow-wrap:anywhere}
 .mom-post-discussion{margin-top:12px;border-top:1px solid #31588e;padding-top:10px}
 .mom-thread-preview{margin-top:6px}
 .mom-preview-reactions{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
 .mom-preview-reactions span{font-size:12px;background:#1b2950;border:1px solid #304f83;padding:2px 5px;border-radius:7px;white-space:nowrap}
 .mom-preview-comment{font-size:12px;line-height:1.4;background:#18213c;border-left:2px solid #477ec5;border-radius:4px;padding:6px;margin-top:3px;overflow-wrap:anywhere;white-space:pre-wrap}
 .mom-preview-comment strong{color:#93c9ff}
-@media(max-width:460px){.mom-photos{grid-template-columns:1fr}.mom-photo-wrap .mom-thread-actions button{flex:1 1 46%;}}
+@media(max-width:460px){.mom-photos{grid-template-columns:1fr}}
+
+/* Compact unified-feed medal layout: an empty conversation costs no extra rows. */
+#legends-community-activity .medal-card.arcade-medal-compact .arcade-reaction-entry[hidden],
+#legends-community-activity .medal-card.arcade-medal-compact .arcade-trash[hidden],
+#legends-community-activity .medal-card.arcade-medal-compact .arcade-trash-actions[hidden],
+#legends-community-activity .medal-card.arcade-medal-compact .arcade-trash-title[hidden]{display:none!important}
+#legends-community-activity .medal-card.arcade-medal-compact .arcade-reaction-entry{margin:5px 0 0!important;padding:0!important;border:0!important}
+#legends-community-activity .medal-card.arcade-medal-compact .arcade-trash{margin:5px 0 0!important;padding:0!important;border:0!important}
+#legends-community-activity .medal-card.arcade-medal-compact .arcade-trash-actions{margin-top:4px;padding:0}
+#legends-community-activity .medal-card.arcade-medal-compact .arcade-medal-actions>button{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-width:0!important;max-width:none!important;min-height:38px!important;margin:0!important;padding:7px 4px!important;white-space:normal!important;overflow-wrap:anywhere!important;font:800 12px/1.2 system-ui,sans-serif!important;box-sizing:border-box!important;border-radius:8px!important}
+#legends-community-activity .medal-card.arcade-medal-compact .arcade-medal-actions>.mom-props{color:#ffb1eb!important;border:1px solid #ff64c4!important;background:#311032!important}
+#legends-community-activity .medal-card.arcade-medal-compact .arcade-medal-actions>.mom-say{color:#8feaff!important;border:1px solid #39cfed!important;background:#102536!important}
+.mom-summary-open{min-height:30px;padding:4px 10px;color:#a9e7ff;background:transparent;border:1px solid #4185c2;font-size:11px;margin-top:5px}
+
+/* Intense Mode: high-luminance outlines and layered inner/outer neon, with a crisp original marquee. */
+#arcade-moments-open{border:3px solid #73dcff;color:#e3faff;background:radial-gradient(ellipse at 50% 110%,#14559c 0,#101f49 52%,#08132d 100%);box-shadow:0 0 4px #b9f5ff,0 0 15px #00b8ffb3,0 0 24px #3068ff75,inset 0 0 15px #00b8ff75}
+.mom-page{border:3px solid #8aeaff;background:radial-gradient(ellipse at 50% 0,#293566 0,#100f2b 42%,#070817 85%);box-shadow:0 0 5px #dcfaff,0 0 18px #169eff,0 0 35px #316cff9c,inset 0 0 19px #247cff65}
+.mom-banner{border:2px solid #c2f4ff;padding:4px;background:linear-gradient(135deg,#57e7ff 0%,#2989ff 23%,#b18aff 42%,#ff9634 65%,#91ff64 86%,#39dbff 100%);border-radius:12px;box-shadow:0 0 5px #e4fbff,0 0 14px #43bcff,0 0 30px #127affd9,0 0 46px #7c55ff73,inset 0 0 8px #fff}
+.mom-header-image{border-radius:7px;outline:1px solid #082131}
+.mom-compose,.mom-filter,.mom-post{border:2px solid #55aaff;background:linear-gradient(155deg,#172343,#100e25 65%);box-shadow:0 0 9px #188eff64,inset 0 0 10px #246aff2e}
+.mom-compose{border-color:#7fe6ff;box-shadow:0 0 12px #00bcff87,inset 0 0 15px #258cff40}
+.mom-post{border-left:4px solid #63e5ff}
+.mom-post h3{color:#ffdf8c}
+.mom-primary{background:linear-gradient(180deg,#1a438e,#12336d);border:2px solid #71dbff;box-shadow:0 0 9px #00c3ff80,inset 0 0 12px #3397ff75}
+.mom-page .mom-photo-wrap{border-color:#468dd6;box-shadow:0 0 8px #1485ff40}
+.mom-thread{border:3px solid #78dfff;box-shadow:0 0 5px #c7faff,0 0 24px #168bffbd,inset 0 0 16px #2489ff50}
+.mom-page .mom-thread-actions .mom-props{box-shadow:0 0 6px #ff64c44d,inset 0 0 6px #ff64c42b}
+.mom-page .mom-thread-actions .mom-say{box-shadow:0 0 6px #39cfed4d,inset 0 0 6px #39cfed2b}

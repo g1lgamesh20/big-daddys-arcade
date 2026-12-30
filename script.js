@@ -860,7 +860,7 @@ function arcadeAttachReactions(card, achievement, lazy=false) {
   totals.setAttribute('aria-label','Public reaction totals');
   totals.dataset.scoreId=String(scoreId);
   wrap.append(button,totals);(lazy?card:card.children[1]).append(wrap);
-  if(lazy&&arcadeMedalSocialObserver)arcadeMedalSocialObserver.observe(totals);
+  if(lazy&&arcadeMedalSocialObserver)arcadeMedalSocialObserver.observe(card);
   else queueMicrotask(()=>arcadeLoadReactionTotals(scoreId,totals));
 
   let pressTimer=null,wasLong=false,downX=0,downY=0;
@@ -894,6 +894,7 @@ async function arcadeLoadReactionTotals(scoreId, target) {
       item.setAttribute('aria-label',label+': '+count);
       target.append(item);
     }
+    const compact=target.closest('.arcade-medal-compact');if(compact)target.parentElement.hidden=!target.children.length;
   }catch(_){
     if(target.isConnected){
       target.setAttribute('title','Reaction totals temporarily unavailable');
@@ -1043,10 +1044,10 @@ function arcadeAttachTrashTalk(card,achievement,lazy=false){
 }
 function arcadeRenderTrashTalk(card,comments,scoreId){
  const wrap=card?.querySelector('.arcade-trash');if(!wrap||Number(wrap.dataset.scoreId)!==scoreId)return;
- const entries=wrap.querySelector('.arcade-trash-entries'),more=wrap.querySelector('.arcade-trash-more');entries.replaceChildren();
- if(!Array.isArray(comments)){entries.textContent='COMMENTS TEMPORARILY UNAVAILABLE';more.hidden=true;return;}
+ const entries=wrap.querySelector('.arcade-trash-entries'),more=wrap.querySelector('.arcade-trash-more'),compact=card.classList.contains('arcade-medal-compact');entries.replaceChildren();
+ if(!Array.isArray(comments)){entries.textContent='COMMENTS TEMPORARILY UNAVAILABLE';more.hidden=true;if(compact){wrap.hidden=false;more.parentElement.hidden=true;}return;}
  const owned=new Set(arcadeTrashOwned());
- if(!comments.length){const empty=document.createElement('p');empty.className='arcade-trash-empty';empty.textContent='NO TRASH TALK YET. START THE RIVALRY!';entries.append(empty);}
+ if(!comments.length&&!compact){const empty=document.createElement('p');empty.className='arcade-trash-empty';empty.textContent='NO TRASH TALK YET. START THE RIVALRY!';entries.append(empty);}
  comments.forEach((comment,index)=>{
   if(!comment||!Number.isSafeInteger(Number(comment.id))||typeof comment.message!=='string')return;
   const row=document.createElement('div');row.className='arcade-trash-comment';if(index>=2)row.classList.add('arcade-trash-extra');
@@ -1057,6 +1058,7 @@ function arcadeRenderTrashTalk(card,comments,scoreId){
   entries.append(row);
  });
  more.hidden=comments.length<=2;if(more.hidden)wrap.classList.remove('arcade-trash-expanded');
+ if(compact){wrap.hidden=!entries.children.length;more.parentElement.hidden=more.hidden;}
  more.textContent=wrap.classList.contains('arcade-trash-expanded')?'SHOW LESS':'VIEW ALL COMMENTS ('+comments.length+')';
 }
 function arcadeBuildTrashDialog(){
@@ -1106,14 +1108,22 @@ async function arcadeSubmitTrash(){
 
 // Only fetch visible medal threads: opening the unified Hub must not make 80 requests.
 const arcadeMedalSocialObserver=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
- for(const entry of entries)if(entry.isIntersecting){arcadeMedalSocialObserver.unobserve(entry.target);arcadeLoadReactionTotals(Number(entry.target.dataset.scoreId),entry.target);}
+ for(const entry of entries)if(entry.isIntersecting){arcadeMedalSocialObserver.unobserve(entry.target);const totals=entry.target.querySelector('.arcade-reaction-totals');if(totals)arcadeLoadReactionTotals(Number(totals.dataset.scoreId),totals);}
 },{rootMargin:'180px'}):null;
 window.arcadeAttachMedalSocial=(card,achievement)=>{
  if(!Number.isSafeInteger(Number(achievement.id))||Number(achievement.id)<=0)return;
- card.classList.add('medal-card');card.dataset.notificationScore=String(achievement.id);
+ card.classList.add('medal-card','arcade-medal-compact');card.dataset.notificationScore=String(achievement.id);
  arcadeAttachReactions(card,achievement,true);arcadeAttachTrashTalk(card,achievement,true);
+ // Retain the original score-specific buttons, listeners and database thread, but use
+ // the same two-column action row as verified challenge and news cards.
+ const reactions=card.querySelector('.arcade-reaction-entry'),trash=card.querySelector('.arcade-trash');
+ const props=reactions.querySelector('.arcade-reaction-trigger'),say=trash.querySelector('.arcade-trash-add');
+ const row=document.createElement('div');row.className='mom-thread-actions arcade-medal-actions';
+ props.classList.add('mom-props');say.classList.add('mom-say');row.append(props,say);
+ reactions.before(row);reactions.hidden=true;trash.hidden=true;
+ trash.querySelector('.arcade-trash-title').hidden=true;trash.querySelector('.arcade-trash-actions').hidden=true;
 };
-window.arcadeUnobserveMedalSocial=card=>{const totals=card.querySelector('.arcade-reaction-totals');if(totals)arcadeMedalSocialObserver?.unobserve(totals);};
+window.arcadeUnobserveMedalSocial=card=>{arcadeMedalSocialObserver?.unobserve(card);};
 /* Arcade-wide Trash Talk: independent of medal-score conversations. */
 (()=>{
  const base='https://jrqzwlowxofnyqpmjgkg.supabase.co/functions/v1';

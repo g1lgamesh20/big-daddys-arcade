@@ -49,3 +49,9 @@ Implementation notes (December 30): the private archive, shared verified threads
 - Author/admin-only post deletion and styling are checked by the database. Photos can be published with an 8-bit display choice and each individual photo can subsequently switch between a 256-color pixelated rendition and the stored original compressed JPEG. No extra upload, destructive editing or new award credit occurs on toggling.
 - A new Moment queues one private generic announcement for opted-in verified members other than its author, delivered through the existing five-minute authenticated production push worker. No attachment, title or story is sent to OneSignal. Tapping the announcement opens the specific Moment after Player Pass verification. Editing, toggling or retrying does not generate another announcement.
 - Dedicated archive backup/export is still a follow-up.
+
+### Compact feed and Intense Mode refinement
+- Every feed conversation uses the same two-column Props / Say Something action row. Medal cards retain their original score-specific threads and lazy fetching; empty reaction/comment sections no longer consume space, and actual comments and the expand control remain available.
+- Verified Moments summaries include the same thread actions directly in the Hub. Individual photo and whole-post conversations remain separate within Moments.
+- Preserve the approved marquee artwork, surrounded by a thicker multicolor neon frame, brighter blue Intense Mode outlines and inner/outer glows. Keep text sharp and readable.
+- Confirmed: no separate engagement trophy tracks. All qualifying Moment and photo reactions and comments use the existing shared Give Props and Trash Talk milestones (three credited actions/day per category across the whole arcade). Distinct Moment submissions still use the existing five-per-day submission trophy cap.

@@ -343,7 +343,7 @@ def test_unified_legends_hub(browser, url):
     window.fetch=async (path,opts={})=>{
       path=String(path);
       if(opts.method==='POST'&&path.includes('/functions/v1/social-arcade')){window.testWrites.push({path,body:JSON.parse(opts.body)});return {ok:true,json:async()=>({success:true,comment_id:99})};}
-      if(path.includes('/social-arcade?'))return {ok:true,json:async()=>({reactions:{heart:2},comments:[{id:1,player_initials:'DON',message:'Nice score!'}]})};
+      if(path.includes('/social-arcade?'))return {ok:true,json:async()=>window.emptyMedal?{reactions:{},comments:[]}:{reactions:{heart:2},comments:[{id:1,player_initials:'DON',message:'Nice score!'}]}};
       if(path.includes('/social-arcade-community'))return {ok:true,json:async()=>({comments:[{id:3,player_initials:'SPC',message:'Hello arcade!',created_at:'2026-12-29T12:00:00Z'}]})};
       return {ok:true,json:async()=>[]};
     };
@@ -352,7 +352,8 @@ def test_unified_legends_hub(browser, url):
     page.on('pageerror',lambda error: print('HUB BROWSER ERROR:',error))
     try:
         page.goto(url.rsplit('/',1)[0]+'/')
-        page.set_content('<style>[hidden]{display:none!important}.arcade-social-overlay,.arcade-community-dialog{position:fixed;inset:0;background:#fff;z-index:1000;overflow:auto}</style>'+markup+'<script>'+mock+'</script><script>'+social+'</script><script>'+unified+'</script>')
+        medal_styles='\n'.join(line for line in html.splitlines() if line.startswith('#legends-community-activity .medal-card'))
+        page.set_content('<style>[hidden]{display:none!important}.arcade-social-overlay,.arcade-community-dialog{position:fixed;inset:0;background:#fff;z-index:1000;overflow:auto}'+medal_styles+'</style><link rel="stylesheet" href="/epic-moments.css">'+markup+'<script>'+mock+'</script><script>'+social+'</script><script>'+unified+'</script>')
         assert not page.locator('#legends-feed-tab').is_visible()
         assert not page.locator('#legends-inbox-tab').is_visible()
         assert page.locator('#legends-hub-inbox-panel').is_visible()
@@ -362,6 +363,23 @@ def test_unified_legends_hub(browser, url):
         assert not page.locator('#arcade-community').is_visible()
         medal=page.locator('[data-notification-score="456"]')
         medal.wait_for()
+        medal.locator('.arcade-trash-message').filter(has_text='Nice score!').wait_for()
+        row=medal.locator('.arcade-medal-actions')
+        assert row.locator('button').count()==2
+        assert row.locator('.mom-props').is_visible() and row.locator('.mom-say').is_visible()
+        for width in [390,320]:
+            page.set_viewport_size({'width':width,'height':844})
+            a=row.locator('.mom-props').bounding_box()
+            b=row.locator('.mom-say').bounding_box()
+            assert abs(a['y']-b['y'])<1 and a['x']+a['width']<=b['x']+1
+        page.set_viewport_size({'width':390,'height':844})
+        assert medal.locator('.arcade-trash-title').is_hidden()
+        page.evaluate("window.emptyMedal=true;arcadeRefreshReactionTotals(456)")
+        medal.locator('.arcade-trash').wait_for(state='hidden')
+        assert medal.locator('.arcade-reaction-entry').is_hidden()
+        assert row.is_visible()
+        page.evaluate("window.emptyMedal=false;arcadeRefreshReactionTotals(456)")
+        medal.locator('.arcade-trash-message').filter(has_text='Nice score!').wait_for()
         medal.locator('.arcade-reaction-trigger').click()
         assert page.locator('#arcade-social-overlay').is_visible()
         assert page.locator('#arcade-social-choices button').count()==8
@@ -451,6 +469,16 @@ def test_private_moments(browser,url):
         except Exception as e:
             raise AssertionError('Photo state: '+page.locator('.mom-photo-wrap').inner_text()+' • saved style='+str(page.evaluate('window.saved[0].pixelated_indices'))+' • image='+str(page.locator('.mom-photo-visual').inner_html())) from e
         assert page.locator('.mom-photo-visual img').is_hidden()
+        for width in [390,320]:
+            page.set_viewport_size({'width':width,'height':844})
+            for region in ['.mom-post-discussion','.mom-photo-wrap']:
+                actions=page.locator(region+' .mom-thread-actions')
+                a=actions.locator('.mom-props').bounding_box()
+                b=actions.locator('.mom-say').bounding_box()
+                assert abs(a['y']-b['y'])<1 and a['x']+a['width']<=b['x']+1
+        page.set_viewport_size({'width':390,'height':844})
+        assert page.locator('.mom-banner').evaluate("(el)=>getComputedStyle(el).paddingTop")=='4px'
+        assert page.locator('.mom-page').evaluate("(el)=>getComputedStyle(el).borderTopWidth")=='3px'
         page.locator('.mom-style-toggle').click()
         page.locator('.mom-photo-visual img').wait_for()
         assert page.locator('.mom-photo-visual canvas').count()==0
