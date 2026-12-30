@@ -94,10 +94,15 @@ Deno.serve(async (req: Request) => {
     if(r.error)return json(503,{error:"Unable to claim private social alert"});
     event=r.data?.[0];
   }
+  if(!event&&!legacy&&production){
+    const r=await db.rpc("arcade_moment_broadcast_claim");
+    if(r.error)return json(503,{error:"Unable to claim Moment announcement"});
+    event=r.data?.[0];
+  }
   if (!event) return json(200,{ok:true,sent:0,empty:true});
-  if (event.kind !== "achievement" && !(event.kind==="activity"&&!legacy&&production)) return json(503,{error:"Unsupported delivery kind"});
+  if (event.kind !== "achievement" && !((event.kind==="activity"||event.kind==="moment_broadcast")&&!legacy&&production)) return json(503,{error:"Unsupported delivery kind"});
   async function finish(status:string,providerId:string|null=null,error:string|null=null) {
-    const result=await db.rpc(event.kind==="activity"?"arcade_activity_push_finish":"arcade_personal_push_finish",{
+    const result=await db.rpc(event.kind==="moment_broadcast"?"arcade_moment_broadcast_finish":event.kind==="activity"?"arcade_activity_push_finish":"arcade_personal_push_finish",{
       p_id:event.id,p_status:status,p_provider_id:providerId,p_error:error,
     });
     if (result.error || result.data !== true) {
@@ -106,9 +111,9 @@ Deno.serve(async (req: Request) => {
     }
     return true;
   }
-  const {data:rows,error:targetError}=await db.rpc("arcade_personal_push_targets",{
-    p_player_id:event.recipient_player_id,
-  });
+  const {data:rows,error:targetError}=await (event.kind==="moment_broadcast"
+    ? db.rpc("arcade_moment_broadcast_targets",{p_post_id:event.id})
+    : db.rpc("arcade_personal_push_targets",{p_player_id:event.recipient_player_id}));
   if (targetError) {
     await finish("failed",null,"Recipient resolution failed");
     return json(503,{error:"Target lookup failed"});

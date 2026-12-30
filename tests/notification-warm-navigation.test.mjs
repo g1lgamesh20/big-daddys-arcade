@@ -45,3 +45,10 @@ test('push receipt wakes only visible arcade home clients without reading notifi
  await setup([visible,ignored,elsewhere,duel]).push();
  assert.deepEqual(got,['arcade-notification-received']);
 });
+
+test('Moment announcement opens the private post only after Player Pass is restored',()=>{
+ const cold=page({hash:'#legends-inbox?moment='+uid});assert.equal(cold.ctx.arcadePendingMoment,uid);
+ const warm=page();let clicked=[];warm.ctx.__arcadeVerifiedPlayerPass={player:'DON'};warm.ctx.arcadeOpenMoments=id=>clicked.push(id);
+ warm.hash('#legends-inbox?moment='+uid);assert.deepEqual(clicked,[uid]);
+ warm.hash('#legends-inbox?moment=bogus');assert.deepEqual(clicked,[uid]);
+});

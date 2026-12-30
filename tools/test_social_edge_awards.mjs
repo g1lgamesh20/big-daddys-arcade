@@ -36,6 +36,12 @@ const threadTalk=(i,occurred_at=a)=>({...talk(i,occurred_at,'thread_comment'),ta
 const joined=evaluateSocialActivity([props(1,1,'heart'),props(2,2,'angry'),threadProps(1),threadProps(2),talk(1),talk(2),threadTalk(1),threadTalk(2),threadProps(3,b),threadTalk(3,b)],score,now);
 assert.equal(joined.progress.DON.social_give_props,4);
 assert.equal(joined.progress.DON.social_trash_talk,4);
+const photoProps=(reaction,target='moment_photo:foo:0',source_type='thread_reaction')=>({...threadProps(reaction),reaction,target_key:target,source_type});
+for(const reaction of ['laugh','poop','angry','puke','sad','heart','wow','thumbsup'])assert(evaluateSocialAwards([photoProps(reaction)],score,now).some(x=>x.id==='social_give_props:DON:1'),reaction);
+assert(!evaluateSocialAwards([photoProps('laugh','news:foo')],score,now).length);
+const photoCap=evaluateSocialActivity([props(1,1,'heart'),photoProps('laugh'),photoProps('puke','moment:foo'),photoProps('sad','moment_photo:foo:1')],score,now);
+assert.equal(photoCap.progress.DON.social_give_props,3,'Photo and whole post reactions share the existing daily cap');
+assert.equal(evaluateSocialActivity([photoProps('laugh'),photoProps('sad')],score,now).progress.DON.social_give_props,1,'Changing an emoji on one photo is one daily credit');
 // Test the actual deployed handler with mock dependencies; no network or DB writes.
 let handler;globalThis.Deno={serve:fn=>handler=fn,env:{get:k=>k==='SUPABASE_URL'?'https://fixture.invalid':'mock-service-key'}};
 const audited=all.map((row,i)=>({...row,id:i+1}));let requests=0;

@@ -47,3 +47,23 @@
 .mom-thread .mom-close,.mom-viewer .mom-close{display:block;margin-left:auto;margin-bottom:8px}
 .legends-inbox-item.mom-summary{border-left-color:#258dff}
 @media(prefers-reduced-motion:reduce){.mom-page *,.mom-thread *,.legends-destinations *{animation:none!important;transition:none!important}}
+
+/* Independent photo conversations and reversible low-resolution arcade display. */
+.mom-photo-wrap{padding:8px;border:1px solid #2a4e88;background:#080e21;box-sizing:border-box}
+.mom-photo-visual{min-width:0;min-height:32px;border-radius:5px;overflow:hidden}
+.mom-photo-label{color:#9dc9ff;font-size:11px;font-weight:900;letter-spacing:.08em;margin:0 0 6px}
+.mom-pixel-photo{display:block;width:100%;height:auto;max-height:400px;object-fit:contain;image-rendering:pixelated;cursor:zoom-in}
+.mom-viewer .mom-pixel-photo{width:100%;max-height:78dvh;height:auto;object-fit:contain}
+.mom-style-toggle{display:block;width:100%;min-height:38px;margin:8px 0 3px;background:#242050;border:1px solid #9f88ff;border-radius:8px;color:#e7dfff;font:800 11px system-ui,sans-serif;cursor:pointer}
+.mom-style-toggle:disabled{opacity:.5}
+.mom-pixel-option{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:8px;color:#a7ceff}
+.mom-pixel-option input[type=checkbox]{width:20px;height:20px;flex:0 0 20px;margin:0;accent-color:#3c8aff}
+.mom-photo-wrap .mom-thread-actions,.mom-post-discussion .mom-thread-actions{gap:4px}
+.mom-photo-wrap .mom-thread-actions button{flex:1 1 100%;min-height:36px;font-size:11px;overflow-wrap:anywhere}
+.mom-post-discussion{margin-top:12px;border-top:1px solid #31588e;padding-top:10px}
+.mom-thread-preview{margin-top:6px}
+.mom-preview-reactions{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.mom-preview-reactions span{font-size:12px;background:#1b2950;border:1px solid #304f83;padding:2px 5px;border-radius:7px;white-space:nowrap}
+.mom-preview-comment{font-size:12px;line-height:1.4;background:#18213c;border-left:2px solid #477ec5;border-radius:4px;padding:6px;margin-top:3px;overflow-wrap:anywhere;white-space:pre-wrap}
+.mom-preview-comment strong{color:#93c9ff}
+@media(max-width:460px){.mom-photos{grid-template-columns:1fr}.mom-photo-wrap .mom-thread-actions button{flex:1 1 46%;}}

@@ -407,23 +407,26 @@ def test_private_moments(browser,url):
         page.goto(url.rsplit('/',1)[0]+'/')
         page.set_content('<link rel="stylesheet" href="/epic-moments.css"><button id="arcade-moments-open">Moments</button>')
         page.evaluate("""async()=>{
-          window.allowed=false;window.saved=[];window.uploads=[];window.comments=[];window.reaction=null;
+          window.allowed=false;window.saved=[];window.uploads=[];window.mediaBlobs={};window.threads={};
+          const getThread=k=>window.threads[k]??={comments:[],mine:null,reactions:{}};
           const rpc=async (_,args)=>{
             const a=args.p_action,p=args.p_payload;
             if(!window.allowed)return {error:{code:'42501'}};
             if(a==='status')return {data:{ok:true,player:'DON'}};
             if(a==='header')return {data:{ok:true,image:'UklGRgAAAAA='}};
             if(a==='alerts')return {data:{ok:true,items:[]}};
-            if(a==='list')return {data:{ok:true,items:window.saved.slice(p.offset,p.offset+25)}};
-            if(a==='post'){window.saved.push({...p,player:'DON',created_at:new Date().toISOString(),can_edit:true});return {data:{ok:true,id:p.id}};}
+            if(a==='list')return {data:{ok:true,items:window.saved.filter(x=>!p.id||x.id===p.id).slice(p.offset,p.offset+25).map(x=>({...x,discussion:getThread('moment:'+x.id),photo_discussions:x.photos.map((_,i)=>getThread('moment_photo:'+x.id+':'+i))}))}};
+            if(a==='post'){window.saved.push({...p,player:'DON',created_at:new Date().toISOString(),can_edit:true,pixelated_indices:p.pixelate_all?p.photos.map((_,i)=>i):[]});return {data:{ok:true,id:p.id}};}
             if(a==='edit'){Object.assign(window.saved.find(x=>x.id===p.id),p);return {data:{ok:true}};}
             if(a==='delete'){window.saved=window.saved.filter(x=>x.id!==p.id);return {data:{ok:true,photos:[]}};}
-            if(a==='comment')window.comments.push({id:p.id,player:'DON',message:p.message,date:new Date().toISOString(),can_delete:true});
-            if(a==='react')window.reaction=p.reaction;
-            return {data:{ok:true,comments:window.comments,mine:window.reaction,reactions:window.reaction?{[window.reaction]:1}:{}}};
+            if(a==='set_photo_style'){let row=window.saved.find(x=>x.id===p.id);row.pixelated_indices=row.pixelated_indices.filter(i=>i!==p.photo_index);if(p.pixelated)row.pixelated_indices.push(p.photo_index);return {data:{ok:true,pixelated:p.pixelated}};}
+            const thread=getThread(p.target);
+            if(a==='comment')thread.comments.push({id:p.id,player:'DON',message:p.message,date:new Date().toISOString(),can_delete:true});
+            if(a==='react'){thread.mine=p.reaction;thread.reactions={[p.reaction]:1};}
+            return {data:{ok:true,...thread}};
           };
           const supabase={rpc,auth:{onAuthStateChange:fn=>{window.authChange=fn},getUser:async()=>({data:{user:{id:'00000000-0000-4000-8000-000000000001'}}})},
-            storage:{from:()=>({upload:async(path,blob)=>{window.uploads.push({path,type:blob.type,size:blob.size});return {}},download:async()=>({data:new Blob(['fixture'],{type:'image/jpeg'})}),remove:async()=>({})})}};
+            storage:{from:()=>({upload:async(path,blob)=>{window.uploads.push({path,type:blob.type,size:blob.size});window.mediaBlobs[path]=blob;return {}},download:async(path)=>({data:window.mediaBlobs[path]}),remove:async()=>({})})}};
           const {mountArcadeMoments}=await import('/epic-moments.js');mountArcadeMoments({supabase});
         }""")
         page.locator('#arcade-moments-open').click()
@@ -438,26 +441,52 @@ def test_private_moments(browser,url):
         page.locator('#moments-composer input[name="event_day"]').fill('2020-01-02')
         png=base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAIAAAACUFjqAAAAE0lEQVR4nGP8v5QBD2DCJzlypQEHvwG4NkZwQQAAAABJRU5ErkJggg==')
         page.locator('#moments-composer input[type="file"]').set_input_files({'name':'photo.png','mimeType':'image/png','buffer':png})
+        page.locator('#moments-composer input[name="pixelate_all"]').check()
         page.locator('#moments-composer button[type="submit"]').click()
         page.locator('.mom-post').get_by_text('A hilarious night').wait_for()
         assert page.evaluate('window.saved[0].event_day')=='2020-01-02'
         assert page.evaluate('window.uploads.length===1 && window.uploads[0].type==="image/jpeg" && window.uploads[0].size<2097152')
-        page.locator('.mom-post .mom-say').click()
+        try:
+            page.locator('.mom-photo-visual canvas').wait_for(timeout=10000)
+        except Exception as e:
+            raise AssertionError('Photo state: '+page.locator('.mom-photo-wrap').inner_text()+' • saved style='+str(page.evaluate('window.saved[0].pixelated_indices'))+' • image='+str(page.locator('.mom-photo-visual').inner_html())) from e
+        assert page.locator('.mom-photo-visual img').is_hidden()
+        page.locator('.mom-style-toggle').click()
+        page.locator('.mom-photo-visual img').wait_for()
+        assert page.locator('.mom-photo-visual canvas').count()==0
+        assert page.evaluate('window.saved[0].pixelated_indices.length')==0
+        page.locator('.mom-style-toggle').click()
+        page.locator('.mom-photo-visual canvas').wait_for()
+        assert page.evaluate('window.saved[0].pixelated_indices[0]')==0
+        assert page.evaluate('window.uploads.length')==1
+        page.locator('.mom-post-discussion .mom-say').click()
         page.locator('.mom-thread textarea').fill('Great memory!')
         page.locator('.mom-thread .mom-primary').click()
         page.locator('.mom-comments').get_by_text('Great memory!').wait_for()
-        page.locator('.mom-choice-grid button').filter(has_text='Dislike').click()
-        page.wait_for_function("window.reaction==='poop'")
+        page.locator('.mom-choice-grid button').filter(has_text='Puke').click()
+        page.wait_for_function("Object.values(window.threads).some(t=>t.mine==='puke')")
         page.locator('.mom-thread .mom-close').click()
+        page.locator('.mom-post-discussion .mom-thread-preview').get_by_text('Great memory!').wait_for()
+        page.locator('.mom-photo-wrap .mom-say').click()
+        page.locator('.mom-thread textarea').fill('Funny photo!')
+        page.locator('.mom-thread .mom-primary').click()
+        page.locator('.mom-comments').get_by_text('Funny photo!').wait_for()
+        assert page.locator('.mom-comments').get_by_text('Great memory!').count()==0
+        page.locator('.mom-choice-grid button').filter(has_text='LOL').click()
+        page.wait_for_function("Object.values(window.threads).some(t=>t.mine==='laugh')")
+        page.locator('.mom-thread .mom-close').click()
+        page.locator('.mom-photo-wrap .mom-thread-preview').get_by_text('Funny photo!').wait_for()
         page.locator('.mom-post').get_by_role('button',name='EDIT',exact=True).click()
         page.locator('#moments-composer input[name="title"]').fill('Edited title')
         page.locator('#moments-composer button[type="submit"]').click()
         page.locator('.mom-post').get_by_text('Edited title').wait_for()
         assert page.evaluate('window.saved.length')==1
+        page.locator('.mom-photo-visual canvas').wait_for()
+        assert page.evaluate('window.uploads.length')==1
         page.evaluate("window.allowed=false;window.authChange('SIGNED_OUT')")
         assert not page.locator('#epic-moments-page').is_visible()
         assert page.locator('.mom-post').count()==0
-        print('PASS: verified-only Moments, backdating, compressed private upload, comments, negative Props, editing, signout clears private content')
+        print('PASS: verified private Moments, preserved original, reversible pixel style, independent photo/post threads and emoji palette, editing, signout clears private content')
     finally:
         page.close()
 

@@ -1,11 +1,11 @@
 
-const CACHE = 'hall-of-legends-v83-private-moments';
+const CACHE = 'hall-of-legends-v84-moments-photo';
 
 const FILES = [
   './',
   './index.html',
-  './epic-moments.js?v=moments-20261230',
-  './epic-moments.css?v=moments-20261230',
+  './epic-moments.js?v=moments-photo-20261230',
+  './epic-moments.css?v=moments-photo-20261230',
   './trophy-unlock.js?v=moments-20261230',
   './trophy-unlock.css?v=trophy-stability-20261229',
   './style.css',
@@ -16,8 +16,8 @@ const FILES = [
   './arcade-scroll-performance.js?v=scroll-performance-20261223',
   './script.js',
   './guy-night-permanent-awards.js?v=everyday-hero-20261223',
-  './player-pass-preview.js?v=moments-20261230',
-  './player-pass-startup.js?v=moments-20261230',
+  './player-pass-preview.js?v=moments-photo-20261230',
+  './player-pass-startup.js?v=moments-photo-20261230',
   './player-pass-integration.js?v=trophy-stability-20261229',
   './player-pass-ui.js?v=trophy-stability-20261229',
   './arcade-news-operator.js?v=news-touch-fix-20261228',
@@ -31,7 +31,7 @@ const FILES = [
   './trophy-hunter-compare.js?v=season-achievements-20261226',
   './trophy-hunter-compare.css?v=season-achievements-20261226',
   './script.js?v=moments-20261230',
-  './notification-navigation.js?v=moments-20261230',
+  './notification-navigation.js?v=moments-photo-20261230',
   './arcade-live.js?v=performance-20261222',
   './guy-night-rankings.css?v=guy-night-reward-flags-20261223',
   './guy-night-rankings.js?v=guy-night-reward-flags-20261223',

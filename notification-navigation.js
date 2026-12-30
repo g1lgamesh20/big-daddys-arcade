@@ -30,6 +30,7 @@
   pending=false;last=hash;
   const [kind,query='']=hash.slice(1).split('?');
   const p=new URLSearchParams(query);
+  if(kind!=='legends-inbox'||!p.has('moment'))delete window.arcadePendingMoment;
   const scroll=id=>document.getElementById(id)?.scrollIntoView({block:'start'});
   const open=id=>{const panel=document.getElementById(id);if(panel)panel.open=true;};
   const feed=category=>{open('legends-hub-entry');document.getElementById('legends-feed-tab')?.click();document.querySelector('[data-inbox-filter="'+category+'"]')?.click();};
@@ -58,7 +59,12 @@
    document.querySelector('[data-showcase-page="'+(kind==='daily'?0:1)+'"]')?.click();scroll('arcade-showcase');if(kind==='monthly')void dated(kind,p,hash);
   }else if(kind==='news'){document.getElementById('arcade-news-open')?.click();}
   else if(kind==='community'){feed('social');window.arcadeOpenCommunity?.();scroll('arcade-community');}
-  else if(kind==='legends-inbox'){open('legends-hub-entry');document.getElementById('legends-inbox-tab')?.click();scroll('legends-hub-entry');}
+  else if(kind==='legends-inbox'){open('legends-hub-entry');document.getElementById('legends-inbox-tab')?.click();scroll('legends-hub-entry');
+   const moment=p.get('moment');if(moment&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(moment)){
+    if(window.arcadeOpenMoments&&window.__arcadeVerifiedPlayerPass){delete window.arcadePendingMoment;window.arcadeOpenMoments(moment);}
+    else window.arcadePendingMoment=moment;
+   }
+  }
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',route);else route();
  window.addEventListener('hashchange',()=>{last='';route();});
