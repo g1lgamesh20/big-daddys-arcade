@@ -1,5 +1,5 @@
 {
   "schema_version": 1,
-  "enabled": false,
-  "eligible_from": null
+  "enabled": true,
+  "eligible_from": "2027-01"
 }
