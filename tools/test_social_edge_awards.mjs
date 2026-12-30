@@ -25,12 +25,24 @@ assert(!evaluateSocialAwards([props(1,1,'heart'),props(2,4,'poop'),props(3,6,'an
 assert(evaluateSocialAwards([props(1,1,'angry'),props(2,2,'poop'),props(3,3,'heart')],score,now).some(x=>x.type==='secret_props_machine'));
 const dst='2026-11-01T05:30:00Z',dst2='2026-11-01T06:30:00Z';
 assert(!evaluateSocialAwards([props(1,1,'poop',dst),props(2,2,'poop',dst),props(3,3,'poop',dst),props(4,4,'poop',dst2),props(5,6,'poop',dst2)],score,now).some(x=>x.milestone===5));
+const moment=(i,occurred_at=a)=>({source_type:'moment_post',source_id:'distinct-'+i,kind:'moment_post',player_initials:'DON',occurred_at});
+const mems=[...Array.from({length:6},(_,i)=>moment(i)),moment(7,b),moment(0)];
+const momentsResult=evaluateSocialActivity(mems,score,now);
+assert.equal(momentsResult.progress.DON.moments_submission,6);
+assert.deepEqual(momentsResult.awards.map(x=>x.id),['moments_submission:DON:1','moments_submission:DON:5']);
+assert.equal(momentsResult.awards[0].verified_at,new Date(a).toISOString());
+const threadProps=(i,occurred_at=a)=>({source_type:'thread_reaction',source_id:'react-'+i,kind:'give_props',player_initials:'DON',target_key:'news:'+i,recipient:'SPC',reaction:'poop',occurred_at});
+const threadTalk=(i,occurred_at=a)=>({...talk(i,occurred_at,'thread_comment'),target_key:'news:1'});
+const joined=evaluateSocialActivity([props(1,1,'heart'),props(2,2,'angry'),threadProps(1),threadProps(2),talk(1),talk(2),threadTalk(1),threadTalk(2),threadProps(3,b),threadTalk(3,b)],score,now);
+assert.equal(joined.progress.DON.social_give_props,4);
+assert.equal(joined.progress.DON.social_trash_talk,4);
 // Test the actual deployed handler with mock dependencies; no network or DB writes.
 let handler;globalThis.Deno={serve:fn=>handler=fn,env:{get:k=>k==='SUPABASE_URL'?'https://fixture.invalid':'mock-service-key'}};
 const audited=all.map((row,i)=>({...row,id:i+1}));let requests=0;
 const originalFetch=globalThis.fetch;let metricRequests=0,failMetrics=false;
 globalThis.fetch=async url=>{
  if(url.endsWith('/rpc/arcade_trophy_progress_metrics')){metricRequests++;return failMetrics?new Response(null,{status:503}):Response.json([{player:'DON',duel_wins:3,trivia_correct:4}]);}
+ if(url.includes('/rpc/arcade_moments_award_evidence?'))return Response.json([]);
  if(url.startsWith('https://fixture.invalid/')){
   requests++;const after=Number(new URL(url).searchParams.get('id').split('.')[1]);
   return Response.json(audited.filter(e=>e.id>after).slice(0,4));

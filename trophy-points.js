@@ -65,7 +65,7 @@ const aliases=Object.freeze({gotm_champion:'monthly_podium_1',gotm_podium_1:'mon
  gotm_beat_player_average:'monthly_average'});
 const thresholdKinds=new Set(['daily_participation','thursday_participation','monthly_participation',
  'daily_streak','thursday_streak','monthly_streak','arcade_olympics_milestone','holiday_milestone',
- 'personal_best_milestone','daily_champion_mastery','golden_encore','social_trash_talk','social_give_props']);
+ 'personal_best_milestone','daily_champion_mastery','golden_encore','social_trash_talk','social_give_props','moments_submission']);
 function trophyKey(award,catalog={}){
  const type=typeof award.type==='string'?award.type:'';
  const parts=award.id.split(':'),prefix=parts[0],tail=parts[parts.length-1];

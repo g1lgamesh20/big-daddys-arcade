@@ -26,8 +26,19 @@ Deno.serve(async(req:Request)=>{
     events.push(e);lastId=e.id;
    }
   }
+  // Separate verified-Player-Pass activity journal; identity and content remain private.
+  let newAfter=0;
+  for(;;){
+   const newer=await fetch(url+"/rest/v1/rpc/arcade_moments_award_evidence?order=id.asc&id=gt."+newAfter+"&limit=1000",{
+    method:"POST",headers:{"apikey":key,"Authorization":"Bearer "+key,"Content-Type":"application/json"},body:"{}",signal:AbortSignal.timeout(8000)
+   });
+   if(!newer.ok)throw Error("Verified activity lookup failed");
+   const newRows=await newer.json();if(!Array.isArray(newRows))throw Error("Invalid verified activity history");
+   if(!newRows.length)break;
+   for(const e of newRows){if(!Number.isSafeInteger(e?.id)||e.id<=newAfter)throw Error("Invalid verified activity ordering");events.push(e);newAfter=e.id;}
+  }
   const scorer=new Map<string,string>();
-  if(events.some(e=>e.kind==="give_props")){
+  if(events.some(e=>e.kind==="give_props"&&e.source_type==="reaction")){
    const result=await fetch("https://www.iScored.info/api/G1LGAMESH/getAllScores",{signal:AbortSignal.timeout(9000)});
    if(!result.ok)throw new Error("Score owner lookup failed");
    const feed=await result.json();

@@ -86,11 +86,18 @@ Deno.serve(async (req: Request) => {
   async function deliverOne(){
   const {data:claimed,error:claimError}=await db.rpc("arcade_personal_push_claim",{p_cutoff:cutoff});
   if (claimError) return json(503,{error:"Unable to claim event"});
-  const event=claimed?.[0];
+  let event=claimed?.[0];
+  // Private shared-thread notifications have their own transactional claim table.
+  // Only the already-approved production cron may claim these, never a legacy caller.
+  if(!event&&!legacy&&production){
+    const r=await db.rpc("arcade_activity_push_claim");
+    if(r.error)return json(503,{error:"Unable to claim private social alert"});
+    event=r.data?.[0];
+  }
   if (!event) return json(200,{ok:true,sent:0,empty:true});
-  if (event.kind !== "achievement") return json(503,{error:"Non-achievement delivery disabled"});
+  if (event.kind !== "achievement" && !(event.kind==="activity"&&!legacy&&production)) return json(503,{error:"Unsupported delivery kind"});
   async function finish(status:string,providerId:string|null=null,error:string|null=null) {
-    const result=await db.rpc("arcade_personal_push_finish",{
+    const result=await db.rpc(event.kind==="activity"?"arcade_activity_push_finish":"arcade_personal_push_finish",{
       p_id:event.id,p_status:status,p_provider_id:providerId,p_error:error,
     });
     if (result.error || result.data !== true) {

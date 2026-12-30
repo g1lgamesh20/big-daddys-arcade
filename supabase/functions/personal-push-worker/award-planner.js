@@ -223,6 +223,7 @@ export function planCommittedVerifiedLedgerAchievements({ledger,cutoff}={}) {
       "postcutover_approved_iscored_personal_best_evidence",
       "postfix_approved_iscored_original_submission_time",
       "operator_verified_daily_play_ledger",
+      "server_verified_player_pass_moments",
       "gold_observed_24h_apart_no_recorded_loss",
       "approved_first_gold_after_prospective_empty_game_observation"
     ]);
