@@ -1,5 +1,5 @@
 
-const CACHE = 'hall-of-legends-v78-hero-plaza';
+const CACHE = 'hall-of-legends-v79-legends-hub-glow';
 
 const FILES = [
   './',

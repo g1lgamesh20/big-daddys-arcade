@@ -286,8 +286,12 @@
     0 0 42px 13px rgba(57,255,20,.35)!important;
 }
 </style><style id="legends-hub-stage1b">
-.legends-hub-artwork{padding:0!important;min-height:0!important;border:0!important;background:none!important;box-shadow:none!important;display:block!important;overflow:hidden;border-radius:26px!important}
+.legends-hub-artwork{padding:0!important;min-height:0!important;border:0!important;background:none!important;box-shadow:none!important;display:block!important;overflow:hidden;isolation:isolate;border-radius:26px!important}
 .legends-hub-artwork img{width:100%;height:auto;display:block;border-radius:26px}
+/* Add a phosphor bloom just to the original baked title, not the subtitle or neon frame.
+   Crop is x=11–89%, y=29–52%; the scaled background stays aligned with the artwork. */
+.legends-hub-artwork::before{content:"";position:absolute;inset:29% 11% 48%;pointer-events:none;background:url("assets/legends-hub-green-rounded.webp?v=20261206") 50% 37.662338%/128.205128% 434.782609% no-repeat;filter:contrast(2.8) saturate(1.4) blur(clamp(2.5px,.65vw,8px)) brightness(1.7);mix-blend-mode:screen;opacity:1}
+
 /* Tint only the baked subtitle strip; preserve the original title and frame. */
 .legends-hub-artwork::after{content:"";position:absolute;inset:0;pointer-events:none;background:url("assets/legends-hub-green-rounded.webp?v=20261206") center/100% 100% no-repeat;clip-path:inset(51% 9% 36% 9%);filter:url(#legends-hub-subtitle-mint)}
 
