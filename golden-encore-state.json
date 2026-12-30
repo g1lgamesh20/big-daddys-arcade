@@ -3689,17 +3689,17 @@
       ]
     },
     "50238": {
-      "score": 5540,
+      "score": 9270,
       "scoring_rule": "points:descending",
       "holders": [
-        "DON"
+        "SPC"
       ],
       "game": "Make Trax",
       "winning_scores": [
         {
-          "player": "DON",
-          "score": 5540,
-          "score_id": "74462",
+          "player": "SPC",
+          "score": 9270,
+          "score_id": "402735",
           "game": "Make Trax"
         }
       ]

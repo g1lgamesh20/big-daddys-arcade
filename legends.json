@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-30T17:24:49.841346+00:00",
+  "updated_at": "2026-12-30T19:44:57.879270+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
     {
       "player": "DON",
-      "points": 22902,
+      "points": 22892,
       "games": 238,
-      "gold": 158,
-      "silver": 62,
+      "gold": 157,
+      "silver": 63,
       "bronze": 11
     },
     {
       "player": "SPC",
-      "points": 11260,
-      "games": 118,
-      "gold": 72,
+      "points": 11360,
+      "games": 119,
+      "gold": 73,
       "silver": 31,
       "bronze": 12
     },
@@ -304,7 +304,7 @@
       "categories": {
         "Pinball": 5,
         "Driving": 5,
-        "Arcade": 102,
+        "Arcade": 103,
         "Console": 6
       },
       "strongest": [
@@ -2392,12 +2392,12 @@
       "rank": 1
     },
     {
-      "player": "DON",
+      "player": "SPC",
       "game": "Make Trax",
       "game_id": "50238",
-      "score": 5540,
-      "date": "2024-01-21 22:02:27",
-      "score_id": "74462",
+      "score": 9270,
+      "date": "2026-12-30 12:49:49",
+      "score_id": "402735",
       "rank": 1
     },
     {
@@ -5394,12 +5394,12 @@
     },
     {
       "kind": "champion",
-      "player": "DON",
+      "player": "SPC",
       "game": "Make Trax",
       "game_id": "50238",
-      "score": 5540,
-      "date": "2024-01-21 22:02:27",
-      "score_id": "74462",
+      "score": 9270,
+      "date": "2026-12-30 12:49:49",
+      "score_id": "402735",
       "rank": 1
     },
     {
@@ -6886,6 +6886,15 @@
     },
     {
       "kind": "recent",
+      "player": "SPC",
+      "game": "Make Trax",
+      "game_id": "50238",
+      "score": 9270,
+      "date": "2026-12-30 12:49:49",
+      "score_id": "402735"
+    },
+    {
+      "kind": "recent",
       "player": "DON",
       "game": "Hopping Mappy",
       "game_id": "50229",
@@ -6982,15 +6991,6 @@
       "score": 7900,
       "date": "2026-12-28 17:48:11",
       "score_id": "402093"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "Dr. Mario",
-      "game_id": "50350",
-      "score": 29400,
-      "date": "2026-12-28 17:38:31",
-      "score_id": "402076"
     }
   ],
   "total_games": 309,
@@ -7099,8 +7099,8 @@
       "GPS": 100
     },
     "2026-12-30": {
-      "DON": 22902,
-      "SPC": 11260,
+      "DON": 22892,
+      "SPC": 11360,
       "VJG": 9381,
       "DAY": 3592,
       "KAK": 3008,

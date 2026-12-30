@@ -1,6 +1,17 @@
 {
-  "updated_at": "2026-12-30T17:24:49.841346+00:00",
+  "updated_at": "2026-12-30T19:44:57.879270+00:00",
   "records": [
+    {
+      "id": "402735",
+      "player": "SPC",
+      "game": "Make Trax",
+      "game_id": "50238",
+      "score": 9270,
+      "date": "2026-12-30 12:49:49",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
     {
       "id": "402663",
       "player": "DON",
