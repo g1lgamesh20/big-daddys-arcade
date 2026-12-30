@@ -2,7 +2,7 @@
   "schema_version": 1,
   "metric": "trophy_competitive_v1",
   "started_on": "2026-12-26",
-  "updated_at": "2026-12-30T04:22:36.575Z",
+  "updated_at": "2026-12-30T05:08:38.113Z",
   "snapshots": {
     "2026-12-26": {
       "SPC": 1,
@@ -50,6 +50,21 @@
       "GPS": 13
     },
     "2026-12-29": {
+      "SPC": 1,
+      "DON": 2,
+      "VJG": 3,
+      "POD": 4,
+      "RDG": 5,
+      "FO": 6,
+      "KAK": 7,
+      "DAY": 8,
+      "BGR": 9,
+      "MAB": 10,
+      "RPS": 10,
+      "SMS": 10,
+      "GPS": 13
+    },
+    "2026-12-30": {
       "SPC": 1,
       "DON": 2,
       "VJG": 3,
