@@ -63,3 +63,5 @@ Implementation notes (December 30): the private archive, shared verified threads
 - The Moments marquee uses the older wide-halo Intense Mode with saturated electric-blue/cyan outer rings, and the date input is constrained to the composer width.
 
 - Hub reopen refinement: the orange Trash Talk All and blue Epic Man Cave Moments shortcut buttons have bright inner and outer halos and glowing icons. Every ordinary Hub opening starts at Everyone / All, with the community composer closed; direct notification navigation still selects its intended destination.
+
+- Compact Moments entry: the Post a Moment form and Memory Archive search/year filters start collapsed independently. A full-width posting disclosure opens the complete form (and opens automatically for edits). The magnifying-glass Memory Archive button sits alongside a permanent View All Memories button, which clears search/year filters and focused-post navigation. Successful saves and fresh page visits collapse the posting form; drafts remain intact while toggling it.

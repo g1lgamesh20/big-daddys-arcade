@@ -151,8 +151,10 @@ export function mountArcadeMoments({supabase}){
  const fallback=el('h2','mom-fallback','EPIC! MAN CAVE MOMENTS');banner.append(pic,fallback);
  const status=el('p','mom-status','');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
  const content=el('div','mom-content');content.hidden=true;
- const composer=el('form','mom-compose');composer.id='moments-composer';
- const ch=el('h2',null,'📸 POST A MOMENT');
+ const composer=el('form','mom-compose');composer.id='moments-composer';composer.hidden=true;
+ const composerToggle=button('📸 POST A MOMENT',()=>setComposerOpen(composer.hidden),'mom-button mom-disclosure mom-compose-toggle');
+ composerToggle.setAttribute('aria-controls',composer.id);composerToggle.setAttribute('aria-expanded','false');
+ function setComposerOpen(open){composer.hidden=!open;composerToggle.setAttribute('aria-expanded',String(open));}
  const newInput=(tag,name,label,props={})=>{const wrap=el('label','mom-label',label),input=el(tag);input.name=name;Object.assign(input,props);wrap.append(input);return [wrap,input]};
  const [titleWrap,title]=newInput('input','title','TITLE (OPTIONAL)',{maxLength:100,placeholder:'Remember when…'});
  const [storyWrap,story]=newInput('textarea','story','THE STORY',{maxLength:2000,rows:4,placeholder:'What happened?'});
@@ -161,17 +163,20 @@ export function mountArcadeMoments({supabase}){
  const [pixelWrap,pixelAll]=newInput('input','pixelate_all','🕹️ SHOW 8-BIT ART BY DEFAULT',{type:'checkbox'});pixelWrap.classList.add('mom-pixel-option');
  const note=el('p','mom-note','Share a story, photos, or both. Five distinct posts per day count toward trophies; keep sharing beyond that.');
  const save=el('button','mom-primary','POST MOMENT');save.type='submit';
- const cancelEdit=button('CANCEL EDIT',()=>resetForm());cancelEdit.hidden=true;
- composer.append(ch,titleWrap,storyWrap,dateWrap,fileWrap,pixelWrap,note,save,cancelEdit);
- const heading=el('h2','mom-archive-title','MEMORY ARCHIVE');
- const filters=el('form','mom-filter');
+ const cancelEdit=button('CANCEL EDIT',()=>{resetForm();composerToggle.focus()});cancelEdit.hidden=true;
+ composer.append(titleWrap,storyWrap,dateWrap,fileWrap,pixelWrap,note,save,cancelEdit);
+ const filters=el('form','mom-filter');filters.id='moments-archive-filters';filters.hidden=true;
+ const archiveToggle=button('🔍 MEMORY ARCHIVE',()=>setArchiveOpen(filters.hidden),'mom-button mom-disclosure mom-archive-toggle');
+ archiveToggle.setAttribute('aria-controls',filters.id);archiveToggle.setAttribute('aria-expanded','false');
+ function setArchiveOpen(open){filters.hidden=!open;archiveToggle.setAttribute('aria-expanded',String(open));}
  const [searchWrap,search]=newInput('input','search','SEARCH MEMORIES',{type:'search',maxLength:100,placeholder:'Words, title or player…'});
  const [yearWrap,year]=newInput('select','year','YEAR');year.append(new Option('All years',''));for(let y=Number(dayET().slice(0,4));y>=1900;y--)year.append(new Option(String(y),String(y)));
  const go=el('button','mom-button','SEARCH');go.type='submit';filters.append(searchWrap,yearWrap,go);
  const archive=el('div','mom-archive');archive.id='moments-archive';
- const showAll=button('VIEW ALL MEMORIES',()=>{focusedId=null;void load(true)});showAll.hidden=true;
+ const showAll=button('VIEW ALL MEMORIES',()=>{focusedId=null;filters.reset();setArchiveOpen(false);void load(true)},'mom-button mom-view-all');
+ const archiveControls=el('div','mom-archive-controls');archiveControls.append(archiveToggle,showAll);
  const next=button('LOAD MORE MEMORIES',()=>void load(false));next.hidden=true;
- content.append(composer,heading,filters,showAll,archive,next);page.append(bar,banner,status,content);document.body.append(page);
+ content.append(composerToggle,composer,archiveControls,filters,archive,next);page.append(bar,banner,status,content);document.body.append(page);
  const discussion=el('dialog','mom-thread');discussion.setAttribute('aria-label','Say Something and Give Props');
  const threadClose=button('✕ CLOSE',()=>{if(!threadBusy)discussion.close();},'mom-close'),threadTitle=el('h2',null,'CONVERSATION'),threadStatus=el('p','mom-status','');
  threadStatus.setAttribute('role','status');
@@ -186,13 +191,13 @@ export function mountArcadeMoments({supabase}){
   alertsPending=null;hubRefreshQueued=false;
   if(!keepFeed){hubPageCount=1;window.arcadeHubSocialItems=[];window.arcadeHubSocialState={ready:false,more:false,error:false};window.dispatchEvent(new Event('arcade-moments-changed'));}
  }
- function resetForm(){editing=null;draft=null;composer.reset();date.value=dayET();date.max=dayET();files.disabled=false;fileWrap.hidden=false;pixelWrap.hidden=false;ch.textContent='📸 POST A MOMENT';save.textContent='POST MOMENT';cancelEdit.hidden=true;}
- function makeBusy(on){submitting=on;save.disabled=on;close.disabled=on;title.disabled=on;story.disabled=on;date.disabled=on;files.disabled=on||!!editing;pixelAll.disabled=on||!!editing;cancelEdit.disabled=on;}
+ function resetForm(){editing=null;draft=null;composer.reset();date.value=dayET();date.max=dayET();files.disabled=false;fileWrap.hidden=false;pixelWrap.hidden=false;composerToggle.textContent='📸 POST A MOMENT';save.textContent='POST MOMENT';cancelEdit.hidden=true;setComposerOpen(false);}
+ function makeBusy(on){submitting=on;save.disabled=on;close.disabled=on;composerToggle.disabled=on;title.disabled=on;story.disabled=on;date.disabled=on;files.disabled=on||!!editing;pixelAll.disabled=on||!!editing;cancelEdit.disabled=on;}
  async function cleanup(paths){if(paths?.length)try{await storage.remove(paths);}catch{}}
  function current(gen){return gen===generation&&page.open}
  async function show(postId=null){
   if(page.open){if(validPostId(postId)&&!submitting){focusedId=postId;void load(true);}return;}
-  clearPrivate(true);resetForm();focusedId=validPostId(postId)?postId:null;status.textContent='Verifying your Player Pass…';page.showModal();
+  clearPrivate(true);resetForm();filters.reset();setArchiveOpen(false);focusedId=validPostId(postId)?postId:null;status.textContent='Verifying your Player Pass…';page.showModal();
   const gen=generation;
   try{
    const r=await action('status');if(!current(gen))return;latestOwner=r.player;content.hidden=false;status.textContent='';
@@ -208,7 +213,7 @@ export function mountArcadeMoments({supabase}){
  page.addEventListener('close',()=>{clearPrivate(true);void refreshPrivateHub();});
  launcher.addEventListener('click',()=>void show());window.arcadeOpenMoments=postId=>void show(postId);
  function edit(item){
-  editing=item;draft=null;title.value=item.title;story.value=item.story;date.value=item.event_day;files.value='';files.disabled=true;fileWrap.hidden=true;pixelWrap.hidden=true;ch.textContent='EDIT MOMENT';save.textContent='SAVE CHANGES';cancelEdit.hidden=false;composer.scrollIntoView({block:'start'});
+  editing=item;draft=null;title.value=item.title;story.value=item.story;date.value=item.event_day;files.value='';files.disabled=true;fileWrap.hidden=true;pixelWrap.hidden=true;composerToggle.textContent='✏️ EDIT MOMENT';save.textContent='SAVE CHANGES';cancelEdit.hidden=false;setComposerOpen(true);composerToggle.scrollIntoView({block:'start'});
  }
  async function remove(item){
   if(!confirm('Delete this Moment from the archive?'))return;
@@ -312,7 +317,7 @@ export function mountArcadeMoments({supabase}){
  async function load(reset){
   if(loading&&!reset)return;const gen=generation;if(reset){postEpoch++;document.querySelectorAll('.mom-viewer').forEach(v=>{if(v.open)v.close();v.remove();});for(const img of archive.querySelectorAll('img'))releaseImage(img);archive.replaceChildren();loaded=0;more=true;}
   if(!more||!current(gen))return;const epoch=postEpoch;loading=true;next.disabled=true;
-  try{showAll.hidden=!focusedId;const data=await action('list',focusedId?{id:focusedId,offset:0}:{offset:loaded,year:year.value,search:search.value});if(!current(gen)||epoch!==postEpoch)return;
+  try{const data=await action('list',focusedId?{id:focusedId,offset:0}:{offset:loaded,year:year.value,search:search.value});if(!current(gen)||epoch!==postEpoch)return;
    const items=Array.isArray(data.items)?data.items:[];if(!loaded&&!items.length)archive.append(el('p','mom-note',focusedId?'This Moment is no longer available.':'No moments found. Start making memories!'));
    for(const item of items)archive.append(postCard(item,gen,epoch));loaded+=items.length;more=!focusedId&&items.length===25;next.hidden=!more;if(focusedId&&items.length)archive.firstElementChild?.scrollIntoView({block:'start'});
   }catch(e){if(current(gen)&&epoch===postEpoch)status.textContent=e.message;}

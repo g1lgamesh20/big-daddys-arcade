@@ -124,3 +124,16 @@
 #legends-hub-inbox-panel .legends-destinations>button{box-sizing:border-box;min-width:0;width:100%;border:2px solid var(--destination-neon)!important;text-shadow:0 0 6px var(--destination-hot),0 0 10px var(--destination-neon);box-shadow:0 0 3px var(--destination-hot),0 0 10px var(--destination-neon),0 0 19px var(--destination-spill),inset 0 0 14px var(--destination-spill)!important}
 #legends-hub-inbox-panel .legends-destinations>button>span{filter:drop-shadow(0 0 3px var(--destination-hot)) drop-shadow(0 0 8px var(--destination-neon));text-shadow:0 0 7px var(--destination-neon)}
 #legends-hub-inbox-panel .legends-destinations>button:hover,#legends-hub-inbox-panel .legends-destinations>button:focus-visible,#legends-hub-inbox-panel #arcade-community-toggle[aria-expanded=true]{box-shadow:0 0 0 1px var(--destination-hot),0 0 14px var(--destination-neon),0 0 24px var(--destination-spill),inset 0 0 19px var(--destination-spill)!important}
+
+/* A compact first view: independent posting and archive search disclosures. */
+.mom-page .mom-compose-toggle,.mom-page .mom-archive-controls>button{box-sizing:border-box;min-width:0;width:100%;min-height:46px;letter-spacing:.035em;white-space:normal;line-height:1.25}
+.mom-page .mom-disclosure{display:flex;align-items:center;justify-content:center;gap:7px;color:#e4f7ff;border:2px solid #70dcff;background:radial-gradient(ellipse at 50% 110%,#184f9c,#13274e 58%,#0b1731);box-shadow:0 0 8px #00baff75,inset 0 0 10px #2498ff55}
+.mom-disclosure::after{content:'▾';font-size:15px;flex:none;color:#a9eaff}
+.mom-disclosure[aria-expanded=true]::after{content:'▴'}
+.mom-page .mom-disclosure[aria-expanded=true]{border-color:#b9f1ff;box-shadow:0 0 12px #00cfff, inset 0 0 12px #2296ff80}
+.mom-page .mom-compose-toggle{margin:0 0 12px;font-size:15px}
+.mom-page .mom-compose-toggle[aria-expanded=true]{margin-bottom:8px}
+.mom-archive-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0 0 12px}
+.mom-page .mom-archive-controls>button{padding:9px 5px;font-size:clamp(10px,2.6vw,13px)}
+.mom-page .mom-view-all{color:#b9d9ff;background:#142745;border:2px solid #508edf;box-shadow:0 0 7px #1677ff55,inset 0 0 8px #1b64c42c}
+.mom-page .mom-archive-controls>button:focus-visible,.mom-page .mom-compose-toggle:focus-visible{outline:3px solid #a4ff69;outline-offset:2px}
