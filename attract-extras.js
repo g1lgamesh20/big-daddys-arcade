@@ -128,5 +128,5 @@
   ++factGeneration;factController?.abort();factController=null;factRequest=null;facts=null;
   invalidateWanted();
  }
- window.arcadeAttractExtras=Object.freeze({prepareFacts,renderFact,prepareWanted,renderWanted,renderScumbag,renderHero,invalidateWanted,clear});
+ window.arcadeAttractExtras=Object.freeze({prepareFacts,renderFact,cabinetGames:()=>Array.isArray(facts)?facts.map(f=>({id:f.game_id,name:f.game})):[],prepareWanted,renderWanted,renderScumbag,renderHero,invalidateWanted,clear});
 })();

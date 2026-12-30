@@ -13,7 +13,7 @@
  const medalGame=document.getElementById('attract-medal-game');
  const medalHeading=document.getElementById('attract-medal-heading');
  const storageKey='big-daddys-arcade-attract-enabled-v1';
- const IDLE_MS=60000, STAGE_MS=8500, TRIVIA_STAGE_MS=24000, FACT_STAGE_MS=15000, WANTED_STAGE_MS=10000, SCUMBAG_STAGE_MS=10000, HERO_STAGE_MS=10000, MOMENTS_STAGE_MS=20000, LEGENDS_STAGE_MS=14000, DUEL_RESULTS_MS=16000;
+ const IDLE_MS=60000, STAGE_MS=8500, TRIVIA_STAGE_MS=24000, FACT_STAGE_MS=15000, WANTED_STAGE_MS=10000, SCUMBAG_STAGE_MS=10000, HERO_STAGE_MS=10000, MOMENTS_STAGE_MS=20000, LEGENDS_STAGE_MS=14000, DUEL_RESULTS_MS=16000, RETRO_STAGE_MS=12000;
  let enabled=true,idleTimer=null,rotation=null,stageIndex=0,medalIndex=0,priorFocus=null;
  try{enabled=localStorage.getItem(storageKey)!=='false';}catch(_){}
  toggle.checked=enabled;
@@ -139,6 +139,7 @@
   window.arcadeTriviaAttract?.hideReveal();
   if(overlay.dataset.attractMode==='moments')window.arcadeMomentsAttract?.leave();
   window.arcadeAttractLegends?.leave(overlay.dataset.attractMode);
+  window.arcadeAttractRetro?.stop();
   let stage=null;
   try {
   // Continue the wanted sequence one poster per player; then resume the rotation.
@@ -175,19 +176,20 @@
   if(stage.dataset.attractStage==='olympics')refreshOlympics();
   for(const item of stages)item.hidden=item!==stage;
   overlay.dataset.attractMode=stage.dataset.attractStage;
+  window.arcadeAttractRetro?.begin(stage.dataset.attractStage);
   if(['duel','wanted','scumbag','hero'].includes(stage.dataset.attractStage))void window.arcadeMomentsAttract?.prepare();
   // Prefetch the live badge projection during Duel Arena, not while users browse.
   if(stage.dataset.attractStage!=='wanted'&&stages[stageIndex%stages.length]?.dataset.attractStage==='wanted')void window.arcadeAttractExtras?.prepareWanted();
   } finally {
    if(!overlay.hidden){
-    const duration={'trivia-yesterday':TRIVIA_STAGE_MS,'fun-fact':FACT_STAGE_MS,wanted:WANTED_STAGE_MS,scumbag:SCUMBAG_STAGE_MS,hero:HERO_STAGE_MS,moments:MOMENTS_STAGE_MS,'guy-night':LEGENDS_STAGE_MS,'season-hunters':LEGENDS_STAGE_MS,'weekly-trivia':LEGENDS_STAGE_MS,'duel-results':DUEL_RESULTS_MS}[stage?.dataset.attractStage]||STAGE_MS;
+    const duration={'trivia-yesterday':TRIVIA_STAGE_MS,'fun-fact':FACT_STAGE_MS,wanted:WANTED_STAGE_MS,scumbag:SCUMBAG_STAGE_MS,hero:HERO_STAGE_MS,moments:MOMENTS_STAGE_MS,'guy-night':LEGENDS_STAGE_MS,'season-hunters':LEGENDS_STAGE_MS,'weekly-trivia':LEGENDS_STAGE_MS,'duel-results':DUEL_RESULTS_MS,'neon-highway':RETRO_STAGE_MS,'cabinet-parade':RETRO_STAGE_MS,'pinball-frenzy':RETRO_STAGE_MS}[stage?.dataset.attractStage]||STAGE_MS;
     rotation=setTimeout(showStage,duration);
    }
   }
  }
  function stop(){
   clearTimeout(rotation);rotation=null;
-  window.arcadeTriviaAttract?.clear();
+  window.arcadeTriviaAttract?.clear();window.arcadeAttractRetro?.stop();
   window.arcadeAttractExtras?.clear();window.arcadeMomentsAttract?.clear();window.arcadeAttractLegends?.clear();
   if(overlay.hidden)return;
   overlay.hidden=true;

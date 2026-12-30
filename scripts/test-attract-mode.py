@@ -63,8 +63,8 @@ def make_fixture(directory):
         +inline+'</style><link rel="stylesheet" href="attract-visuals.css"></head><body>'
         '<input id="arcade-attract-enabled" type="checkbox"><button id="other">Play</button>'
         +overlay+FIXTURE+'<script src="trivia-attract.js"></script><script src="attract-extras.js"></script>'
-        '<script src="attract-legends.js"></script><script src="attract-mode.js"></script></body></html>')
-    for name in ['attract-mode.js','attract-extras.js','attract-legends.js','trivia-attract.js','attract-visuals.css',
+        '<script src="attract-legends.js"></script><script src="attract-retro.js"></script><script src="attract-mode.js"></script></body></html>')
+    for name in ['attract-mode.js','attract-extras.js','attract-legends.js','attract-retro.js','trivia-attract.js','attract-visuals.css',
                  'attract-fun-facts.json','iscored-game-tags.json','guy-night-rankings.json','arcade-olympics-history.json','epic-moments.js','epic-moments.css']:
         shutil.copy(ROOT/name,directory/name)
     (directory/'assets').mkdir()
@@ -757,7 +757,7 @@ def test_private_moments_attract(browser,url):
           },storage:{from:()=>({download:async(path)=>{momentDownloads.push(path);return {data:blob}}})},auth:{onAuthStateChange:fn=>{window.momentAuth=fn}}};
           const {mountMomentsAttract}=await import('/epic-moments.js');mountMomentsAttract({supabase});
         }""")
-        durations={'trivia-yesterday':24000,'fun-fact':15000,'wanted':10000,'scumbag':10000,'hero':10000,'moments':20000,'guy-night':14000,'season-hunters':14000,'weekly-trivia':14000,'duel-results':16000}
+        durations={'trivia-yesterday':24000,'fun-fact':15000,'wanted':10000,'scumbag':10000,'hero':10000,'moments':20000,'guy-night':14000,'season-hunters':14000,'weekly-trivia':14000,'duel-results':16000,'neon-highway':12000,'cabinet-parade':12000,'pinball-frenzy':12000}
         def until(expected):
             for _ in range(40):
                 if stage(page)==expected:return
@@ -910,7 +910,7 @@ def test_legends_attract_expansion(browser,url):
             ]};
           };
         }""")
-        durations={'trivia-yesterday':24000,'fun-fact':15000,'wanted':10000,'scumbag':10000,'hero':10000,'moments':20000,'guy-night':14000,'season-hunters':14000,'weekly-trivia':14000,'duel-results':16000}
+        durations={'trivia-yesterday':24000,'fun-fact':15000,'wanted':10000,'scumbag':10000,'hero':10000,'moments':20000,'guy-night':14000,'season-hunters':14000,'weekly-trivia':14000,'duel-results':16000,'neon-highway':12000,'cabinet-parade':12000,'pinball-frenzy':12000}
         def until(target):
             for _ in range(45):
                 if stage(page)==target:return
@@ -950,6 +950,8 @@ def test_legends_attract_expansion(browser,url):
         assert 'JANUARY 1' in page.locator('#attract-season-message').inner_text()
         assert page.locator('#attract-season-rows').text_content()==''
         go(page,14000)
+        assert stage(page)=='cabinet-parade'
+        go(page,12000)
         assert stage(page)=='duel-results' and page.evaluate('weeklyReads')==0
         assert page.locator('#attract-duel-verdict').inner_text()=='GPS WINS!'
         assert '151' in page.locator('#attract-duel-detail').inner_text()
@@ -971,6 +973,8 @@ def test_legends_attract_expansion(browser,url):
         assert page.locator('#attract-season-rows .attract-legends-rank').all_text_contents()==['#1','#1','#3']
         fits(['#attract-season-rows','#attract-season-meta'])
         go(page,14000)
+        assert stage(page)=='cabinet-parade'
+        go(page,12000)
         assert stage(page)=='weekly-trivia'
         assert page.locator('#attract-weekly-rows .attract-legends-rank').all_text_contents()==['#1','#1','#3','#4']
         assert 'PERFECT ATTENDANCE: 3' in page.locator('#attract-weekly-perfect').inner_text()
@@ -998,6 +1002,74 @@ def test_legends_attract_expansion(browser,url):
         page.close()
 
 
+def test_retro_interludes(browser,url):
+    page=browser.new_page(viewport={'width':390,'height':844})
+    errors=[]
+    page.on('pageerror',lambda e:errors.append(str(e)))
+    try:
+        page.clock.install(time=NOW)
+        page.clock.pause_at(NOW+timedelta(seconds=1))
+        page.goto(url)
+        # A removed game must not appear on the cabinet parade's marquees.
+        inventory=json.loads((ROOT/'iscored-game-tags.json').read_text())
+        inventory['active_ids']=[x for x in inventory['active_ids'] if str(x)!='112573']
+        page.route('**/iscored-game-tags.json',lambda route:route.fulfill(json=inventory))
+        page.evaluate("window.fixtureBadges=[]")
+        durations={'trivia-yesterday':24000,'fun-fact':15000,'wanted':10000,'scumbag':10000,'hero':10000,'moments':20000,'guy-night':14000,'season-hunters':14000,'weekly-trivia':14000,'duel-results':16000,'neon-highway':12000,'cabinet-parade':12000,'pinball-frenzy':12000}
+        def until(target):
+            for _ in range(50):
+                if stage(page)==target:return
+                go(page,durations.get(stage(page),8500))
+                if stage(page) in ['logo','duel','hub']:page.wait_for_timeout(100)
+            raise AssertionError('Missing stage '+target+'; current '+str(stage(page)))
+        def raster(selector):
+            c=page.locator(selector)
+            assert c.is_visible()
+            assert c.evaluate("n=>n.width===384&&n.height===216")
+            assert c.evaluate("""n=>{const p=n.getContext('2d').getImageData(0,0,n.width,n.height).data,s=new Set();for(let i=0;i<p.length;i+=4*53)s.add(p[i]+','+p[i+1]+','+p[i+2]);return s.size>18}"""),'Scene must be visibly rendered in multiple colors'
+            for w,h in [(320,568),(390,844),(1024,600),(844,390)]:
+                page.set_viewport_size({'width':w,'height':h})
+                dimensions(page,selector)
+                dimensions(page,selector.replace(' canvas',' .attract-retro-title'))
+            page.set_viewport_size({'width':390,'height':844})
+            return c
+        def image(c):return c.evaluate('n=>n.toDataURL()')
+        go(page,60000)
+        page.wait_for_timeout(250)
+        until('neon-highway')
+        selector='[data-attract-stage="neon-highway"] canvas'
+        road=raster(selector)
+        first=image(road);go(page,800);assert image(road)!=first
+        page.emulate_media(reduced_motion='reduce')
+        page.wait_for_timeout(150)
+        frozen=image(road);go(page,700);assert image(road)==frozen
+        page.emulate_media(reduced_motion='no-preference')
+        page.wait_for_timeout(100)
+        first=image(road);go(page,500);assert image(road)!=first
+        go(page,9999);assert stage(page)=='neon-highway'
+        go(page,1);until('cabinet-parade')
+        cab=raster('[data-attract-stage="cabinet-parade"] canvas')
+        title=page.locator('[data-attract-stage="cabinet-parade"] .attract-retro-caption')
+        active=page.evaluate('window.arcadeAttractExtras.cabinetGames().map(x=>x.name)')
+        assert active and 'Pong' not in active
+        assert title.inner_text()==active[0]
+        first=image(cab);go(page,2400)
+        assert title.inner_text() in active and title.inner_text()!=active[0]
+        assert image(cab)!=first
+        go(page,9600);until('pinball-frenzy')
+        pin=raster('[data-attract-stage="pinball-frenzy"] canvas')
+        first=image(pin);go(page,3500);assert image(pin)!=first
+        # Leaving Attract Mode must stop the only active animation loop.
+        page.keyboard.press('Escape')
+        assert page.locator('#arcade-attract').is_hidden()
+        stopped=image(pin);go(page,4000);assert image(pin)==stopped
+        assert title.text_content()==''
+        assert not errors,errors
+        print('PASS: original highway/cabinet/pinball raster animations, responsive geometry, reduced-motion freeze/resume, actual filtered cabinet titles, fixed-stage timing, exit cancels rendering')
+    finally:
+        page.close()
+
+
 def main():
     with TemporaryDirectory() as folder:
         directory=Path(folder)
@@ -1012,6 +1084,7 @@ def main():
                     test(browser,url)
                     test_trivia_rewind(browser,url)
                     test_legends_attract_expansion(browser,url)
+                    test_retro_interludes(browser,url)
                     test_rival_embers(browser)
                     test_legends_hub_border(browser)
                     test_unified_legends_hub(browser,url)

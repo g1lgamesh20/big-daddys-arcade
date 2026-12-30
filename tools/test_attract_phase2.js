@@ -40,6 +40,11 @@ assert(facts.length>=27&&new Set(facts.map(f=>f.game_id)).size===facts.length,'A
 const active=new Set(tags.active_ids.map(String));
 assert(facts.every(f=>typeof f.game_id==='string'&&new URL(f.url).protocol==='https:'&&f.fact.length<=260),'Facts must have a game ID and source');
 assert(facts.some(f=>active.has(f.game_id)&&tags.games[f.game_id]?.category==='Arcade'),'No eligible facts in current inventory');
+const retro=fs.readFileSync('attract-retro.js','utf8');
+new vm.Script(retro,{filename:'attract-retro.js'});
+for(const mode of ['neon-highway','cabinet-parade','pinball-frenzy'])assert(html.includes('data-attract-stage="'+mode+'"'),'Missing retro animation '+mode);
+assert(!/fetch\(|OneSignal|\.rpc\(|\.invoke\(|\.play\(/.test(retro),'Retro animations must not contact services, initiate audio or change scores');
+assert(retro.includes('cancelAnimationFrame')&&retro.includes('prefers-reduced-motion: reduce')&&js.includes('arcadeAttractRetro?.stop()'),'Animation lifecycle missing');
 const count=(html.match(/id="arcade-attract"/g)||[]).length;
 assert.strictEqual(count,1,'Multiple Attract overlays');
 console.log('Attract Mode: required stages, CRT, logo, medal data, invader motion and safety checks passed');

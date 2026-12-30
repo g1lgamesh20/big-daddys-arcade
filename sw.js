@@ -1,5 +1,5 @@
 
-const CACHE = 'hall-of-legends-v93-attract-legends';
+const CACHE = 'hall-of-legends-v94-retro-interludes';
 
 const FILES = [
   './',
@@ -47,15 +47,16 @@ const FILES = [
   './trivia-attract.js?v=trivia-rewind-20261230',
   './birthday-spotlight.js?v=badge-week-20261222',
   './birthday-spotlight.css?v=birthday-week-20261222',
-  './attract-extras.js?v=hero-plaza-20261229',
+  './attract-extras.js?v=retro-interludes-20261230',
   './attract-fun-facts.json',
   './assets/scumbag-alley.webp',
   './assets/scumbag-title.webp',
   './assets/hero-plaza.webp',
   './assets/hero-title.webp',
   './attract-legends.js?v=attract-legends-20261230',
-  './attract-mode.js?v=attract-legends-20261230',
-  './attract-visuals.css?v=attract-legends-20261230',
+  './attract-retro.js?v=retro-interludes-20261230',
+  './attract-mode.js?v=retro-interludes-20261230',
+  './attract-visuals.css?v=retro-interludes-20261230',
   './manifest.webmanifest',
   './assets/arcade-logo.png',
   './assets/icon-192.png',
