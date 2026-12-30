@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "warning": "Pending evidence only: not verified trophies. Timestamps assumed Eastern; iScored approval status unconfirmed.",
-  "updated_at": "2026-12-30T16:01:13.885418+00:00",
+  "updated_at": "2026-12-30T21:42:28.002949+00:00",
   "unparseable_feed_dates": 0,
   "candidates": [
     {
@@ -1004,6 +1004,22 @@
       "submitted_at_assumed_et": "2026-12-29T15:37:01-05:00",
       "first_seen_at": "2026-12-29T23:31:13.313632+00:00",
       "last_seen_at": "2026-12-29T23:31:13.313632+00:00",
+      "verification": "pending_iscored_approval_and_timezone_review",
+      "awarded": false
+    },
+    {
+      "key": "daily:2026-12-30:50238:SPC",
+      "kind": "daily",
+      "date": "2026-12-30",
+      "game_id": "50238",
+      "game": "Make Trax",
+      "player": "SPC",
+      "scoring_rule": "points:descending",
+      "best_score": 9270,
+      "score_id": "402735",
+      "submitted_at_assumed_et": "2026-12-30T13:49:49-05:00",
+      "first_seen_at": "2026-12-30T21:42:28.002949+00:00",
+      "last_seen_at": "2026-12-30T21:42:28.002949+00:00",
       "verification": "pending_iscored_approval_and_timezone_review",
       "awarded": false
     }

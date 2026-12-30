@@ -1639,11 +1639,22 @@
       "game_id": "50238",
       "game": "Make Trax",
       "schedule_source": "daily-champion-history.json",
-      "participants": [],
+      "participants": [
+        "SPC"
+      ],
       "champions": [],
-      "verified_results": [],
+      "verified_results": [
+        {
+          "player": "SPC",
+          "role": "participant",
+          "score": 9270,
+          "score_id": "402735",
+          "verified": true,
+          "evidence_source": "verified-challenge-awards.json:verified_plays"
+        }
+      ],
       "unverified_candidates": [],
-      "verified_participant_count": 0,
+      "verified_participant_count": 1,
       "verified_champion_count": 0
     }
   ],
@@ -1769,7 +1780,7 @@
     },
     "SPC": {
       "participation": {
-        "daily": 17,
+        "daily": 18,
         "thursday": 3,
         "monthly": 0
       },
@@ -1779,7 +1790,7 @@
         "monthly": 0
       },
       "longest_verified_streaks": {
-        "daily": 6,
+        "daily": 7,
         "thursday": 2,
         "monthly": 0
       }

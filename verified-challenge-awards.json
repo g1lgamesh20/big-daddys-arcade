@@ -3808,6 +3808,18 @@
       "verification_method": "postcutover_approved_reclaim_after_observed_gold_loss"
     },
     {
+      "id": "daily_streak:SPC:7",
+      "event_key": "daily_streak:SPC:7",
+      "type": "daily_streak",
+      "name": "Seven-Day Streak",
+      "date": "2026-12-30",
+      "player": "SPC",
+      "game": "Beat the Champion",
+      "milestone": 7,
+      "verified_at": "2026-12-30T16:42:28.225750-05:00",
+      "verification_method": "permanent_verified_event_history"
+    },
+    {
       "verified_at": "2026-12-30T14:35:24.132Z",
       "id": "moments_submission:DON:1",
       "type": "moments_submission",
@@ -4750,6 +4762,20 @@
       "verified_at": "2026-12-29T18:31:13.503638-05:00",
       "trophy_issued": false,
       "original_submitted_at_et": "2026-12-29T15:37:01-05:00",
+      "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
+    },
+    {
+      "kind": "daily",
+      "date": "2026-12-30",
+      "player": "SPC",
+      "game_id": "50238",
+      "game": "Make Trax",
+      "score": 9270,
+      "score_id": "402735",
+      "event_key": "daily:2026-12-30:50238:SPC",
+      "verified_at": "2026-12-30T16:42:28.225750-05:00",
+      "trophy_issued": false,
+      "original_submitted_at_et": "2026-12-30T13:49:49-05:00",
       "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
     }
   ]
