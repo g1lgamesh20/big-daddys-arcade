@@ -6,6 +6,7 @@ export const MOMENT_CAP=5;
 export const MOMENT_THRESHOLDS=[1,5,15,30,60];
 const momentNames=['For the Record','Remember When?','The Storyteller','Keeper of the Lore','Man Cave Historian'];
 export const REACTIONS=new Set(['heart','invader','joystick','gamepad','quarter','trophy','poop','angry']);
+export const MOMENT_REACTIONS=new Set(['laugh','poop','angry','puke','sad','heart','wow','thumbsup']);
 const talkNames=['Trash Talk Rookie','Trash Talk Regular','Trash Talk Veteran','Trash Talk Legend','Master of Banter','Arcade Mouthpiece'];
 const propsNames=['Props Giver','Hi 5!','Good Sport','Hype Squad','Community Champion','Props Legend'];
 export const validPlayer=s=>typeof s==='string'&&/^[A-Z0-9 ]{1,3}$/.test(s)&&!!s.trim();
@@ -29,7 +30,7 @@ export function evaluateSocialActivity(events,scorer,now=new Date()){
   if(seen.has(evidence))continue;
   let creditKey=evidence;
   if(e.kind==='give_props'){
-   if(!REACTIONS.has(e.reaction))continue;
+   if(!REACTIONS.has(e.reaction)&&!(e.source_type==='thread_reaction'&&/^moment(?:_photo)?:/.test(e.target_key||'')&&MOMENT_REACTIONS.has(e.reaction)))continue;
    if(e.source_type==='thread_reaction'){
     if(typeof e.target_key!=='string'||!e.target_key||!validPlayer(e.recipient)||e.recipient.trim()===player)continue;
     creditKey='thread:'+e.target_key;
