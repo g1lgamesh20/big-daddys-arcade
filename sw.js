@@ -1,5 +1,5 @@
 
-const CACHE = 'hall-of-legends-v80-rival-cinders';
+const CACHE = 'hall-of-legends-v81-hub-inner-border';
 
 const FILES = [
   './',
