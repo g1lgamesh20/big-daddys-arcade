@@ -4,6 +4,7 @@ import {mountDuelSlogans} from './duel-slogan-settings.js?v=20261208';
 import {mountDuelHomeReminder} from "./duel-home-reminder.js?v=label-cleanup-20261207";
 import { mountArcadePlayerPass } from "./player-pass-integration.js?v=trophy-stability-20261229";
 import { startAutomaticPlayerPushBinding } from "./player-push-auto-bind.js?v=verified-device-proof-20261205";
+import {mountArcadeMoments} from './epic-moments.js?v=moments-20261230';
 const URL = "https://jrqzwlowxofnyqpmjgkg.supabase.co";
 const KEY = "sb_publishable_AYOK3FB6Kw0Oun_Sugq1wQ_brAZ3VRi";
 const BASE = "https://g1lgamesh20.github.io/big-daddys-arcade/";
@@ -21,6 +22,7 @@ export async function startArcadePlayerPass({ createClient } = {}) {
     auth: { detectSessionInUrl:true, persistSession:true, autoRefreshToken:true,
       storageKey:"big-daddys-production-player-pass-session" },
   });
+  mountArcadeMoments({supabase});
   if(window.arcadeMountFightClubAuth)window.arcadeMountFightClubAuth(supabase);
   else window.addEventListener('arcade-fight-club-ready',()=>window.arcadeMountFightClubAuth(supabase),{once:true});
   mountDailyRetroTrivia({supabase});

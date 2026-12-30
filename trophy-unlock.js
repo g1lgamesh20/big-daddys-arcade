@@ -156,7 +156,7 @@
    tasks.push(async()=>{
     const response=await fetch('https://jrqzwlowxofnyqpmjgkg.supabase.co/functions/v1/arcade-social-awards?progress=1',{cache:'no-store',signal:AbortSignal.timeout(7000)});
     if(!response.ok)return [];const d=await response.json();
-    return d.schema_version===1&&Array.isArray(d.awards)?d.awards.filter(a=>/^(social_(trash_talk|give_props):[A-Z0-9 ]{1,3}:(1|5|10|25|50|100)|secret_props_machine:[A-Z0-9 ]{1,3})$/.test(a?.id||'')):[];
+    return d.schema_version===1&&Array.isArray(d.awards)?d.awards.filter(a=>/^(social_(trash_talk|give_props):[A-Z0-9 ]{1,3}:(1|5|10|25|50|100)|secret_props_machine:[A-Z0-9 ]{1,3}|moments_submission:[A-Z0-9 ]{1,3}:(1|5|15|30|60))$/.test(a?.id||'')):[];
    },async()=>{
     const response=await fetch('https://jrqzwlowxofnyqpmjgkg.supabase.co/functions/v1/arcade-easter-egg',{cache:'no-store',signal:AbortSignal.timeout(7000)});
     if(!response.ok)return [];const d=await response.json();
@@ -221,6 +221,7 @@
  window.addEventListener('arcade-trophy-catalog-ready',()=>{next();void refresh();});
  for(const e of ['arcade-trivia-awards-changed','arcade-guy-night-badges-changed'])window.addEventListener(e,()=>wake());
  window.addEventListener('arcade-easter-egg-discovered',()=>wake(true));
+ window.addEventListener('arcade-moments-trophies-changed',()=>wake(true));
  // Receipt is just a refresh hint. No raw notification payload, recipient,
  // award name or ID is ever used to authorize or manufacture a celebration.
  navigator.serviceWorker?.addEventListener('message',event=>{

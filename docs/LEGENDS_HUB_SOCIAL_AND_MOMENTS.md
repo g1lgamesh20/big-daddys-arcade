@@ -41,4 +41,4 @@ Trophy credit: up to **five distinct qualifying Moment submissions per player pe
 | Keeper of the Lore | 30 | Epic | 10 |
 | Man Cave Historian | 60 | Legendary | 15 |
 
-Phase 2 and Moments are planned; this document does not assert that they have been implemented.
+Implementation notes (December 30): the private archive, shared verified threads, five milestone trophies, personal in-app alerts and recipient-only push queue are implemented. Existing medal and community storage remains intact. Five photos maximum per individual post, with no daily posting limit. The five/day limit only affects trophy credit. Private header is seeded as a separate operator-controlled database asset, not stored in Git. Real-device photo upload and OneSignal delivery require member playtesting. Featured moments, anniversary reminders, and a dedicated archive backup/export are follow-up enhancements.

@@ -57,7 +57,7 @@
   else if(kind==='daily'||kind==='monthly'){
    document.querySelector('[data-showcase-page="'+(kind==='daily'?0:1)+'"]')?.click();scroll('arcade-showcase');if(kind==='monthly')void dated(kind,p,hash);
   }else if(kind==='news'){document.getElementById('arcade-news-open')?.click();}
-  else if(kind==='community'){feed('social');scroll('arcade-community');}
+  else if(kind==='community'){feed('social');window.arcadeOpenCommunity?.();scroll('arcade-community');}
   else if(kind==='legends-inbox'){open('legends-hub-entry');document.getElementById('legends-inbox-tab')?.click();scroll('legends-hub-entry');}
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',route);else route();

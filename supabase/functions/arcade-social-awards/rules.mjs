@@ -2,6 +2,9 @@
 // Function and the offline regression suite. Only server-audited events enter it.
 export const THRESHOLDS=[1,5,10,25,50,100];
 export const DAILY_CAP=3;
+export const MOMENT_CAP=5;
+export const MOMENT_THRESHOLDS=[1,5,15,30,60];
+const momentNames=['For the Record','Remember When?','The Storyteller','Keeper of the Lore','Man Cave Historian'];
 export const REACTIONS=new Set(['heart','invader','joystick','gamepad','quarter','trophy','poop','angry']);
 const talkNames=['Trash Talk Rookie','Trash Talk Regular','Trash Talk Veteran','Trash Talk Legend','Master of Banter','Arcade Mouthpiece'];
 const propsNames=['Props Giver','Hi 5!','Good Sport','Hype Squad','Community Champion','Props Legend'];
@@ -10,7 +13,7 @@ const dateFmt=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York',year:
 export const eastDay=timestamp=>dateFmt.format(new Date(timestamp));
 export function evaluateSocialActivity(events,scorer,now=new Date()){
  if(!Array.isArray(events)||!(scorer instanceof Map)||!Number.isFinite(+now))throw Error('Invalid social evidence');
- const groups=new Map(),machine=new Map(),seen=new Set();
+ const groups=new Map(),machine=new Map(),seen=new Set(),momentTimes=new Map();
  const daySet=(map,key,day)=>{
   if(!map.has(key))map.set(key,new Map());
   const days=map.get(key);
@@ -18,23 +21,29 @@ export function evaluateSocialActivity(events,scorer,now=new Date()){
   return days.get(day);
  };
  for(const e of events){
-  if(!validPlayer(e?.player_initials)||!['trash_talk','give_props'].includes(e?.kind))continue;
-  if(e.source_id==null||!['reaction','score_comment','community_comment'].includes(e.source_type))continue;
+  if(!validPlayer(e?.player_initials)||!['trash_talk','give_props','moment_post'].includes(e?.kind))continue;
+  if(e.source_id==null||!['reaction','score_comment','community_comment','moment_post','thread_comment','thread_reaction'].includes(e.source_type))continue;
   const time=Date.parse(e.occurred_at);
   if(!Number.isFinite(time)||time>+now)continue;
-  const player=e.player_initials.trim(),day=eastDay(time),evidence=e.source_type+':'+String(e.source_id);
+  const player=e.player_initials.trim(),day=eastDay(time),evidence=e.source_type+':'+(e.source_type.startsWith('thread_')||e.source_type==='moment_post'?player+':':'')+String(e.source_id);
   if(seen.has(evidence))continue;
   let creditKey=evidence;
   if(e.kind==='give_props'){
-   if(e.source_type!=='reaction'||!REACTIONS.has(e.reaction)||e.score_id==null)continue;
-   const score=String(e.score_id),rawRecipient=scorer.get(score);
-   if(!validPlayer(rawRecipient)||rawRecipient.trim()===player)continue;
-   const recipient=rawRecipient.trim();
-   // Replacing/removing/re-adding a reaction to the same score cannot farm
-   // multiple credits in one day. Different scores may belong to one recipient.
-   creditKey=score;
-   daySet(machine,player,day).add(recipient);
-  }else if(!['score_comment','community_comment'].includes(e.source_type))continue;
+   if(!REACTIONS.has(e.reaction))continue;
+   if(e.source_type==='thread_reaction'){
+    if(typeof e.target_key!=='string'||!e.target_key||!validPlayer(e.recipient)||e.recipient.trim()===player)continue;
+    creditKey='thread:'+e.target_key;
+    // The original hidden score-recipient achievement retains its exact definition.
+   }else{
+    if(e.source_type!=='reaction'||e.score_id==null)continue;
+    const score=String(e.score_id),rawRecipient=scorer.get(score);
+    if(!validPlayer(rawRecipient)||rawRecipient.trim()===player)continue;
+    creditKey=score;daySet(machine,player,day).add(rawRecipient.trim());
+   }
+  }else if(e.kind==='moment_post'){
+   if(e.source_type!=='moment_post')continue;
+   const moments=momentTimes.get(player)||[];moments.push({day,time});momentTimes.set(player,moments);
+  }else if(!['score_comment','community_comment','thread_comment'].includes(e.source_type))continue;
   seen.add(evidence);
   daySet(groups,e.kind+':'+player,day).add(creditKey);
  }
@@ -44,13 +53,15 @@ export function evaluateSocialActivity(events,scorer,now=new Date()){
   // Repeat each Eastern date up to three times; the threshold's actual date
   // is the date of the nth credited action, not the nth distinct day.
   const dates=[...days.entries()].sort(([a],[b])=>a.localeCompare(b))
-   .flatMap(([day,credits])=>Array(Math.min(DAILY_CAP,credits.size)).fill(day));
-  (progress[player]??={social_trash_talk:0,social_give_props:0})['social_'+kind]=dates.length;
-  THRESHOLDS.forEach((threshold,index)=>{
+   .flatMap(([day,credits])=>Array(Math.min(kind==='moment_post'?MOMENT_CAP:DAILY_CAP,credits.size)).fill(day));
+  const metric=kind==='moment_post'?'moments_submission':'social_'+kind;
+  const creditedTimes=[];if(kind==='moment_post'){const counts=new Map();for(const item of (momentTimes.get(player)||[]).sort((a,b)=>a.time-b.time)){const count=counts.get(item.day)||0;if(count<MOMENT_CAP){creditedTimes.push(item.time);counts.set(item.day,count+1);}}}
+  (progress[player]??={social_trash_talk:0,social_give_props:0})[metric]=dates.length;
+  (kind==='moment_post'?MOMENT_THRESHOLDS:THRESHOLDS).forEach((threshold,index)=>{
    if(dates.length<threshold)return;
-   const type='social_'+kind;
-   awards.push({id:type+':'+player+':'+threshold,type,name:(kind==='trash_talk'?talkNames:propsNames)[index],player,date:dates[threshold-1],
-    milestone:threshold,verification_method:'server_recorded_social_activity_user_supplied_initials'});
+   const type=metric;
+   awards.push({id:type+':'+player+':'+threshold,type,name:(kind==='moment_post'?momentNames:kind==='trash_talk'?talkNames:propsNames)[index],player,date:dates[threshold-1],
+    milestone:threshold,...(kind==='moment_post'?{verified_at:new Date(creditedTimes[threshold-1]).toISOString()}:{}),verification_method:kind==='moment_post'?'server_verified_player_pass_moments':'server_recorded_social_activity_user_supplied_initials'});
   });
  }
  // The secret's requirement remains three DIFFERENT score recipients on one

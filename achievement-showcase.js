@@ -18,6 +18,7 @@
     {id:'monthly',name:'🌟 Game of the Month'},
     {id:'gold',name:'🥇 Gold Mastery'},
     {id:'social',name:'💬 Social Achievements'},
+    {id:'moments',name:'📸 Epic Man Cave Moments'},
     {id:'holiday',name:'🗓️ Holiday Legends'},
     {id:'olympics',name:'🏛️ Arcade Olympics'},
     {id:'season',name:'🔥 Seasonal Achievements'},
@@ -49,6 +50,7 @@
   }
   // Explicit, operator-approved display rarities. Award types and histories are unchanged.
   const APPROVED_RARITY=Object.freeze({
+    "moments_submission:1":"common","moments_submission:5":"uncommon","moments_submission:15":"rare","moments_submission:30":"epic","moments_submission:60":"legendary",
     "divine_platinum":"divine",
     "divine_daily_500":"divine",
     "divine_daily_1000":"divine",
@@ -288,14 +290,17 @@
   ];
   for(const [credits,talkName,propsName] of socialMilestones){
     for(const [kind,name,emoji,description] of [
-      ['trash_talk',talkName,'💬','Post qualifying Trash Talk (including community-wide posts)'],
-      ['give_props',propsName,'🪙',"Give any qualifying reaction (positive or negative) to another player's score"]
+      ['trash_talk',talkName,'💬','Post qualifying Say Something comments or Trash Talk All messages'],
+      ['give_props',propsName,'🪙',"Give any qualifying reaction (positive or negative) to another player's score or message"]
     ]){
       add('social_'+kind+':'+credits,'social',emoji,name,
-        description+' '+credits+' time'+(credits===1?'':'s')+'. Up to three qualifying '+(kind==='give_props'?'reactions':'posts')+' per player per Eastern calendar day count toward this milestone.'+(kind==='give_props'?' Self-props never count, and each score can count only once per day.':''),
+        description+' '+credits+' time'+(credits===1?'':'s')+'. Up to three qualifying '+(kind==='give_props'?'reactions':'posts')+' per player per Eastern calendar day count toward this milestone.'+(kind==='give_props'?' Self-props never count, and each score or message can count only once per day.':''),
         'social_'+kind,credits,'live',
         'Prospective server-recorded activity; player initials are self-entered. Historical posts do not automatically unlock trophies.');
     }
+  }
+  for(const [credits,name,emoji] of [[1,'For the Record','📸'],[5,'Remember When?','🖼️'],[15,'The Storyteller','📖'],[30,'Keeper of the Lore','📜'],[60,'Man Cave Historian','🏛️']]){
+    add('moments_submission:'+credits,'moments',emoji,name,'Share '+credits+' distinct Epic Man Cave Moment'+(credits===1?'':'s')+'. Up to five per Eastern submission day count.','moments_submission',credits,'live','Verified Player Pass posts. Editing or duplicating a Moment does not add credit.');
   }
   add('easter_egg','special','🥚','Easter Egg',"It's a Secret to Everybody.",'easter_egg',0,
       'live','Secret discovery achievement. Unlocking mechanism is not displayed.');
@@ -559,7 +564,7 @@
       return playerAwards.some(a=>a.id==='personal_best_milestone:'+player+':'+entry.threshold);
     if(entry.kind==='never_give_up')
       return playerAwards.some(a=>a.type==='never_give_up'||a.id==='never_give_up:'+player);
-    if(entry.kind==='social_trash_talk'||entry.kind==='social_give_props')
+    if(entry.kind==='social_trash_talk'||entry.kind==='social_give_props'||entry.kind==='moments_submission')
       return playerAwards.some(a=>a.id===entry.kind+':'+player+':'+entry.threshold);
     if(entry.kind==='daily_champion_mastery')
       return playerAwards.some(a=>a.id==='daily_champion_mastery:'+player+':'+entry.threshold);
@@ -581,7 +586,7 @@
     if(entry.status!=='live'||k.startsWith('secret_')||k==='easter_egg'||k==='never_give_up')return null;
     if(/^(daily|thursday|monthly)_(participation|streak)$/.test(k))return dynamic('challenge',k,entry.threshold);
     if(k==='daily_champion_mastery'||k==='golden_encore')return dynamic('challenge',k,entry.threshold);
-    if(k==='social_trash_talk'||k==='social_give_props')return dynamic('social',k,entry.threshold);
+    if(k==='social_trash_talk'||k==='social_give_props'||k==='moments_submission')return dynamic('social',k,entry.threshold);
     if(k==='personal_best_milestone'||k==='holiday_milestone')return snapshot(k);
     if(k==='arcade_olympics_milestone')return ledger('olympic_years');
     let m=k.match(/^holiday_birthday_(milestone|streak)_(\d+)$/);
@@ -801,7 +806,7 @@
               return a.id==='personal_best_milestone:'+selected+':'+entry.threshold;
             if(entry.kind==='never_give_up')
               return a.type==='never_give_up'||a.id==='never_give_up:'+selected;
-            if(entry.kind==='social_trash_talk'||entry.kind==='social_give_props')
+            if(entry.kind==='social_trash_talk'||entry.kind==='social_give_props'||entry.kind==='moments_submission')
               return a.id===entry.kind+':'+selected+':'+entry.threshold;
             if(entry.kind==='daily_champion_mastery'||entry.kind==='golden_encore'||
                entry.kind.endsWith('_participation')||entry.kind.endsWith('_streak'))
@@ -922,7 +927,7 @@
         const seenIds=new Set(awards.map(a=>a.id));
         for(const entry of rawSocial.awards){
           if(!entry || typeof entry.id!=='string'||seenIds.has(entry.id) ||
-              !/^(social_(trash_talk|give_props):[A-Z0-9 ]{1,3}:(1|5|10|25|50|100)|secret_props_machine:[A-Z0-9 ]{1,3})$/.test(entry.id))continue;
+              !/^(social_(trash_talk|give_props):[A-Z0-9 ]{1,3}:(1|5|10|25|50|100)|secret_props_machine:[A-Z0-9 ]{1,3}|moments_submission:[A-Z0-9 ]{1,3}:(1|5|15|30|60))$/.test(entry.id))continue;
           seenIds.add(entry.id);awards.push(entry);
         }
       }

@@ -6,7 +6,7 @@ authenticated player identity. Fail closed if the Supabase endpoint is unavailab
 """
 import json
 import tempfile
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -18,6 +18,8 @@ NAMES={
   "give_props":["Props Giver","Hi 5!","Good Sport","Hype Squad","Community Champion","Props Legend"]
 }
 THRESHOLDS=(1,5,10,25,50,100)
+MOMENT_THRESHOLDS=(1,5,15,30,60)
+MOMENT_NAMES=("For the Record","Remember When?","The Storyteller","Keeper of the Lore","Man Cave Historian")
 
 def validate_award(a):
     if not isinstance(a,dict): raise ValueError("Invalid social trophy row")
@@ -33,12 +35,24 @@ def validate_award(a):
         if threshold not in THRESHOLDS or type(threshold) is not int: raise ValueError("Invalid milestone")
         expected_id=kind+":"+player+":"+str(threshold)
         expected_name=NAMES[kind.removeprefix("social_")][THRESHOLDS.index(threshold)]
+    elif kind=="moments_submission":
+        threshold=a.get("milestone")
+        if threshold not in MOMENT_THRESHOLDS or type(threshold) is not int: raise ValueError("Invalid Moments milestone")
+        expected_id=kind+":"+player+":"+str(threshold)
+        expected_name=MOMENT_NAMES[MOMENT_THRESHOLDS.index(threshold)]
     else: raise ValueError("Unexpected trophy type")
     if a.get("id")!=expected_id or a.get("name")!=expected_name: raise ValueError("Inconsistent trophy")
     day=a.get("date")
     if not isinstance(day,str) or date.fromisoformat(day).isoformat()!=day: raise ValueError("Invalid day")
-    return {"id":expected_id,"type":kind,"name":expected_name,"player":player,
-            "date":day,"verification_method":"prospective_server_recorded_social_event_self_entered_initials",
+    verified={}
+    if kind=='moments_submission':
+        timestamp=a.get('verified_at')
+        if not isinstance(timestamp,str): raise ValueError('Missing verified Moments timestamp')
+        when=datetime.fromisoformat(timestamp.replace('Z','+00:00'))
+        if when.tzinfo is None or when>datetime.now(timezone.utc): raise ValueError('Invalid verified Moments timestamp')
+        verified={'verified_at':timestamp}
+    return {**verified,"id":expected_id,"type":kind,"name":expected_name,"player":player,
+            "date":day,"verification_method":("server_verified_player_pass_moments" if kind=="moments_submission" else "prospective_server_recorded_social_event_self_entered_initials"),
             **({"milestone":a["milestone"]} if kind!="secret_props_machine" else {})}
 
 def merge(ledger,payload):
