@@ -108,3 +108,10 @@
 .legends-inbox-item .hub-social-meta{display:block;margin:3px 0;color:#bac8e0;font-size:11px}
 .legends-inbox-item .hub-social-message{white-space:pre-wrap;overflow-wrap:anywhere}
 .hub-older-activity{display:block;width:100%;margin:10px 0}
+
+/* Match the neon category tiles: saturated shortcut borders, luminous lettering, and icon halos. */
+#legends-hub-inbox-panel #arcade-community-toggle{--destination-neon:#ff8700;--destination-hot:#ffd095;--destination-spill:#ff7000a6;background:radial-gradient(ellipse at 50% 105%,#63300c 0,#311506 58%,#211124 100%);color:#ffc175}
+#legends-hub-inbox-panel #arcade-moments-open{--destination-neon:#16baff;--destination-hot:#b5f2ff;--destination-spill:#086bffb3;color:#d8faff}
+#legends-hub-inbox-panel .legends-destinations>button{box-sizing:border-box;min-width:0;width:100%;border:2px solid var(--destination-neon)!important;text-shadow:0 0 6px var(--destination-hot),0 0 10px var(--destination-neon);box-shadow:0 0 3px var(--destination-hot),0 0 10px var(--destination-neon),0 0 19px var(--destination-spill),inset 0 0 14px var(--destination-spill)!important}
+#legends-hub-inbox-panel .legends-destinations>button>span{filter:drop-shadow(0 0 3px var(--destination-hot)) drop-shadow(0 0 8px var(--destination-neon));text-shadow:0 0 7px var(--destination-neon)}
+#legends-hub-inbox-panel .legends-destinations>button:hover,#legends-hub-inbox-panel .legends-destinations>button:focus-visible,#legends-hub-inbox-panel #arcade-community-toggle[aria-expanded=true]{box-shadow:0 0 0 1px var(--destination-hot),0 0 14px var(--destination-neon),0 0 24px var(--destination-spill),inset 0 0 19px var(--destination-spill)!important}

@@ -1,11 +1,11 @@
 
-const CACHE = 'hall-of-legends-v86-complete-hub';
+const CACHE = 'hall-of-legends-v87-hub-shortcut-glow';
 
 const FILES = [
   './',
   './index.html',
   './epic-moments.js?v=complete-hub-20261230',
-  './epic-moments.css?v=complete-hub-20261230',
+  './epic-moments.css?v=hub-shortcut-glow-20261230',
   './trophy-unlock.js?v=moments-20261230',
   './trophy-unlock.css?v=trophy-stability-20261229',
   './style.css',

@@ -354,13 +354,36 @@ def test_unified_legends_hub(browser, url):
         page.goto(url.rsplit('/',1)[0]+'/')
         page.evaluate("localStorage.setItem('legends-activity-scope-v1','mine')")
         medal_styles='\n'.join(line for line in html.splitlines() if line.startswith('#legends-community-activity .medal-card'))
-        page.set_content('<style>[hidden]{display:none!important}.arcade-social-overlay,.arcade-community-dialog{position:fixed;inset:0;background:#fff;z-index:1000;overflow:auto}'+medal_styles+'</style><link rel="stylesheet" href="/epic-moments.css">'+markup+'<script>'+mock+'</script><script>'+social+'</script><script>'+unified+'</script>')
+        page.set_content('<style>[hidden]{display:none!important}.arcade-social-overlay,.arcade-community-dialog{position:fixed;inset:0;background:#fff;z-index:1000;overflow:auto}'+medal_styles+'</style><link rel="stylesheet" href="/epic-moments.css"><details id="legends-hub-entry" open><summary>Legends Hub</summary>'+markup+'</details><script>'+mock+'</script><script>'+social+'</script><script>'+unified+'</script>')
         assert page.locator('[data-activity-scope="everyone"]').get_attribute('aria-pressed')=='true'
         assert not page.locator('#legends-feed-tab').is_visible()
         assert not page.locator('#legends-inbox-tab').is_visible()
         assert page.locator('#legends-hub-inbox-panel').is_visible()
         assert not page.locator('#arcade-community').is_visible()
         assert page.locator('#arcade-moments-open').is_visible()
+        for selector in ['#arcade-community-toggle','#arcade-moments-open']:
+            button=page.locator(selector)
+            assert button.evaluate("(el)=>(getComputedStyle(el).boxShadow.match(/rgba?/g)||[]).length")>=4
+            assert button.locator('span').evaluate("(el)=>getComputedStyle(el).filter.includes('drop-shadow')")
+        hub=page.locator('#legends-hub-entry')
+        hub.locator('summary').click()
+        page.locator('#legends-hub-inbox-panel').wait_for(state='hidden')
+        hub.locator('summary').click()
+        page.locator('[data-activity-scope="mine"]').click()
+        page.locator('[data-inbox-filter="achievements"]').click()
+        assert page.locator('[data-inbox-filter="achievements"]').get_attribute('aria-pressed')=='true'
+        hub.locator('summary').click()
+        page.locator('#legends-hub-inbox-panel').wait_for(state='hidden')
+        hub.locator('summary').click()
+        assert page.locator('[data-activity-scope="everyone"]').get_attribute('aria-pressed')=='true'
+        assert page.locator('[data-inbox-filter="all"]').get_attribute('aria-pressed')=='true'
+        # A notification may explicitly open a specific destination before the native toggle event.
+        hub.locator('summary').click()
+        page.locator('#legends-hub-inbox-panel').wait_for(state='hidden')
+        page.wait_for_timeout(100)
+        page.evaluate("""()=>{document.getElementById('legends-hub-entry').open=true;document.querySelector('[data-inbox-filter="medals"]').click()}""")
+        page.wait_for_timeout(100)
+        assert page.locator('[data-inbox-filter="medals"]').get_attribute('aria-pressed')=='true'
         page.locator('[data-inbox-filter="medals"]').click()
         assert not page.locator('#arcade-community').is_visible()
         medal=page.locator('[data-notification-score="456"]')
