@@ -483,7 +483,7 @@ def test_private_moments(browser,url):
         page.goto(url.rsplit('/',1)[0]+'/')
         page.set_content('<link rel="stylesheet" href="/epic-moments.css"><button id="arcade-moments-open">Moments</button>')
         page.evaluate("""async()=>{
-          window.allowed=false;window.saved=[];window.uploads=[];window.mediaBlobs={};window.threads={};
+          window.allowed=false;window.saved=[];window.uploads=[];window.downloads=[];window.styleWrites=[];window.mediaBlobs={};window.threads={};
           const getThread=k=>window.threads[k]??={comments:[],mine:null,reactions:{}};
           const rpc=async (_,args)=>{
             const a=args.p_action,p=args.p_payload;
@@ -495,16 +495,29 @@ def test_private_moments(browser,url):
             if(a==='post'){window.saved.push({...p,player:'DON',created_at:new Date().toISOString(),can_edit:true,pixelated_indices:p.pixelate_all?p.photos.map((_,i)=>i):[]});return {data:{ok:true,id:p.id}};}
             if(a==='edit'){Object.assign(window.saved.find(x=>x.id===p.id),p);return {data:{ok:true}};}
             if(a==='delete'){window.saved=window.saved.filter(x=>x.id!==p.id);return {data:{ok:true,photos:[]}};}
-            if(a==='set_photo_style'){let row=window.saved.find(x=>x.id===p.id);row.pixelated_indices=row.pixelated_indices.filter(i=>i!==p.photo_index);if(p.pixelated)row.pixelated_indices.push(p.photo_index);return {data:{ok:true,pixelated:p.pixelated}};}
+            if(a==='set_photo_style'){let row=window.saved.find(x=>x.id===p.id);if(!row.can_edit)return {error:{code:'42501'}};window.styleWrites.push(p);row.pixelated_indices=row.pixelated_indices.filter(i=>i!==p.photo_index);if(p.pixelated)row.pixelated_indices.push(p.photo_index);return {data:{ok:true,pixelated:p.pixelated}};}
             const thread=getThread(p.target);
             if(a==='comment')thread.comments.push({id:p.id,player:'DON',message:p.message,date:new Date().toISOString(),can_delete:true});
             if(a==='react'){thread.mine=p.reaction;thread.reactions={[p.reaction]:1};}
             return {data:{ok:true,...thread}};
           };
           const supabase={rpc,functions:{invoke:async(name)=>({data:{ok:true,items:window.saved.map(x=>({id:x.id,kind:'moment',target:'moment:'+x.id,actor:x.player,date:x.created_at,title:x.title})),more:false}})},auth:{onAuthStateChange:fn=>{window.authChange=fn},getUser:async()=>({data:{user:{id:'00000000-0000-4000-8000-000000000001'}}})},
-            storage:{from:()=>({upload:async(path,blob)=>{window.uploads.push({path,type:blob.type,size:blob.size});window.mediaBlobs[path]=blob;return {}},download:async(path)=>({data:window.mediaBlobs[path]}),remove:async()=>({})})}};
-          const {mountArcadeMoments}=await import('/epic-moments.js');mountArcadeMoments({supabase});
+            storage:{from:()=>({upload:async(path,blob)=>{window.uploads.push({path,type:blob.type,size:blob.size});window.mediaBlobs[path]=blob;return {}},download:async(path)=>{window.downloads.push(path);return {data:window.mediaBlobs[path]}},remove:async()=>({})})}};
+          const {mountArcadeMoments,pixelateMomentPhoto}=await import('/epic-moments.js');mountArcadeMoments({supabase});
+          // The real rendering function preserves aspect ratio, retains
+          // group-photo detail, and maps to a limited artist-designed palette.
+          const src=document.createElement('canvas');src.width=1024;src.height=768;
+          const c=src.getContext('2d');const gradient=c.createLinearGradient(0,0,1024,768);
+          gradient.addColorStop(0,'#8e4e3a');gradient.addColorStop(1,'#2a8dca');
+          c.fillStyle=gradient;c.fillRect(0,0,1024,768);c.fillStyle='#e8ab7f';c.fillRect(200,200,350,290);c.fillStyle='#15111e';c.fillRect(240,260,30,30);
+          const raw=src.toDataURL();const art=pixelateMomentPhoto(src);
+          const again=pixelateMomentPhoto(src);const colors=new Set();const pixels=art.getContext('2d').getImageData(0,0,art.width,art.height).data;
+          for(let i=0;i<pixels.length;i+=4)colors.add(pixels.slice(i,i+3).join(','));
+          window.artProof={width:art.width,height:art.height,colors:colors.size,original:src.toDataURL()===raw,deterministic:art.toDataURL()===again.toDataURL()};
         }""")
+        proof=page.evaluate('window.artProof')
+        assert proof['width']==256 and proof['height']==192 and 3<proof['colors']<=90
+        assert proof['original'] and proof['deterministic']
         page.locator('#arcade-moments-open').click()
         page.get_by_text('An active Player Pass is required.',exact=False).wait_for()
         assert not page.locator('#moments-composer').is_visible()
@@ -545,13 +558,31 @@ def test_private_moments(browser,url):
         assert page.locator('.mom-banner').evaluate("(el)=>getComputedStyle(el).borderTopWidth")=='4px'
         assert page.locator('.mom-banner').evaluate("(el)=>(getComputedStyle(el).boxShadow.match(/rgba?/g)||[]).length")>=5
         assert page.locator('.mom-page').evaluate("(el)=>getComputedStyle(el).borderTopWidth")=='3px'
-        page.locator('.mom-style-toggle').click()
+        # Viewer preference is local, not the author's default or a storage write.
+        original_url=page.locator('.mom-photo-visual img').get_attribute('src')
+        page.locator('.mom-photo-wrap .mom-view-toggle').click()
         page.locator('.mom-photo-visual img').wait_for()
-        assert page.locator('.mom-photo-visual canvas').count()==0
-        assert page.evaluate('window.saved[0].pixelated_indices.length')==0
+        assert page.locator('.mom-photo-visual canvas').is_hidden()
+        assert page.evaluate('window.saved[0].pixelated_indices[0]')==0
+        assert page.evaluate('window.styleWrites.length')==0
+        page.locator('.mom-photo-visual img').click()
+        page.locator('.mom-viewer .mom-view-toggle').click()
+        page.locator('.mom-viewer canvas').wait_for()
+        assert page.evaluate('window.styleWrites.length')==0
+        page.locator('.mom-viewer .mom-view-toggle').click()
+        page.locator('.mom-viewer img').wait_for()
+        assert page.locator('.mom-viewer img').get_attribute('src')==original_url
+        page.locator('.mom-viewer .mom-close').click()
+        assert page.locator('.mom-photo-visual img').is_visible()
+        assert page.evaluate('window.downloads.length')==1
+        # Only the author's explicit default controls persist style.
+        page.locator('.mom-style-toggle').click()
+        page.wait_for_function('window.saved[0].pixelated_indices.length===0')
+        assert page.locator('.mom-photo-visual img').is_visible()
         page.locator('.mom-style-toggle').click()
         page.locator('.mom-photo-visual canvas').wait_for()
         assert page.evaluate('window.saved[0].pixelated_indices[0]')==0
+        assert page.evaluate('window.styleWrites.length')==2
         assert page.evaluate('window.uploads.length')==1
         page.locator('.mom-post-discussion .mom-say').click()
         page.locator('.mom-thread textarea').fill('Great memory!')
@@ -577,10 +608,38 @@ def test_private_moments(browser,url):
         assert page.evaluate('window.saved.length')==1
         page.locator('.mom-photo-visual canvas').wait_for()
         assert page.evaluate('window.uploads.length')==1
+        # A non-editor sees the posted default and can flip either mode
+        # in both the card and full-screen viewer without any backend writes.
+        page.locator('#epic-moments-page .mom-close').click()
+        page.evaluate('window.saved[0].can_edit=false')
+        page.locator('#arcade-moments-open').click()
+        page.locator('.mom-photo-visual canvas').wait_for()
+        assert page.locator('.mom-style-toggle').is_hidden()
+        assert page.locator('.mom-photo-wrap .mom-view-toggle').is_visible()
+        page.locator('.mom-photo-wrap .mom-view-toggle').click()
+        page.locator('.mom-photo-visual img').wait_for()
+        assert page.locator('.mom-photo-visual canvas').is_hidden()
+        page.locator('.mom-photo-visual img').click()
+        page.locator('.mom-viewer .mom-view-toggle').click()
+        page.locator('.mom-viewer canvas').wait_for()
+        page.locator('.mom-viewer .mom-close').click()
+        assert page.evaluate('window.styleWrites.length')==2
+        assert page.evaluate('window.saved[0].pixelated_indices[0]')==0
+        assert page.evaluate('window.uploads.length')==1
+        # Reopening gets the saved default, not someone else's local view.
+        page.locator('#epic-moments-page .mom-close').click()
+        page.evaluate('window.saved[0].pixelated_indices=[]')
+        page.locator('#arcade-moments-open').click()
+        page.locator('.mom-photo-visual img').wait_for()
+        assert page.locator('.mom-style-toggle').is_hidden()
+        page.locator('.mom-photo-wrap .mom-view-toggle').click()
+        page.locator('.mom-photo-visual canvas').wait_for()
+        assert page.evaluate('window.saved[0].pixelated_indices.length')==0
+        assert page.evaluate('window.styleWrites.length')==2
         page.evaluate("window.allowed=false;window.authChange('SIGNED_OUT')")
         assert not page.locator('#epic-moments-page').is_visible()
         assert page.locator('.mom-post').count()==0
-        print('PASS: verified private Moments, preserved original, reversible pixel style, independent photo/post threads and emoji palette, editing, signout clears private content')
+        print('PASS: verified private Moments, preserved original, illustrated palette, private viewer-only alternate view, authorized saved default, independent photo/post threads and emoji palette, editing, signout clears private content')
     finally:
         page.close()
 
