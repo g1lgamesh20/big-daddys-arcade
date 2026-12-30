@@ -6,6 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Thread
 import json
+import base64
 import shutil
 from playwright.sync_api import sync_playwright
 
@@ -277,6 +278,51 @@ def test_rival_embers(browser):
         page.close()
     print('PASS: rival cinders/sparks, preserved link/height, offscreen, scroll and reduced-motion controls')
 
+def test_legends_hub_border(browser):
+    # Use the actual art and filter in an isolated fixture; no live site interactions.
+    html=(ROOT/'index.html').read_text()
+    start=html.index('<style id="legends-hub-stage1a">')
+    end=html.index('</style>',html.index('<style id="legends-hub-stage1b">',start))+len('</style>')
+    styles=html[start:end]
+    svg_start=html.index('<svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none"><defs><filter id="legends-hub-border-thicken"')
+    svg=html[svg_start:html.index('</svg>',svg_start)+len('</svg>')]
+    summary_start=html.index('<summary class="legends-hub-portal legends-hub-artwork">')
+    summary=html[summary_start:html.index('</summary>',summary_start)+len('</summary>')]
+    art='data:image/webp;base64,'+base64.b64encode((ROOT/'assets/legends-hub-green-rounded.webp').read_bytes()).decode()
+    page=browser.new_page(viewport={'width':390,'height':844})
+    try:
+        page.set_content(('<html><head><style>*{box-sizing:border-box}body{margin:10px;background:#10101c}</style>'
+                         +styles+'</head><body>'+svg+'<section class="legends-hub-section"><details class="legends-hub-entry">'
+                         +summary+'</details></section></body></html>').replace('assets/legends-hub-green-rounded.webp?v=20261206',art))
+        card=page.locator('.legends-hub-artwork')
+        card.locator('img').evaluate('el=>el.decode()')
+        assert '#legends-hub-border-thicken' in card.evaluate("el=>getComputedStyle(el,'::before').filter")
+        assert card.evaluate("el=>getComputedStyle(el,'::before').pointerEvents")=='none'
+        assert card.evaluate("el=>getComputedStyle(el,'::before').clipPath").startswith('polygon(evenodd')
+        assert '#legends-hub-subtitle-mint' in card.evaluate("el=>getComputedStyle(el,'::after').filter")
+        # Compare the rendered source-colored ring to the original, while confirming
+        # that the central title and subtitle pixels are exactly the same.
+        disabled=page.add_style_tag(content='.legends-hub-artwork::before{display:none!important}')
+        baseline=base64.b64encode(card.screenshot(animations='disabled')).decode()
+        disabled.evaluate('el=>el.remove()')
+        thicker=base64.b64encode(card.screenshot(animations='disabled')).decode()
+        metrics=page.evaluate("""async ([a,b])=>{
+          async function pixels(s){const img=new Image();img.src='data:image/png;base64,'+s;await img.decode();const c=document.createElement('canvas');c.width=img.width;c.height=img.height;const ctx=c.getContext('2d');ctx.drawImage(img,0,0);return {w:c.width,h:c.height,p:ctx.getImageData(0,0,c.width,c.height).data}}
+          const x=await pixels(a),y=await pixels(b);if(x.w!==y.w||x.h!==y.h)throw Error('layout changed');
+          let centerChanges=0,before=0,after=0;
+          for(let j=0;j<x.h;j++)for(let i=0;i<x.w;i++){const k=(j*x.w+i)*4;
+            if(i>x.w*.12&&i<x.w*.88&&j>x.h*.30&&j<x.h*.66&&[0,1,2,3].some(c=>x.p[k+c]!==y.p[k+c]))centerChanges++;
+            if(i>x.w*.25&&i<x.w*.75&&j>x.h*.035&&j<x.h*.14){if(Math.max(x.p[k],x.p[k+1],x.p[k+2])>100)before++;if(Math.max(y.p[k],y.p[k+1],y.p[k+2])>100)after++;}
+          }return {centerChanges,before,after};
+        }""",[baseline,thicker])
+        assert metrics['centerChanges']==0,metrics
+        assert metrics['after']>metrics['before'],metrics
+        card.click()
+        assert card.locator('..').get_attribute('open') is not None
+        print('PASS: original title/subtitle pixels, thicker source-colored inner border, click behavior',metrics)
+    finally:
+        page.close()
+
 def main():
     with TemporaryDirectory() as folder:
         directory=Path(folder)
@@ -290,6 +336,7 @@ def main():
                 try:
                     test(browser,url)
                     test_rival_embers(browser)
+                    test_legends_hub_border(browser)
                 finally:
                     browser.close()
         finally:
