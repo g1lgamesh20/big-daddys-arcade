@@ -3791,6 +3791,23 @@
       "win_rule": "strictly_greater_than_locked_starting_champion_score"
     },
     {
+      "id": "secret_back_from_the_dead:DON",
+      "event_key": "back_from_the_dead:gold_transition:50229:402663",
+      "type": "secret_back_from_the_dead",
+      "name": "BACK FROM THE DEAD",
+      "player": "DON",
+      "date": "2026-12-29",
+      "game": "Hopping Mappy",
+      "game_id": "50229",
+      "score_id": "402663",
+      "score": 2628,
+      "lost_event_id": "gold_transition:50229:402501",
+      "reclaimed_event_id": "gold_transition:50229:402663",
+      "original_submitted_at_et": "2026-12-29T22:10:11-05:00",
+      "verified_at": "2026-12-30T17:24:50.250100+00:00",
+      "verification_method": "postcutover_approved_reclaim_after_observed_gold_loss"
+    },
+    {
       "verified_at": "2026-12-30T14:35:24.132Z",
       "id": "moments_submission:DON:1",
       "type": "moments_submission",
