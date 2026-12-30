@@ -42,6 +42,15 @@ assert(!evaluateSocialAwards([photoProps('laugh','news:foo')],score,now).length)
 const photoCap=evaluateSocialActivity([props(1,1,'heart'),photoProps('laugh'),photoProps('puke','moment:foo'),photoProps('sad','moment_photo:foo:1')],score,now);
 assert.equal(photoCap.progress.DON.social_give_props,3,'Photo and whole post reactions share the existing daily cap');
 assert.equal(evaluateSocialActivity([photoProps('laugh'),photoProps('sad')],score,now).progress.DON.social_give_props,1,'Changing an emoji on one photo is one daily credit');
+// Memories and their individual photos also count as ordinary comments, with the same
+// three-per-Eastern-day allowance as existing score and community conversations.
+const momentTalk=(id,target_key,occurred_at=a)=>({...threadTalk(id,occurred_at),target_key});
+const memoryComments=[talk(1),momentTalk(2,'moment:foo'),momentTalk(3,'moment_photo:foo:0'),momentTalk(4,'moment_photo:foo:1'),momentTalk(5,'moment:foo',b),momentTalk(6,'moment_photo:foo:0',b)];
+const commentCredit=evaluateSocialActivity([...memoryComments,...memoryComments],score,now);
+assert.equal(commentCredit.progress.DON.social_trash_talk,5);
+assert(commentCredit.awards.some(x=>x.id==='social_trash_talk:DON:5'));
+assert(!commentCredit.awards.some(x=>x.type.startsWith('moments_')),'Engagement uses the shared trophies, not new Moment-specific milestones');
+assert.equal(evaluateSocialActivity([photoProps('laugh'),photoProps('puke','moment:foo'),photoProps('sad','moment_photo:foo:1'),photoProps('angry','moment_photo:foo:2')],score,now).progress.DON.social_give_props,3);
 // Test the actual deployed handler with mock dependencies; no network or DB writes.
 let handler;globalThis.Deno={serve:fn=>handler=fn,env:{get:k=>k==='SUPABASE_URL'?'https://fixture.invalid':'mock-service-key'}};
 const audited=all.map((row,i)=>({...row,id:i+1}));let requests=0;

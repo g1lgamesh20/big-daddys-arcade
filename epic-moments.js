@@ -253,7 +253,7 @@ export function mountArcadeMoments({supabase}){
   area.hidden=!area.children.length;
  }
  function drawThread(data){
-  if(isMomentThread(target))for(const area of archive.querySelectorAll('.mom-thread-preview'))if(area.dataset.threadKey===target)drawPreview(area,target,data);
+  if(isMomentThread(target))for(const area of document.querySelectorAll('.mom-thread-preview'))if(area.dataset.threadKey===target)drawPreview(area,target,data);
   choiceBox.replaceChildren();for(const [id,emoji,label] of choiceFor(target,data)){const count=Number(data.reactions?.[id]||0),b=button(emoji+' '+label+(count?' '+count:''),()=>void writeThread('react',{reaction:id}));b.setAttribute('aria-pressed',String(data.mine===id));b.disabled=threadBusy;choiceBox.append(b);}
   undo.hidden=!data.mine;commentsBox.replaceChildren();
   if(!data.comments?.length)commentsBox.append(el('p','mom-note','No comments yet.'));
@@ -282,7 +282,7 @@ export function mountArcadeMoments({supabase}){
    const [a,posts]=await Promise.all([action('alerts'),action('list',{offset:0,recent:true})]);if(gen!==generation)return;
    window.arcadeSharedSocialAlerts=(a.items||[]).filter(x=>typeof x.actor==='string'&&validTarget(x.target));
    // Only a verified member's in-memory Hub gets recent memory summaries, not the public view.
-   window.arcadePrivateMomentSummaries=(posts.items||[]).slice(0,8).map(x=>({id:x.id,player:x.player,title:x.title,event_day:x.event_day,created_at:x.created_at}));
+   window.arcadePrivateMomentSummaries=(posts.items||[]).slice(0,8).map(x=>({id:x.id,player:x.player,title:x.title,event_day:x.event_day,created_at:x.created_at,discussion:x.discussion}));
    window.dispatchEvent(new Event('arcade-moments-changed'));
   }catch{if(gen===generation){window.arcadeSharedSocialAlerts=[];window.arcadePrivateMomentSummaries=[];window.dispatchEvent(new Event('arcade-moments-changed'));}}})();
   alertsPending=promise;try{await promise;}finally{if(alertsPending===promise)alertsPending=null;}
