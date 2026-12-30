@@ -2,10 +2,18 @@
 """Read-only BACK FROM THE DEAD evidence. No awards, writes or notifications."""
 import json
 from collections import defaultdict
-from datetime import datetime,timezone
+from datetime import datetime,timezone,timedelta
 from gold_holder_history import HISTORY
 from score_rules import valid_baseline, better
 from personal_best_preview import JOURNAL,CUTOFF,timestamp
+
+# Scoreboard Gold transitions and the approved-score journal use the very
+# same runner-private snapshot, but are persisted by consecutive steps.
+# The actual winning score ID is already recorded in the approved Gold
+# transition. Allow the journal writer its bounded five-minute job window;
+# still require exact ID, player, game and score and a strictly later submission
+# than the observed loss. Do not accept evidence first recorded much later.
+MAX_JOURNAL_CAPTURE_DELAY = timedelta(minutes=5)
 
 def preview(journal,history):
     if (not isinstance(journal,dict) or journal.get('schema_version')!=1 or journal.get('policy')!='post_2026_11_19_approved_iscored_scores' or not isinstance(journal.get('scores'),dict)):
@@ -52,7 +60,7 @@ def preview(journal,history):
                 winners=[]
                 for sid in event['new_score_ids']:
                     row=scores.get(str(sid))
-                    if row and row[0]==player and row[1]==gid and row[2]==event['new_score'] and row[3]>timestamp(loss['observed_at']) and row[3]<=observed and row[4]<=observed:
+                    if row and row[0]==player and row[1]==gid and row[2]==event['new_score'] and row[3]>timestamp(loss['observed_at']) and row[3]<=observed and row[4]<=observed+MAX_JOURNAL_CAPTURE_DELAY:
                         winners.append((row[3],str(sid)))
                 if not winners:continue
                 _,sid=min(winners)
