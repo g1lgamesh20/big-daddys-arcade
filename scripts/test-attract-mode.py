@@ -323,6 +323,78 @@ def test_legends_hub_border(browser):
     finally:
         page.close()
 
+
+def test_unified_legends_hub(browser, url):
+    """Real Hub markup, renderer and social dialogs; all service calls are fake."""
+    html=(ROOT/'index.html').read_text()
+    start=html.index('<div hidden class="legends-hub-compat"')
+    end=html.index('</details></section><section class="thursday-challenge"',start)
+    markup=html[start:end].removesuffix('</div>')
+    script=(ROOT/'script.js').read_text()
+    social=script[script.index('/* Medal Club social reactions.'):script.index('/* Trophy Hunters: read-only leaderboard')]
+    start=html.index('<script id="legends-unified-activity-script">')+len('<script id="legends-unified-activity-script">')
+    unified=html[start:html.index('</script>',start)]
+    mock="""
+    window.testWrites=[];
+    window.arcadeFormatScore=x=>String(x.score);
+    window.arcadeVisiblePoll=(fn)=>({initial:Promise.resolve().then(fn),refresh:()=>fn()});
+    window.arcadeReadFeed=async path=>({ok:true,json:async()=>path==='medals.json'?{alerts:[{id:456,player:'SPC',game:'Zoo Keeper',score:1000,medal:'gold',date:'2026-12-29T12:00:00Z'}]}:path==='arcade-records.json'?{records:[]}:{schema_version:1,awards:[]}});
+    window.turnstile={render:(el,options)=>{options.callback('mock-turnstile');return 1},remove:()=>{},reset:()=>{}};
+    window.fetch=async (path,opts={})=>{
+      path=String(path);
+      if(opts.method==='POST'){window.testWrites.push({path,body:JSON.parse(opts.body)});return {ok:true,json:async()=>({success:true,comment_id:99})};}
+      if(path.includes('/social-arcade?'))return {ok:true,json:async()=>({reactions:{heart:2},comments:[{id:1,player_initials:'DON',message:'Nice score!'}]})};
+      if(path.includes('/social-arcade-community'))return {ok:true,json:async()=>({comments:[{id:3,player_initials:'SPC',message:'Hello arcade!',created_at:'2026-12-29T12:00:00Z'}]})};
+      return {ok:true,json:async()=>[]};
+    };
+    """
+    page=browser.new_page(viewport={'width':390,'height':844})
+    try:
+        page.goto(url.rsplit('/',1)[0]+'/')
+        page.set_content('<style>[hidden]{display:none!important}.arcade-social-overlay,.arcade-community-dialog{position:fixed;inset:0;background:#fff;z-index:1000;overflow:auto}</style>'+markup+'<script>'+mock+'</script><script>'+social+'</script><script>'+unified+'</script>')
+        assert not page.locator('#legends-feed-tab').is_visible()
+        assert not page.locator('#legends-inbox-tab').is_visible()
+        assert page.locator('#legends-hub-inbox-panel').is_visible()
+        assert page.locator('#arcade-community').is_visible()
+        page.locator('[data-inbox-filter="medals"]').click()
+        assert not page.locator('#arcade-community').is_visible()
+        medal=page.locator('[data-notification-score="456"]')
+        medal.wait_for()
+        medal.locator('.arcade-reaction-trigger').click()
+        assert page.locator('#arcade-social-overlay').is_visible()
+        assert page.locator('#arcade-social-choices button').count()==8
+        page.locator('#arcade-social-initials').fill('DON')
+        page.locator('#arcade-social-save').click()
+        page.wait_for_function('window.testWrites.length===1')
+        assert page.evaluate('window.testWrites[0].body.score_id')==456
+        page.locator('#arcade-social-overlay').wait_for(state='hidden')
+        medal.locator('.arcade-trash-add').click()
+        page.locator('#arcade-trash-initials').fill('DON')
+        page.locator('#arcade-trash-message').fill('Great game!')
+        page.locator('#arcade-trash-submit').click()
+        page.wait_for_function('window.testWrites.length===2')
+        assert page.evaluate('window.testWrites[1].body.score_id')==456
+        page.locator('#arcade-trash-overlay').wait_for(state='hidden')
+        page.locator('[data-inbox-filter="social"]').click()
+        assert page.locator('#arcade-community').is_visible()
+        page.locator('#arcade-community-compose').click()
+        page.locator('.arcade-community-dialog input').fill('DON')
+        page.locator('.arcade-community-dialog textarea').fill('Test community')
+        page.locator('.arcade-community-dialog button').filter(has_text='POST MESSAGE').click()
+        page.wait_for_function('window.testWrites.length===3')
+        assert page.evaluate('window.testWrites[2].path.endsWith("/social-arcade-community-write")')
+        page.locator('[data-activity-scope="mine"]').click()
+        assert not page.locator('#arcade-community').is_visible()
+        page.locator('[data-activity-scope="everyone"]').click()
+        page.locator('[data-inbox-filter="medals"]').click()
+        page.evaluate("window.arcadePendingMedal='456';window.dispatchEvent(new Event('arcade-medal-link'))")
+        assert medal.get_attribute('data-notification-highlight')=='true'
+        assert page.evaluate('window.arcadePendingMedal') is None
+        print('PASS: single Hub, preserved medal Props and comments, Trash Talk All, scope and deep links')
+    finally:
+        page.close()
+
+
 def main():
     with TemporaryDirectory() as folder:
         directory=Path(folder)
@@ -337,6 +409,7 @@ def main():
                     test(browser,url)
                     test_rival_embers(browser)
                     test_legends_hub_border(browser)
+                    test_unified_legends_hub(browser,url)
                 finally:
                     browser.close()
         finally:
