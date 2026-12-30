@@ -84,6 +84,111 @@
       "fact": "The original 1983 cabinet used a special analog joystick to control Charley Chuck as he raced to reach a melting ice cream cone.",
       "source": "Museum of the Game",
       "url": "https://www.arcade-museum.com/Videogame/food-fight"
+    },
+    {
+      "game_id": "50017",
+      "game": "Asteroids",
+      "fact": "Asteroids was among the earliest coin-op games to let players enter three initials on the high-score table. Big Daddy's Arcade continues that tradition!",
+      "source": "The Strong National Museum of Play",
+      "url": "https://www.museumofplay.org/games/asteroids/"
+    },
+    {
+      "game_id": "50039",
+      "game": "Defender",
+      "fact": "Defender was an early arcade game to scroll beyond a single screen. Its tiny radar map helped pilots keep track of the much larger battlefield.",
+      "source": "The Strong National Museum of Play",
+      "url": "https://www.museumofplay.org/games/defender/"
+    },
+    {
+      "game_id": "50019",
+      "game": "Battlezone",
+      "fact": "Atari's 1980 Battlezone used glowing vector lines to create a first-person 3D battlefield, rather than drawing traditional pixel sprites.",
+      "source": "The Strong National Museum of Play",
+      "url": "https://www.museumofplay.org/blog/serious-gaming-is-serious-business/"
+    },
+    {
+      "game_id": "50317",
+      "game": "Dragon's Lair",
+      "fact": "Instead of storing ordinary sprites, Dragon's Lair played hand-animated cartoon sequences from a laserdisc. Former Disney animator Don Bluth created the animation.",
+      "source": "The Strong National Museum of Play",
+      "url": "https://www.museumofplay.org/blog/an-expansion-pack-for-a-history-of-video-games-in-64-objects/"
+    },
+    {
+      "game_id": "50257",
+      "game": "I, Robot",
+      "fact": "Atari pioneered flat-shaded 3D polygon graphics in 1984 with I, Robot, while most arcade games were still drawn with 2D sprites.",
+      "source": "The Strong National Museum of Play",
+      "url": "https://www.museumofplay.org/blog/thats-rad-excavating-digital-atari-art/"
+    },
+    {
+      "game_id": "50051",
+      "game": "Joust",
+      "fact": "Between 2011 and 2013, former world champion Lonnie McDonald rolled the 9,999,999 score on 100 different Joust machines, including the one at The Strong.",
+      "source": "The Strong National Museum of Play",
+      "url": "https://www.museumofplay.org/blog/screen-play-video-game-mania-on-television/"
+    },
+    {
+      "game_id": "50001",
+      "game": "Star Wars",
+      "fact": "Atari's 1983 Star Wars used a vector display for its space battles, turning wireframe geometry into remarkably vivid arcade action.",
+      "source": "The Strong National Museum of Play",
+      "url": "https://www.museumofplay.org/blog/icheg-preserves-atari-coin-op-divisions-collection/"
+    },
+    {
+      "game_id": "50049",
+      "game": "Journey",
+      "fact": "The 1983 Journey cabinet used digitized photographs of the band members. During its bonus round, an actual tape recording of a Journey song played through stereo speakers.",
+      "source": "Play Meter — July 15, 1983",
+      "url": "https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1983-07-15/PlayMeter-1983-07-15-084.pdf#page=1"
+    },
+    {
+      "game_id": "50176",
+      "game": "Zaxxon",
+      "fact": "Zaxxon's diagonal, isometric view gave a 2D arcade game a surprisingly three-dimensional appearance when it arrived in 1982.",
+      "source": "Museum of the Game",
+      "url": "https://www.arcade-museum.com/Videogame/zaxxon"
+    },
+    {
+      "game_id": "50167",
+      "game": "Robotron: 2084",
+      "fact": "Robotron used two independent joysticks: one controlled movement and the other controlled firing. You could run one way while shooting in another.",
+      "source": "Museum of the Game",
+      "url": "https://www.arcade-museum.com/Videogame/robotron-2084"
+    },
+    {
+      "game_id": "49995",
+      "game": "Sinistar",
+      "fact": "The original upright Sinistar's unusual optical joystick could distinguish 49 combinations of direction and speed. The cockpit cabinet even had two separate sound boards.",
+      "source": "Original Williams Sinistar operator's manual",
+      "url": "https://www.arcade-museum.com/manuals-videogames/S/Sinistar.pdf#page=5"
+    },
+    {
+      "game_id": "50054",
+      "game": "Moon Patrol",
+      "fact": "Moon Patrol's foreground and distant scenery moved at different speeds, creating a convincing illusion of depth long before 3D arcade graphics became common.",
+      "source": "Museum of the Game",
+      "url": "https://www.arcade-museum.com/Videogame/moon-patrol"
+    },
+    {
+      "game_id": "50165",
+      "game": "Rampage",
+      "fact": "Rampage allowed three friends to play simultaneously as three different giant monsters, demolishing North American cities together.",
+      "source": "Museum of the Game",
+      "url": "https://www.arcade-museum.com/Videogame/rampage"
+    },
+    {
+      "game_id": "50316",
+      "game": "Qix",
+      "fact": "In Qix, your goal is to claim territory by drawing lines. Drawing more slowly earns extra points, but gives the roaming enemies more time to catch you.",
+      "source": "Museum of the Game",
+      "url": "https://www.arcade-museum.com/Videogame/qix"
+    },
+    {
+      "game_id": "49992",
+      "game": "Frogger",
+      "fact": "Frogger hopped into arcades in 1981. Konami developed it in Japan, and Sega/Gremlin licensed it for distribution.",
+      "source": "The Strong National Museum of Play",
+      "url": "https://www.museumofplay.org/exhibits/world-video-game-hall-of-fame/finalists/"
     }
   ]
 }

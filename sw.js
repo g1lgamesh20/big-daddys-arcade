@@ -1,5 +1,5 @@
 
-const CACHE = 'hall-of-legends-v92-trivia-rewind';
+const CACHE = 'hall-of-legends-v93-attract-legends';
 
 const FILES = [
   './',
@@ -16,8 +16,8 @@ const FILES = [
   './arcade-scroll-performance.js?v=scroll-performance-20261223',
   './script.js',
   './guy-night-permanent-awards.js?v=everyday-hero-20261223',
-  './player-pass-preview.js?v=moments-attract-20261230',
-  './player-pass-startup.js?v=moments-attract-20261230',
+  './player-pass-preview.js?v=attract-legends-20261230',
+  './player-pass-startup.js?v=attract-legends-20261230',
   './player-pass-integration.js?v=trophy-stability-20261229',
   './player-pass-ui.js?v=trophy-stability-20261229',
   './arcade-news-operator.js?v=news-touch-fix-20261228',
@@ -30,7 +30,7 @@ const FILES = [
   './performance-badges.js?v=20261222',
   './trophy-hunter-compare.js?v=season-achievements-20261226',
   './trophy-hunter-compare.css?v=season-achievements-20261226',
-  './script.js?v=complete-hub-20261230',
+  './script.js?v=attract-legends-20261230',
   './notification-navigation.js?v=moments-photo-20261230',
   './arcade-live.js?v=performance-20261222',
   './guy-night-rankings.css?v=guy-night-reward-flags-20261223',
@@ -42,7 +42,7 @@ const FILES = [
   './iscored-game-tags.json',
   './achievement-showcase.js?v=moments-20261230',
   './daily-retro-trivia.css?v=trivia-weekly-20261226',
-  './daily-retro-trivia.js?v=foreground-20261229',
+  './daily-retro-trivia.js?v=attract-legends-20261230',
   './trivia-permanent-awards.js?v=sole-platinum-20261229',
   './trivia-attract.js?v=trivia-rewind-20261230',
   './birthday-spotlight.js?v=badge-week-20261222',
@@ -53,8 +53,9 @@ const FILES = [
   './assets/scumbag-title.webp',
   './assets/hero-plaza.webp',
   './assets/hero-title.webp',
-  './attract-mode.js?v=moments-attract-20261230',
-  './attract-visuals.css?v=moments-attract-20261230',
+  './attract-legends.js?v=attract-legends-20261230',
+  './attract-mode.js?v=attract-legends-20261230',
+  './attract-visuals.css?v=attract-legends-20261230',
   './manifest.webmanifest',
   './assets/arcade-logo.png',
   './assets/icon-192.png',

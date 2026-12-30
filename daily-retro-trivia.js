@@ -246,6 +246,18 @@ export function mountDailyRetroTrivia({supabase}) {
   const leaders=document.getElementById('trivia-leaderboard-open');
   const showDestinations=visible=>{launch.hidden=!visible;if(leaders)leaders.hidden=!visible;};
   const api=createTriviaAPI(supabase);let discovery=0,userId=null,active=false;
+  // Same authenticated leaderboard action as the normal screen, never a quiz attempt.
+  let recapEpoch=0;
+  const invalidateRecap=()=>{recapEpoch++;window.dispatchEvent(new Event('arcade-attract-weekly-invalidated'));};
+  window.arcadeReadAttractWeekly=async()=>{
+    const identity=window.__arcadeVerifiedPlayerPass?.player;
+    if(!identity)return null;
+    const ticket=recapEpoch,data=await api('leaderboard');
+    if(ticket!==recapEpoch||identity!==window.__arcadeVerifiedPlayerPass?.player||data.state!=='leaderboard')return null;
+    return data.weekly_recap||null;
+  };
+  window.addEventListener('arcade-player-pass-verification-started',invalidateRecap);
+  window.addEventListener('arcade-player-pass-verification-failed',invalidateRecap);
   let pendingDeepLink=window.location?.hash==='#trivia-leaderboard';
   const setVisible=state=>{
     if(available.has(state)){active=true;showDestinations(true);}
@@ -277,7 +289,7 @@ export function mountDailyRetroTrivia({supabase}) {
   supabase.auth.onAuthStateChange((event,session)=>{
     const next=session?.user?.id||null;
     if(next!==userId||event==='SIGNED_OUT'){
-      userId=next;++discovery;active=false;showDestinations(false);quiz.close();
+      userId=next;++discovery;active=false;invalidateRecap();showDestinations(false);quiz.close();
     }
     // Don't await Supabase calls inside an auth callback.
     if(next&&event!=='TOKEN_REFRESHED')setTimeout(refresh,0);

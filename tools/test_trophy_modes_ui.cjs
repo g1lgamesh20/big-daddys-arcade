@@ -40,6 +40,7 @@ const ctx={window,document,fetch:async()=>({ok:true,json:async()=>({schema_versi
  assert(all.textContent.includes((points.valueForKey('daily_champion',actual.arcadePublicAchievementCatalog)+15)+' PTS'));assert.equal(podium.textContent,official);assert.equal(compareMode,'legacy');
  controls.find(x=>x.dataset.trophyRanking==='classic').fire('click');
  assert(all.textContent.includes('2 TROPHIES'));assert.equal(podium.textContent,official);assert.equal(compareMode,'classic');
+ const attractSeason=window.arcadeReadAttractSeason();assert.equal(attractSeason.year,points.seasonYear());assert.equal(attractSeason.rows.length,0);assert.equal(podium.textContent,official);
  controls.find(x=>x.dataset.trophyRanking==='season').fire('click');
  assert(!all.textContent.includes('DON'));assert.equal(nodes['#trophy-season-archive'].hidden,false);assert.equal(compareMode,'season');
  nodes['#trophy-hunters-open'].fire('click');
