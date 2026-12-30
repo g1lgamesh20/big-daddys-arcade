@@ -177,6 +177,14 @@ export function mountArcadeMoments({supabase}){
  const archiveControls=el('div','mom-archive-controls');archiveControls.append(archiveToggle,showAll);
  const next=button('LOAD MORE MEMORIES',()=>void load(false));next.hidden=true;
  content.append(composerToggle,composer,archiveControls,filters,archive,next);page.append(bar,banner,status,content);document.body.append(page);
+ const reactorsDialog=el('dialog','mom-reactors-dialog');reactorsDialog.setAttribute('aria-label','Who reacted');
+ const reactorsClose=button('✕ CLOSE',()=>reactorsDialog.close(),'mom-close');
+ const reactorsTitle=el('h2',null,'REACTIONS'),reactorsContext=el('p','mom-reactors-context'),reactorsStatus=el('p','mom-status');reactorsStatus.setAttribute('role','status');
+ const reactorsTabs=el('div','mom-reactors-tabs'),reactorsList=el('div','mom-reactors-list');
+ reactorsDialog.append(reactorsClose,reactorsTitle,reactorsContext,reactorsStatus,reactorsTabs,reactorsList);document.body.append(reactorsDialog);
+ let reactorsGeneration=0,reactorRows=[],reactorKey='',reactorFilter='all';
+ function clearReactors(){reactorsGeneration++;reactorRows=[];reactorKey='';reactorFilter='all';reactorsContext.textContent='';reactorsStatus.textContent='';reactorsTabs.replaceChildren();reactorsList.replaceChildren();}
+ reactorsDialog.addEventListener('close',clearReactors);
  const discussion=el('dialog','mom-thread');discussion.setAttribute('aria-label','Say Something and Give Props');
  const threadClose=button('✕ CLOSE',()=>{if(!threadBusy)discussion.close();},'mom-close'),threadTitle=el('h2',null,'CONVERSATION'),threadStatus=el('p','mom-status','');
  threadStatus.setAttribute('role','status');
@@ -186,7 +194,7 @@ export function mountArcadeMoments({supabase}){
  const undo=button('UNDO MY REACTION',()=>void writeThread('undo',{}));
  commentForm.append(message,commentSubmit);discussion.append(threadClose,threadTitle,threadStatus,choiceBox,undo,commentsBox,commentForm);document.body.append(discussion);
  function clearPrivate(keepFeed=false){
-  generation++;postEpoch++;threadGeneration++;target=null;focusedId=null;document.querySelectorAll('.mom-viewer').forEach(v=>{if(v.open)v.close();v.remove();});clearURLs();pic.removeAttribute('src');pic.hidden=true;fallback.hidden=false;archive.replaceChildren();content.hidden=true;latestOwner='';
+  generation++;postEpoch++;threadGeneration++;target=null;focusedId=null;if(reactorsDialog.open)reactorsDialog.close();clearReactors();document.querySelectorAll('.mom-viewer').forEach(v=>{if(v.open)v.close();v.remove();});clearURLs();pic.removeAttribute('src');pic.hidden=true;fallback.hidden=false;archive.replaceChildren();content.hidden=true;latestOwner='';
   choiceBox.replaceChildren();commentsBox.replaceChildren();message.value='';if(discussion.open)discussion.close();
   alertsPending=null;hubRefreshQueued=false;
   if(!keepFeed){hubPageCount=1;window.arcadeHubSocialItems=[];window.arcadeHubSocialState={ready:false,more:false,error:false};window.dispatchEvent(new Event('arcade-moments-changed'));}
@@ -315,7 +323,7 @@ export function mountArcadeMoments({supabase}){
   return card;
  }
  async function load(reset){
-  if(loading&&!reset)return;const gen=generation;if(reset){postEpoch++;document.querySelectorAll('.mom-viewer').forEach(v=>{if(v.open)v.close();v.remove();});for(const img of archive.querySelectorAll('img'))releaseImage(img);archive.replaceChildren();loaded=0;more=true;}
+  if(loading&&!reset)return;const gen=generation;if(reset){if(reactorsDialog.open)reactorsDialog.close();postEpoch++;document.querySelectorAll('.mom-viewer').forEach(v=>{if(v.open)v.close();v.remove();});for(const img of archive.querySelectorAll('img'))releaseImage(img);archive.replaceChildren();loaded=0;more=true;}
   if(!more||!current(gen))return;const epoch=postEpoch;loading=true;next.disabled=true;
   try{const data=await action('list',focusedId?{id:focusedId,offset:0}:{offset:loaded,year:year.value,search:search.value});if(!current(gen)||epoch!==postEpoch)return;
    const items=Array.isArray(data.items)?data.items:[];if(!loaded&&!items.length)archive.append(el('p','mom-note',focusedId?'This Moment is no longer available.':'No moments found. Start making memories!'));
@@ -360,13 +368,50 @@ export function mountArcadeMoments({supabase}){
   row.append(button('❤️ GIVE PROPS',()=>void openThread(key,label,true),'mom-props'),button('💬 SAY SOMETHING',()=>void openThread(key,label,false),'mom-say'));
   // Do not trigger a parent trophy-details button on these independent interactions.
   row.addEventListener('click',e=>e.stopPropagation());row.addEventListener('keydown',e=>e.stopPropagation());card.append(row);
-  if(isMomentThread(key)&&preview!==false){const area=el('div','mom-thread-preview');area.dataset.threadKey=key;card.append(area);drawPreview(area,key,preview||{});}
+  if(isMomentThread(key)&&preview!==false){const area=el('div','mom-thread-preview');area.dataset.threadKey=key;area.dataset.threadLabel=label;card.append(area);drawPreview(area,key,preview||{});}
  }
  window.arcadeAttachPublicThread=attachThread;
  function drawPreview(area,key,data){
-  area.replaceChildren();const totals=el('div','mom-preview-reactions');for(const [id,emoji,label] of choiceFor(key,data)){const n=Number(data.reactions?.[id]||0);if(n>0){const token=el('span',null,emoji+' '+n);token.setAttribute('aria-label',label+': '+n);totals.append(token);}}if(totals.children.length)area.append(totals);
+  area.replaceChildren();const totals=buildReactionChips(area,key,data);if(totals.children.length)area.append(totals);
   for(const c of (data.comments||[]).slice(-3)){const line=el('div','mom-preview-comment');line.append(el('strong',null,c.player+' '),el('span',null,c.message));area.append(line);}
   area.hidden=!area.children.length;
+ }
+ function buildReactionChips(area,key,data){
+  const totals=el('div','mom-preview-reactions');
+  for(const [id,emoji,label] of choiceFor(key,data)){
+   const n=Number(data.reactions?.[id]||0);if(!Number.isFinite(n)||n<=0)continue;
+   const token=button(emoji+' '+n,e=>{e.stopPropagation();void openReactors(key,area.dataset.threadLabel,id);},'mom-reaction-chip');
+   token.title='See who reacted: '+label;token.setAttribute('aria-label',label+': '+n+' — see who reacted');token.setAttribute('aria-haspopup','dialog');totals.append(token);
+  }
+  return totals;
+ }
+ function reactionCounts(rows){const counts=Object.create(null);for(const r of rows)counts[r.reaction]=(counts[r.reaction]||0)+1;return counts;}
+ function renderReactors(){
+  const counts=reactionCounts(reactorRows),choices=choiceFor(reactorKey,{reactions:counts});
+  if(reactorFilter!=='all'&&!counts[reactorFilter])reactorFilter='all';
+  reactorsTabs.replaceChildren();reactorsList.replaceChildren();
+  if(!reactorRows.length){reactorsList.append(el('p','mom-note','No reactions yet.'));return;}
+  const options=[['all','All '+reactorRows.length],...choices.filter(([id])=>counts[id]>0).map(([id,emoji])=>[id,emoji+' '+counts[id]])];
+  for(const [id,label] of options){const tab=button(label,()=>{reactorFilter=id;renderReactors();reactorsTabs.querySelector('[aria-pressed="true"]')?.focus();},'mom-button');tab.setAttribute('aria-pressed',String(reactorFilter===id));tab.setAttribute('aria-label',id==='all'?'All '+reactorRows.length+' reactions':choices.find(c=>c[0]===id)[2]+': '+counts[id]);reactorsTabs.append(tab);}
+  for(const row of reactorRows){if(reactorFilter!=='all'&&row.reaction!==reactorFilter)continue;const choice=choices.find(c=>c[0]===row.reaction);if(!choice)continue;const line=el('div','mom-reactor-row');line.append(el('strong',null,row.player),el('span','mom-reactor-emoji',choice[1]+' '+choice[2]));reactorsList.append(line);}
+ }
+ async function openReactors(key,label,selected){
+  if(!validTarget(key)||!isMomentThread(key)||!page.open)return;
+  clearReactors();const request=reactorsGeneration;reactorKey=key;reactorFilter=selected||'all';reactorsContext.textContent=String(label||'Moment').slice(0,150);reactorsStatus.textContent='Loading reactions…';
+  if(!reactorsDialog.open)reactorsDialog.showModal();
+  try{
+   const {data,error}=await supabase.rpc('arcade_moment_reaction_details',{p_target:key});
+   if(request!==reactorsGeneration||!reactorsDialog.open||!page.open)return;
+   if(error||data?.ok!==true||!Array.isArray(data.reactors))throw Error(error?.code==='42501'?'An active Player Pass and available Moment are required.':'Reactions could not be loaded. Please try again.');
+   const allowed=new Set([...MOMENT_CHOICES,...CHOICES].map(c=>c[0]));
+   reactorRows=data.reactors.filter(r=>typeof r?.player==='string'&&r.player.length>0&&allowed.has(r.reaction));reactorsStatus.textContent='';renderReactors();
+   // Refresh the visible chips from the same current identities, without changing reactions or comments.
+   for(const area of document.querySelectorAll('.mom-thread-preview'))if(area.dataset.threadKey===key){
+    const old=area.querySelector('.mom-preview-reactions'),totals=buildReactionChips(area,key,{reactions:reactionCounts(reactorRows)});
+    if(old){if(totals.children.length)old.replaceWith(totals);else old.remove();}else if(totals.children.length)area.prepend(totals);
+    area.hidden=!area.children.length;
+   }
+  }catch(e){if(request===reactorsGeneration&&reactorsDialog.open)reactorsStatus.textContent=e.message||'Reactions unavailable.';}
  }
  function drawThread(data){
   if(isMomentThread(target))for(const area of document.querySelectorAll('.mom-thread-preview'))if(area.dataset.threadKey===target)drawPreview(area,target,data);

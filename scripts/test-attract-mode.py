@@ -483,11 +483,12 @@ def test_private_moments(browser,url):
         page.goto(url.rsplit('/',1)[0]+'/')
         page.set_content('<link rel="stylesheet" href="/epic-moments.css"><button id="arcade-moments-open">Moments</button>')
         page.evaluate("""async()=>{
-          window.allowed=false;window.saved=[];window.uploads=[];window.downloads=[];window.styleWrites=[];window.mediaBlobs={};window.threads={};
+          window.allowed=false;window.saved=[];window.uploads=[];window.downloads=[];window.styleWrites=[];window.mediaBlobs={};window.threads={};window.reactorReads=[];window.reactionWrites=0;
           const getThread=k=>window.threads[k]??={comments:[],mine:null,reactions:{}};
           const rpc=async (_,args)=>{
             const a=args.p_action,p=args.p_payload;
             if(!window.allowed)return {error:{code:'42501'}};
+            if(_==='arcade_moment_reaction_details'){window.reactorReads.push(args.p_target);const t=getThread(args.p_target);return {data:{ok:true,reactors:t.roster|| (t.mine?[{player:'DON',reaction:t.mine}]:[])}};}
             if(a==='status')return {data:{ok:true,player:'DON'}};
             if(a==='header')return {data:{ok:true,image:'UklGRgAAAAA='}};
             if(a==='alerts')return {data:{ok:true,items:[]}};
@@ -498,7 +499,7 @@ def test_private_moments(browser,url):
             if(a==='set_photo_style'){let row=window.saved.find(x=>x.id===p.id);if(!row.can_edit)return {error:{code:'42501'}};window.styleWrites.push(p);row.pixelated_indices=row.pixelated_indices.filter(i=>i!==p.photo_index);if(p.pixelated)row.pixelated_indices.push(p.photo_index);return {data:{ok:true,pixelated:p.pixelated}};}
             const thread=getThread(p.target);
             if(a==='comment')thread.comments.push({id:p.id,player:'DON',message:p.message,date:new Date().toISOString(),can_delete:true});
-            if(a==='react'){thread.mine=p.reaction;thread.reactions={[p.reaction]:1};}
+            if(a==='react'){window.reactionWrites++;thread.mine=p.reaction;thread.reactions={[p.reaction]:1};}
             return {data:{ok:true,...thread}};
           };
           const supabase={rpc,functions:{invoke:async(name)=>({data:{ok:true,items:window.saved.map(x=>({id:x.id,kind:'moment',target:'moment:'+x.id,actor:x.player,date:x.created_at,title:x.title})),more:false}})},auth:{onAuthStateChange:fn=>{window.authChange=fn},getUser:async()=>({data:{user:{id:'00000000-0000-4000-8000-000000000001'}}})},
@@ -631,6 +632,12 @@ def test_private_moments(browser,url):
         page.wait_for_function("Object.values(window.threads).some(t=>t.mine==='puke')")
         page.locator('.mom-thread .mom-close').click()
         page.locator('.mom-post-discussion .mom-thread-preview').get_by_text('Great memory!').wait_for()
+        # The actual reaction chip is a read-only shortcut, not a reaction action.
+        page.locator('.mom-post-discussion .mom-reaction-chip').filter(has_text='🤮 1').click()
+        page.locator('.mom-reactor-row').get_by_text('DON',exact=True).wait_for()
+        assert page.locator('.mom-reactor-row').get_by_text('Puke',exact=False).is_visible()
+        assert page.evaluate('window.reactionWrites')==1
+        page.locator('.mom-reactors-dialog .mom-close').click()
         page.locator('.mom-photo-wrap .mom-say').click()
         page.locator('.mom-thread textarea').fill('Funny photo!')
         page.locator('.mom-thread .mom-primary').click()
@@ -678,10 +685,38 @@ def test_private_moments(browser,url):
         page.locator('.mom-photo-visual canvas').wait_for()
         assert page.evaluate('window.saved[0].pixelated_indices.length')==0
         assert page.evaluate('window.styleWrites.length')==2
+        # Existing reactions by multiple players display on reload; the photo
+        # and whole post retain independent counts and the selected emoji filters.
+        page.locator('#epic-moments-page .mom-close').click()
+        page.evaluate("""()=>{const id=window.saved[0].id;
+          Object.assign(window.threads['moment:'+id],{reactions:{heart:2,laugh:1},roster:[{player:'DON',reaction:'heart'},{player:'SPC',reaction:'heart'},{player:'VJG',reaction:'laugh'}]});
+          Object.assign(window.threads['moment_photo:'+id+':0'],{reactions:{puke:1},roster:[{player:'GPS',reaction:'puke'}]});
+        }""")
+        page.locator('#arcade-moments-open').click()
+        page.locator('.mom-post-discussion .mom-reaction-chip').filter(has_text='❤️ 2').wait_for()
+        page.locator('.mom-photo-wrap .mom-reaction-chip').filter(has_text='🤮 1').wait_for()
+        page.locator('.mom-post-discussion .mom-reaction-chip').filter(has_text='❤️ 2').click()
+        page.locator('.mom-reactor-row').get_by_text('SPC',exact=True).wait_for()
+        assert page.locator('.mom-reactor-row').count()==2
+        assert page.locator('.mom-reactor-row').get_by_text('VJG',exact=True).count()==0
+        page.locator('.mom-reactors-tabs').get_by_role('button',name='All 3 reactions').click()
+        assert page.locator('.mom-reactor-row').count()==3
+        assert page.locator('.mom-reactor-row').get_by_text('VJG',exact=True).is_visible()
+        page.locator('.mom-reactors-tabs').get_by_role('button',name='LOL: 1').click()
+        assert page.locator('.mom-reactor-row').count()==1
+        assert page.locator('.mom-reactor-row').get_by_text('VJG',exact=True).is_visible()
+        page.locator('.mom-reactors-dialog .mom-close').click()
+        page.locator('.mom-photo-wrap .mom-reaction-chip').filter(has_text='🤮 1').click()
+        page.locator('.mom-reactor-row').get_by_text('GPS',exact=True).wait_for()
+        assert page.locator('.mom-reactor-row').count()==1
+        assert page.evaluate('window.reactionWrites')==2
+        assert page.evaluate("window.reactorReads.at(-1).startsWith('moment_photo:')")
         page.evaluate("window.allowed=false;window.authChange('SIGNED_OUT')")
+        assert not page.locator('.mom-reactors-dialog').is_visible()
+        assert page.locator('.mom-reactor-row').count()==0
         assert not page.locator('#epic-moments-page').is_visible()
         assert page.locator('.mom-post').count()==0
-        print('PASS: compact disclosure defaults, mobile archive controls, draft preservation, filter reset, automatic edit expansion, verified private Moments, preserved original, illustrated palette, private viewer-only alternate view, authorized saved default, independent photo/post threads and emoji palette, editing, signout clears private content')
+        print('PASS: tappable reaction counts, read-only player roster, emoji filtering, independent per-photo reactions, signout clears roster, compact disclosure defaults, mobile archive controls, draft preservation, filter reset, automatic edit expansion, verified private Moments, preserved original, illustrated palette, private viewer-only alternate view, authorized saved default, independent photo/post threads and emoji palette, editing, signout clears private content')
     finally:
         page.close()
 

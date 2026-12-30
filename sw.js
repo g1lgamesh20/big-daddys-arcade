@@ -1,11 +1,11 @@
 
-const CACHE = 'hall-of-legends-v89-moments-compact-tools';
+const CACHE = 'hall-of-legends-v90-moments-reaction-details';
 
 const FILES = [
   './',
   './index.html',
-  './epic-moments.js?v=moments-compact-tools-20261230',
-  './epic-moments.css?v=moments-compact-tools-20261230',
+  './epic-moments.js?v=moments-reaction-details-20261230',
+  './epic-moments.css?v=moments-reaction-details-20261230',
   './trophy-unlock.js?v=moments-20261230',
   './trophy-unlock.css?v=trophy-stability-20261229',
   './style.css',
@@ -16,8 +16,8 @@ const FILES = [
   './arcade-scroll-performance.js?v=scroll-performance-20261223',
   './script.js',
   './guy-night-permanent-awards.js?v=everyday-hero-20261223',
-  './player-pass-preview.js?v=moments-compact-tools-20261230',
-  './player-pass-startup.js?v=moments-compact-tools-20261230',
+  './player-pass-preview.js?v=moments-reaction-details-20261230',
+  './player-pass-startup.js?v=moments-reaction-details-20261230',
   './player-pass-integration.js?v=trophy-stability-20261229',
   './player-pass-ui.js?v=trophy-stability-20261229',
   './arcade-news-operator.js?v=news-touch-fix-20261228',

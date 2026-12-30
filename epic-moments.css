@@ -5,8 +5,8 @@
 #arcade-community-toggle{background:#311506;color:#ffb256;border:2px solid #ff8500;box-shadow:0 0 14px #ff700088,inset 0 0 12px #ff85003d}
 #arcade-moments-open{background:#071c3c;color:#8bd5ff;border:2px solid #258dff;box-shadow:0 0 17px #0076ff99,inset 0 0 12px #2799ff40}
 .legends-destinations button:focus-visible,.mom-page button:focus-visible,.mom-thread button:focus-visible,.mom-thread-actions button:focus-visible{outline:3px solid #a4ff69;outline-offset:2px}
-.mom-page,.mom-thread,.mom-viewer{box-sizing:border-box;max-width:min(100vw - 20px,640px);width:640px;max-height:94dvh;overflow:auto;border:2px solid #227dff;border-radius:18px;background:radial-gradient(ellipse at 50% 0,#172449,#090b1e 55%);box-shadow:0 0 30px #167dffb3;color:#f6f3ff;padding:15px;font-family:system-ui,sans-serif;text-align:left;overscroll-behavior:contain}
-.mom-page::backdrop,.mom-thread::backdrop,.mom-viewer::backdrop{background:#05020beb}
+.mom-page,.mom-thread,.mom-viewer,.mom-reactors-dialog{box-sizing:border-box;max-width:min(100vw - 20px,640px);width:640px;max-height:94dvh;overflow:auto;border:2px solid #227dff;border-radius:18px;background:radial-gradient(ellipse at 50% 0,#172449,#090b1e 55%);box-shadow:0 0 30px #167dffb3;color:#f6f3ff;padding:15px;font-family:system-ui,sans-serif;text-align:left;overscroll-behavior:contain}
+.mom-page::backdrop,.mom-thread::backdrop,.mom-viewer::backdrop,.mom-reactors-dialog::backdrop{background:#05020beb}
 .mom-top{display:flex;justify-content:flex-end;margin:0 0 14px}
 .mom-close{background:#17233d;border:1px solid #7eacff;border-radius:9px;padding:9px 12px;color:white;font-weight:900;cursor:pointer;min-height:40px}
 .mom-banner{position:relative;width:min(100% - 20px,440px);margin:4px auto 24px;border:2px solid #16bcff;border-radius:12px;box-shadow:0 0 5px #d0f8ff,0 0 11px #00b7ff,0 0 25px #007cff,0 0 38px #1b54ffad,0 0 50px #ff85002b;background:#070c20;padding:0;overflow:hidden}
@@ -16,7 +16,7 @@
 .mom-status,.mom-note{color:#b9d3ff;font-size:13px;line-height:1.45;white-space:pre-wrap}
 .mom-status:empty{display:none}
 .mom-compose,.mom-post,.mom-filter{border:1px solid #3d80e4;background:#100f28;border-radius:13px;padding:14px;margin-bottom:14px;box-sizing:border-box}
-.mom-compose h2,.mom-archive-title,.mom-thread h2{color:#7ecaff;font-size:18px;font-weight:900;letter-spacing:.06em;margin:0 0 12px}
+.mom-compose h2,.mom-archive-title,.mom-thread h2,.mom-reactors-dialog h2{color:#7ecaff;font-size:18px;font-weight:900;letter-spacing:.06em;margin:0 0 12px}
 .mom-label{display:block;font-size:12px;font-weight:800;color:#dceaff;margin:10px 0}
 .mom-label input,.mom-label textarea,.mom-label select,.mom-comment-form textarea{display:block;width:100%;box-sizing:border-box;background:#090d20;color:white;border:1px solid #6ba7ff;border-radius:7px;padding:11px;font:500 16px/1.4 system-ui,sans-serif;margin:5px 0 0}
 .mom-label textarea,.mom-comment-form textarea{resize:vertical;min-height:86px}
@@ -45,7 +45,7 @@
 .mom-comment strong{color:#ffce66;margin-right:10px}
 .mom-comment button{font-size:10px;min-height:30px}
 .mom-comment-form textarea{margin-bottom:8px}
-.mom-thread .mom-close,.mom-viewer .mom-close{display:block;margin-left:auto;margin-bottom:8px}
+.mom-thread .mom-close,.mom-viewer .mom-close,.mom-reactors-dialog .mom-close{display:block;margin-left:auto;margin-bottom:8px}
 .legends-inbox-item.mom-summary{border-left-color:#258dff}
 @media(prefers-reduced-motion:reduce){.mom-page *,.mom-thread *,.legends-destinations *{animation:none!important;transition:none!important}}
 
@@ -137,3 +137,17 @@
 .mom-page .mom-archive-controls>button{padding:9px 5px;font-size:clamp(10px,2.6vw,13px)}
 .mom-page .mom-view-all{color:#b9d9ff;background:#142745;border:2px solid #508edf;box-shadow:0 0 7px #1677ff55,inset 0 0 8px #1b64c42c}
 .mom-page .mom-archive-controls>button:focus-visible,.mom-page .mom-compose-toggle:focus-visible{outline:3px solid #a4ff69;outline-offset:2px}
+
+/* Visible reaction chips are read-only shortcuts to the current player list. */
+.mom-preview-reactions{gap:7px;margin:6px 0;align-items:center}
+.mom-reaction-chip{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:34px;box-sizing:border-box;border:1px solid #83d9ff;border-radius:999px;padding:5px 10px;background:#182e52;color:#e4f6ff;font:800 14px/1.2 system-ui,sans-serif;box-shadow:0 0 7px #32bfff45;cursor:pointer;touch-action:manipulation}
+.mom-reaction-chip:hover,.mom-reaction-chip:focus-visible{border-color:#bceeff;background:#235085;box-shadow:0 0 10px #33caff9b}
+.mom-reactors-dialog{border:3px solid #78dfff;box-shadow:0 0 5px #c7faff,0 0 24px #168bffbd,inset 0 0 16px #2489ff50;width:400px;max-width:calc(100vw - 20px);max-height:78dvh}
+.mom-reactors-context{color:#a8d5ff;font-size:13px;margin:0 0 12px;overflow-wrap:anywhere}
+.mom-reactors-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.mom-reactors-tabs:empty{display:none}
+.mom-reactors-tabs button{min-height:38px;min-width:42px;font-size:13px}
+.mom-reactors-tabs button[aria-pressed=true]{border:2px solid #83deff;background:#194c83;box-shadow:0 0 8px #159dff99}
+.mom-reactor-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 9px;border-bottom:1px solid #314571;color:#f0f7ff;font-size:14px}
+.mom-reactor-row strong{color:#ffdc8c;overflow-wrap:anywhere}
+.mom-reactor-emoji{white-space:normal;color:#bde7ff;text-align:right}
