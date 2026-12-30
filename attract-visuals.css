@@ -348,3 +348,36 @@
  .attract-chest-lid{transform:perspective(160px) rotateX(-112deg)}.attract-chest-rays{opacity:.8}.attract-chest-scene .attract-trophy-icon{opacity:1;transform:translate(-50%,-45%)}
  .attract-warp-field i{opacity:.8;transform:translate(-50%,-50%) scale(calc(.1 + var(--i,0)*.16)) rotate(45deg)}
 }
+
+/* Three passive original raster-animation scenes; canvas artwork is rendered at 384×216. */
+.arcade-attract[data-attract-mode="neon-highway"] .arcade-attract-inner,
+.arcade-attract[data-attract-mode="cabinet-parade"] .arcade-attract-inner,
+.arcade-attract[data-attract-mode="pinball-frenzy"] .arcade-attract-inner{
+ box-sizing:border-box;width:min(100%,920px,110dvh);min-height:0;max-height:calc(100dvh - 24px);
+ padding:clamp(9px,2.1vh,24px) clamp(8px,2.5vw,22px);gap:clamp(4px,1.1vh,9px);
+}
+.arcade-attract[data-attract-mode="neon-highway"] .arcade-attract-inner{border:3px solid #ff8cde;background:radial-gradient(ellipse at top,#461744,#130921 70%);box-shadow:0 0 7px #ffb6f5,0 0 28px #ff49bf9c,0 0 47px #f85ef643,inset 0 0 24px #ff45a943}
+.arcade-attract[data-attract-mode="cabinet-parade"] .arcade-attract-inner{border:3px solid #6befff;background:radial-gradient(ellipse at 50% 0,#24426e,#0c122e 68%);box-shadow:0 0 8px #b8f8ff,0 0 31px #32c9ff9c,0 0 47px #f052dc4d,inset 0 0 23px #248aff38}
+.arcade-attract[data-attract-mode="pinball-frenzy"] .arcade-attract-inner{border:3px solid #ffe37a;background:radial-gradient(ellipse at top,#45305d,#13091f 70%);box-shadow:0 0 8px #fff4b0,0 0 30px #ffc04e85,0 0 46px #aa78ff53,inset 0 0 24px #be8aff3b}
+.attract-retro-stage{gap:clamp(5px,1.15vh,14px);min-width:0}
+.attract-retro-title{font:950 clamp(20px,4.9vw,48px)/1.03 Impact,'Arial Black',system-ui,sans-serif;letter-spacing:.075em;text-align:center;margin:0;max-width:100%;overflow-wrap:anywhere}
+.attract-highway-stage .attract-retro-title{color:#ffb6e0;text-shadow:0 0 9px #ff55c0,2px 2px #7d185d}
+.attract-cabinet-stage .attract-retro-title{color:#a9f6ff;text-shadow:0 0 9px #26baff,2px 2px #2d448d}
+.attract-pinball-stage .attract-retro-title{color:#ffe38f;text-shadow:0 0 9px #f5ad50,2px 2px #985215}
+.attract-retro-canvas{display:block;box-sizing:border-box;width:min(100%,840px,92dvh);height:auto;aspect-ratio:16/9;max-width:100%;border:2px solid #e6bcff;border-radius:8px;background:#080b20;image-rendering:crisp-edges;image-rendering:pixelated;box-shadow:0 0 0 3px #080916,0 0 14px #ac65ff8a;touch-action:none}
+.attract-highway-stage .attract-retro-canvas{border-color:#ff7bd1;box-shadow:0 0 0 3px #100921,0 0 16px #ff49b88a}
+.attract-cabinet-stage .attract-retro-canvas{border-color:#7ae8ff;box-shadow:0 0 0 3px #080b1d,0 0 16px #49c3ff87}
+.attract-pinball-stage .attract-retro-canvas{border-color:#f6dc92;box-shadow:0 0 0 3px #10091a,0 0 16px #ffbd5685}
+.attract-retro-caption{font:900 clamp(12px,2.8vw,20px)/1.16 system-ui,sans-serif;color:#e1f7ff;text-shadow:0 0 8px #5fd6ff;margin:0;text-transform:uppercase;max-width:100%;overflow-wrap:anywhere;text-align:center}
+.attract-retro-caption:empty{display:none}
+@media(max-height:500px){
+ .attract-retro-title{font-size:clamp(18px,3.7vw,28px);letter-spacing:.06em}
+ .attract-retro-canvas{width:min(100%,86dvh)}
+ .attract-retro-caption{font-size:12px}
+ .arcade-attract[data-attract-mode="neon-highway"] .arcade-attract-prompt,
+ .arcade-attract[data-attract-mode="cabinet-parade"] .arcade-attract-prompt,
+ .arcade-attract[data-attract-mode="pinball-frenzy"] .arcade-attract-prompt{font-size:11px;margin:2px 0 0}
+ .arcade-attract[data-attract-mode="neon-highway"] .arcade-attract-exit,
+ .arcade-attract[data-attract-mode="cabinet-parade"] .arcade-attract-exit,
+ .arcade-attract[data-attract-mode="pinball-frenzy"] .arcade-attract-exit{font-size:11px;margin:1px 0 0;padding:5px 10px}
+}
