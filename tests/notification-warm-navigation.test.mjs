@@ -10,7 +10,7 @@ const navigation=fs.readFileSync(new URL('../notification-navigation.js',import.
 function page({hidden=false,hash='',overlay=false}={}){
  const events={},docEvents={},actions=[],nodes=new Map(),loc={origin,pathname:'/big-daddys-arcade/',hash,href:base+hash,assign:u=>actions.push(['assign',u]),reload:()=>actions.push(['reload'])};
  function node(id,extra={}){const n={hidden:true,click:()=>actions.push(['click',id]),scrollIntoView:()=>actions.push(['scroll',id]),...extra};nodes.set(id,n);return n;}
- node('arcade-news-open');node('legends-hub-entry');node('legends-feed-tab');node('medal-feed');
+ node('arcade-news-open');node('legends-hub-entry');node('legends-feed-tab');node('legends-community-activity');
  node('achievement-showcase-dialog',{hidden:!overlay});node('achievement-showcase-close',{click:()=>{nodes.get('achievement-showcase-dialog').hidden=true;actions.push(['close','achievement']);}});
  node('arcade-duel-entry');node('arcade-attract',{hidden:true});
  const document={hidden,readyState:'complete',getElementById:id=>nodes.get(id),querySelector:()=>null,addEventListener:(k,f)=>docEvents[k]=f};
@@ -20,7 +20,7 @@ function page({hidden=false,hash='',overlay=false}={}){
 }
 test('hidden app defers a notification hash until the first visible resume',()=>{
  const p=page({hidden:true});p.click('#medals?score=123');p.hash('#medals?score=123');assert.equal(p.actions.length,0);
- p.show();assert.equal(p.ctx.arcadePendingMedal,'123');assert.ok(p.actions.some(x=>x[0]==='scroll'&&x[1]==='medal-feed'));
+ p.show();assert.equal(p.ctx.arcadePendingMedal,'123');assert.ok(p.actions.some(x=>x[0]==='scroll'&&x[1]==='legends-community-activity'));
 });
 test('same target reopens after another click even while suspended',()=>{
  const p=page({hash:'#news'});assert.equal(p.actions.length,1);p.document.hidden=true;p.click('#news');assert.equal(p.actions.length,1);p.show();assert.equal(p.actions.length,2);
