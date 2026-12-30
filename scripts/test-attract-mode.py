@@ -240,6 +240,43 @@ def test(browser,url):
     page.close()
     print('PASS: inactive games and empty badge list skipped')
 
+def test_rival_embers(browser):
+    # Isolate the actual home rival card and its original inline styles. No live requests.
+    html=(ROOT/'index.html').read_text()
+    css_start=html.index('/* Contained arcade fire:')
+    css_end=html.index('</style>',css_start)
+    card_start=html.index('<section id="arcade-duel-entry"')
+    card_end=html.index('</section>',card_start)+len('</section>')
+    page=browser.new_page(viewport={'width':390,'height':844})
+    try:
+        page.set_content('<html><head><style>body{margin:10px}'
+                         +html[css_start:css_end]+'</style></head><body>'+html[card_start:card_end]+'</body></html>')
+        card=page.locator('#arcade-duel-entry')
+        layer=card.locator('.arcade-rival-embers')
+        assert layer.get_attribute('aria-hidden')=='true'
+        assert layer.locator('i').count()==16 and layer.locator('.rival-spark').count()==4
+        assert layer.evaluate("el=>getComputedStyle(el).pointerEvents")=='none'
+        assert layer.locator('i').first.evaluate("el=>getComputedStyle(el).animationName")=='arcade-rival-ember-rise'
+        assert card.evaluate("el=>getComputedStyle(el).overflow")=='hidden'
+        link=card.locator('a')
+        assert link.get_attribute('href')=='./duel.html'
+        assert link.evaluate("el=>{const r=el.getBoundingClientRect();return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('a')===el;}")
+        before=card.bounding_box()
+        card.evaluate("el=>el.classList.add('arcade-fx-offscreen')")
+        assert layer.locator('i').first.evaluate("el=>getComputedStyle(el).animationPlayState")=='paused'
+        card.evaluate("el=>el.classList.remove('arcade-fx-offscreen')")
+        page.evaluate("document.documentElement.classList.add('arcade-scroll-active')")
+        assert layer.locator('i').first.evaluate("el=>getComputedStyle(el).animationPlayState")=='paused'
+        page.evaluate("document.documentElement.classList.remove('arcade-scroll-active')")
+        assert layer.locator('i').first.evaluate("el=>getComputedStyle(el).animationPlayState")=='running'
+        page.emulate_media(reduced_motion='reduce')
+        assert layer.evaluate("el=>getComputedStyle(el).display")=='none'
+        after=card.bounding_box()
+        assert abs(before['height']-after['height'])<1,(before,after)
+    finally:
+        page.close()
+    print('PASS: rival cinders/sparks, preserved link/height, offscreen, scroll and reduced-motion controls')
+
 def main():
     with TemporaryDirectory() as folder:
         directory=Path(folder)
@@ -252,6 +289,7 @@ def main():
                 browser=p.chromium.launch(channel='chrome',headless=True)
                 try:
                     test(browser,url)
+                    test_rival_embers(browser)
                 finally:
                     browser.close()
         finally:
