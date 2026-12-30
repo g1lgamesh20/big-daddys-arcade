@@ -3945,17 +3945,17 @@
       ]
     },
     "50229": {
-      "score": 1929,
+      "score": 2628,
       "scoring_rule": "points:descending",
       "holders": [
-        "SPC"
+        "DON"
       ],
       "game": "Hopping Mappy",
       "winning_scores": [
         {
-          "player": "SPC",
-          "score": 1929,
-          "score_id": "402501",
+          "player": "DON",
+          "score": 2628,
+          "score_id": "402663",
           "game": "Hopping Mappy"
         }
       ]

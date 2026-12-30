@@ -3769,6 +3769,25 @@
       "starting_champion_evidence": "pre_start_approved_iscored_score_snapshot",
       "gold_level": true,
       "win_rule": "strictly_greater_than_locked_starting_champion_score"
+    },
+    {
+      "verified_at": "2026-12-30T14:35:24.132Z",
+      "id": "moments_submission:DON:1",
+      "type": "moments_submission",
+      "name": "For the Record",
+      "player": "DON",
+      "date": "2026-12-30",
+      "verification_method": "server_verified_player_pass_moments",
+      "milestone": 1
+    },
+    {
+      "id": "social_give_props:POD:1",
+      "type": "social_give_props",
+      "name": "Props Giver",
+      "player": "POD",
+      "date": "2026-12-30",
+      "verification_method": "prospective_server_recorded_social_event_self_entered_initials",
+      "milestone": 1
     }
   ],
   "verified_plays": [

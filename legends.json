@@ -1,22 +1,22 @@
 {
-  "updated_at": "2026-12-30T14:30:38.468260+00:00",
+  "updated_at": "2026-12-30T15:16:37.902610+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
     {
       "player": "DON",
-      "points": 22892,
+      "points": 22902,
       "games": 238,
-      "gold": 157,
-      "silver": 63,
+      "gold": 158,
+      "silver": 62,
       "bronze": 11
     },
     {
       "player": "SPC",
-      "points": 11270,
+      "points": 11260,
       "games": 118,
-      "gold": 73,
-      "silver": 30,
+      "gold": 72,
+      "silver": 31,
       "bronze": 12
     },
     {
@@ -2104,12 +2104,12 @@
       "rank": 1
     },
     {
-      "player": "SPC",
+      "player": "DON",
       "game": "Hopping Mappy",
       "game_id": "50229",
-      "score": 1929,
-      "date": "2026-12-29 14:37:01",
-      "score_id": "402501",
+      "score": 2628,
+      "date": "2026-12-29 21:10:11",
+      "score_id": "402663",
       "rank": 1
     },
     {
@@ -5074,12 +5074,12 @@
     },
     {
       "kind": "champion",
-      "player": "SPC",
+      "player": "DON",
       "game": "Hopping Mappy",
       "game_id": "50229",
-      "score": 1929,
-      "date": "2026-12-29 14:37:01",
-      "score_id": "402501",
+      "score": 2628,
+      "date": "2026-12-29 21:10:11",
+      "score_id": "402663",
       "rank": 1
     },
     {
@@ -6886,6 +6886,15 @@
     },
     {
       "kind": "recent",
+      "player": "DON",
+      "game": "Hopping Mappy",
+      "game_id": "50229",
+      "score": 2628,
+      "date": "2026-12-29 21:10:11",
+      "score_id": "402663"
+    },
+    {
+      "kind": "recent",
       "player": "SPC",
       "game": "Mouse Trap",
       "game_id": "50930",
@@ -6982,15 +6991,6 @@
       "score": 29400,
       "date": "2026-12-28 17:38:31",
       "score_id": "402076"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "DONKEY KONG JR.",
-      "game_id": "50033",
-      "score": 12600,
-      "date": "2026-12-28 17:13:31",
-      "score_id": "402069"
     }
   ],
   "total_games": 309,
@@ -7099,8 +7099,8 @@
       "GPS": 100
     },
     "2026-12-30": {
-      "DON": 22892,
-      "SPC": 11270,
+      "DON": 22902,
+      "SPC": 11260,
       "VJG": 9381,
       "DAY": 3592,
       "KAK": 3008,
