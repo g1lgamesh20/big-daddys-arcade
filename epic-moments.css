@@ -96,3 +96,15 @@
 .mom-thread{border:3px solid #78dfff;box-shadow:0 0 5px #c7faff,0 0 24px #168bffbd,inset 0 0 16px #2489ff50}
 .mom-page .mom-thread-actions .mom-props{box-shadow:0 0 6px #ff64c44d,inset 0 0 6px #ff64c42b}
 .mom-page .mom-thread-actions .mom-say{box-shadow:0 0 6px #39cfed4d,inset 0 0 6px #39cfed2b}
+
+/* Match the previous wide-halo Intense Mode, using pure neon/electric-blue light. */
+.mom-banner{box-sizing:border-box;width:min(calc(100% - 18px),440px);margin:24px auto 42px;padding:5px;border:4px solid transparent;background:linear-gradient(#071a37,#081126) padding-box,conic-gradient(from 35deg,#e4fcff,#30edff,#008eff,#0c35ff,#6edfff,#00c8ff,#e4fcff) border-box;box-shadow:0 0 0 3px #8eedffde,0 0 0 8px #008bff99,0 0 22px 12px #00cfffcc,0 0 55px 21px #0067ffb8,0 0 88px 30px #163dff88,inset 0 0 34px #17caff99}
+@media(prefers-reduced-motion:no-preference){.mom-banner{animation:mom-intense-blue 5s ease-in-out infinite alternate}@keyframes mom-intense-blue{to{box-shadow:0 0 0 4px #aef7ffe9,0 0 0 12px #009dffad,0 0 34px 17px #00dcffda,0 0 75px 28px #135cffbf,0 0 105px 39px #004dff9f,inset 0 0 44px #32d8ffbb}}}
+.mom-content,.mom-compose,.mom-label,.mom-filter{min-width:0;max-width:100%;box-sizing:border-box}
+.mom-label input,.mom-label textarea,.mom-label select{min-width:0;max-width:100%}
+.mom-label input[type=date]{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;-webkit-appearance:none;appearance:none;min-height:44px}
+.mom-label input[type=date]::-webkit-date-and-time-value{text-align:left;min-width:0}
+.mom-label input[type=date]::-webkit-datetime-edit{min-width:0;max-width:100%;overflow:hidden}
+.legends-inbox-item .hub-social-meta{display:block;margin:3px 0;color:#bac8e0;font-size:11px}
+.legends-inbox-item .hub-social-message{white-space:pre-wrap;overflow-wrap:anywhere}
+.hub-older-activity{display:block;width:100%;margin:10px 0}

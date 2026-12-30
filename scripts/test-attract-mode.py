@@ -338,7 +338,7 @@ def test_unified_legends_hub(browser, url):
     window.testWrites=[];
     window.arcadeFormatScore=x=>String(x.score);
     window.arcadeVisiblePoll=(fn)=>({initial:Promise.resolve().then(fn),refresh:()=>fn()});
-    window.arcadeReadFeed=async path=>({ok:true,json:async()=>path==='medals.json'?{alerts:[{id:456,player:'SPC',game:'Zoo Keeper',score:1000,medal:'gold',date:'2026-12-29T12:00:00Z'}]}:path==='arcade-records.json'?{records:[]}:{schema_version:1,awards:[]}});
+    window.arcadeReadFeed=async path=>({ok:true,json:async()=>path==='medals.json'?{alerts:[{id:456,player:'SPC',game:'Zoo Keeper',score:1000,medal:'gold',date:'2026-12-29T12:00:00Z'},{id:457,player:'DON',game:'Gauntlet',score:1200,medal:'silver',date:'2026-12-28T12:00:00Z'}]}:path==='arcade-records.json'?{records:[]}:{schema_version:1,awards:[{id:'daily_champion:DON:2026-12-28',type:'daily_champion',player:'DON',name:'Daily Champion',game:'Gauntlet',date:'2026-12-28'},{id:'daily_champion:SPC:2026-12-29',type:'daily_champion',player:'SPC',name:'Daily Champion',game:'Zoo Keeper',date:'2026-12-29'}]}});
     window.turnstile={render:(el,options)=>{options.callback('mock-turnstile');return 1},remove:()=>{},reset:()=>{}};
     window.fetch=async (path,opts={})=>{
       path=String(path);
@@ -352,8 +352,10 @@ def test_unified_legends_hub(browser, url):
     page.on('pageerror',lambda error: print('HUB BROWSER ERROR:',error))
     try:
         page.goto(url.rsplit('/',1)[0]+'/')
+        page.evaluate("localStorage.setItem('legends-activity-scope-v1','mine')")
         medal_styles='\n'.join(line for line in html.splitlines() if line.startswith('#legends-community-activity .medal-card'))
         page.set_content('<style>[hidden]{display:none!important}.arcade-social-overlay,.arcade-community-dialog{position:fixed;inset:0;background:#fff;z-index:1000;overflow:auto}'+medal_styles+'</style><link rel="stylesheet" href="/epic-moments.css">'+markup+'<script>'+mock+'</script><script>'+social+'</script><script>'+unified+'</script>')
+        assert page.locator('[data-activity-scope="everyone"]').get_attribute('aria-pressed')=='true'
         assert not page.locator('#legends-feed-tab').is_visible()
         assert not page.locator('#legends-inbox-tab').is_visible()
         assert page.locator('#legends-hub-inbox-panel').is_visible()
@@ -413,7 +415,40 @@ def test_unified_legends_hub(browser, url):
         page.evaluate("window.arcadePendingMedal='456';window.dispatchEvent(new Event('arcade-medal-link'))")
         assert medal.get_attribute('data-notification-highlight')=='true'
         assert page.evaluate('window.arcadePendingMedal') is None
-        print('PASS: single Hub, preserved medal Props and comments, Trash Talk All, scope and deep links')
+        # Everyone contains incoming, outgoing, third-party and original posts.
+        page.evaluate("""()=>{
+          const d='2026-12-30T12:00:00Z';
+          window.arcadeHubSocialItems=[
+            {id:'incoming',kind:'props',target:'score:457',actor:'SPC',reaction:'poop',date:d},
+            {id:'outgoing',kind:'comment',target:'score:456',actor:'DON',recipient:'SPC',message:'Great game',date:d},
+            {id:'thirdparty',kind:'props',target:'award:example:SPC',actor:'VJG',recipient:'SPC',reaction:'heart',date:d},
+            {id:'mine-post',kind:'community',target:'community:1',actor:'DON',message:'Hello all',date:d},
+            {id:'other-post',kind:'community',target:'community:2',actor:'SPC',message:'Hi everyone',date:d},
+            {id:'moment',kind:'moment',target:'moment:00000000-0000-4000-8000-000000000001',actor:'VJG',title:'Memories',date:d},
+            {id:'incoming-comment',kind:'comment',target:'moment_photo:00000000-0000-4000-8000-000000000002:0',actor:'VJG',recipient:'DON',message:'Nice photo!',date:d}
+          ];window.arcadeHubSocialState={ready:true,more:false,error:false};
+          window.dispatchEvent(new CustomEvent('arcade-player-pass-activated',{detail:{source:'verified_session_restore',player:'DON'}}));
+        }""")
+        page.locator('[data-inbox-filter="social"]').click()
+        list=page.locator('#legends-community-activity')
+        assert list.locator('[data-social-activity-id]').count()==7
+        assert 'SPC → DON' in list.locator('[data-social-activity-id="incoming"]').inner_text()
+        assert 'DON → SPC' in list.locator('[data-social-activity-id="outgoing"]').inner_text()
+        page.locator('[data-activity-scope="mine"]').click()
+        assert sorted(list.locator('[data-social-activity-id]').evaluate_all("(nodes)=>nodes.map(n=>n.dataset.socialActivityId)"))==['incoming','incoming-comment','mine-post']
+        page.locator('[data-inbox-filter="medals"]').click()
+        assert list.locator('[data-notification-score="457"]').count()==1
+        assert list.locator('[data-notification-score="456"]').count()==0
+        page.locator('[data-inbox-filter="achievements"]').click()
+        assert list.get_by_text('DON • Gauntlet',exact=False).count()==1
+        assert list.get_by_text('SPC • Zoo Keeper',exact=False).count()==0
+        page.locator('[data-activity-scope="everyone"]').click()
+        assert list.get_by_text('SPC • Zoo Keeper',exact=False).count()==1
+        page.locator('[data-inbox-filter="social"]').click()
+        assert list.locator('[data-social-activity-id]').count()==7
+        page.evaluate("window.dispatchEvent(new Event('arcade-player-pass-verification-failed'))")
+        assert list.locator('[data-social-activity-id]').count()==0
+        print('PASS: single Hub, existing social dialogs, Everyone default, full social timeline, personal incoming-only filtering, medals/trophies and privacy')
     finally:
         page.close()
 
@@ -443,7 +478,7 @@ def test_private_moments(browser,url):
             if(a==='react'){thread.mine=p.reaction;thread.reactions={[p.reaction]:1};}
             return {data:{ok:true,...thread}};
           };
-          const supabase={rpc,auth:{onAuthStateChange:fn=>{window.authChange=fn},getUser:async()=>({data:{user:{id:'00000000-0000-4000-8000-000000000001'}}})},
+          const supabase={rpc,functions:{invoke:async(name)=>({data:{ok:true,items:window.saved.map(x=>({id:x.id,kind:'moment',target:'moment:'+x.id,actor:x.player,date:x.created_at,title:x.title})),more:false}})},auth:{onAuthStateChange:fn=>{window.authChange=fn},getUser:async()=>({data:{user:{id:'00000000-0000-4000-8000-000000000001'}}})},
             storage:{from:()=>({upload:async(path,blob)=>{window.uploads.push({path,type:blob.type,size:blob.size});window.mediaBlobs[path]=blob;return {}},download:async(path)=>({data:window.mediaBlobs[path]}),remove:async()=>({})})}};
           const {mountArcadeMoments}=await import('/epic-moments.js');mountArcadeMoments({supabase});
         }""")
@@ -454,6 +489,12 @@ def test_private_moments(browser,url):
         page.evaluate('window.allowed=true')
         page.locator('#arcade-moments-open').click()
         page.locator('#moments-composer').wait_for()
+        for width in [390,320]:
+            page.set_viewport_size({'width':width,'height':844})
+            form=page.locator('#moments-composer').bounding_box()
+            date_field=page.locator('#moments-composer input[type="date"]').bounding_box()
+            assert date_field['x']>=form['x'] and date_field['x']+date_field['width']<=form['x']+form['width']+1
+        page.set_viewport_size({'width':390,'height':844})
         page.locator('#moments-composer input[name="title"]').fill('A hilarious night')
         page.locator('#moments-composer textarea').fill('A lasting memory')
         page.locator('#moments-composer input[name="event_day"]').fill('2020-01-02')
@@ -477,7 +518,9 @@ def test_private_moments(browser,url):
                 b=actions.locator('.mom-say').bounding_box()
                 assert abs(a['y']-b['y'])<1 and a['x']+a['width']<=b['x']+1
         page.set_viewport_size({'width':390,'height':844})
-        assert page.locator('.mom-banner').evaluate("(el)=>getComputedStyle(el).paddingTop")=='4px'
+        assert page.locator('.mom-banner').evaluate("(el)=>getComputedStyle(el).paddingTop")=='5px'
+        assert page.locator('.mom-banner').evaluate("(el)=>getComputedStyle(el).borderTopWidth")=='4px'
+        assert page.locator('.mom-banner').evaluate("(el)=>(getComputedStyle(el).boxShadow.match(/rgba?/g)||[]).length")>=5
         assert page.locator('.mom-page').evaluate("(el)=>getComputedStyle(el).borderTopWidth")=='3px'
         page.locator('.mom-style-toggle').click()
         page.locator('.mom-photo-visual img').wait_for()
