@@ -1,5 +1,5 @@
 /* Production-only public configuration; NOT an Edge Function secret. */
-import {mountDailyRetroTrivia} from "./daily-retro-trivia.js?v=foreground-20261229";
+import {mountDailyRetroTrivia} from "./daily-retro-trivia.js?v=attract-legends-20261230";
 import {mountDuelSlogans} from './duel-slogan-settings.js?v=20261208';
 import {mountDuelHomeReminder} from "./duel-home-reminder.js?v=label-cleanup-20261207";
 import { mountArcadePlayerPass } from "./player-pass-integration.js?v=trophy-stability-20261229";

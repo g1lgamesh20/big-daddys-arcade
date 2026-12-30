@@ -1159,7 +1159,7 @@ window.arcadeAttachLegacyScoreActions=(card,scoreId,player,game)=>{
   const openButton=document.querySelector('#trophy-hunters-open');
   const closeButton=document.querySelector('#trophy-hunters-close');
   if(!section||!podium||!all||!dialog||!openButton||!closeButton)return;
-  let rankings={},histories={},previousFocus=null,selectedMode='competitive',seasonYear=window.arcadeTrophyPoints.seasonYear(),snapshotReady=false,archive=null;
+  let rankings={},histories={},previousFocus=null,selectedMode='competitive',seasonYear=window.arcadeTrophyPoints.seasonYear(),snapshotReady=false,archive=null,snapshotDay=null;
   const modes=window.arcadeTrophyPoints,modeButtons=[...dialog.querySelectorAll('[data-trophy-ranking]')];
   const intro=document.querySelector('#trophy-hunters-mode-description'),archiveBox=document.querySelector('#trophy-season-archive'),archiveList=document.querySelector('#trophy-season-archive-list');
   const files={competitive:'trophy-hunter-competitive-rank-history.json',legacy:'trophy-hunter-point-rank-history.json',classic:'trophy-hunter-classic-rank-history.json',season:'trophy-hunter-season-rank-history.json'};
@@ -1180,6 +1180,13 @@ window.arcadeAttachLegacyScoreActions=(card,scoreId,player,game)=>{
   });
 
   // Competition ranks: 1, 1, 3, not dense ranks 1, 1, 2.
+  // Read-only projection of the already-computed official Season ranking. No refresh or mode changes.
+  window.arcadeReadAttractSeason=()=>{
+    const year=modes.seasonYear();
+    if(Number(modes.easternDay().slice(0,4))<modes.FIRST_SEASON)return {year,state:'upcoming',rows:[]};
+    if(!snapshotReady||year!==seasonYear)return null;
+    return {year,state:'active',asOf:snapshotDay,rows:(rankings.season||[]).map(({rank,player,points,count})=>({rank,player,points,count}))};
+  };
   function rankPlayers(awards,mode='legacy',year=window.arcadeTrophyPoints.seasonYear()){
     return window.arcadeTrophyPoints.rankPlayers(awards,window.arcadePublicAchievementCatalog,window.arcadeCountableAwards,mode,year);
   }
@@ -1301,7 +1308,7 @@ window.arcadeAttachLegacyScoreActions=(card,scoreId,player,game)=>{
         // Never mistake legacy or previous-year observations for this mode's history.
         nextHistories[mode]=h?.schema_version===1&&h.metric===metric?h:null;
       }
-      rankings=next;histories=nextHistories;seasonYear=year;archive=rawArchive;snapshotReady=true;
+      rankings=next;histories=nextHistories;seasonYear=year;archive=rawArchive;snapshotReady=true;snapshotDay=modes.easternDay();
       render();comparison?.setSnapshot(verified,rankings.legacy);comparison?.setRankingMode(selectedMode,seasonYear);
     }catch(_){
       comparison?.markStale();

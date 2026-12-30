@@ -30,6 +30,16 @@ assert(html.includes('data-attract-stage="trivia-yesterday"'),'Yesterday trivia 
 assert(js.includes('window.arcadeTriviaAttract?.render(TRIVIA_STAGE_MS+1000)'),'Closed-day trivia gate missing');
 assert(!js.includes('OneSignal'),'Attract must never touch notifications');
 assert(!js.includes('monthly-selection-sealed'),'Must not expose mystery game');
+const expansion=fs.readFileSync('attract-legends.js','utf8');
+new vm.Script(expansion,{filename:'attract-legends.js'});
+for(const mode of ['guy-night','season-hunters','weekly-trivia','duel-results','vector-warp'])assert(html.includes('data-attract-stage="'+mode+'"'),'Missing expansion '+mode);
+assert(html.includes('attract-chest-lid')&&css.includes('@keyframes attract-chest-open'),'Missing original chest animation');
+assert(!expansion.includes('innerHTML')&&!expansion.includes('OneSignal'),'Expansion must be passive and text-safe');
+const facts=JSON.parse(fs.readFileSync('attract-fun-facts.json','utf8')).facts,tags=JSON.parse(fs.readFileSync('iscored-game-tags.json','utf8'));
+assert(facts.length>=27&&new Set(facts.map(f=>f.game_id)).size===facts.length,'Attract facts must remain distinct');
+const active=new Set(tags.active_ids.map(String));
+assert(facts.every(f=>typeof f.game_id==='string'&&new URL(f.url).protocol==='https:'&&f.fact.length<=260),'Facts must have a game ID and source');
+assert(facts.some(f=>active.has(f.game_id)&&tags.games[f.game_id]?.category==='Arcade'),'No eligible facts in current inventory');
 const count=(html.match(/id="arcade-attract"/g)||[]).length;
 assert.strictEqual(count,1,'Multiple Attract overlays');
 console.log('Attract Mode: required stages, CRT, logo, medal data, invader motion and safety checks passed');

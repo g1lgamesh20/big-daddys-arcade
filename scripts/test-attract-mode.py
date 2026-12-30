@@ -58,14 +58,14 @@ def make_fixture(directory):
     end=html.index('<script src="trivia-attract.js?',start)
     overlay=html[start:end]
     (directory/'fixture.html').write_text(
-        '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         '<style>*{box-sizing:border-box}body{margin:0;background:#080509;font-family:system-ui,sans-serif}'
         +inline+'</style><link rel="stylesheet" href="attract-visuals.css"></head><body>'
         '<input id="arcade-attract-enabled" type="checkbox"><button id="other">Play</button>'
         +overlay+FIXTURE+'<script src="trivia-attract.js"></script><script src="attract-extras.js"></script>'
-        '<script src="attract-mode.js"></script></body></html>')
-    for name in ['attract-mode.js','attract-extras.js','trivia-attract.js','attract-visuals.css',
-                 'attract-fun-facts.json','iscored-game-tags.json','arcade-olympics-history.json','epic-moments.js','epic-moments.css']:
+        '<script src="attract-legends.js"></script><script src="attract-mode.js"></script></body></html>')
+    for name in ['attract-mode.js','attract-extras.js','attract-legends.js','trivia-attract.js','attract-visuals.css',
+                 'attract-fun-facts.json','iscored-game-tags.json','guy-night-rankings.json','arcade-olympics-history.json','epic-moments.js','epic-moments.css']:
         shutil.copy(ROOT/name,directory/name)
     (directory/'assets').mkdir()
     shutil.copy(ROOT/'assets/scumbag-alley.webp',directory/'assets/scumbag-alley.webp')
@@ -757,7 +757,7 @@ def test_private_moments_attract(browser,url):
           },storage:{from:()=>({download:async(path)=>{momentDownloads.push(path);return {data:blob}}})},auth:{onAuthStateChange:fn=>{window.momentAuth=fn}}};
           const {mountMomentsAttract}=await import('/epic-moments.js');mountMomentsAttract({supabase});
         }""")
-        durations={'trivia-yesterday':24000,'fun-fact':15000,'wanted':10000,'scumbag':10000,'hero':10000,'moments':20000}
+        durations={'trivia-yesterday':24000,'fun-fact':15000,'wanted':10000,'scumbag':10000,'hero':10000,'moments':20000,'guy-night':14000,'season-hunters':14000,'weekly-trivia':14000,'duel-results':16000}
         def until(expected):
             for _ in range(40):
                 if stage(page)==expected:return
@@ -879,6 +879,125 @@ def test_trivia_rewind(browser,url):
         page.close()
 
 
+def test_legends_attract_expansion(browser,url):
+    page=browser.new_page(viewport={'width':390,'height':844})
+    errors=[]
+    page.on('pageerror',lambda e:errors.append(str(e)))
+    try:
+        page.clock.install(time=NOW)
+        page.clock.pause_at(NOW+timedelta(seconds=1))
+        page.goto(url)
+        data={'updated':'2026-12-22','levels':[{'level':10,'color':'brown'},{'level':7,'color':'purple'},{'level':5,'color':'green'},{'level':4,'color':'black'}],
+              'rows':[{'rank':i+1,'player':p,'points':1288-i*100,'level':10 if i==0 else 7 if i==1 else 5 if i<7 else 4,'rewardPending':i==0} for i,p in enumerate(['DON','SPC','RDG','DAY','FO','KAK','POD','VJG','BGR','MAB','GPS'])]}
+        page.route('**/guy-night-rankings.json',lambda route:route.fulfill(json=data))
+        page.evaluate("""()=>{
+          window.fixtureBadges=[];
+          window.__arcadeVerifiedPlayerPass=null;
+          window.duelReads=0;window.weeklyReads=0;
+          window.arcadeReadAttractDuels=async()=>{duelReads++;return [
+            {key:'d1',challenger:'DON',opponent:'GPS',winner:'GPS',game:'Fixture Bowling',detail:'GPS WINS! DON 151 — GPS 168',at:'2026-12-21T18:00:00Z'},
+            {key:'d2',challenger:'ABC',opponent:'DON',winner:null,game:'Fixture Tie',detail:'TIE GAME!',at:'2026-12-20T18:00:00Z'},
+            {key:'bad',challenger:'DON',opponent:'GPS',winner:'ABC',game:'Unverified result',detail:'Never show',at:'2026-12-22T22:00:00Z'}
+          ]};
+          window.arcadeReadAttractSeason=()=>new Date().getUTCFullYear()<2027?{year:2027,state:'upcoming',rows:[]}:{year:2027,state:'active',asOf:'2027-01-02',rows:[{rank:1,player:'VJG',points:25,count:4},{rank:1,player:'DON',points:25,count:5},{rank:3,player:'SPC',points:10,count:2}]};
+          window.arcadeReadAttractWeekly=async()=>{weeklyReads++;
+            if(window.delayWeekly)await new Promise(resolve=>window.releaseWeekly=resolve);
+            return {week_start:'2026-12-15',week_end:'2026-12-21',players:[
+              {player:'DON',rank:1,correct:7,participation:7,active_streak:10},
+              {player:'SPC',rank:1,correct:7,participation:7,active_streak:7},
+              {player:'VJG',rank:3,correct:5,participation:7,active_streak:2},
+              {player:'GPS',rank:4,correct:4,participation:6,active_streak:0}
+            ]};
+          };
+        }""")
+        durations={'trivia-yesterday':24000,'fun-fact':15000,'wanted':10000,'scumbag':10000,'hero':10000,'moments':20000,'guy-night':14000,'season-hunters':14000,'weekly-trivia':14000,'duel-results':16000}
+        def until(target):
+            for _ in range(45):
+                if stage(page)==target:return
+                go(page,durations.get(stage(page),8500))
+                if stage(page) in ['logo','duel','hub']:page.wait_for_timeout(100)
+            raise AssertionError('Missing stage '+target+'; current '+str(stage(page)))
+        def fits(selectors):
+            for w,h in [(320,568),(390,844),(1024,600),(844,390)]:
+                page.set_viewport_size({'width':w,'height':h})
+                for sel in selectors:dimensions(page,sel)
+            page.set_viewport_size({'width':390,'height':844})
+        go(page,60000)
+        page.wait_for_timeout(250)
+        until('trophy')
+        chest=page.locator('.attract-chest-scene')
+        assert chest.is_visible() and page.locator('.attract-chest-lid').evaluate("el=>getComputedStyle(el).animationName")=='attract-chest-open'
+        page.emulate_media(reduced_motion='reduce')
+        assert page.locator('.attract-chest-scene .attract-trophy-icon').evaluate("el=>Number(getComputedStyle(el).opacity)")==1
+        page.emulate_media(reduced_motion='no-preference')
+        go(page,8500)
+        until('guy-night')
+        assert page.locator('#attract-gn-rows .attract-gn-row').count()==5
+        assert page.locator('.attract-gn-brown').inner_text()=='LV 10'
+        assert 'DON' in page.locator('#attract-gn-pending').inner_text()
+        assert page.locator('.attract-gn-flag').first.inner_text()=='!'
+        fits(['#attract-gn-rows','#attract-gn-meta'])
+        go(page,14000)
+        assert stage(page)=='vector-warp'
+        fits(['.attract-warp-field','.attract-warp-title'])
+        assert page.locator('.attract-warp-field i').first.evaluate("el=>getComputedStyle(el).animationName")=='attract-vector-fly'
+        page.emulate_media(reduced_motion='reduce')
+        assert page.locator('.attract-warp-field i').first.evaluate("el=>getComputedStyle(el).animationName")=='none'
+        page.emulate_media(reduced_motion='no-preference')
+        go(page,8500)
+        assert stage(page)=='season-hunters'
+        assert '2027' in page.locator('#attract-season-title').inner_text()
+        assert 'JANUARY 1' in page.locator('#attract-season-message').inner_text()
+        assert page.locator('#attract-season-rows').text_content()==''
+        go(page,14000)
+        assert stage(page)=='duel-results' and page.evaluate('weeklyReads')==0
+        assert page.locator('#attract-duel-verdict').inner_text()=='GPS WINS!'
+        assert '151' in page.locator('#attract-duel-detail').inner_text()
+        assert page.locator('#attract-duel-right').evaluate("el=>el.classList.contains('attract-result-winner')")
+        page.locator('#attract-duel-right img').wait_for(state='visible')
+        fits(['.attract-result-versus','#attract-duel-detail'])
+        assert page.evaluate('duelReads')==1
+        page.keyboard.press('Escape')
+        assert page.locator('#attract-duel-left img').get_attribute('src') is None
+        # Calendar rollover and verified weekly recap. The next page includes lower-ranked players.
+        page.clock.set_system_time(datetime(2027,1,2,18,tzinfo=timezone.utc))
+        page.evaluate("window.__arcadeVerifiedPlayerPass={player:'DON'}")
+        go(page,60000)
+        page.wait_for_timeout(250)
+        until('guy-night')
+        assert 'KAK' in page.locator('#attract-gn-rows').inner_text()
+        until('season-hunters')
+        assert '25 PTS' in page.locator('#attract-season-rows').inner_text()
+        assert page.locator('#attract-season-rows .attract-legends-rank').all_text_contents()==['#1','#1','#3']
+        fits(['#attract-season-rows','#attract-season-meta'])
+        go(page,14000)
+        assert stage(page)=='weekly-trivia'
+        assert page.locator('#attract-weekly-rows .attract-legends-rank').all_text_contents()==['#1','#1','#3','#4']
+        assert 'PERFECT ATTENDANCE: 3' in page.locator('#attract-weekly-perfect').inner_text()
+        streaks=page.locator('#attract-weekly-rows .attract-quiz-streak').all_text_contents()
+        assert streaks==['🔥 10','🔥 7','🔥 2','0'],streaks
+        assert page.evaluate('weeklyReads')==1
+        fits(['#attract-weekly-rows','#attract-weekly-perfect','#attract-weekly-meta'])
+        page.evaluate("window.__arcadeVerifiedPlayerPass=null;window.dispatchEvent(new Event('arcade-attract-weekly-invalidated'))")
+        assert stage(page)=='duel-results'
+        assert page.locator('#attract-weekly-rows').text_content()=='' and page.locator('#attract-weekly-perfect').text_content()==''
+        assert page.locator('#attract-duel-verdict').inner_text()=='TIE GAME!'
+        assert page.locator('#attract-duel-left .attract-result-portrait span').is_visible()
+        page.keyboard.press('Escape')
+        page.evaluate("window.__arcadeVerifiedPlayerPass={player:'DON'};window.delayWeekly=true")
+        go(page,60000)
+        page.wait_for_function("typeof window.releaseWeekly==='function'")
+        page.keyboard.press('Escape')
+        page.evaluate("window.releaseWeekly()")
+        page.wait_for_timeout(100)
+        assert page.locator('#arcade-attract').is_hidden()
+        assert page.locator('#attract-weekly-rows').text_content()==''
+        assert not errors,errors
+        print('PASS: Guy Night real snapshot/level colors/flags/pagination, seasonal prelaunch and tied official ranking, weekly verification and logout/late response cleanup, completed duels with winner/tie/portrait fallback, two animations, phone/tablet/landscape layout')
+    finally:
+        page.close()
+
+
 def main():
     with TemporaryDirectory() as folder:
         directory=Path(folder)
@@ -892,6 +1011,7 @@ def main():
                 try:
                     test(browser,url)
                     test_trivia_rewind(browser,url)
+                    test_legends_attract_expansion(browser,url)
                     test_rival_embers(browser)
                     test_legends_hub_border(browser)
                     test_unified_legends_hub(browser,url)

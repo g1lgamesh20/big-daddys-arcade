@@ -236,7 +236,7 @@
 .arcade-rules-panel h2{color:#ff61c5;font-size:clamp(19px,5vw,26px);margin:0 0 19px}.arcade-rules-panel p{font-size:15px;line-height:1.5;margin:15px 0}.arcade-rules-panel .arcade-rules-first{padding:13px 7px;border:1px solid #ffcf4b;border-radius:9px;background:#36203a;color:#ffdb59;font-size:clamp(15px,4.3vw,19px);font-weight:900}
 .arcade-rules-skip{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;margin:22px 0 16px;color:#e4d8ef}.arcade-rules-skip input{width:18px;height:18px;accent-color:#75ff4c}
 .arcade-rules-buttons{display:flex;flex-direction:column;gap:10px;align-items:center}.arcade-rules-buttons button{cursor:pointer;border-radius:9px;padding:12px 15px;font:800 13px system-ui,sans-serif;min-height:44px}.arcade-rules-buttons #arcade-rules-continue{background:#ee3ab1;color:#fff;border:2px solid #ff8ddf;width:100%}.arcade-rules-buttons #arcade-rules-cancel{background:transparent;color:#aeefff;border:1px solid #6deeff}
-</style><link rel="stylesheet" href="arcade-news.css?v=news-touch-fix-20261228"><link rel="stylesheet" href="attract-visuals.css?v=moments-attract-20261230"><link rel="stylesheet" href="player-profile-preview.css?v=profile-design-20261223"><style id="arcade-easter-egg-styles">
+</style><link rel="stylesheet" href="arcade-news.css?v=news-touch-fix-20261228"><link rel="stylesheet" href="attract-visuals.css?v=attract-legends-20261230"><link rel="stylesheet" href="player-profile-preview.css?v=profile-design-20261223"><style id="arcade-easter-egg-styles">
 #arcade-egg-backdrop[hidden]{display:none!important}
 #arcade-egg-backdrop{position:fixed;inset:0;z-index:2147483645;background:#05020def;display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box}
 .arcade-egg-panel{width:min(420px,100%);border:2px solid #69ff56;box-shadow:0 0 28px #65ff5777,0 0 50px #ff50b844;border-radius:16px;background:#140a27;color:#fff;text-align:center;padding:22px 18px;font-family:system-ui,sans-serif}
@@ -1018,7 +1018,7 @@ See you on the leaderboard! 🏆`;
  });
 })();
 </script>
-<script src="arcade-live.js?v=performance-20261222"></script><script src="game-marquee.js?v=verified-logo-map-20261119"></script><script src="duel-permanent-awards.js?v=fatality-20261207"></script><script src="guy-night-permanent-awards.js?v=everyday-hero-20261223"></script><script src="trivia-permanent-awards.js?v=sole-platinum-20261229"></script><script src="performance-badges.js?v=20261222"></script><script src="fight-club-awards.js?v=trophy-progress-20261228"></script><script src="trophy-points.js?v=moments-20261230"></script><script src="trophy-hunter-trends.js?v=trivia-career-20261228"></script><script src="advanced-player-stats.js?v=20261222"></script><script src="trophy-hunter-compare.js?v=season-achievements-20261226"></script><script src="script.js?v=complete-hub-20261230"></script><script>
+<script src="arcade-live.js?v=performance-20261222"></script><script src="game-marquee.js?v=verified-logo-map-20261119"></script><script src="duel-permanent-awards.js?v=fatality-20261207"></script><script src="guy-night-permanent-awards.js?v=everyday-hero-20261223"></script><script src="trivia-permanent-awards.js?v=sole-platinum-20261229"></script><script src="performance-badges.js?v=20261222"></script><script src="fight-club-awards.js?v=trophy-progress-20261228"></script><script src="trophy-points.js?v=moments-20261230"></script><script src="trophy-hunter-trends.js?v=trivia-career-20261228"></script><script src="advanced-player-stats.js?v=20261222"></script><script src="trophy-hunter-compare.js?v=season-achievements-20261226"></script><script src="script.js?v=attract-legends-20261230"></script><script>
 /* Celebrate only newly published medals after an initial baseline. No score writes. */
 (() => {
  const overlay=document.getElementById('arcade-celebrate');
@@ -1088,7 +1088,11 @@ See you on the leaderboard! 🏆`;
   </section>
   <section class="attract-stage attract-trophy-stage" data-attract-stage="trophy" aria-label="Verified trophy celebration" hidden>
     <div class="arcade-attract-kicker">★ TROPHY SHOWCASE ★</div>
-    <div class="attract-trophy-icon" aria-hidden="true">🏆</div>
+    <div class="attract-chest-scene" aria-hidden="true">
+      <div class="attract-chest-rays"></div><div class="attract-trophy-icon">🏆</div>
+      <div class="attract-chest-coins"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="attract-chest"><div class="attract-chest-lid"></div><div class="attract-chest-base"><i></i></div></div>
+    </div>
     <div id="attract-trophy-name" class="arcade-attract-name">NEXT TROPHY AWAITS</div>
     <div id="attract-trophy-player" class="arcade-attract-type">YOUR NAME COULD BE HERE</div>
     <div id="attract-trophy-detail" class="arcade-attract-detail">EARN A VERIFIED ACHIEVEMENT</div>
@@ -1208,10 +1212,50 @@ See you on the leaderboard! 🏆`;
     <div class="arcade-attract-kicker">★ THE COMMUNITY ★</div><img class="attract-feature-banner" src="assets/legends-hub-green-rounded.webp?v=20261206" alt="The Legends Hub" loading="lazy">
     <div class="arcade-attract-heading">THE LEGENDS HUB</div><p class="attract-stage-caption">NEWS • MESSAGES • MEDALS • TRASH TALK • GIVE PROPS</p>
   </section>
+  <section class="attract-stage attract-gn-stage attract-legends-stage" data-attract-stage="guy-night" aria-label="Guy Night Achievements rankings" hidden>
+    <div class="arcade-attract-kicker">★ GUY NIGHT ACHIEVEMENTS ★</div>
+    <h2 class="attract-legends-title">LEVEL UP!</h2>
+    <div id="attract-gn-rows" class="attract-legends-rows" aria-label="Rankings and player levels"></div>
+    <p id="attract-gn-pending" class="attract-level-news"></p>
+    <p id="attract-gn-meta" class="attract-legends-meta"></p>
+  </section>
+  <section class="attract-stage attract-warp-stage" data-attract-stage="vector-warp" aria-label="Original vector hyperspace animation" hidden>
+    <div class="arcade-attract-kicker">★ HYPERSPACE ★</div>
+    <div class="attract-warp-field" aria-hidden="true"><div class="attract-warp-spokes"></div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span>◆</span></div>
+    <div class="attract-warp-title">VECTOR WARP</div>
+  </section>
+  <section class="attract-stage attract-season-stage attract-legends-stage" data-attract-stage="season-hunters" aria-label="Seasonal Trophy Hunters standings" hidden>
+    <div class="arcade-attract-kicker">🔥 SEASONAL TROPHY HUNTERS 🔥</div>
+    <h2 id="attract-season-title" class="attract-legends-title"></h2>
+    <div id="attract-season-rows" class="attract-legends-rows"></div>
+    <p id="attract-season-message" class="attract-season-message"></p>
+    <p id="attract-season-meta" class="attract-legends-meta"></p>
+  </section>
+  <section class="attract-stage attract-weekly-stage attract-legends-stage" data-attract-stage="weekly-trivia" aria-label="Verified Weekly Retro Trivia recap" hidden>
+    <div class="arcade-attract-kicker">🧠 WEEKLY RETRO TRIVIA 🧠</div>
+    <h2 class="attract-legends-title">QUIZ CHAMPIONS</h2>
+    <p id="attract-weekly-dates" class="attract-legends-meta"></p>
+    <div class="attract-quiz-columns" aria-hidden="true"><span>RANK / PLAYER</span><span>RIGHT</span><span>PLAYED</span><span>STREAK</span></div>
+    <div id="attract-weekly-rows" class="attract-legends-rows"></div>
+    <p id="attract-weekly-perfect" class="attract-level-news"></p>
+    <p id="attract-weekly-meta" class="attract-legends-meta"></p>
+  </section>
+  <section class="attract-stage attract-results-stage attract-legends-stage" data-attract-stage="duel-results" aria-label="Completed public Duel Arena results" hidden>
+    <div class="arcade-attract-kicker">⚔️ DUEL ARENA • RESULTS ⚔️</div>
+    <h2 id="attract-duel-game" class="attract-legends-title"></h2>
+    <div class="attract-result-versus">
+      <div id="attract-duel-left" class="attract-result-fighter attract-result-red"><div class="attract-result-portrait"><img hidden alt=""><span aria-hidden="true">👾</span></div><strong></strong><small></small></div>
+      <div class="attract-result-vs" aria-hidden="true">VS</div>
+      <div id="attract-duel-right" class="attract-result-fighter attract-result-blue"><div class="attract-result-portrait"><img hidden alt=""><span aria-hidden="true">👾</span></div><strong></strong><small></small></div>
+    </div>
+    <p id="attract-duel-verdict" class="attract-duel-verdict"></p>
+    <p id="attract-duel-detail" class="attract-duel-detail"></p>
+    <p id="attract-duel-date" class="attract-legends-meta"></p>
+  </section>
   <div class="arcade-attract-prompt">★ TAP ANYWHERE TO PLAY ★</div>
   <button id="arcade-attract-exit" class="arcade-attract-exit" type="button">BACK TO THE ARCADE</button>
 </div></div>
-<script src="trivia-attract.js?v=trivia-rewind-20261230" defer></script><script src="attract-extras.js?v=hero-plaza-20261229" defer></script><script src="attract-mode.js?v=moments-attract-20261230" defer></script><script>
+<script src="trivia-attract.js?v=trivia-rewind-20261230" defer></script><script src="attract-extras.js?v=hero-plaza-20261229" defer></script><script src="attract-legends.js?v=attract-legends-20261230" defer></script><script src="attract-mode.js?v=attract-legends-20261230" defer></script><script>
 /* Thursday Challenge: server-selected game, Thursday-only results and champion. */
 (() => {
  const get=id=>document.getElementById(id);
@@ -1757,7 +1801,7 @@ See you on the leaderboard! 🏆`;
     observer.observe(document.body,{childList:true,subtree:true});
   }
 })();
-</script><script src="monthly-challenge-display.js?v=performance-20261222" defer></script><script src="achievement-showcase.js?v=moments-20261230" defer></script><script src="trophy-unlock.js?v=moments-20261230" defer></script><script src="easter-egg.js?v=player-pass-identity-20261201" defer></script><script type="module" src="player-pass-preview.js?v=moments-attract-20261230"></script><dialog id="legends-inbox-trophy-dialog" aria-label="Achievement details"><div class="legends-inbox-trophy-content"><form method="dialog" id="legends-inbox-trophy-close-form"><button type="submit" id="legends-inbox-trophy-close" aria-label="Close trophy details">✕</button></form><div id="legends-inbox-trophy-symbol" aria-hidden="true">🏆</div><h3 id="legends-inbox-trophy-title"></h3><p id="legends-inbox-trophy-description"></p><dl id="legends-inbox-trophy-facts"></dl></div></dialog><script id="legends-hub-stage1b-script">
+</script><script src="monthly-challenge-display.js?v=performance-20261222" defer></script><script src="achievement-showcase.js?v=moments-20261230" defer></script><script src="trophy-unlock.js?v=moments-20261230" defer></script><script src="easter-egg.js?v=player-pass-identity-20261201" defer></script><script type="module" src="player-pass-preview.js?v=attract-legends-20261230"></script><dialog id="legends-inbox-trophy-dialog" aria-label="Achievement details"><div class="legends-inbox-trophy-content"><form method="dialog" id="legends-inbox-trophy-close-form"><button type="submit" id="legends-inbox-trophy-close" aria-label="Close trophy details">✕</button></form><div id="legends-inbox-trophy-symbol" aria-hidden="true">🏆</div><h3 id="legends-inbox-trophy-title"></h3><p id="legends-inbox-trophy-description"></p><dl id="legends-inbox-trophy-facts"></dl></div></dialog><script id="legends-hub-stage1b-script">
 (function(){
 function init(){
 const hub=document.getElementById('legends-hub-entry'),feed=document.getElementById('legends-feed-tab'),inbox=document.getElementById('legends-inbox-tab'),inboxPanel=document.getElementById('legends-hub-inbox-panel'),news=document.getElementById('arcade-news-open'),openNews=document.getElementById('legends-open-news');
@@ -2015,7 +2059,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  if(!panel||!publicList||!privateList)return;
  const scopes=[...panel.querySelectorAll('[data-activity-scope]')];
  const filters=[...panel.querySelectorAll('[data-inbox-filter]')];
- let scope='everyone',category='all',events=[],duelEvents=[],duelAwardEvents=[],privateSecretEvents=[],verifiedDuelPlayer='',displayLimit=80,scoreOwners=new Map();
+ let scope='everyone',category='all',events=[],duelEvents=[],attractDuelResults=[],duelAwardEvents=[],privateSecretEvents=[],verifiedDuelPlayer='',displayLimit=80,scoreOwners=new Map();
  let duelLoadPromise=null,lastDuelLoadAt=0,duelAwardLoadPromise=null,privateSecretLoadPromise=null;
  function verifiedDuelHandle(detail){
   const handle=String(detail?.player||'').trim().toUpperCase();
@@ -2219,11 +2263,19 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     const rows=await dr.json();if(!Array.isArray(rows))return;
     const unique=new Map();
     for(const row of rows){const event=duelEvent(row);if(event&&!unique.has(event.key))unique.set(event.key,event);}
-    duelEvents=[...unique.values()].sort(newestFirst);render();
+    duelEvents=[...unique.values()].sort(newestFirst);
+    // Only completed, already-public duel records; no private live score state.
+    const results=new Map();
+    for(const row of rows){
+     if(row?.event_type!=='completed'||typeof row.event_key!=='string'||!row.event_key)continue;
+     results.set(row.event_key,{key:row.event_key,challenger:row.challenger_name,opponent:row.opponent_name,game:row.game_name,winner:row.winner_name,detail:row.result_detail,at:row.occurred_at});
+    }
+    attractDuelResults=[...results.values()];render();
    }catch(_){/* Keep the last successful Duel feed on transient network errors. */}
   })();
   try{await duelLoadPromise;}finally{duelLoadPromise=null;}
  }
+ window.arcadeReadAttractDuels=async()=>{await loadDuels();return attractDuelResults.map(row=>({...row}));};
  // Public permanent Duel trophies use the same verified projection as the gallery.
  async function loadDuelAwards(){
   if(duelAwardLoadPromise)return duelAwardLoadPromise;

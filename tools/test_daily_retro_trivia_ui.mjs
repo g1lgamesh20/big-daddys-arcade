@@ -27,7 +27,7 @@ test('no session means no function call',async()=>{
 // Minimal DOM harness for interaction-state regression checks in CI without a
 // browser executable. Real mobile/PWA layout and focus still require testing.
 class FakeElement extends EventTarget{
- constructor(tag){super();this.tagName=tag.toUpperCase();this.children=[];this._text='';this.className='';this.style={};this.disabled=false;this.open=false;this.hidden=false;this.attributes={};this.classList={add:(n)=>{if(!this.className.split(' ').includes(n))this.className+=' '+n;},toggle:(n,on)=>{this.className=this.className.split(' ').filter(x=>x!==n).join(' ');if(on)this.className+=' '+n;}};}
+ constructor(tag){super();this.tagName=tag.toUpperCase();this.children=[];this._text='';this.className='';this.style={};this.disabled=false;this.open=false;this.hidden=false;this.attributes={};this.dataset={};this.classList={remove:(n)=>{this.className=this.className.split(' ').filter(x=>x!==n).join(' ');},add:(n)=>{if(!this.className.split(' ').includes(n))this.className+=' '+n;},toggle:(n,on)=>{this.className=this.className.split(' ').filter(x=>x!==n).join(' ');if(on)this.className+=' '+n;}};}
  set textContent(v){this._text=String(v);this.children=[];}
  get textContent(){return this._text+this.children.map(x=>x.textContent).join('');}
  append(...nodes){this.children.push(...nodes);}
@@ -145,4 +145,17 @@ test('weekly notification deep link opens leaderboard after verified status, not
  mountDailyRetroTrivia({supabase});await settle();const root=doc.body.children.at(-1);assert.equal(root.open,false);assert.equal(calls.length,0);
  session={access_token:'mock',user:{id:'pass'}};callback('SIGNED_IN',session);await settle();
  assert.equal(root.open,true);assert(calls.includes('leaderboard'));assert(!calls.includes('start'));assert.equal(window.location.hash,'');root.close();
+});
+
+test('attract weekly reader uses only existing verified leaderboard action and ignores late signout response',async()=>{
+ globalThis.window=new EventTarget();window.location={hash:'',pathname:'/big-daddys-arcade/',search:''};
+ const launch=new FakeElement('button'),leaders=new FakeElement('button');doc.getElementById=id=>id==='daily-retro-trivia-open'?launch:id==='trivia-leaderboard-open'?leaders:null;
+ let session={access_token:'mock',user:{id:'verified'}},callback,calls=[],release=null;
+ const recap={week_start:'2026-12-22',week_end:'2026-12-28',players:[{player:'DON',rank:1,correct:7,participation:7,active_streak:7}]};
+ const supabase={auth:{getSession:async()=>({data:{session}}),onAuthStateChange:fn=>{callback=fn;fn('INITIAL_SESSION',session);}},functions:{invoke:async(_,p)=>{calls.push(p.body.action);if(p.body.action==='leaderboard')return new Promise(resolve=>{release=()=>resolve({data:{state:'leaderboard',weekly_recap:recap}});});return {data:{state:'ready'}};}}};
+ mountDailyRetroTrivia({supabase});await settle();assert.equal(await window.arcadeReadAttractWeekly(),null);assert(!calls.includes('leaderboard'));
+ window.__arcadeVerifiedPlayerPass={player:'DON'};
+ const read=window.arcadeReadAttractWeekly();await settle();assert.equal(typeof release,'function');release();assert.deepEqual(await read,recap);
+ const late=window.arcadeReadAttractWeekly();await settle();session=null;window.__arcadeVerifiedPlayerPass=null;callback('SIGNED_OUT',null);release();assert.equal(await late,null);
+ assert(!calls.includes('start')&&!calls.includes('answer'));
 });

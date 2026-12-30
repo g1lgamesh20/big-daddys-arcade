@@ -13,7 +13,7 @@
  const medalGame=document.getElementById('attract-medal-game');
  const medalHeading=document.getElementById('attract-medal-heading');
  const storageKey='big-daddys-arcade-attract-enabled-v1';
- const IDLE_MS=60000, STAGE_MS=8500, TRIVIA_STAGE_MS=24000, FACT_STAGE_MS=15000, WANTED_STAGE_MS=10000, SCUMBAG_STAGE_MS=10000, HERO_STAGE_MS=10000, MOMENTS_STAGE_MS=20000;
+ const IDLE_MS=60000, STAGE_MS=8500, TRIVIA_STAGE_MS=24000, FACT_STAGE_MS=15000, WANTED_STAGE_MS=10000, SCUMBAG_STAGE_MS=10000, HERO_STAGE_MS=10000, MOMENTS_STAGE_MS=20000, LEGENDS_STAGE_MS=14000, DUEL_RESULTS_MS=16000;
  let enabled=true,idleTimer=null,rotation=null,stageIndex=0,medalIndex=0,priorFocus=null;
  try{enabled=localStorage.getItem(storageKey)!=='false';}catch(_){}
  toggle.checked=enabled;
@@ -138,6 +138,7 @@
   if(!stages.length||overlay.hidden)return;
   window.arcadeTriviaAttract?.hideReveal();
   if(overlay.dataset.attractMode==='moments')window.arcadeMomentsAttract?.leave();
+  window.arcadeAttractLegends?.leave(overlay.dataset.attractMode);
   let stage=null;
   try {
   // Continue the wanted sequence one poster per player; then resume the rotation.
@@ -157,6 +158,11 @@
    if(candidate.dataset.attractStage==='scumbag'&&!window.arcadeAttractExtras?.renderScumbag())continue;
    if(candidate.dataset.attractStage==='hero'&&!window.arcadeAttractExtras?.renderHero())continue;
    if(candidate.dataset.attractStage==='moments'&&!window.arcadeMomentsAttract?.render()){void window.arcadeMomentsAttract?.prepare();continue;}
+   if(['guy-night','season-hunters','weekly-trivia','duel-results'].includes(candidate.dataset.attractStage)){
+    void window.arcadeAttractLegends?.prepare();
+    const method={'guy-night':'renderGuy','season-hunters':'renderSeason','weekly-trivia':'renderWeekly','duel-results':'renderDuel'}[candidate.dataset.attractStage];
+    if(!window.arcadeAttractLegends?.[method]())continue;
+   }
    stage=candidate;break;
   }
   if(!stage)return;
@@ -174,7 +180,7 @@
   if(stage.dataset.attractStage!=='wanted'&&stages[stageIndex%stages.length]?.dataset.attractStage==='wanted')void window.arcadeAttractExtras?.prepareWanted();
   } finally {
    if(!overlay.hidden){
-    const duration={'trivia-yesterday':TRIVIA_STAGE_MS,'fun-fact':FACT_STAGE_MS,wanted:WANTED_STAGE_MS,scumbag:SCUMBAG_STAGE_MS,hero:HERO_STAGE_MS,moments:MOMENTS_STAGE_MS}[stage?.dataset.attractStage]||STAGE_MS;
+    const duration={'trivia-yesterday':TRIVIA_STAGE_MS,'fun-fact':FACT_STAGE_MS,wanted:WANTED_STAGE_MS,scumbag:SCUMBAG_STAGE_MS,hero:HERO_STAGE_MS,moments:MOMENTS_STAGE_MS,'guy-night':LEGENDS_STAGE_MS,'season-hunters':LEGENDS_STAGE_MS,'weekly-trivia':LEGENDS_STAGE_MS,'duel-results':DUEL_RESULTS_MS}[stage?.dataset.attractStage]||STAGE_MS;
     rotation=setTimeout(showStage,duration);
    }
   }
@@ -182,7 +188,7 @@
  function stop(){
   clearTimeout(rotation);rotation=null;
   window.arcadeTriviaAttract?.clear();
-  window.arcadeAttractExtras?.clear();window.arcadeMomentsAttract?.clear();
+  window.arcadeAttractExtras?.clear();window.arcadeMomentsAttract?.clear();window.arcadeAttractLegends?.clear();
   if(overlay.hidden)return;
   overlay.hidden=true;
   if(priorFocus?.isConnected)priorFocus.focus({preventScroll:true});
@@ -191,7 +197,7 @@
   if(!enabled||isBlocked()||!overlay.hidden)return;
   priorFocus=document.activeElement;
   stageIndex=0;medalIndex=0;trophyIndex=0;
-  overlay.hidden=false;void window.arcadeTriviaAttract?.prepare();void window.arcadeAttractExtras?.prepareFacts();showStage();
+  overlay.hidden=false;void window.arcadeTriviaAttract?.prepare();void window.arcadeAttractExtras?.prepareFacts();void window.arcadeAttractLegends?.prepare();showStage();
   exitButton?.focus({preventScroll:true});
 
  }
@@ -207,6 +213,7 @@
  }
  function exit(){stop();resetIdle();}
  window.addEventListener('arcade-attract-moments-cleared',()=>{if(!overlay.hidden&&overlay.dataset.attractMode==='moments'){clearTimeout(rotation);showStage();}});
+ window.addEventListener('arcade-attract-weekly-invalidated',()=>{if(!overlay.hidden&&overlay.dataset.attractMode==='weekly-trivia'){clearTimeout(rotation);showStage();}});
  window.addEventListener('arcade-trophy-unlock-ready',()=>{if(!overlay.hidden)exit();});
  toggle.addEventListener('change',()=>{
   enabled=toggle.checked;
