@@ -1,6 +1,12 @@
 name: Guy Night rankings import
 on:
   workflow_dispatch:
+    inputs:
+      force_refresh:
+        description: 'Operator only: request a fresh read even if recently successful (cooldown still applies)'
+        type: boolean
+        required: false
+        default: false
   schedule:
     - cron: '0 5 * * *'
       timezone: 'America/New_York'
@@ -10,8 +16,11 @@ on:
       - '.github/workflows/guy-night-rankings.yml'
       - 'scripts/import-guy-night-rankings.py'
       - 'scripts/test-guy-night-rankings.py'
+      - 'tools/workflow_read_gate.py'
+      - 'tools/test_workflow_read_gate.py'
 
 permissions:
+  actions: read
   contents: read
 
 concurrency:
@@ -19,6 +28,32 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  read-gate:
+    if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      proceed: ${{ steps.gate.outputs.proceed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check source-read cooldown and freshness (all dispatch origins)
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORCE_READ: ${{ inputs.force_refresh || 'false' }}
+        run: |
+          args=()
+          if [ "$FORCE_READ" = true ]; then args+=(--force); fi
+          python tools/workflow_read_gate.py --workflow guy-night-rankings.yml --mode primary --github-output "$GITHUB_OUTPUT" "${args[@]}"
   validate:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
@@ -39,7 +74,8 @@ jobs:
       - name: Confirm no snapshot was changed
         run: git diff --exit-code -- guy-night-rankings.json
   refresh:
-    if: github.event_name != 'pull_request'
+    needs: read-gate
+    if: needs.read-gate.outputs.proceed == 'true'
     permissions:
       contents: write
     runs-on: ubuntu-24.04
