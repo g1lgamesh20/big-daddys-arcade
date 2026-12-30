@@ -1,5 +1,5 @@
 
-const CACHE = 'hall-of-legends-v81-hub-inner-border';
+const CACHE = 'hall-of-legends-v82-unified-hub';
 
 const FILES = [
   './',
@@ -28,7 +28,8 @@ const FILES = [
   './performance-badges.js?v=20261222',
   './trophy-hunter-compare.js?v=season-achievements-20261226',
   './trophy-hunter-compare.css?v=season-achievements-20261226',
-  './script.js?v=season-achievements-20261226',
+  './script.js?v=unified-legends-hub-20261230',
+  './notification-navigation.js?v=unified-legends-hub-20261230',
   './arcade-live.js?v=performance-20261222',
   './guy-night-rankings.css?v=guy-night-reward-flags-20261223',
   './guy-night-rankings.js?v=guy-night-reward-flags-20261223',
