@@ -820,43 +820,7 @@ document.addEventListener('keydown',e=>{if(leadersDialog.hidden||!document.query
   setInterval(()=>{if(!document.hidden&&!document.body.classList.contains('deck-showcase-visible')&&!reducedMotion()&&Date.now()-lastManualSwitch>=30000)switchPage(activePage+1);},10000);
 })();
 
-// Read-only medal feed. Push notifications and public reactions are separate future features.
-(async function initMedals(){
- const feed=document.querySelector('#medal-feed'),status=document.querySelector('#medal-status');
- if(!feed)return;
- async function refresh(){
-  try{
-   const response=await window.arcadeReadFeed('medals.json');
-   if(!response.ok)throw Error('Medal feed not yet generated');
-   const data=await response.json();const alerts=Array.isArray(data.alerts)?data.alerts:[];
-   feed.replaceChildren();
-   if(!alerts.length){const empty=document.createElement('p');empty.className='medal-empty';empty.textContent='THE PODIUM IS READY — WAITING FOR THE NEXT NEW MEDAL!';feed.append(empty)}
-   const target=new URLSearchParams(location.hash.startsWith('#medals?')?location.hash.slice(8):'').get('score');
-   const visible=alerts.slice(0,20);const exact=alerts.find(a=>String(a.id)===target);if(exact&&!visible.includes(exact))visible.unshift(exact);
-   visible.forEach(a=>{
-    if(!['gold','silver','bronze'].includes(a.medal)||typeof a.player!=='string'||typeof a.game!=='string'||!Number.isFinite(Number(a.score)))return;
-    const card=document.createElement('article');card.className='medal-card';card.dataset.notificationScore=String(a.id);
-    const icon=document.createElement('span');icon.className='medal-icon';icon.textContent=({gold:'🥇',silver:'🥈',bronze:'🥉'})[a.medal];
-    const body=document.createElement('div');
-    const label=document.createElement('div');label.className='medal-label';label.textContent=a.medal.toUpperCase()+' • '+a.rank+(a.rank===1?'ST':a.rank===2?'ND':'RD')+' PLACE';
-    const player=document.createElement('div');player.className='medal-player';player.textContent=a.player.toUpperCase();
-    const game=document.createElement('div');game.className='medal-game';game.textContent=a.game;
-    const score=document.createElement('div');score.className='medal-score';score.textContent=window.arcadeFormatScore(a,true);
-    body.append(label,player,game,score);card.append(icon,body);arcadeAttachReactions(card,a);arcadeAttachTrashTalk(card,a);feed.append(card);
-   });
-   if(target&&/^[0-9]+$/.test(target)){
-    const card=[...feed.querySelectorAll('.medal-card')].find(x=>x.dataset.notificationScore===target);
-    if(card){card.style.outline='2px solid #76ff5a';if(window.arcadePendingMedal===target){window.arcadePendingMedal=null;card.scrollIntoView({block:'center'});}}
-    else{status.textContent='This older medal is no longer in the recent Medal Club feed.';return;}
-   }
-   status.textContent='NEW TOP-3 GAME SCORES ONLY • SYNCED '+(data.updated_at?new Date(data.updated_at).toLocaleString():'WITH iSCORED');
-  }catch(e){status.textContent='MEDAL FEED AWAITING FIRST SYNC';}
- }
- const medalPoll=window.arcadeVisiblePoll(refresh,10*60*1000);
- window.addEventListener('arcade-medal-link',medalPoll.refresh);
- await medalPoll.initial;
-})();
-
+// Medal posts are now rendered by the unified Legends Hub activity list.
 
 /* Medal Club social reactions. All writes go through the secured Edge Function. */
 const ARCADE_SOCIAL = Object.freeze({
@@ -886,7 +850,7 @@ function arcadeDeviceToken() {
     localStorage.setItem(k,value);return value;
   } catch (_) { throw new Error('Device storage unavailable. Enable browser storage to react.'); }
 }
-function arcadeAttachReactions(card, achievement) {
+function arcadeAttachReactions(card, achievement, lazy=false) {
   const scoreId=Number(achievement.id);
   if(!Number.isSafeInteger(scoreId)||scoreId<=0)return;
   const wrap=document.createElement('div');wrap.className='arcade-reaction-entry';
@@ -895,8 +859,9 @@ function arcadeAttachReactions(card, achievement) {
   const totals=document.createElement('div');totals.className='arcade-reaction-totals';
   totals.setAttribute('aria-label','Public reaction totals');
   totals.dataset.scoreId=String(scoreId);
-  wrap.append(button,totals);card.children[1].append(wrap);
-  queueMicrotask(()=>arcadeLoadReactionTotals(scoreId,totals));
+  wrap.append(button,totals);(lazy?card:card.children[1]).append(wrap);
+  if(lazy&&arcadeMedalSocialObserver)arcadeMedalSocialObserver.observe(totals);
+  else queueMicrotask(()=>arcadeLoadReactionTotals(scoreId,totals));
 
   let pressTimer=null,wasLong=false,downX=0,downY=0;
   button.addEventListener('pointerdown',e=>{
@@ -1064,7 +1029,7 @@ const ARCADE_TRASH_OWNED_KEY='big-daddys-arcade-owned-comments-v1';
 let arcadeTrashDialog=null,arcadeTrashWidget=null,arcadeTrashCaptcha='',arcadeTrashCurrent=null,arcadeTrashLastFocus=null;
 function arcadeTrashOwned(){try{const ids=JSON.parse(localStorage.getItem(ARCADE_TRASH_OWNED_KEY)||'[]');return Array.isArray(ids)?ids.filter(Number.isSafeInteger):[];}catch(_){return [];}}
 function arcadeTrashSaveOwned(ids){try{localStorage.setItem(ARCADE_TRASH_OWNED_KEY,JSON.stringify([...new Set(ids)].slice(-500)));}catch(_){}}
-function arcadeAttachTrashTalk(card,achievement){
+function arcadeAttachTrashTalk(card,achievement,lazy=false){
  const scoreId=Number(achievement.id);if(!Number.isSafeInteger(scoreId)||scoreId<=0)return;
  const wrap=document.createElement('section');wrap.className='arcade-trash';wrap.dataset.scoreId=String(scoreId);
  const title=document.createElement('div');title.className='arcade-trash-title';title.textContent='💬 TRASH TALK';
@@ -1074,7 +1039,7 @@ function arcadeAttachTrashTalk(card,achievement){
  const add=document.createElement('button');add.type='button';add.className='arcade-trash-add';add.textContent='+ ADD TRASH TALK';
  more.addEventListener('click',()=>{wrap.classList.toggle('arcade-trash-expanded');more.textContent=wrap.classList.contains('arcade-trash-expanded')?'SHOW LESS':'VIEW ALL COMMENTS';});
  add.addEventListener('click',()=>arcadeOpenTrash(scoreId,achievement,add,null));
- actions.append(more,add);wrap.append(title,entries,actions);card.children[1].append(wrap);
+ actions.append(more,add);wrap.append(title,entries,actions);(lazy?card:card.children[1]).append(wrap);
 }
 function arcadeRenderTrashTalk(card,comments,scoreId){
  const wrap=card?.querySelector('.arcade-trash');if(!wrap||Number(wrap.dataset.scoreId)!==scoreId)return;
@@ -1139,6 +1104,16 @@ async function arcadeSubmitTrash(){
  finally{arcadeTrashCaptcha='';submit.disabled=false;if(arcadeTrashWidget!==null&&window.turnstile?.reset){try{window.turnstile.reset(arcadeTrashWidget);}catch(_){}}}
 }
 
+// Only fetch visible medal threads: opening the unified Hub must not make 80 requests.
+const arcadeMedalSocialObserver=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+ for(const entry of entries)if(entry.isIntersecting){arcadeMedalSocialObserver.unobserve(entry.target);arcadeLoadReactionTotals(Number(entry.target.dataset.scoreId),entry.target);}
+},{rootMargin:'180px'}):null;
+window.arcadeAttachMedalSocial=(card,achievement)=>{
+ if(!Number.isSafeInteger(Number(achievement.id))||Number(achievement.id)<=0)return;
+ card.classList.add('medal-card');card.dataset.notificationScore=String(achievement.id);
+ arcadeAttachReactions(card,achievement,true);arcadeAttachTrashTalk(card,achievement,true);
+};
+window.arcadeUnobserveMedalSocial=card=>{const totals=card.querySelector('.arcade-reaction-totals');if(totals)arcadeMedalSocialObserver?.unobserve(totals);};
 /* Arcade-wide Trash Talk: independent of medal-score conversations. */
 (()=>{
  const base='https://jrqzwlowxofnyqpmjgkg.supabase.co/functions/v1';
