@@ -5,6 +5,7 @@ on:
     - cron: '7,21,37,51 * * * *'
   workflow_run:
     workflows:
+      - 'Refresh Hall of Legends Scores'
       - 'Automatic Challenge Awards - Public iScored Approval Feed'
       - 'Thursday Challenge Announcement'
       - 'Monthly Challenge - Safe Launch and Provisional Board'
@@ -16,12 +17,12 @@ permissions:
   contents: read
   actions: write
 concurrency:
-  group: arcade-score-refresh-backstop
+  group: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.name == 'Refresh Hall of Legends Scores' && 'arcade-workbook-recovery' || 'arcade-score-refresh-backstop' }}
   cancel-in-progress: false
 jobs:
   maybe-refresh:
     # Ignore other branches and PR-triggered test runs.
-    if: ${{ github.event_name != 'workflow_run' || (github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.event == 'schedule') }}
+    if: ${{ github.event_name != 'workflow_run' || (github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.event == 'schedule' && github.event.workflow_run.name != 'Refresh Hall of Legends Scores') }}
     runs-on: ubuntu-latest
     timeout-minutes: 4
     steps:
@@ -45,13 +46,43 @@ jobs:
           # Re-read current main in case a refresh completed after the first gate.
           git fetch origin main
           git show origin/main:refresh-health.json > /tmp/latest-refresh-health.json || rm -f /tmp/latest-refresh-health.json
-          # A stale heartbeat alone is not enough: don't amplify repeated denied or failed reads.
-          # The regularly scheduled primary workflow and its failure reporting remain unchanged.
-          gh run list --repo "$GITHUB_REPOSITORY" --workflow update-legends.yml --branch main --limit 25 --json status,conclusion,updatedAt > /tmp/primary-refresh-runs.json
-          python tools/refresh_backstop.py --heartbeat /tmp/latest-refresh-health.json --recent-runs /tmp/primary-refresh-runs.json --github-output /tmp/refresh-gate.txt
+          # Recheck both live heartbeat and actual primary job history.
+          # Skipped primary jobs are not successful source reads.
+          python tools/refresh_backstop.py --heartbeat /tmp/latest-refresh-health.json --github-output /tmp/refresh-gate.txt
           if ! grep -qx 'dispatch=true' /tmp/refresh-gate.txt; then
-            echo 'Extra recovery dispatch deferred; see the gate reason above. The normal primary schedule remains active.'
+            echo 'Score recovery deferred: current scoreboard is fresh.'
+            exit 0
+          fi
+          python tools/workflow_read_gate.py --workflow update-legends.yml --mode recovery --github-output /tmp/primary-read-gate.txt
+          if ! grep -qx 'proceed=true' /tmp/primary-read-gate.txt; then
+            echo 'Extra recovery dispatch deferred; see the actual-job gate reason.'
             exit 0
           fi
           gh workflow run update-legends.yml --repo "$GITHUB_REPOSITORY" --ref main -f refresh_origin=backstop
           echo 'Dispatched existing refresh workflow. Its own concurrency guard, medal deduplication and score updating remain authoritative.'
+  maybe-workbook:
+    # This also runs on explicit dispatches from the existing independent
+    # watchdog and completed main score jobs. Never runs on PRs or forks.
+    if: ${{ github.event_name != 'workflow_run' || (github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.event != 'pull_request') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check today's verified workbook snapshot (no download)
+        id: workbook
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/workflow_read_gate.py --workflow guy-night-rankings.yml --mode recovery --github-output "$GITHUB_OUTPUT"
+      - name: Recover missed 5 AM workbook import
+        if: steps.workbook.outputs.proceed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run guy-night-rankings.yml --repo "$GITHUB_REPOSITORY" --ref main
+          echo 'Queued existing verified workbook importer. It rechecks freshness/cooldown under its production lock.'

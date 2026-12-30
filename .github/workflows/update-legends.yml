@@ -4,12 +4,18 @@ on:
     - cron: '13,43 * * * *'
   workflow_dispatch:
     inputs:
+      force_refresh:
+        description: 'Operator only: request a fresh read even if recently successful (cooldown still applies)'
+        type: boolean
+        required: false
+        default: false
       refresh_origin:
         description: 'Refresh source (automatic backstop or manual operator)'
         type: choice
         options: [manual, backstop]
         default: manual
 permissions:
+  actions: read
   contents: write
 concurrency:
   # Share the verified-award issuance lock with auto-challenge-awards.yml and
@@ -17,7 +23,35 @@ concurrency:
   group: arcade-verified-trophy-issuance
   cancel-in-progress: false
 jobs:
+  read-gate:
+    if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      proceed: ${{ steps.gate.outputs.proceed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check source-read cooldown and freshness (all dispatch origins)
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORCE_READ: ${{ inputs.force_refresh || 'false' }}
+        run: |
+          args=()
+          if [ "$FORCE_READ" = true ]; then args+=(--force); fi
+          python tools/workflow_read_gate.py --workflow update-legends.yml --mode primary --github-output "$GITHUB_OUTPUT" "${args[@]}"
   update:
+    needs: read-gate
+    if: needs.read-gate.outputs.proceed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
@@ -218,4 +252,3 @@ jobs:
             echo 'Scoreboard push failed after three attempts.'
             exit 1
           fi
-
