@@ -32,22 +32,95 @@ export async function compressMomentPhoto(file){
  }finally{source?.close?.();if(objectURL)URL.revokeObjectURL(objectURL);}
 }
 
-// Original JPEG stays untouched; deterministic 256-color RGB332 with ordered
-// dithering and nearest-neighbor enlargement yields arcade-style pixel blocks.
+// In-device arcade illustration. Original JPEG stays untouched. A curated
+// sprite palette, edge-preserving paint clusters, hue-shifted shadows and
+// one-pixel ink contours give photos a game-art look instead of RGB pixelation.
+const ARCADE_PALETTE=(
+ '120e1b 211a2b 323042 47475b 5f6475 818597 a1a6b0 c0c5ca e2e5dc fff5df '+
+ '3d3431 5c5149 7b6b5d 9e8974 b9a595 '+
+ '291a22 482832 694039 87503e a3654a bb7d58 d9946a eeb086 f5c69d ffe0b5 '+
+ '552628 7e3c32 a65039 c77249 e78e59 ffb16e ffce88 ffe1a1 '+
+ '371d29 672334 9b293e d13b45 ee514f ff7967 ffa69a '+
+ '34251d 59402a 866031 b88c39 e2b33c f6d75b fff19a '+
+ '132b29 1d473a 2c6950 438c4d 64b64e 92d35b c4ec81 '+
+ '132d3c 1f4a55 246e71 369796 59c8b9 96e6d4 '+
+ '181f3d 292e5e 3c478e 4e69c3 5c8fe2 76b9fa a3dcff '+
+ '291d43 452a5f 6c3f91 9a54bf cf75e3 edabf6 '+
+ '3d203c 79365f a84d80 d76aa2 f69ec0 ffd2db'
+).split(' ').map(hex=>[parseInt(hex.slice(0,2),16),parseInt(hex.slice(2,4),16),parseInt(hex.slice(4,6),16)]);
+const clampByte=x=>Math.max(0,Math.min(255,x));
+const lightness=(r,g,b)=>r*.299+g*.587+b*.114;
+const ARCADE_RAMP=ARCADE_PALETTE.map(([r,g,b])=>[r,g,b,lightness(r,g,b)]);
+
+function paintClusters(pixels,w,h){
+ let input=new Float32Array(w*h*3);
+ for(let i=0;i<w*h;i++)for(let c=0;c<3;c++)input[i*3+c]=pixels[i*4+c];
+ // Two compact, color-aware smoothing passes: merge near colors without
+ // melting faces, lettering, trophy shapes or contrasting silhouettes.
+ for(let pass=0;pass<2;pass++){
+  const out=new Float32Array(input.length);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+   const i=(y*w+x)*3,r=input[i],g=input[i+1],b=input[i+2];let sr=r*4,sg=g*4,sb=b*4,total=4;
+   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+    if((!dx&&!dy)||y+dy<0||y+dy>=h||x+dx<0||x+dx>=w)continue;
+    const j=((y+dy)*w+x+dx)*3,delta=Math.abs(input[j]-r)+Math.abs(input[j+1]-g)+Math.abs(input[j+2]-b);
+    const weight=Math.max(0,1-delta/100)*(dx&&dy?.65:1);
+    sr+=input[j]*weight;sg+=input[j+1]*weight;sb+=input[j+2]*weight;total+=weight;
+   }
+   out[i]=sr/total;out[i+1]=sg/total;out[i+2]=sb/total;
+  }
+  input=out;
+ }
+ return input;
+}
+function nearestArcadeColor(r,g,b){
+ const l=lightness(r,g,b);let best=ARCADE_RAMP[0],distance=Infinity;
+ for(const c of ARCADE_RAMP){
+  const dr=r-c[0],dg=g-c[1],db=b-c[2],dl=l-c[3];
+  const d=.31*dr*dr+.48*dg*dg+.21*db*db+.42*dl*dl;
+  if(d<distance){distance=d;best=c;}
+ }
+ return best;
+}
 export function pixelateMomentPhoto(source){
  const w=source.naturalWidth||source.width,h=source.naturalHeight||source.height;
  if(!w||!h)throw Error('Photo not loaded yet.');
- const scale=Math.min(1,112/Math.max(w,h)),canvas=document.createElement('canvas');
+ // Keep more pixels in group photographs than a single-person portrait, while
+ // still drawing a visibly discrete sprite grid with no interpolated upscaling.
+ const extent=w/h>1.22?256:208,scale=Math.min(1,extent/Math.max(w,h)),canvas=document.createElement('canvas');
  canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale));
  const ctx=canvas.getContext('2d',{alpha:false,willReadFrequently:true});if(!ctx)throw Error('8-bit display unavailable.');
- ctx.imageSmoothingEnabled=true;ctx.drawImage(source,0,0,canvas.width,canvas.height);
- const img=ctx.getImageData(0,0,canvas.width,canvas.height),pixels=img.data;
- const bayer=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
- for(let y=0;y<canvas.height;y++)for(let x=0;x<canvas.width;x++){
-  const i=(y*canvas.width+x)*4,d=(bayer[(y%4)*4+x%4]-7.5)/16;
-  for(let channel=0;channel<3;channel++){const levels=channel===2?3:7;const v=Math.min(255,Math.max(0,pixels[i+channel]+d*255/levels));pixels[i+channel]=Math.round(Math.round(v*levels/255)*255/levels);}
+ ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(source,0,0,canvas.width,canvas.height);
+ const img=ctx.getImageData(0,0,canvas.width,canvas.height),pixels=img.data,cw=canvas.width,ch=canvas.height;
+ const painted=paintClusters(pixels,cw,ch),luma=new Float32Array(cw*ch);
+ for(let p=0;p<luma.length;p++)luma[p]=lightness(painted[p*3],painted[p*3+1],painted[p*3+2]);
+ const bayer=[-1.5,.5,1.5,-.5];
+ for(let y=0;y<ch;y++)for(let x=0;x<cw;x++){
+  const p=y*cw+x,i=p*3,base=luma[p],r0=painted[i],g0=painted[i+1],b0=painted[i+2];
+  let gradient=0,brighter=0,chromatic=0;
+  for(const q of [x>0?p-1:p,x<cw-1?p+1:p,y>0?p-cw:p,y<ch-1?p+cw:p]){
+   const delta=luma[q]-base;gradient=Math.max(gradient,Math.abs(delta));brighter=Math.max(brighter,delta);
+   if(delta>8)chromatic=Math.max(chromatic,Math.abs(r0-painted[q*3])+Math.abs(g0-painted[q*3+1])+Math.abs(b0-painted[q*3+2]));
+  }
+  // Contrast and saturation mimic hand-colored arcade tiles. Cool shadows and
+  // warm highlights are subtle enough to keep people recognizable.
+  const tone=clampByte((base-128)*1.12+136+12*Math.max(0,1-base/150)*Math.min(1,base/32)),sat=r0>g0*1.07&&g0>b0*1.04?1.20:1.39;
+  const shade=Math.max(0,1-base/112),shine=Math.max(0,(base-155)/100);
+  let r=tone+(r0-base)*sat+6*shine-5*shade,
+      g=tone+(g0-base)*sat+2*shine-3*shade,
+      b=tone+(b0-base)*sat-4*shine+10*shade;
+  // Ink only the darker side of strong edges. This adds sprite-like contours
+  // without drawing a black grid over every facial feature or flat surface.
+  if(brighter>43&&base<176){
+   const ink=Math.min(.45,(brighter-40)/135+(chromatic>150?.07:0));
+   r=r*(1-ink)+18*ink;g=g*(1-ink)+14*ink;b=b*(1-ink)+27*ink;
+  }
+  // Very light 2×2 stippling in smooth areas, not large noisy pixel blocks.
+  const d=gradient<13?bayer[(y%2)*2+x%2]*2:0;
+  const c=nearestArcadeColor(clampByte(r+d),clampByte(g+d),clampByte(b+d));
+  pixels[p*4]=c[0];pixels[p*4+1]=c[1];pixels[p*4+2]=c[2];
  }
- ctx.putImageData(img,0,0);canvas.className='mom-photo mom-pixel-photo';canvas.setAttribute('role','img');canvas.setAttribute('aria-label','8-bit version of the Man Cave photo');return canvas;
+ ctx.putImageData(img,0,0);canvas.className='mom-photo mom-pixel-photo';canvas.setAttribute('role','img');canvas.setAttribute('aria-label','8-bit arcade art version of the Man Cave photo');return canvas;
 }
 export function mountArcadeMoments({supabase}){
  const launcher=document.getElementById('arcade-moments-open');if(!launcher||!supabase||launcher.dataset.mounted)return;
@@ -85,7 +158,7 @@ export function mountArcadeMoments({supabase}){
  const [storyWrap,story]=newInput('textarea','story','THE STORY',{maxLength:2000,rows:4,placeholder:'What happened?'});
  const [dateWrap,date]=newInput('input','event_day','WHEN DID IT HAPPEN?',{type:'date',min:'1900-01-01',max:dayET(),value:dayET(),required:true});
  const [fileWrap,files]=newInput('input','photos','ADD PHOTOS (UP TO 5 PER POST)',{type:'file',multiple:true,accept:'image/*'});
- const [pixelWrap,pixelAll]=newInput('input','pixelate_all','🕹️ GIVE PHOTOS THE 8-BIT TREATMENT',{type:'checkbox'});pixelWrap.classList.add('mom-pixel-option');
+ const [pixelWrap,pixelAll]=newInput('input','pixelate_all','🕹️ SHOW 8-BIT ART BY DEFAULT',{type:'checkbox'});pixelWrap.classList.add('mom-pixel-option');
  const note=el('p','mom-note','Share a story, photos, or both. Five distinct posts per day count toward trophies; keep sharing beyond that.');
  const save=el('button','mom-primary','POST MOMENT');save.type='submit';
  const cancelEdit=button('CANCEL EDIT',()=>resetForm());cancelEdit.hidden=true;
@@ -146,45 +219,83 @@ export function mountArcadeMoments({supabase}){
   const path=item.photos[index],img=el('img','mom-photo');img.alt='Photo '+(index+1)+' from this Man Cave Moment';img.loading='eager';
   const wrap=el('div','mom-photo-wrap'),visual=el('div','mom-photo-visual','Loading photo…');
   const title=el('div','mom-photo-label','PHOTO '+(index+1));wrap.append(title,visual);
-  let pixelated=(item.pixelated_indices||[]).includes(index),retro=null,ready=false,styleBusy=false;
-  const toggle=button(pixelated?'↩ RESTORE ORIGINAL':'🕹️ 8-BIT TREATMENT',()=>void changeStyle(),'mom-style-toggle');toggle.hidden=!item.can_edit;toggle.disabled=true;
-  const openViewer=()=>{
-   if(!current(gen)||!ready)return;
-   const viewer=el('dialog','mom-viewer');let copy;
-   if(pixelated&&retro){copy=el('canvas','mom-pixel-photo');copy.width=retro.width;copy.height=retro.height;copy.getContext('2d').drawImage(retro,0,0);copy.setAttribute('role','img');copy.setAttribute('aria-label',retro.getAttribute('aria-label'));}
+  // The saved default belongs to the post. A viewer's display selection is
+  // local to this card/dialog, never a write to the post or storage bucket.
+  let savedRetro=(item.pixelated_indices||[]).includes(index),viewRetro=savedRetro,retro=null,ready=false,styleBusy=false,viewer=null,viewerVisual=null,viewerToggle=null;
+  const viewButton=button('🕹️ VIEW 8-BIT ART',()=>changeView(),'mom-view-toggle');viewButton.disabled=true;
+  const saveButton=button('MAKE 8-BIT DEFAULT',()=>void changeDefault(),'mom-style-toggle');saveButton.hidden=!item.can_edit;saveButton.disabled=true;
+  const controls=el('div','mom-photo-mode-controls');controls.append(viewButton,saveButton);
+  const alive=()=>current(gen)&&epoch===postEpoch&&wrap.isConnected;
+  function openWithKeyboard(node){
+   node.tabIndex=0;node.addEventListener('click',openViewer);
+   node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openViewer();}});
+  }
+  function ensureRetro(){
+   if(!retro){retro=pixelateMomentPhoto(img);openWithKeyboard(retro);}
+   return retro;
+  }
+  function setLabels(){
+   const label=viewRetro?'🖼️ VIEW ORIGINAL':'🕹️ VIEW 8-BIT ART';
+   viewButton.textContent=label;
+   if(viewerToggle)viewerToggle.textContent=label;
+   saveButton.textContent=savedRetro?'MAKE ORIGINAL DEFAULT':'MAKE 8-BIT DEFAULT';
+   saveButton.title=savedRetro?'Set the original as the default for everyone':'Set the arcade art as the default for everyone';
+  }
+  function updateViewer(){
+   if(!viewer?.open||!viewerVisual)return;
+   let copy;
+   if(viewRetro&&retro){copy=el('canvas','mom-pixel-photo');copy.width=retro.width;copy.height=retro.height;copy.getContext('2d').drawImage(retro,0,0);copy.setAttribute('role','img');copy.setAttribute('aria-label',retro.getAttribute('aria-label'));}
    else{copy=el('img');copy.src=img.src;copy.alt=img.alt;}
-   viewer.append(button('✕ CLOSE',()=>viewer.close(),'mom-close'),copy);document.body.append(viewer);viewer.addEventListener('close',()=>viewer.remove(),{once:true});viewer.showModal();
-  };
+   viewerVisual.replaceChildren(copy);
+  }
   function display(){
-   if(pixelated&&!retro){retro=pixelateMomentPhoto(img);retro.addEventListener('click',openViewer);}
-   img.hidden=pixelated;visual.replaceChildren(img);if(pixelated)visual.append(retro);
-   toggle.textContent=pixelated?'↩ RESTORE ORIGINAL':'🕹️ 8-BIT TREATMENT';
-   toggle.setAttribute('aria-pressed',String(pixelated));
+   if(viewRetro)ensureRetro();
+   // Keep the decoded original attached and hidden so reset/session cleanup
+   // can revoke its Blob URL even while the arcade artwork is visible.
+   img.hidden=viewRetro;if(retro)retro.hidden=!viewRetro;
+   visual.replaceChildren(img,...(retro?[retro]:[]));
+   setLabels();updateViewer();
   }
-  async function changeStyle(){
-   if(!ready||styleBusy||!current(gen))return;styleBusy=true;toggle.disabled=true;const desired=!pixelated;
+  function changeView(){
+   if(!ready||!alive())return;
+   const wanted=!viewRetro;
+   try{if(wanted)ensureRetro();viewRetro=wanted;display();}
+   catch{viewRetro=false;display();status.textContent='8-bit art unavailable on this device; original preserved.';}
+  }
+  function openViewer(){
+   if(!alive()||!ready||viewer?.open)return;
+   viewer=el('dialog','mom-viewer');viewer.setAttribute('aria-label','Man Cave photo viewer');
+   const toolbar=el('div','mom-viewer-toolbar');
+   viewerToggle=button('',changeView,'mom-view-toggle');toolbar.append(viewerToggle,button('✕ CLOSE',()=>viewer?.close(),'mom-close'));
+   viewerVisual=el('div','mom-viewer-visual');viewer.append(toolbar,viewerVisual);document.body.append(viewer);
+   const opened=viewer;
+   opened.addEventListener('close',()=>{opened.remove();if(viewer===opened){viewer=viewerVisual=viewerToggle=null;}},{once:true});
+   opened.showModal();setLabels();updateViewer();
+  }
+  async function changeDefault(){
+   if(!item.can_edit||!ready||styleBusy||!alive())return;styleBusy=true;saveButton.disabled=true;const desired=!savedRetro;
    try{
-    // Generate first; never save a display preference if the browser cannot render it.
-    if(desired&&!retro){retro=pixelateMomentPhoto(img);retro.addEventListener('click',openViewer);}
+    if(desired)ensureRetro();
+    // Only the owner/admin action writes a default. Viewing either mode does
+    // not call this RPC or upload/replace the source photo.
     await action('set_photo_style',{id:item.id,photo_index:index,pixelated:desired});
-    if(current(gen)&&epoch===postEpoch){pixelated=desired;display();status.textContent=desired?'8-bit treatment saved.':'Original photo restored.';}
-   }catch(e){if(current(gen))status.textContent=e.message;}
-   finally{styleBusy=false;toggle.disabled=false;}
+    if(alive()){savedRetro=desired;viewRetro=desired;display();status.textContent=desired?'8-bit art is now the default.':'Original photo is now the default.';}
+   }catch(e){if(alive())status.textContent=e.message;}
+   finally{styleBusy=false;if(alive())saveButton.disabled=false;}
   }
-  wrap.append(toggle);
+  setLabels();wrap.append(controls);
   attachThread(wrap,'moment_photo:'+item.id+':'+index,'Photo '+(index+1)+' • '+(item.title||'Epic Man Cave Moment'),item.photo_discussions?.[index]);
   (async()=>{
    try{
     const {data,error}=await storage.download(path);if(error||!data)throw Error('Photo unavailable');
-    if(!current(gen)||epoch!==postEpoch||!wrap.isConnected)return;
-    // An image must be attached and loaded eagerly before decode; otherwise
-    // some mobile browsers defer a detached lazy image indefinitely.
-    img.src=makeURL(data);img.hidden=pixelated;visual.replaceChildren(img);await img.decode();
-    if(!current(gen)||epoch!==postEpoch||!wrap.isConnected)return;
-    ready=true;img.addEventListener('click',openViewer);
-    try{display();}catch{img.hidden=false;visual.replaceChildren(img);status.textContent='8-bit display unavailable on this device; original preserved.';}
-    toggle.disabled=false;
-   }catch{if(current(gen)&&epoch===postEpoch)visual.textContent='Photo temporarily unavailable.';}
+    if(!alive())return;
+    // Decode the original once, then derive the alternate display on demand.
+    img.src=makeURL(data);visual.replaceChildren(img);await img.decode();
+    if(!alive())return;
+    ready=true;openWithKeyboard(img);
+    try{display();}catch{viewRetro=false;display();status.textContent='8-bit art unavailable on this device; original preserved.';}
+    viewButton.disabled=false;saveButton.disabled=!item.can_edit;
+   }catch{if(alive())visual.textContent='Photo temporarily unavailable.';}
   })();
   return wrap;
  }
@@ -199,7 +310,7 @@ export function mountArcadeMoments({supabase}){
   return card;
  }
  async function load(reset){
-  if(loading&&!reset)return;const gen=generation;if(reset){postEpoch++;for(const img of archive.querySelectorAll('img'))releaseImage(img);archive.replaceChildren();loaded=0;more=true;}
+  if(loading&&!reset)return;const gen=generation;if(reset){postEpoch++;document.querySelectorAll('.mom-viewer').forEach(v=>{if(v.open)v.close();v.remove();});for(const img of archive.querySelectorAll('img'))releaseImage(img);archive.replaceChildren();loaded=0;more=true;}
   if(!more||!current(gen))return;const epoch=postEpoch;loading=true;next.disabled=true;
   try{showAll.hidden=!focusedId;const data=await action('list',focusedId?{id:focusedId,offset:0}:{offset:loaded,year:year.value,search:search.value});if(!current(gen)||epoch!==postEpoch)return;
    const items=Array.isArray(data.items)?data.items:[];if(!loaded&&!items.length)archive.append(el('p','mom-note',focusedId?'This Moment is no longer available.':'No moments found. Start making memories!'));

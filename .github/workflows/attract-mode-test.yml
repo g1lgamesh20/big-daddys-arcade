@@ -11,6 +11,8 @@ on:
       - 'trivia-attract.js'
       - 'index.html'
       - 'sw.js'
+      - 'epic-moments.js'
+      - 'epic-moments.css'
   workflow_dispatch:
 permissions:
   contents: read
