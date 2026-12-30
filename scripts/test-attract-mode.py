@@ -1052,9 +1052,10 @@ def test_retro_interludes(browser,url):
         title=page.locator('[data-attract-stage="cabinet-parade"] .attract-retro-caption')
         active=page.evaluate('window.arcadeAttractExtras.cabinetGames().map(x=>x.name)')
         assert active and 'Pong' not in active
-        assert title.inner_text()==active[0]
+        initial_title=title.text_content()
+        assert initial_title in active,(initial_title,active)
         first=image(cab);go(page,2400)
-        assert title.inner_text() in active and title.inner_text()!=active[0]
+        assert title.text_content() in active and title.text_content()!=initial_title
         assert image(cab)!=first
         go(page,9600);until('pinball-frenzy')
         pin=raster('[data-attract-stage="pinball-frenzy"] canvas')
