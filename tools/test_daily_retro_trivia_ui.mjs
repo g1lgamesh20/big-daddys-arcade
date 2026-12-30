@@ -27,7 +27,7 @@ test('no session means no function call',async()=>{
 // Minimal DOM harness for interaction-state regression checks in CI without a
 // browser executable. Real mobile/PWA layout and focus still require testing.
 class FakeElement extends EventTarget{
- constructor(tag){super();this.tagName=tag.toUpperCase();this.children=[];this._text='';this.className='';this.style={};this.disabled=false;this.open=false;this.hidden=false;this.attributes={};this.classList={add:(n)=>{if(!this.className.split(' ').includes(n))this.className+=' '+n;},toggle:(n,on)=>{this.className=this.className.split(' ').filter(x=>x!==n).join(' ');if(on)this.className+=' '+n;}};}
+ constructor(tag){super();this.tagName=tag.toUpperCase();this.children=[];this._text='';this.className='';this.style={};this.disabled=false;this.open=false;this.hidden=false;this.attributes={};this.dataset={};this.classList={remove:(n)=>{this.className=this.className.split(' ').filter(x=>x!==n).join(' ');},add:(n)=>{if(!this.className.split(' ').includes(n))this.className+=' '+n;},toggle:(n,on)=>{this.className=this.className.split(' ').filter(x=>x!==n).join(' ');if(on)this.className+=' '+n;}};}
  set textContent(v){this._text=String(v);this.children=[];}
  get textContent(){return this._text+this.children.map(x=>x.textContent).join('');}
  append(...nodes){this.children.push(...nodes);}

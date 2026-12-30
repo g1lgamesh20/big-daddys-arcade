@@ -974,7 +974,7 @@ def test_legends_attract_expansion(browser,url):
         assert stage(page)=='weekly-trivia'
         assert page.locator('#attract-weekly-rows .attract-legends-rank').all_text_contents()==['#1','#1','#3','#4']
         assert 'PERFECT ATTENDANCE: 3' in page.locator('#attract-weekly-perfect').inner_text()
-        assert '🔥 10' in page.locator('#attract-weekly-rows').inner_text()
+        assert page.locator('#attract-weekly-rows .attract-quiz-streak').all_text_contents()==['🔥 10','🔥 7','🔥 2','0']
         assert page.evaluate('weeklyReads')==1
         fits(['#attract-weekly-rows','#attract-weekly-perfect','#attract-weekly-meta'])
         page.evaluate("window.__arcadeVerifiedPlayerPass=null;window.dispatchEvent(new Event('arcade-attract-weekly-invalidated'))")
