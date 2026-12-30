@@ -2,7 +2,7 @@
   "schema_version": 1,
   "metric": "trophy_classic_v1",
   "started_on": "2026-12-22",
-  "updated_at": "2026-12-30T13:44:49.091Z",
+  "updated_at": "2026-12-30T14:30:44.173Z",
   "snapshots": {
     "2026-12-23": {
       "SPC": 1,
@@ -101,8 +101,8 @@
       "SMS": 12
     },
     "2026-12-30": {
-      "DON": 1,
       "SPC": 1,
+      "DON": 2,
       "VJG": 3,
       "RDG": 4,
       "KAK": 5,
