@@ -122,9 +122,82 @@ export function pixelateMomentPhoto(source){
  }
  ctx.putImageData(img,0,0);canvas.className='mom-photo mom-pixel-photo';canvas.setAttribute('role','img');canvas.setAttribute('aria-label','8-bit arcade art version of the Man Cave photo');return canvas;
 }
+// Read-only idle gallery. Only the existing authenticated archive and private
+// storage reader are used. No public URLs, persistent photos, or award writes.
+export function mountMomentsAttract({supabase}){
+ const overlay=document.getElementById('arcade-attract'),stage=document.querySelector('[data-attract-stage="moments"]');
+ if(!overlay||!stage||!supabase||window.arcadeMomentsAttract)return;
+ const body=stage.querySelector('.attract-moment-body'),media=stage.querySelector('.attract-moment-media'),title=stage.querySelector('.attract-moment-title'),story=stage.querySelector('.attract-moment-story'),meta=stage.querySelector('.attract-moment-meta');
+ if(!body||!media||!title||!story||!meta)return;
+ const storage=supabase.storage.from(BUCKET),urls=new Set();
+ const FRESH_MS=45000,RETRY_MS=60000;
+ let epoch=0,pending=null,prepared=null,visible=null,cursor=0,round=0,retryAt=0;
+ const identity=()=>window.__arcadeVerifiedPlayerPass?.player||'';
+ const eligible=()=>!overlay.hidden&&!document.hidden&&!!identity();
+ const current=(ticket,player)=>ticket===epoch&&eligible()&&identity()===player;
+ function revoke(url){if(url&&urls.delete(url))URL.revokeObjectURL(url);}
+ function release(entry){if(!entry)return;if(entry.node?.tagName==='IMG')entry.node.removeAttribute('src');revoke(entry.url);}
+ function leave(){release(visible);visible=null;media.replaceChildren();media.hidden=true;title.textContent='';title.hidden=true;story.textContent='';story.hidden=true;meta.textContent='';delete body.dataset.hasPhoto;delete body.dataset.hasCopy;}
+ function clear(resetCursor=false){epoch++;pending=null;release(prepared);prepared=null;leave();for(const u of urls)URL.revokeObjectURL(u);urls.clear();retryAt=0;if(resetCursor){cursor=0;round=0;}}
+ function invalidate(resetCursor=false){clear(resetCursor);window.dispatchEvent(new Event('arcade-attract-moments-cleared'));}
+ function clip(value,limit){const s=typeof value==='string'?value.replace(/\s+/g,' ').trim():'';if(s.length<=limit)return s;const part=s.slice(0,limit-1);const last=part.lastIndexOf(' ');return (last>limit*.72?part.slice(0,last):part)+'…';}
+ async function readPage(offset){const {data,error}=await supabase.rpc('arcade_moments_action',{p_action:'list',p_payload:{offset,recent:true}});if(error||data?.ok!==true||!Array.isArray(data.items))throw Error('Archive unavailable');return data;}
+ function prepare(){
+  if(!eligible()||pending||Date.now()<retryAt)return pending;
+  const player=identity();
+  if(prepared&&prepared.player===player&&Date.now()-prepared.at<FRESH_MS)return;
+  release(prepared);prepared=null;const ticket=epoch;
+  const work=(async()=>{
+   let url=null,photo=null;
+   try{
+    let offset=cursor,turn=round,data=await readPage(offset);
+    if(!current(ticket,player)||data.player!==player)return;
+    if(!data.items.length&&offset>0){offset=0;turn++;data=await readPage(0);}
+    if(!current(ticket,player)||data.player!==player)return;
+    const index=data.items.findIndex(x=>validPostId(x?.id)&&typeof x.player==='string');
+    if(index<0){retryAt=Date.now()+RETRY_MS;return;}
+    const item=data.items[index],at=Date.now(),nextOffset=offset+index+1;
+    const next=data.items.length===index+1?{cursor:0,round:turn+1}:{cursor:nextOffset,round:turn};
+    const paths=Array.isArray(item.photos)?item.photos.filter(x=>typeof x==='string'&&x.length>0):[];
+    if(paths.length){
+     const photoIndex=(turn+offset+index)%paths.length,path=paths[photoIndex];
+     try{
+      const {data:blob,error}=await storage.download(path);
+      if(!current(ticket,player))return;
+      if(error||!blob)throw Error('Photo unavailable');
+      url=URL.createObjectURL(blob);urls.add(url);
+      const image=new Image();photo=image;image.alt='Man Cave memory photo';image.src=url;await image.decode();
+      if(!current(ticket,player)){image.removeAttribute('src');revoke(url);return;}
+      if(Array.isArray(item.pixelated_indices)&&item.pixelated_indices.includes(photoIndex)){
+       try{photo=pixelateMomentPhoto(image);image.removeAttribute('src');revoke(url);url=null;}catch{photo=image;}
+      }
+     }catch{if(photo?.tagName==='IMG')photo.removeAttribute('src');photo=null;revoke(url);url=null;}
+    }
+    if(!current(ticket,player)){revoke(url);return;}
+    const headline=clip(item.title,100),copy=clip(item.story,photo?220:420);
+    if(!photo&&!headline&&!copy){cursor=next.cursor;round=next.round;retryAt=Date.now()+RETRY_MS;return;}
+    prepared={player,at,node:photo,url,headline,copy,credit:[item.player,fmtDate(item.event_day)].filter(Boolean).join(' • '),next};
+   }catch{revoke(url);if(current(ticket,player))retryAt=Date.now()+RETRY_MS;}
+  })();pending=work;void work.finally(()=>{if(pending===work)pending=null;});return work;
+ }
+ function render(){
+  if(!eligible()||!prepared||prepared.player!==identity()||Date.now()-prepared.at>=FRESH_MS)return false;
+  leave();visible=prepared;prepared=null;cursor=visible.next.cursor;round=visible.next.round;
+  meta.textContent=visible.credit;title.textContent=visible.headline;title.hidden=!visible.headline;story.textContent=visible.copy;story.hidden=!visible.copy;
+  body.dataset.hasPhoto=String(!!visible.node);body.dataset.hasCopy=String(!!(visible.headline||visible.copy));
+  if(visible.node){media.replaceChildren(visible.node);media.hidden=false;}return true;
+ }
+ window.arcadeMomentsAttract=Object.freeze({prepare,render,leave,clear:()=>clear(false)});
+ window.addEventListener('arcade-player-pass-verification-started',e=>invalidate(!e.detail?.sameSession));
+ window.addEventListener('arcade-player-pass-verification-failed',()=>invalidate(true));
+ window.addEventListener('arcade-player-pass-activated',()=>{if(eligible()&&overlay.dataset.attractMode==='duel')void prepare();});
+ supabase.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT')invalidate(true);});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)clear(false);});
+ window.addEventListener('pagehide',()=>clear(false));
+}
 export function mountArcadeMoments({supabase}){
  const launcher=document.getElementById('arcade-moments-open');if(!launcher||!supabase||launcher.dataset.mounted)return;
- launcher.dataset.mounted='true';
+ launcher.dataset.mounted='true';mountMomentsAttract({supabase});
  let generation=0,postEpoch=0,privateURLS=new Set(),loaded=0,more=true,loading=false,editing=null,draft=null,submitting=false,postsPending=false,latestOwner='',target=null,threadBusy=false,threadGeneration=0,alertsPending=null,focusedId=null,hubPageCount=1,hubRefreshQueued=false;
  const storage=supabase.storage.from(BUCKET);
  async function action(name,payload={}){

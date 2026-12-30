@@ -1,11 +1,11 @@
 
-const CACHE = 'hall-of-legends-v90-moments-reaction-details';
+const CACHE = 'hall-of-legends-v91-moments-attract';
 
 const FILES = [
   './',
   './index.html',
-  './epic-moments.js?v=moments-reaction-details-20261230',
-  './epic-moments.css?v=moments-reaction-details-20261230',
+  './epic-moments.js?v=moments-attract-20261230',
+  './epic-moments.css?v=moments-attract-20261230',
   './trophy-unlock.js?v=moments-20261230',
   './trophy-unlock.css?v=trophy-stability-20261229',
   './style.css',
@@ -16,8 +16,8 @@ const FILES = [
   './arcade-scroll-performance.js?v=scroll-performance-20261223',
   './script.js',
   './guy-night-permanent-awards.js?v=everyday-hero-20261223',
-  './player-pass-preview.js?v=moments-reaction-details-20261230',
-  './player-pass-startup.js?v=moments-reaction-details-20261230',
+  './player-pass-preview.js?v=moments-attract-20261230',
+  './player-pass-startup.js?v=moments-attract-20261230',
   './player-pass-integration.js?v=trophy-stability-20261229',
   './player-pass-ui.js?v=trophy-stability-20261229',
   './arcade-news-operator.js?v=news-touch-fix-20261228',
@@ -53,8 +53,8 @@ const FILES = [
   './assets/scumbag-title.webp',
   './assets/hero-plaza.webp',
   './assets/hero-title.webp',
-  './attract-mode.js?v=hero-plaza-20261229',
-  './attract-visuals.css?v=hero-plaza-20261229',
+  './attract-mode.js?v=moments-attract-20261230',
+  './attract-visuals.css?v=moments-attract-20261230',
   './manifest.webmanifest',
   './assets/arcade-logo.png',
   './assets/icon-192.png',
