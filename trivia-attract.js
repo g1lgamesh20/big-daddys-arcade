@@ -1,18 +1,25 @@
-/* Yesterday's closed trivia question only. In-memory, read-only, no real attempts. */
+/* Seven completed Eastern trivia days. In-memory, read-only, no real attempts. */
 (()=>{
  'use strict';
- const URL='https://jrqzwlowxofnyqpmjgkg.supabase.co/functions/v1/trivia-yesterday';
+ const URL='https://jrqzwlowxofnyqpmjgkg.supabase.co/functions/v1/trivia-yesterday?range=week';
  const KEY='sb_publishable_AYOK3FB6Kw0Oun_Sugq1wQ_brAZ3VRi';
  const fmt=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'});
- function previousEasternDay(now=Date.now()){
+ function easternDay(now=Date.now(),daysAgo=0){
   const parts=Object.fromEntries(fmt.formatToParts(new Date(now)).map(p=>[p.type,p.value]));
-  return new Date(Date.UTC(Number(parts.year),Number(parts.month)-1,Number(parts.day))-86400000).toISOString().slice(0,10);
+  return new Date(Date.UTC(Number(parts.year),Number(parts.month)-1,Number(parts.day))-daysAgo*86400000).toISOString().slice(0,10);
+ }
+ function validEntry(entry,now){
+  if(!entry||typeof entry.day!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(entry.day)||entry.day<easternDay(now,7)||entry.day>=easternDay(now))return false;
+  if(!Array.from({length:7},(_,i)=>easternDay(now,i+1)).includes(entry.day))return false;
+  return ['prompt','answer','fact'].every(k=>typeof entry[k]==='string'&&entry[k].trim().length>0&&entry[k].length<=(k==='prompt'?280:k==='answer'?100:600));
  }
  function valid(data,now=Date.now(),minimum=0){
-  if(!data||data.state!=='yesterday'||data.day!==previousEasternDay(now))return false;
-  if(!Number.isFinite(Date.parse(data.valid_until))||Date.parse(data.valid_until)-now<=minimum)return false;
-  return ['prompt','answer','fact'].every(k=>typeof data[k]==='string'&&data[k].trim().length>0&&data[k].length<=(k==='prompt'?280:k==='answer'?100:600));
+  if(!data||data.state!=='closed_week'||!Array.isArray(data.items)||data.items.length<1||data.items.length>7)return false;
+  const expires=Date.parse(data.valid_until);
+  if(!Number.isFinite(expires)||expires-now<=minimum||easternDay(expires-1)!==easternDay(now)||easternDay(expires)!==easternDay(now,-1))return false;
+  return data.items.every(item=>validEntry(item,now))&&new Set(data.items.map(item=>item.day)).size===data.items.length;
  }
+ let lastDay=null; // Remember only the last replay date across idle sessions.
  let data=null,requestedAt=0,pending=null,generation=0,controller=null,revealTimer=null;
  const GUESS_MS=15000;
  function hideReveal(){
@@ -28,7 +35,7 @@
   }
  }
  function prepare(){
-  if(!valid(data))data=null;
+  if(data&&!valid(data)){data=null;requestedAt=0;}
   if(pending)return pending;
   if(requestedAt&&Date.now()-requestedAt<(data?10*60*1000:60000))return Promise.resolve(data);
   const id=++generation;requestedAt=Date.now();controller=new AbortController();
@@ -49,7 +56,10 @@
  function render(minimum=0){
   hideReveal();
   if(!valid(data,Date.now(),Math.max(minimum,GUESS_MS))){data=null;return false;}
-  const round=data;
+  const batch=data;
+  const items=batch.items.slice().sort((a,b)=>b.day.localeCompare(a.day));
+  const previous=items.findIndex(item=>item.day===lastDay);
+  const round=items[(previous+1)%items.length];
   const fields={'attract-trivia-day':round.day,'attract-trivia-question':round.prompt};
   for(const [id,copy] of Object.entries(fields)){const node=document.getElementById(id);if(!node)return false;node.textContent=copy;}
   const guess=document.getElementById('attract-trivia-guess');
@@ -60,11 +70,12 @@
   if(!guess||!answerBox||!factBox||!answer||!fact)return false;
   const stage=document.querySelector('[data-attract-stage="trivia-yesterday"]');
   stage?.classList.toggle('attract-trivia-long',round.prompt.length+round.answer.length+round.fact.length>480);
+  lastDay=round.day;
   guess.hidden=false;
   // The historical answer is intentionally absent from the DOM while viewers guess.
   revealTimer=setTimeout(()=>{
    revealTimer=null;
-   if(!valid(round)){hideReveal();return;}
+   if(!valid(batch)||!validEntry(round,Date.now())){hideReveal();return;}
    answer.textContent=round.answer;fact.textContent=round.fact;
    guess.hidden=true;answerBox.hidden=false;factBox.hidden=false;
   },GUESS_MS);

@@ -31,12 +31,21 @@ window.readGuyNightBadges=async()=>{
  return window.fixtureBadges;
 };
 const originalFetch=window.fetch;
-window.fetch=(path,opts)=>String(path).includes('/trivia-yesterday')?
- Promise.resolve(new Response(JSON.stringify({
-  state:'yesterday',day:'2026-12-22',valid_until:'2026-12-24T05:00:00Z',
-  prompt:'What character was introduced in Donkey Kong?',
-  answer:'Mario',fact:'The arcade character was initially known as Jumpman.'
- }),{status:200,headers:{'Content-Type':'application/json'}})):originalFetch(path,opts);
+window.triviaFixture={
+ state:'closed_week',valid_until:'2026-12-24T05:00:00Z',
+ items:[
+  {day:'2026-12-22',prompt:'What character was introduced in Donkey Kong?',answer:'Mario',fact:'The arcade character was initially known as Jumpman.'},
+  ...[21,20,19,18,17,16].map(day=>({day:'2026-12-'+day,prompt:'Fixture question '+day,answer:'Fixture answer '+day,fact:'Fixture fact '+day}))
+ ]
+};
+window.triviaRequests=[];
+window.fetch=(path,opts)=>{
+ if(String(path).includes('/trivia-yesterday')){
+  window.triviaRequests.push(String(path));
+  return Promise.resolve(new Response(JSON.stringify(window.triviaFixture),{status:200,headers:{'Content-Type':'application/json'}}));
+ }
+ return originalFetch(path,opts);
+};
 window.arcadeShowGameMarquee=(...args)=>{window.lastMarquee=args.slice(1,3);};
 </script>
 """
@@ -817,6 +826,59 @@ def test_private_moments_attract(browser,url):
     finally:
         page.close()
 
+def test_trivia_rewind(browser,url):
+    page=browser.new_page(viewport={'width':390,'height':844})
+    try:
+        page.clock.install(time=NOW)
+        page.clock.pause_at(NOW+timedelta(seconds=1))
+        page.goto(url)
+        page.evaluate("document.querySelector('#arcade-attract-enabled').checked=false;document.querySelector('#arcade-attract-enabled').dispatchEvent(new Event('change'))")
+        def render():
+            return page.evaluate("async()=>{await window.arcadeTriviaAttract.prepare();return window.arcadeTriviaAttract.render(25000)}")
+        day=page.locator('#attract-trivia-day')
+        answer=page.locator('#attract-trivia-answer')
+        # Each replay advances one day, even after the idle session is exited.
+        for date in range(22,15,-1):
+            assert render()
+            assert day.text_content()==f'2026-12-{date}'
+            assert answer.text_content()==''
+            if date==22:
+                go(page,14999)
+                assert answer.text_content()==''
+                go(page,1)
+                assert answer.text_content()=='Mario'
+            page.evaluate('window.arcadeTriviaAttract.clear()')
+            assert answer.text_content()=='' and day.text_content()==''
+        assert render() and day.text_content()=='2026-12-22'
+        assert page.evaluate("triviaRequests.every(url=>url.endsWith('?range=week'))")
+        # Missing completed days are skipped, not substituted with unplayed days.
+        page.evaluate("window.arcadeTriviaAttract.clear();window.savedTrivia=structuredClone(triviaFixture);triviaFixture.items=triviaFixture.items.filter(item=>item.day!=='2026-12-21')")
+        assert render() and day.text_content()=='2026-12-20'
+        # Invalid dates, duplicates, a future question, and the active quiz are rejected.
+        for bad_day in ['2026-12-23','2026-12-24','2026-12-15','2026-12-20','2026-12-99']:
+            page.evaluate("(day)=>{window.arcadeTriviaAttract.clear();window.triviaFixture=structuredClone(savedTrivia);triviaFixture.items[0].day=day}",bad_day)
+            assert not render()
+            assert answer.text_content()==''
+        # A replay may not reveal if midnight arrives before its timer completes.
+        page.evaluate("window.arcadeTriviaAttract.clear();window.triviaFixture=structuredClone(savedTrivia)")
+        assert render()
+        go(page,14999)
+        page.clock.set_system_time(datetime(2026,12,24,5,0,tzinfo=timezone.utc))
+        go(page,1)
+        assert answer.text_content()==''
+        page.evaluate('window.arcadeTriviaAttract.clear()')
+        assert not render()
+        # The next Eastern day accepts a fresh rolling range.
+        page.evaluate("window.arcadeTriviaAttract.clear();triviaFixture.valid_until='2026-12-25T05:00:00Z';triviaFixture.items=triviaFixture.items.filter(item=>item.day!=='2026-12-16');triviaFixture.items.unshift({day:'2026-12-23',prompt:'New closed question',answer:'New answer',fact:'New fact'})")
+        assert render()
+        assert day.text_content()=='2026-12-18'
+        assert answer.text_content()==''
+        page.evaluate('window.arcadeTriviaAttract.clear()')
+        print('PASS: seven unique closed-day replays, wraparound, exit/reentry continuation, missing days, invalid/active dates, midnight cutoff and rollover')
+    finally:
+        page.close()
+
+
 def main():
     with TemporaryDirectory() as folder:
         directory=Path(folder)
@@ -829,6 +891,7 @@ def main():
                 browser=p.chromium.launch(channel='chrome',headless=True)
                 try:
                     test(browser,url)
+                    test_trivia_rewind(browser,url)
                     test_rival_embers(browser)
                     test_legends_hub_border(browser)
                     test_unified_legends_hub(browser,url)
