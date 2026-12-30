@@ -1585,12 +1585,31 @@
       "game": "Hopping Mappy",
       "schedule_source": "daily-champion-history.json",
       "participants": [
+        "DON",
         "SPC"
       ],
       "champions": [
+        "DON",
         "SPC"
       ],
       "verified_results": [
+        {
+          "player": "DON",
+          "role": "champion",
+          "score": 2628,
+          "score_id": "402663",
+          "verified": true,
+          "award_id": "daily_champion:2026-12-29:DON",
+          "evidence_source": "verified-challenge-awards.json:awards"
+        },
+        {
+          "player": "DON",
+          "role": "participant",
+          "score": 2628,
+          "score_id": "402663",
+          "verified": true,
+          "evidence_source": "verified-challenge-awards.json:verified_plays"
+        },
         {
           "player": "SPC",
           "role": "champion",
@@ -1610,8 +1629,8 @@
         }
       ],
       "unverified_candidates": [],
-      "verified_participant_count": 1,
-      "verified_champion_count": 1
+      "verified_participant_count": 2,
+      "verified_champion_count": 2
     },
     {
       "event_key": "daily:2026-12-30",
@@ -1665,12 +1684,12 @@
     },
     "DON": {
       "participation": {
-        "daily": 17,
+        "daily": 18,
         "thursday": 4,
         "monthly": 0
       },
       "championships": {
-        "daily": 2,
+        "daily": 3,
         "thursday": 1,
         "monthly": 0
       },

@@ -3751,6 +3751,26 @@
       "milestone": 5
     },
     {
+      "id": "daily_champion:2026-12-29:DON",
+      "event_key": "daily:2026-12-29:50229:DON",
+      "type": "daily_champion",
+      "name": "Daily Champion",
+      "date": "2026-12-29",
+      "player": "DON",
+      "game_id": "50229",
+      "game": "Hopping Mappy",
+      "score": 2628,
+      "score_id": "402663",
+      "verified_at": "2026-12-30T11:01:14.183732-05:00",
+      "original_submitted_at_et": "2026-12-29T22:10:11-05:00",
+      "verification_method": "iscored_postfix_submission_time_and_locked_prestart_baseline",
+      "starting_champion_score": 1844,
+      "starting_champion_observed_at": "2026-12-29T04:24:01.603044+00:00",
+      "starting_champion_evidence": "pre_start_approved_iscored_score_snapshot",
+      "gold_level": true,
+      "win_rule": "strictly_greater_than_locked_starting_champion_score"
+    },
+    {
       "id": "daily_champion:2026-12-29:SPC",
       "event_key": "daily:2026-12-29:50229:SPC",
       "type": "daily_champion",
@@ -4666,6 +4686,20 @@
       "verified_at": "2026-12-29T01:46:16.040168-05:00",
       "trophy_issued": false,
       "original_submitted_at_et": "2026-12-28T21:23:52-05:00",
+      "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
+    },
+    {
+      "kind": "daily",
+      "date": "2026-12-29",
+      "player": "DON",
+      "game_id": "50229",
+      "game": "Hopping Mappy",
+      "score": 2628,
+      "score_id": "402663",
+      "event_key": "daily:2026-12-29:50229:DON",
+      "verified_at": "2026-12-30T11:01:14.109738-05:00",
+      "trophy_issued": false,
+      "original_submitted_at_et": "2026-12-29T22:10:11-05:00",
       "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
     },
     {
