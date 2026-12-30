@@ -52,7 +52,7 @@ export function pixelateMomentPhoto(source){
 export function mountArcadeMoments({supabase}){
  const launcher=document.getElementById('arcade-moments-open');if(!launcher||!supabase||launcher.dataset.mounted)return;
  launcher.dataset.mounted='true';
- let generation=0,postEpoch=0,privateURLS=new Set(),loaded=0,more=true,loading=false,editing=null,draft=null,submitting=false,postsPending=false,latestOwner='',target=null,threadBusy=false,threadGeneration=0,alertsPending=null,focusedId=null;
+ let generation=0,postEpoch=0,privateURLS=new Set(),loaded=0,more=true,loading=false,editing=null,draft=null,submitting=false,postsPending=false,latestOwner='',target=null,threadBusy=false,threadGeneration=0,alertsPending=null,focusedId=null,hubPageCount=1,hubRefreshQueued=false;
  const storage=supabase.storage.from(BUCKET);
  async function action(name,payload={}){
   const {data,error}=await supabase.rpc('arcade_moments_action',{p_action:name,p_payload:payload});
@@ -107,11 +107,11 @@ export function mountArcadeMoments({supabase}){
  const commentSubmit=el('button','mom-primary','SAY SOMETHING');commentSubmit.type='submit';
  const undo=button('UNDO MY REACTION',()=>void writeThread('undo',{}));
  commentForm.append(message,commentSubmit);discussion.append(threadClose,threadTitle,threadStatus,choiceBox,undo,commentsBox,commentForm);document.body.append(discussion);
- function clearPrivate(){
+ function clearPrivate(keepFeed=false){
   generation++;postEpoch++;threadGeneration++;target=null;focusedId=null;document.querySelectorAll('.mom-viewer').forEach(v=>{if(v.open)v.close();v.remove();});clearURLs();pic.removeAttribute('src');pic.hidden=true;fallback.hidden=false;archive.replaceChildren();content.hidden=true;latestOwner='';
   choiceBox.replaceChildren();commentsBox.replaceChildren();message.value='';if(discussion.open)discussion.close();
-  window.arcadePrivateMomentSummaries=[];window.arcadeSharedSocialAlerts=[];
-  window.dispatchEvent(new Event('arcade-moments-changed'));
+  alertsPending=null;hubRefreshQueued=false;
+  if(!keepFeed){hubPageCount=1;window.arcadeHubSocialItems=[];window.arcadeHubSocialState={ready:false,more:false,error:false};window.dispatchEvent(new Event('arcade-moments-changed'));}
  }
  function resetForm(){editing=null;draft=null;composer.reset();date.value=dayET();date.max=dayET();files.disabled=false;fileWrap.hidden=false;pixelWrap.hidden=false;ch.textContent='📸 POST A MOMENT';save.textContent='POST MOMENT';cancelEdit.hidden=true;}
  function makeBusy(on){submitting=on;save.disabled=on;close.disabled=on;title.disabled=on;story.disabled=on;date.disabled=on;files.disabled=on||!!editing;pixelAll.disabled=on||!!editing;cancelEdit.disabled=on;}
@@ -119,7 +119,7 @@ export function mountArcadeMoments({supabase}){
  function current(gen){return gen===generation&&page.open}
  async function show(postId=null){
   if(page.open){if(validPostId(postId)&&!submitting){focusedId=postId;void load(true);}return;}
-  clearPrivate();resetForm();focusedId=validPostId(postId)?postId:null;status.textContent='Verifying your Player Pass…';page.showModal();
+  clearPrivate(true);resetForm();focusedId=validPostId(postId)?postId:null;status.textContent='Verifying your Player Pass…';page.showModal();
   const gen=generation;
   try{
    const r=await action('status');if(!current(gen))return;latestOwner=r.player;content.hidden=false;status.textContent='';
@@ -132,14 +132,14 @@ export function mountArcadeMoments({supabase}){
   }catch{if(current(gen))fallback.hidden=false;}
  }
  page.addEventListener('cancel',e=>{if(submitting)e.preventDefault();});
- page.addEventListener('close',()=>{clearPrivate();void refreshPrivateHub();});
+ page.addEventListener('close',()=>{clearPrivate(true);void refreshPrivateHub();});
  launcher.addEventListener('click',()=>void show());window.arcadeOpenMoments=postId=>void show(postId);
  function edit(item){
   editing=item;draft=null;title.value=item.title;story.value=item.story;date.value=item.event_day;files.value='';files.disabled=true;fileWrap.hidden=true;pixelWrap.hidden=true;ch.textContent='EDIT MOMENT';save.textContent='SAVE CHANGES';cancelEdit.hidden=false;composer.scrollIntoView({block:'start'});
  }
  async function remove(item){
   if(!confirm('Delete this Moment from the archive?'))return;
-  const gen=generation;try{const r=await action('delete',{id:item.id});await cleanup(r.photos||[]);if(current(gen)){status.textContent='Moment deleted.';await load(true);void refreshPrivateHub();}}
+  const gen=generation;try{const r=await action('delete',{id:item.id});await cleanup(r.photos||[]);if(current(gen)){status.textContent='Moment deleted.';await load(true);void refreshPrivateHub(true);}}
   catch(e){if(current(gen))status.textContent=e.message;}
  }
  function photoCard(item,index,gen,epoch){
@@ -234,7 +234,7 @@ export function mountArcadeMoments({supabase}){
     if(!current(gen))throw Error('Player Pass changed.');
     await action('post',{id:draft.id,title:title.value,story:story.value,event_day:date.value,photos:draft.paths,pixelate_all:pixelAll.checked});
    }
-   if(current(gen)){if(!editing)focusedId=null;resetForm();status.textContent='Moment saved!';await load(true);void refreshPrivateHub();window.dispatchEvent(new Event('arcade-moments-trophies-changed'));}
+   if(current(gen)){if(!editing)focusedId=null;resetForm();status.textContent='Moment saved!';await load(true);void refreshPrivateHub(true);window.dispatchEvent(new Event('arcade-moments-trophies-changed'));}
   }catch(e){if(current(gen))status.textContent=e.message;}
   finally{makeBusy(false);}
  });
@@ -244,7 +244,7 @@ export function mountArcadeMoments({supabase}){
   row.append(button('❤️ GIVE PROPS',()=>void openThread(key,label,true),'mom-props'),button('💬 SAY SOMETHING',()=>void openThread(key,label,false),'mom-say'));
   // Do not trigger a parent trophy-details button on these independent interactions.
   row.addEventListener('click',e=>e.stopPropagation());row.addEventListener('keydown',e=>e.stopPropagation());card.append(row);
-  if(isMomentThread(key)){const area=el('div','mom-thread-preview');area.dataset.threadKey=key;card.append(area);drawPreview(area,key,preview||{});}
+  if(isMomentThread(key)&&preview!==false){const area=el('div','mom-thread-preview');area.dataset.threadKey=key;card.append(area);drawPreview(area,key,preview||{});}
  }
  window.arcadeAttachPublicThread=attachThread;
  function drawPreview(area,key,data){
@@ -268,25 +268,41 @@ export function mountArcadeMoments({supabase}){
  async function writeThread(name,payload){
   if(!target||threadBusy)return;const key=target,request=threadGeneration;
   threadBusy=true;commentSubmit.disabled=true;threadClose.disabled=true;threadStatus.textContent='Saving…';
-  try{const data=await threadAction(name,{target:key,...payload});if(request!==threadGeneration||!discussion.open)return;threadBusy=false;drawThread(data);threadStatus.textContent=name==='comment'?'Comment posted!':'Saved!';if(name==='comment')message.value='';void refreshPrivateHub();window.dispatchEvent(new Event('arcade-moments-trophies-changed'));}
+  try{const data=await threadAction(name,{target:key,...payload});if(request!==threadGeneration||!discussion.open)return;threadBusy=false;drawThread(data);threadStatus.textContent=name==='comment'?'Comment posted!':'Saved!';if(name==='comment')message.value='';void refreshPrivateHub(true);window.dispatchEvent(new Event('arcade-moments-trophies-changed'));}
   catch(e){if(request===threadGeneration)threadStatus.textContent=e.message;}
   finally{threadBusy=false;commentSubmit.disabled=false;threadClose.disabled=false;}
  }
  discussion.addEventListener('cancel',e=>{if(threadBusy)e.preventDefault();});
  discussion.addEventListener('close',()=>{threadGeneration++;target=null;choiceBox.replaceChildren();commentsBox.replaceChildren();});
  commentForm.addEventListener('submit',e=>{e.preventDefault();if(message.value.trim())void writeThread('comment',{id:crypto.randomUUID(),message:message.value.trim()});});
- async function refreshPrivateHub(){
-  if(alertsPending)return alertsPending;const gen=generation;
+ async function refreshPrivateHub(force=false){
+  if(alertsPending){if(force)hubRefreshQueued=true;return alertsPending;}
+  const gen=generation,previous=window.arcadeHubSocialState||{};
   const promise=(async()=>{try{
-   const r=await action('status');if(gen!==generation)return;
-   const [a,posts]=await Promise.all([action('alerts'),action('list',{offset:0,recent:true})]);if(gen!==generation)return;
-   window.arcadeSharedSocialAlerts=(a.items||[]).filter(x=>typeof x.actor==='string'&&validTarget(x.target));
-   // Only a verified member's in-memory Hub gets recent memory summaries, not the public view.
-   window.arcadePrivateMomentSummaries=(posts.items||[]).slice(0,8).map(x=>({id:x.id,player:x.player,title:x.title,event_day:x.event_day,created_at:x.created_at,discussion:x.discussion}));
-   window.dispatchEvent(new Event('arcade-moments-changed'));
-  }catch{if(gen===generation){window.arcadeSharedSocialAlerts=[];window.arcadePrivateMomentSummaries=[];window.dispatchEvent(new Event('arcade-moments-changed'));}}})();
-  alertsPending=promise;try{await promise;}finally{if(alertsPending===promise)alertsPending=null;}
+   await action('status');if(gen!==generation)return;
+   let items=[],more=false;
+   for(let page=0;page<hubPageCount;page++){
+    const r=await supabase.functions.invoke('arcade-hub-social-feed',{body:{offset:page*100}});
+    if(gen!==generation)return;
+    if(r.error?.context?.status===403||r.error?.context?.status===401)throw Error('An active Player Pass is required.');
+    if(r.error||r.data?.ok!==true||!Array.isArray(r.data.items))throw Error('Social feed unavailable');
+    items.push(...r.data.items.filter(x=>typeof x.id==='string'&&typeof x.actor==='string'&&['props','comment','community','moment'].includes(x.kind)&&(validTarget(x.target)||/^score:[1-9]\d*$/.test(x.target))));
+    more=r.data.more===true;if(!more)break;
+   }
+   window.arcadeHubSocialItems=[...new Map(items.map(x=>[x.id,x])).values()];
+   window.arcadeHubSocialState={ready:true,more,error:false};
+  }catch(e){
+   if(gen!==generation)return;
+   if(e?.message==='An active Player Pass is required.'){window.arcadeHubSocialItems=[];window.arcadeHubSocialState={ready:false,more:false,error:true};}
+   else window.arcadeHubSocialState={ready:previous.ready===true,more:previous.more===true,error:true};
+  }
+  if(gen===generation)window.dispatchEvent(new Event('arcade-moments-changed'));
+  })();
+  alertsPending=promise;try{await promise;}finally{if(alertsPending===promise){alertsPending=null;if(hubRefreshQueued){hubRefreshQueued=false;void refreshPrivateHub();}}}
  }
+ window.arcadeLoadOlderHubSocial=()=>{if(window.arcadeHubSocialState?.more){hubPageCount++;return refreshPrivateHub(true);}};
+ window.arcadeRefreshHubSocial=()=>refreshPrivateHub(true);
+ window.addEventListener('arcade-hub-social-changed',()=>void refreshPrivateHub(true));
  window.arcadeOpenActivityThread=(key,label)=>void openThread(key,label,false);
  window.addEventListener('arcade-player-pass-activated',()=>{void refreshPrivateHub();if(validPostId(window.arcadePendingMoment)){const pending=window.arcadePendingMoment;delete window.arcadePendingMoment;void show(pending);}});
  window.addEventListener('arcade-player-pass-verification-failed',()=>{clearPrivate();if(page.open)page.close();});

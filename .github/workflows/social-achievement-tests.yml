@@ -13,6 +13,9 @@ on:
       - 'tools/test_social_achievement_rules.py'
       - 'tools/test_social_edge_awards.mjs'
       - 'supabase/functions/arcade-social-awards/**'
+      - 'supabase/functions/arcade-hub-social-feed/**'
+      - 'tools/test_hub_social_feed.mjs'
+      - 'supabase/migrations/*arcade_hub_complete_social_timeline.sql'
       - 'docs/social-trophy-audit-2026-12-28.sql'
       - '.github/workflows/social-achievement-tests.yml'
   workflow_dispatch:
@@ -35,6 +38,8 @@ jobs:
           node-version: '24'
       - name: Test actual Edge award evaluator and endpoint
         run: node tools/test_social_edge_awards.mjs
+      - name: Test verified Hub timeline and score ownership
+        run: node tools/test_hub_social_feed.mjs
 
       - name: Verify milestone progress coverage and unavailable-data handling
         run: node tools/test_trophy_progress.cjs
