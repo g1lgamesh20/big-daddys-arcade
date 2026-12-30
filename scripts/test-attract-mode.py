@@ -721,6 +721,102 @@ def test_private_moments(browser,url):
         page.close()
 
 
+
+def test_private_moments_attract(browser,url):
+    page=browser.new_page(viewport={'width':390,'height':844})
+    errors=[]
+    page.on('pageerror',lambda e:errors.append(str(e)))
+    try:
+        page.clock.install(time=NOW)
+        page.clock.pause_at(NOW+timedelta(seconds=1))
+        page.goto(url)
+        page.evaluate("""async()=>{
+          window.fixtureBadges=[];window.momentReads=[];window.momentDownloads=[];window.momentWrites=0;window.__arcadeVerifiedPlayerPass=null;
+          const id=n=>'00000000-0000-4000-8000-00000000000'+n;
+          const content=[
+            {id:id(1),player:'DON',title:'An epic retro memory',story:'A hilarious moment in the Man Cave.',event_day:'2021-03-04',photos:['private/one.jpg'],pixelated_indices:[0]},
+            {id:id(2),player:'SPC',title:'A story without a photo',story:'The funniest cabinet repair of all time.',event_day:'2020-01-02',photos:[],pixelated_indices:[]},
+            {id:id(3),player:'VJG',title:'A photo in original mode',story:'A great night at the arcade.',event_day:'2019-06-07',photos:['private/three.jpg'],pixelated_indices:[]}
+          ];
+          const canvas=document.createElement('canvas');canvas.width=300;canvas.height=200;const ctx=canvas.getContext('2d');ctx.fillStyle='#3a6f9f';ctx.fillRect(0,0,300,200);ctx.fillStyle='#face80';ctx.fillRect(60,45,160,120);const blob=await new Promise(r=>canvas.toBlob(r,'image/jpeg'));
+          const supabase={rpc:async(name,args)=>{
+            if(name!=='arcade_moments_action'||args.p_action!=='list'){window.momentWrites++;throw Error('unexpected write')}
+            momentReads.push(args.p_payload.offset);
+            if(window.delayArchive)await new Promise(r=>window.releaseArchive=r);
+            if(!window.__arcadeVerifiedPlayerPass)return {error:{code:'42501'}};
+            return {data:{ok:true,player:'DON',items:content.slice(args.p_payload.offset)}};
+          },storage:{from:()=>({download:async(path)=>{momentDownloads.push(path);return {data:blob}}})},auth:{onAuthStateChange:fn=>{window.momentAuth=fn}}};
+          const {mountMomentsAttract}=await import('/epic-moments.js');mountMomentsAttract({supabase});
+        }""")
+        durations={'trivia-yesterday':24000,'fun-fact':15000,'wanted':10000,'scumbag':10000,'hero':10000,'moments':20000}
+        def until(expected):
+            for _ in range(40):
+                if stage(page)==expected:return
+                go(page,durations.get(stage(page),8500))
+            raise AssertionError('Never reached '+expected+'; current '+str(stage(page)))
+        go(page,60000)
+        until('duel')
+        page.wait_for_timeout(100)
+        go(page,8500)
+        assert stage(page)=='hunters' and page.evaluate('momentReads.length')==0
+        assert page.locator('.attract-moment-media').is_hidden()
+        page.keyboard.press('Escape')
+        page.evaluate("window.__arcadeVerifiedPlayerPass={player:'DON'}")
+        go(page,60000)
+        until('duel')
+        page.wait_for_timeout(350)
+        go(page,8500)
+        assert stage(page)=='moments'
+        assert page.locator('.attract-moment-title').inner_text()=='An epic retro memory'
+        assert 'DON' in page.locator('.attract-moment-meta').inner_text() and '2021' in page.locator('.attract-moment-meta').inner_text()
+        assert page.locator('.attract-moment-media canvas').is_visible()
+        assert page.locator('.attract-moment-media img').count()==0
+        for width,height in [(320,568),(390,844),(1024,600),(844,390)]:
+            page.set_viewport_size({'width':width,'height':height})
+            dimensions(page,'.attract-moment-body')
+            assert page.locator('.attract-moment-media canvas').is_visible()
+        page.set_viewport_size({'width':390,'height':844})
+        go(page,19999)
+        assert stage(page)=='moments'
+        go(page,1)
+        assert stage(page)=='hunters'
+        assert page.locator('.attract-moment-title').text_content()=='' and page.locator('.attract-moment-media canvas').count()==0
+        until('duel')
+        page.wait_for_timeout(200)
+        go(page,8500)
+        assert stage(page)=='moments'
+        assert page.locator('.attract-moment-title').inner_text()=='A story without a photo'
+        assert page.locator('.attract-moment-media').is_hidden()
+        go(page,20000)
+        until('duel')
+        page.wait_for_timeout(350)
+        go(page,8500)
+        assert stage(page)=='moments'
+        assert page.locator('.attract-moment-media img').is_visible()
+        assert page.locator('.attract-moment-media img').get_attribute('src').startswith('blob:')
+        assert page.evaluate('momentReads')==[0,1,2]
+        assert page.evaluate('momentDownloads')==['private/one.jpg','private/three.jpg']
+        # Immediate privacy clear, including the displayed original Blob URL.
+        page.evaluate("window.__arcadeVerifiedPlayerPass=null;window.momentAuth('SIGNED_OUT')")
+        assert stage(page)!='moments' and page.locator('.attract-moment-media img').count()==0
+        assert page.locator('.attract-moment-title').text_content()=='' and page.locator('.attract-moment-story').text_content()==''
+        page.keyboard.press('Escape')
+        assert page.locator('#arcade-attract').is_hidden()
+        page.evaluate("window.__arcadeVerifiedPlayerPass={player:'DON'};window.delayArchive=true")
+        go(page,60000)
+        until('duel')
+        page.wait_for_function('typeof window.releaseArchive==="function"')
+        page.keyboard.press('Escape')
+        page.evaluate('window.releaseArchive()')
+        page.wait_for_timeout(200)
+        assert page.locator('#arcade-attract').is_hidden() and page.locator('.attract-moment-title').text_content()==''
+        assert page.locator('.attract-moment-media img, .attract-moment-media canvas').count()==0
+        assert page.evaluate('momentWrites')==0
+        assert not errors,errors
+        print('PASS: verified-only idle Moments, unverified skip/no request, 20-second rotation, original and 8-bit photos, text-only story, mobile/tablet/landscape fit, signout and late-response cleanup, no writes')
+    finally:
+        page.close()
+
 def main():
     with TemporaryDirectory() as folder:
         directory=Path(folder)
@@ -737,6 +833,7 @@ def main():
                     test_legends_hub_border(browser)
                     test_unified_legends_hub(browser,url)
                     test_private_moments(browser,url)
+                    test_private_moments_attract(browser,url)
                 finally:
                     browser.close()
         finally:
