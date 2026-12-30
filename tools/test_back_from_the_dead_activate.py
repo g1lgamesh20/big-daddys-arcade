@@ -10,6 +10,12 @@ class ActivationTests(unittest.TestCase):
     def test_verified_award(self):
         after,added=activate(journal(),history(),ledger(),NOW,enabled=True)
         self.assertEqual(len(added),1);self.assertEqual(added[0]['id'],'secret_back_from_the_dead:DON');self.assertEqual(len(after['awards']),2)
+    def test_journal_capture_delay_awards_once(self):
+        j=journal()
+        j['scores']['9']['first_observed_at']='2026-11-25T16:00:00.286000+00:00'
+        after,added=activate(j,history(),ledger(),NOW,enabled=True)
+        self.assertEqual([a['id'] for a in added],['secret_back_from_the_dead:DON'])
+        self.assertEqual(activate(j,history(),after,NOW,enabled=True),(after,[]))
     def test_idempotent(self):
         after,_=activate(journal(),history(),ledger(),NOW,enabled=True)
         again,added=activate(journal(),history(),after,NOW,enabled=True)

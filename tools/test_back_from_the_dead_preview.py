@@ -9,6 +9,29 @@ def history():
 class ComebackTests(unittest.TestCase):
     def test_verified_loss_and_reclaim(self):
         x=preview(journal(),history())['candidates'];self.assertEqual(len(x),1);self.assertEqual(x[0]['id'],'back_from_the_dead:DON')
+    def test_same_snapshot_journal_write_follows_gold_transition(self):
+        j=journal()
+        j['scores']['9']['first_observed_at']='2026-11-25T16:00:00.286000+00:00'
+        self.assertEqual(len(preview(j,history())['candidates']),1)
+    def test_bounded_same_snapshot_window(self):
+        j=journal()
+        j['scores']['9']['first_observed_at']='2026-11-25T16:05:00+00:00'
+        self.assertEqual(len(preview(j,history())['candidates']),1)
+        j['scores']['9']['first_observed_at']='2026-11-25T16:05:00.000001+00:00'
+        self.assertEqual(preview(j,history())['candidates'],[])
+    def test_cannot_submit_before_documented_loss(self):
+        j=journal()
+        j['scores']['9']['date']='2026-11-24T11:00:00-05:00'
+        self.assertEqual(preview(j,history())['candidates'],[])
+    def test_cannot_submit_after_documented_reclaim(self):
+        j=journal()
+        j['scores']['9']['date']='2026-11-25T11:00:01-05:00'
+        j['scores']['9']['first_observed_at']='2026-11-25T16:00:02+00:00'
+        self.assertEqual(preview(j,history())['candidates'],[])
+    def test_must_match_verified_transition_score_id(self):
+        h=history()
+        h['transitions'][1]['new_score_ids']=['10']
+        self.assertEqual(preview(journal(),h)['candidates'],[])
     def test_baseline_not_loss(self):
         h=history();h['transitions']=h['transitions'][1:];self.assertEqual(preview(journal(),h)['candidates'],[])
     def test_tie_not_reclaim(self):
