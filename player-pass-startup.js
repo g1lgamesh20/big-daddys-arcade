@@ -2,7 +2,7 @@
 import {mountDailyRetroTrivia} from "./daily-retro-trivia.js?v=attract-legends-20261230";
 import {mountDuelSlogans} from './duel-slogan-settings.js?v=20261208';
 import {mountDuelHomeReminder} from "./duel-home-reminder.js?v=label-cleanup-20261207";
-import { mountArcadePlayerPass } from "./player-pass-integration.js?v=trophy-stability-20261229";
+import { mountArcadePlayerPass } from "./player-pass-integration.js?v=unfashionably-late-20261230";
 import { startAutomaticPlayerPushBinding } from "./player-push-auto-bind.js?v=verified-device-proof-20261205";
 import {mountArcadeMoments} from './epic-moments.js?v=moments-attract-20261230';
 const URL = "https://jrqzwlowxofnyqpmjgkg.supabase.co";

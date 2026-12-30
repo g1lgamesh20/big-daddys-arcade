@@ -1,5 +1,5 @@
 
-const CACHE = 'hall-of-legends-v94-retro-interludes';
+const CACHE = 'hall-of-legends-v95-unfashionably-late';
 
 const FILES = [
   './',
@@ -16,9 +16,9 @@ const FILES = [
   './arcade-scroll-performance.js?v=scroll-performance-20261223',
   './script.js',
   './guy-night-permanent-awards.js?v=everyday-hero-20261223',
-  './player-pass-preview.js?v=attract-legends-20261230',
-  './player-pass-startup.js?v=attract-legends-20261230',
-  './player-pass-integration.js?v=trophy-stability-20261229',
+  './player-pass-preview.js?v=unfashionably-late-20261230',
+  './player-pass-startup.js?v=unfashionably-late-20261230',
+  './player-pass-integration.js?v=unfashionably-late-20261230',
   './player-pass-ui.js?v=trophy-stability-20261229',
   './arcade-news-operator.js?v=news-touch-fix-20261228',
   './arcade-news.js?v=moments-20261230',
@@ -30,7 +30,7 @@ const FILES = [
   './performance-badges.js?v=20261222',
   './trophy-hunter-compare.js?v=season-achievements-20261226',
   './trophy-hunter-compare.css?v=season-achievements-20261226',
-  './script.js?v=attract-legends-20261230',
+  './script.js?v=unfashionably-late-20261230',
   './notification-navigation.js?v=moments-photo-20261230',
   './arcade-live.js?v=performance-20261222',
   './guy-night-rankings.css?v=guy-night-reward-flags-20261223',

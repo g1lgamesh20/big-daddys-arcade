@@ -27,7 +27,7 @@ class Element {
   ]})
  });
  vm.runInContext(script.slice(start,end)+'\nglobalThis.meta=guyNightBadgeMeta;',display);
- assert.deepEqual(normalize(display.meta.late),['🐌','Fashionably Late','For the guy who consistently arrives late.']);
+ assert.deepEqual(normalize(display.meta.late),['🐌','Unfashionably Late','For the guy who consistently arrives late.']);
  assert.deepEqual(normalize(await display.readGuyNightBadges()).map(r=>r.player),['AAA','DDD']);
  const badge=new Element('b');display.renderBadgeIcon(badge,'late','🐌',26);assert.equal(badge.textContent,'🐌');
  assert.ok(script.includes('...guyNightBadgeMeta'),'Overall Leaders must share badge metadata');
@@ -57,11 +57,11 @@ class Element {
  vm.runInContext(operator.slice(begin,finish)+'\nglobalThis.controls={weeklyBadge,weeklyPlayer,weeklyIssue,weeklyRemove,weeklyHolder,refreshWeekly,weeklyOptions,weeklyButtons,actWeekly};',ctx);
  const c=ctx.controls;
  await c.refreshWeekly();
- assert.ok(c.weeklyBadge.options.some(o=>o.value==='late'&&o.textContent==='🐌 Fashionably Late'));
+ assert.ok(c.weeklyBadge.options.some(o=>o.value==='late'&&o.textContent==='🐌 Unfashionably Late'));
  c.weeklyBadge.value='late';c.weeklyOptions();c.weeklyPlayer.value='BBB';c.weeklyButtons();
  assert.equal(c.weeklyIssue.textContent,'ASSIGN BADGE');
  await c.actWeekly('issue');
- assert.equal(confirmations.at(-1),'Assign 🐌 Fashionably Late to BBB?');
+ assert.equal(confirmations.at(-1),'Assign 🐌 Unfashionably Late to BBB?');
  assert.equal(rows.filter(r=>r.badge==='late'&&r.active).length,2);
  assert.match(c.weeklyHolder.textContent,/AAA, BBB/);
  await c.actWeekly('remove');
