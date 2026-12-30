@@ -1,5 +1,5 @@
 
-const CACHE = 'hall-of-legends-v91-moments-attract';
+const CACHE = 'hall-of-legends-v92-trivia-rewind';
 
 const FILES = [
   './',
@@ -44,7 +44,7 @@ const FILES = [
   './daily-retro-trivia.css?v=trivia-weekly-20261226',
   './daily-retro-trivia.js?v=foreground-20261229',
   './trivia-permanent-awards.js?v=sole-platinum-20261229',
-  './trivia-attract.js?v=attract-facts-wanted-20261223',
+  './trivia-attract.js?v=trivia-rewind-20261230',
   './birthday-spotlight.js?v=badge-week-20261222',
   './birthday-spotlight.css?v=birthday-week-20261222',
   './attract-extras.js?v=hero-plaza-20261229',
