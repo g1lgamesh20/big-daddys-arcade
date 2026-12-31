@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T02:26:49.634993+00:00",
+  "updated_at": "2026-12-31T04:47:09.848020+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
@@ -6886,6 +6886,15 @@
     },
     {
       "kind": "recent",
+      "player": "DON",
+      "game": "Make Trax",
+      "game_id": "50238",
+      "score": 4340,
+      "date": "2026-12-30 22:42:52",
+      "score_id": "402991"
+    },
+    {
+      "kind": "recent",
       "player": "SPC",
       "game": "Make Trax",
       "game_id": "50238",
@@ -6982,15 +6991,6 @@
       "score": 6140,
       "date": "2026-12-28 20:23:52",
       "score_id": "402384"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "720 Degrees",
-      "game_id": "86253",
-      "score": 7900,
-      "date": "2026-12-28 17:48:11",
-      "score_id": "402093"
     }
   ],
   "total_games": 309,
