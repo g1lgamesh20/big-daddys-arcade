@@ -1,8 +1,5 @@
 name: Thursday Challenge Announcement
 on:
-  push:
-    paths:
-      - '.github/workflows/thursday-challenge.yml'
   schedule:
     # Both UTC hours cover 9 AM New York across daylight-saving changes.
     - cron: '0 13,14 * * 4,5'
@@ -14,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       send_missed_thursday_push:
-        description: 'Send missed Thursday announcement today (9 AM–midnight ET only; deduplicated)'
+        description: 'Send missed Thursday announcement from the already-published game (no score read; deduplicated)'
         type: boolean
         required: false
         default: false
@@ -25,9 +22,12 @@ concurrency:
   cancel-in-progress: false
 jobs:
   announce:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -38,8 +38,10 @@ jobs:
           python tools/test_fight_club_flow.py
           python tools/test_fight_club_notifications.py
       - name: Build or refresh featured game
+        if: inputs.send_missed_thursday_push != true
         run: python tools/thursday_challenge.py
       - name: Persist Fight Club decision before announcement
+        if: inputs.send_missed_thursday_push != true
         run: |
           if python -c "import json,sys; sys.exit(0 if json.load(open('thursday-challenge.json')).get('event')=='fight_club' else 1)"; then
             git config user.name "github-actions[bot]"
@@ -57,6 +59,7 @@ jobs:
           ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
         run: python tools/send_thursday_notification.py
       - name: Send Friday champion or Fight Club result
+        if: inputs.send_missed_thursday_push != true
         env:
           ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
         run: python tools/send_friday_champion_notification.py
@@ -73,6 +76,10 @@ jobs:
           fi
           if ! git diff --cached --quiet; then
             git commit -m "Update Thursday challenge announcement and winner history"
-            git pull --rebase origin main
-            git push
+            for attempt in 1 2 3; do
+              git pull --rebase origin main || exit 1
+              if git push origin HEAD:main; then exit 0; fi
+              sleep 5
+            done
+            exit 1
           fi
