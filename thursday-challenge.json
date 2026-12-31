@@ -1,13 +1,13 @@
 {
-  "week": "2026-12-24",
-  "game_id": "73962",
-  "game": "Strider",
-  "thursday_date": "2026-12-24",
+  "week": "2026-12-31",
+  "game_id": "50346",
+  "game": "Super Mario Bros.",
+  "thursday_date": "2026-12-31",
   "cutoff": "Thursday 11:59 PM America/New_York",
-  "status": "final",
+  "status": "live",
   "winner": null,
   "standings": [],
   "eligible_scores": 0,
   "unparseable_game_dates": 0,
-  "updated_at": "2026-12-31T01:17:13.800134+00:00"
+  "updated_at": "2026-12-31T09:48:27.132763+00:00"
 }
