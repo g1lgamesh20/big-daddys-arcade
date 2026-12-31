@@ -3878,6 +3878,21 @@
       "milestone": 1
     },
     {
+      "id": "holiday_new_years_day:SPC",
+      "event_key": "holiday_new_years_day:2026-12-31:SPC",
+      "type": "holiday_new_years_day",
+      "name": "NEW YEAR, NEW HIGH SCORE!",
+      "player": "SPC",
+      "date": "2026-12-31",
+      "game": "Hammerin' Harry",
+      "game_id": "50228",
+      "score": 37200,
+      "score_id": "403095",
+      "original_submitted_at_et": "2026-12-31T15:50:57-05:00",
+      "verified_at": "2026-12-31T22:36:39.977021+00:00",
+      "verification_method": "postfix_approved_iscored_original_submission_time_and_whitelisted_game_id"
+    },
+    {
       "verified_at": "2026-12-31T20:44:02.895Z",
       "id": "moments_submission:POD:1",
       "type": "moments_submission",

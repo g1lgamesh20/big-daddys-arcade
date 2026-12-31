@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-31T21:50:35.035736+00:00",
+  "updated_at": "2026-12-31T22:36:38.827188+00:00",
   "records": [
+    {
+      "id": "403111",
+      "player": "SPC",
+      "game": "I, ROBOT",
+      "game_id": "50257",
+      "score": 10199,
+      "date": "2026-12-31 15:22:52",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "403095",
+      "player": "SPC",
+      "game": "Hammerin' Harry",
+      "game_id": "50228",
+      "score": 37200,
+      "date": "2026-12-31 14:50:57",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
     {
       "id": "402735",
       "player": "SPC",

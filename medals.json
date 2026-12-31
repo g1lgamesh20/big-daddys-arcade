@@ -1,6 +1,36 @@
 {
-  "updated_at": "2026-12-31T21:50:35.035736+00:00",
+  "updated_at": "2026-12-31T22:36:38.827188+00:00",
   "alerts": [
+    {
+      "id": "403111",
+      "player": "SPC",
+      "game": "I, ROBOT",
+      "game_id": "50257",
+      "score": 10199,
+      "date": "2026-12-31 15:22:52",
+      "rank": 1,
+      "medal": "gold"
+    },
+    {
+      "id": "403101",
+      "player": "SPC",
+      "game": "GUN SMOKE",
+      "game_id": "50045",
+      "score": 19300,
+      "date": "2026-12-31 14:59:13",
+      "rank": 2,
+      "medal": "silver"
+    },
+    {
+      "id": "403095",
+      "player": "SPC",
+      "game": "Hammerin' Harry",
+      "game_id": "50228",
+      "score": 37200,
+      "date": "2026-12-31 14:50:57",
+      "rank": 1,
+      "medal": "gold"
+    },
     {
       "id": "402735",
       "player": "SPC",
@@ -972,36 +1002,6 @@
       "date": "2026-12-09 21:18:21",
       "rank": 3,
       "medal": "bronze"
-    },
-    {
-      "id": "395075",
-      "player": "VJG",
-      "game": "Tapper",
-      "game_id": "49997",
-      "score": 49400,
-      "date": "2026-12-09 21:10:39",
-      "rank": 1,
-      "medal": "gold"
-    },
-    {
-      "id": "395054",
-      "player": "VJG",
-      "game": "Ms. Pac-Man",
-      "game_id": "101598",
-      "score": 17670,
-      "date": "2026-12-09 20:45:49",
-      "rank": 3,
-      "medal": "bronze"
-    },
-    {
-      "id": "390472",
-      "player": "DAY",
-      "game": "Deadpool (2018)",
-      "game_id": "114533",
-      "score": 14731130,
-      "date": "2026-11-26 20:01:10",
-      "rank": 1,
-      "medal": "gold"
     }
   ]
 }

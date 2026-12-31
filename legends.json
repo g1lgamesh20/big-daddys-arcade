@@ -1,31 +1,31 @@
 {
-  "updated_at": "2026-12-31T21:50:35.035736+00:00",
+  "updated_at": "2026-12-31T22:36:38.827188+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
     {
       "player": "DON",
-      "points": 22892,
+      "points": 22872,
       "games": 238,
-      "gold": 157,
-      "silver": 63,
+      "gold": 155,
+      "silver": 65,
       "bronze": 11
     },
     {
       "player": "SPC",
-      "points": 11360,
-      "games": 119,
-      "gold": 73,
-      "silver": 31,
+      "points": 11650,
+      "games": 122,
+      "gold": 75,
+      "silver": 32,
       "bronze": 12
     },
     {
       "player": "VJG",
-      "points": 9381,
+      "points": 9371,
       "games": 103,
       "gold": 31,
-      "silver": 35,
-      "bronze": 27
+      "silver": 33,
+      "bronze": 29
     },
     {
       "player": "DAY",
@@ -53,11 +53,11 @@
     },
     {
       "player": "POD",
-      "points": 2484,
+      "points": 2479,
       "games": 28,
       "gold": 7,
-      "silver": 5,
-      "bronze": 4
+      "silver": 4,
+      "bronze": 5
     },
     {
       "player": "RPS",
@@ -304,7 +304,7 @@
       "categories": {
         "Pinball": 5,
         "Driving": 5,
-        "Arcade": 103,
+        "Arcade": 106,
         "Console": 6
       },
       "strongest": [
@@ -2077,12 +2077,12 @@
       "rank": 1
     },
     {
-      "player": "DON",
+      "player": "SPC",
       "game": "Hammerin' Harry",
       "game_id": "50228",
-      "score": 35900,
-      "date": "2024-01-21 17:41:40",
-      "score_id": "74415",
+      "score": 37200,
+      "date": "2026-12-31 14:50:57",
+      "score_id": "403095",
       "rank": 1
     },
     {
@@ -2122,12 +2122,12 @@
       "rank": 1
     },
     {
-      "player": "DON",
+      "player": "SPC",
       "game": "I, ROBOT",
       "game_id": "50257",
-      "score": 9790,
-      "date": "2025-02-20 22:42:46",
-      "score_id": "148668",
+      "score": 10199,
+      "date": "2026-12-31 15:22:52",
+      "score_id": "403111",
       "rank": 1
     },
     {
@@ -5044,12 +5044,12 @@
     },
     {
       "kind": "champion",
-      "player": "DON",
+      "player": "SPC",
       "game": "Hammerin' Harry",
       "game_id": "50228",
-      "score": 35900,
-      "date": "2024-01-21 17:41:40",
-      "score_id": "74415",
+      "score": 37200,
+      "date": "2026-12-31 14:50:57",
+      "score_id": "403095",
       "rank": 1
     },
     {
@@ -5094,12 +5094,12 @@
     },
     {
       "kind": "champion",
-      "player": "DON",
+      "player": "SPC",
       "game": "I, ROBOT",
       "game_id": "50257",
-      "score": 9790,
-      "date": "2025-02-20 22:42:46",
-      "score_id": "148668",
+      "score": 10199,
+      "date": "2026-12-31 15:22:52",
+      "score_id": "403111",
       "rank": 1
     },
     {
@@ -6886,6 +6886,33 @@
     },
     {
       "kind": "recent",
+      "player": "SPC",
+      "game": "I, ROBOT",
+      "game_id": "50257",
+      "score": 10199,
+      "date": "2026-12-31 15:22:52",
+      "score_id": "403111"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "GUN SMOKE",
+      "game_id": "50045",
+      "score": 19300,
+      "date": "2026-12-31 14:59:13",
+      "score_id": "403101"
+    },
+    {
+      "kind": "recent",
+      "player": "SPC",
+      "game": "Hammerin' Harry",
+      "game_id": "50228",
+      "score": 37200,
+      "date": "2026-12-31 14:50:57",
+      "score_id": "403095"
+    },
+    {
+      "kind": "recent",
       "player": "DON",
       "game": "Make Trax",
       "game_id": "50238",
@@ -6964,33 +6991,6 @@
       "score": 1929,
       "date": "2026-12-29 14:37:01",
       "score_id": "402501"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "Double Dragon 2",
-      "game_id": "115246",
-      "score": 4900,
-      "date": "2026-12-28 20:43:20",
-      "score_id": "402394"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "Double Dragon",
-      "game_id": "115245",
-      "score": 9700,
-      "date": "2026-12-28 20:33:04",
-      "score_id": "402386"
-    },
-    {
-      "kind": "recent",
-      "player": "SPC",
-      "game": "Gauntlet",
-      "game_id": "72620",
-      "score": 6140,
-      "date": "2026-12-28 20:23:52",
-      "score_id": "402384"
     }
   ],
   "total_games": 309,
@@ -7099,13 +7099,13 @@
       "GPS": 100
     },
     "2026-12-31": {
-      "DON": 22892,
-      "SPC": 11360,
-      "VJG": 9381,
+      "DON": 22872,
+      "SPC": 11650,
+      "VJG": 9371,
       "DAY": 3592,
       "KAK": 3008,
       "RDG": 2785,
-      "POD": 2484,
+      "POD": 2479,
       "RPS": 2017,
       "FO": 1945,
       "SMS": 1050,

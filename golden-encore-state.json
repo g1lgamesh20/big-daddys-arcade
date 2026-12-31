@@ -2130,17 +2130,17 @@
       ]
     },
     "50228": {
-      "score": 35900,
+      "score": 37200,
       "scoring_rule": "points:descending",
       "holders": [
-        "DON"
+        "SPC"
       ],
       "game": "Hammerin' Harry",
       "winning_scores": [
         {
-          "player": "DON",
-          "score": 35900,
-          "score_id": "74415",
+          "player": "SPC",
+          "score": 37200,
+          "score_id": "403095",
           "game": "Hammerin' Harry"
         }
       ]
@@ -3426,17 +3426,17 @@
       ]
     },
     "50257": {
-      "score": 9790,
+      "score": 10199,
       "scoring_rule": "points:descending",
       "holders": [
-        "DON"
+        "SPC"
       ],
       "game": "I, ROBOT",
       "winning_scores": [
         {
-          "player": "DON",
-          "score": 9790,
-          "score_id": "148668",
+          "player": "SPC",
+          "score": 10199,
+          "score_id": "403111",
           "game": "I, ROBOT"
         }
       ]
