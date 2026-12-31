@@ -4,6 +4,10 @@ on:
     paths:
       - 'tools/refresh_backstop.py'
       - 'tools/test_refresh_backstop.py'
+      - 'tools/announcement_recovery.py'
+      - 'tools/test_announcement_recovery.py'
+      - '.github/workflows/thursday-challenge.yml'
+      - '.github/workflows/holiday-event-push.yml'
       - '.github/workflows/score-refresh-backstop.yml'
       - '.github/workflows/score-refresh-backstop-tests.yml'
   workflow_dispatch:
@@ -21,6 +25,7 @@ jobs:
         run: |
           python -m py_compile tools/refresh_backstop.py tools/test_refresh_backstop.py
           python tools/test_refresh_backstop.py
+          python tools/test_announcement_recovery.py
           python tools/test_refresh_health.py
       - name: Revalidate existing medal notification safeguards
         run: |

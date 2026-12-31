@@ -1,5 +1,10 @@
 name: Score Refresh Backstop - Independent Recovery
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/score-refresh-backstop.yml'
+      - 'tools/announcement_recovery.py'
   schedule:
     # Staggered checks around the primary :13/:43. Dispatch only when stale.
     - cron: '7,21,37,51 * * * *'
@@ -17,12 +22,12 @@ permissions:
   contents: read
   actions: write
 concurrency:
-  group: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.name == 'Refresh Hall of Legends Scores' && 'arcade-workbook-recovery' || 'arcade-score-refresh-backstop' }}
+  group: ${{ github.event_name == 'push' && 'arcade-announcement-recovery-release' || github.event_name == 'workflow_run' && github.event.workflow_run.name == 'Refresh Hall of Legends Scores' && 'arcade-workbook-recovery' || 'arcade-score-refresh-backstop' }}
   cancel-in-progress: false
 jobs:
   maybe-refresh:
     # Ignore other branches and PR-triggered test runs.
-    if: ${{ github.event_name != 'workflow_run' || (github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.event == 'schedule' && github.event.workflow_run.name != 'Refresh Hall of Legends Scores') }}
+    if: ${{ github.event_name != 'push' && (github.event_name != 'workflow_run' || (github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.event == 'schedule' && github.event.workflow_run.name != 'Refresh Hall of Legends Scores')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 4
     steps:
@@ -63,7 +68,7 @@ jobs:
   maybe-workbook:
     # This also runs on explicit dispatches from the existing independent
     # watchdog and completed main score jobs. Never runs on PRs or forks.
-    if: ${{ github.event_name != 'workflow_run' || (github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.event != 'pull_request') }}
+    if: ${{ github.event_name != 'push' && (github.event_name != 'workflow_run' || (github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.event != 'pull_request')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 4
     steps:
@@ -86,3 +91,41 @@ jobs:
         run: |
           gh workflow run guy-night-rankings.yml --repo "$GITHUB_REPOSITORY" --ref main
           echo 'Queued existing verified workbook importer. It rechecks freshness/cooldown under its production lock.'
+
+  maybe-announcements:
+    # Independent of scoreboard or workbook success; the existing source workflows
+    # retain their own locks and idempotency. No iScored call or OneSignal key here.
+    if: ${{ (github.event_name != 'workflow_run' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_run' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.event != 'pull_request') }}
+    concurrency:
+      group: arcade-announcement-recovery
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check missing holiday and Thursday acceptance ledgers
+        id: notices
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/announcement_recovery.py --github-output "$GITHUB_OUTPUT"
+      - name: Recover missing holiday announcement
+        if: steps.notices.outputs.holiday == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run holiday-event-push.yml --repo "$GITHUB_REPOSITORY" --ref main -f send_push=true
+      - name: Recover missing Thursday announcement from published game
+        if: always() && steps.notices.outputs.thursday == 'notification'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run thursday-challenge.yml --repo "$GITHUB_REPOSITORY" --ref main -f send_missed_thursday_push=true
+      - name: Recover missing Thursday selection only when not yet published
+        if: always() && steps.notices.outputs.thursday == 'build'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run thursday-challenge.yml --repo "$GITHUB_REPOSITORY" --ref main
