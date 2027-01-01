@@ -1,11 +1,11 @@
 
-const CACHE = 'hall-of-legends-v95-unfashionably-late';
+const CACHE = 'hall-of-legends-v96-moment-photo-replies';
 
 const FILES = [
   './',
   './index.html',
-  './epic-moments.js?v=moments-attract-20261230',
-  './epic-moments.css?v=moments-attract-20261230',
+  './epic-moments.js?v=moment-photo-replies-20270101',
+  './epic-moments.css?v=moment-photo-replies-20270101',
   './trophy-unlock.js?v=moments-20261230',
   './trophy-unlock.css?v=trophy-stability-20261229',
   './style.css',
@@ -16,8 +16,8 @@ const FILES = [
   './arcade-scroll-performance.js?v=scroll-performance-20261223',
   './script.js',
   './guy-night-permanent-awards.js?v=everyday-hero-20261223',
-  './player-pass-preview.js?v=unfashionably-late-20261230',
-  './player-pass-startup.js?v=unfashionably-late-20261230',
+  './player-pass-preview.js?v=moment-photo-replies-20270101',
+  './player-pass-startup.js?v=moment-photo-replies-20270101',
   './player-pass-integration.js?v=unfashionably-late-20261230',
   './player-pass-ui.js?v=trophy-stability-20261229',
   './arcade-news-operator.js?v=news-touch-fix-20261228',
