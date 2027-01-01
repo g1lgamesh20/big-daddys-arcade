@@ -627,12 +627,11 @@
       "date": "2026-12-01",
       "game_id": "70346",
       "game": "CIRCUS CHARLIE",
-      "schedule_source": "monthly-challenge-live.json",
+      "schedule_source": "published-monthly-challenge-history.json",
       "participants": [],
       "champions": [],
       "verified_results": [],
       "unverified_candidates": [],
-      "provisional": true,
       "verified_participant_count": 0,
       "verified_champion_count": 0
     },
@@ -1740,6 +1739,21 @@
       ],
       "unverified_candidates": [],
       "verified_participant_count": 1,
+      "verified_champion_count": 0
+    },
+    {
+      "event_key": "monthly:2027-01-01",
+      "kind": "monthly",
+      "date": "2027-01-01",
+      "game_id": "50339",
+      "game": "pac-man atari 2600",
+      "schedule_source": "monthly-challenge-live.json",
+      "participants": [],
+      "champions": [],
+      "verified_results": [],
+      "unverified_candidates": [],
+      "provisional": true,
+      "verified_participant_count": 0,
       "verified_champion_count": 0
     }
   ],
