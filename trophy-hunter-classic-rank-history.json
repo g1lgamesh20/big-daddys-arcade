@@ -2,7 +2,7 @@
   "schema_version": 1,
   "metric": "trophy_classic_v1",
   "started_on": "2026-12-22",
-  "updated_at": "2027-01-01T20:38:30.738Z",
+  "updated_at": "2027-01-01T23:24:47.051Z",
   "snapshots": {
     "2026-12-25": {
       "SPC": 1,
@@ -117,8 +117,8 @@
       "SMS": 12
     },
     "2027-01-01": {
-      "DON": 1,
-      "SPC": 2,
+      "SPC": 1,
+      "DON": 2,
       "VJG": 3,
       "RDG": 4,
       "KAK": 5,
@@ -128,9 +128,9 @@
       "FO": 9,
       "MAB": 9,
       "GPS": 11,
-      "BOB": 12,
       "RPS": 12,
-      "SMS": 12
+      "BOB": 13,
+      "SMS": 13
     }
   },
   "best": {

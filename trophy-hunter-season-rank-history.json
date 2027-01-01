@@ -2,15 +2,25 @@
   "schema_version": 1,
   "metric": "trophy_season_2027_v1",
   "started_on": "2027-01-01",
-  "updated_at": "2027-01-01T20:38:30.738Z",
+  "updated_at": "2027-01-01T23:24:47.051Z",
   "snapshots": {
     "2027-01-01": {
-      "RDG": 1
+      "SPC": 1,
+      "RDG": 2,
+      "RPS": 3
     }
   },
   "best": {
     "RDG": {
       "rank": 1,
+      "date": "2027-01-01"
+    },
+    "SPC": {
+      "rank": 1,
+      "date": "2027-01-01"
+    },
+    "RPS": {
+      "rank": 3,
       "date": "2027-01-01"
     }
   }

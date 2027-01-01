@@ -2226,17 +2226,17 @@
       ]
     },
     "70346": {
-      "score": 34860,
+      "score": 39440,
       "scoring_rule": "points:descending",
       "holders": [
-        "VJG"
+        "SPC"
       ],
       "game": "CIRCUS CHARLIE",
       "winning_scores": [
         {
-          "player": "VJG",
-          "score": 34860,
-          "score_id": "395364",
+          "player": "SPC",
+          "score": 39440,
+          "score_id": "403768",
           "game": "CIRCUS CHARLIE"
         }
       ]
@@ -2786,17 +2786,17 @@
       ]
     },
     "50016": {
-      "score": 19550,
+      "score": 29410,
       "scoring_rule": "points:descending",
       "holders": [
-        "DON"
+        "SPC"
       ],
       "game": "Arkanoid Revenge of DoH",
       "winning_scores": [
         {
-          "player": "DON",
-          "score": 19550,
-          "score_id": "74604",
+          "player": "SPC",
+          "score": 29410,
+          "score_id": "403735",
           "game": "Arkanoid Revenge of DoH"
         }
       ]
@@ -3154,7 +3154,7 @@
       ]
     },
     "50217": {
-      "score": 15000,
+      "score": 20400,
       "scoring_rule": "points:descending",
       "holders": [
         "SPC"
@@ -3163,8 +3163,8 @@
       "winning_scores": [
         {
           "player": "SPC",
-          "score": 15000,
-          "score_id": "393104",
+          "score": 20400,
+          "score_id": "403734",
           "game": "Angler Dangler"
         }
       ]
@@ -3298,17 +3298,17 @@
       ]
     },
     "101600": {
-      "score": 10800,
+      "score": 11400,
       "scoring_rule": "points:descending",
       "holders": [
-        "DON"
+        "SPC"
       ],
       "game": "Captain America and The Avengers - Arcade",
       "winning_scores": [
         {
-          "player": "DON",
-          "score": 10800,
-          "score_id": "320675",
+          "player": "SPC",
+          "score": 11400,
+          "score_id": "403764",
           "game": "Captain America and The Avengers - Arcade"
         }
       ]
@@ -4437,17 +4437,17 @@
       ]
     },
     "114095": {
-      "score": 24320,
+      "score": 40380,
       "scoring_rule": "points:descending",
       "holders": [
-        "DON"
+        "SPC"
       ],
       "game": "Bubbles",
       "winning_scores": [
         {
-          "player": "DON",
-          "score": 24320,
-          "score_id": "400962",
+          "player": "SPC",
+          "score": 40380,
+          "score_id": "403759",
           "game": "Bubbles"
         }
       ]
@@ -4549,17 +4549,17 @@
       ]
     },
     "114356": {
-      "score": 1850,
+      "score": 2360,
       "scoring_rule": "points:descending",
       "holders": [
-        "DON"
+        "SPC"
       ],
       "game": "Clowns",
       "winning_scores": [
         {
-          "player": "DON",
-          "score": 1850,
-          "score_id": "393473",
+          "player": "SPC",
+          "score": 2360,
+          "score_id": "403772",
           "game": "Clowns"
         }
       ]
@@ -4868,65 +4868,65 @@
       ]
     },
     "114601": {
-      "score": 17230,
+      "score": 19780,
       "scoring_rule": "points:descending",
       "holders": [
-        "DON"
+        "SPC"
       ],
       "game": "Bagman",
       "winning_scores": [
         {
-          "player": "DON",
-          "score": 17230,
-          "score_id": "400922",
+          "player": "SPC",
+          "score": 19780,
+          "score_id": "403744",
           "game": "Bagman"
         }
       ]
     },
     "114602": {
-      "score": 6710,
+      "score": 10090,
       "scoring_rule": "points:descending",
       "holders": [
-        "DON"
+        "SPC"
       ],
       "game": "Super Bagman",
       "winning_scores": [
         {
-          "player": "DON",
-          "score": 6710,
-          "score_id": "400918",
+          "player": "SPC",
+          "score": 10090,
+          "score_id": "403747",
           "game": "Super Bagman"
         }
       ]
     },
     "114603": {
-      "score": 282660,
+      "score": 326670,
       "scoring_rule": "points:descending",
       "holders": [
-        "DON"
+        "SPC"
       ],
       "game": "Blazing Star (Neo-Geo,1998)",
       "winning_scores": [
         {
-          "player": "DON",
-          "score": 282660,
-          "score_id": "400943",
+          "player": "SPC",
+          "score": 326670,
+          "score_id": "403754",
           "game": "Blazing Star (Neo-Geo,1998)"
         }
       ]
     },
     "114605": {
-      "score": 16100,
+      "score": 18600,
       "scoring_rule": "points:descending",
       "holders": [
-        "DON"
+        "SPC"
       ],
       "game": "Bank Panic Arcade",
       "winning_scores": [
         {
-          "player": "DON",
-          "score": 16100,
-          "score_id": "400947",
+          "player": "SPC",
+          "score": 18600,
+          "score_id": "403752",
           "game": "Bank Panic Arcade"
         }
       ]
@@ -5036,6 +5036,16 @@
       "previous_gold_score": 5840,
       "improved_gold_score": 6140,
       "recorded_at": "2026-12-29T06:42:51.898455+00:00"
+    },
+    {
+      "id": "gold_improvement:403734",
+      "player": "SPC",
+      "game": "Angler Dangler",
+      "game_id": "50217",
+      "score_id": "403734",
+      "previous_gold_score": 15000,
+      "improved_gold_score": 20400,
+      "recorded_at": "2027-01-01T23:24:38.139800+00:00"
     }
   ],
   "missing_games": [

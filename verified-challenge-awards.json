@@ -3940,6 +3940,22 @@
       "milestone": 1
     },
     {
+      "id": "golden_encore:SPC:5",
+      "event_key": "gold_improvement:403734",
+      "type": "golden_encore_milestone",
+      "name": "Gold Rush",
+      "date": "2027-01-01",
+      "player": "SPC",
+      "game": "Angler Dangler",
+      "game_id": "50217",
+      "score_id": "403734",
+      "score": 20400,
+      "milestone": 5,
+      "gold_improvements": 5,
+      "verified_at": "2027-01-01T23:24:38.139800+00:00",
+      "verification_method": "approved_iscored_new_id_improved_existing_gold"
+    },
+    {
       "id": "season_hunt_begins:RDG:2027",
       "type": "season_hunt_begins",
       "player": "RDG",
@@ -3948,6 +3964,28 @@
       "date": "2027-01-01",
       "event_year": 2027,
       "verified_at": "2027-01-01T15:25:18.195Z",
+      "verification_method": "verified_trophy_season_milestone"
+    },
+    {
+      "id": "season_hunt_begins:SPC:2027",
+      "type": "season_hunt_begins",
+      "player": "SPC",
+      "name": "The Hunt Begins — 2027",
+      "game": "Trophy Hunters Season",
+      "date": "2027-01-01",
+      "event_year": 2027,
+      "verified_at": "2027-01-01T23:24:47.051Z",
+      "verification_method": "verified_trophy_season_milestone"
+    },
+    {
+      "id": "season_hunt_begins:RPS:2027",
+      "type": "season_hunt_begins",
+      "player": "RPS",
+      "name": "The Hunt Begins — 2027",
+      "game": "Trophy Hunters Season",
+      "date": "2027-01-01",
+      "event_year": 2027,
+      "verified_at": "2027-01-01T23:24:47.051Z",
       "verification_method": "verified_trophy_season_milestone"
     }
   ],

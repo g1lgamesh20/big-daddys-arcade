@@ -1,6 +1,116 @@
 {
-  "updated_at": "2027-01-01T20:38:23.930686+00:00",
+  "updated_at": "2027-01-01T23:24:38.116837+00:00",
   "records": [
+    {
+      "id": "403772",
+      "player": "SPC",
+      "game": "Clowns",
+      "game_id": "114356",
+      "score": 2360,
+      "date": "2027-01-01 12:26:21",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "403768",
+      "player": "SPC",
+      "game": "CIRCUS CHARLIE",
+      "game_id": "70346",
+      "score": 39440,
+      "date": "2027-01-01 12:20:20",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "403764",
+      "player": "SPC",
+      "game": "Captain America and The Avengers - Arcade",
+      "game_id": "101600",
+      "score": 11400,
+      "date": "2027-01-01 11:58:19",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "403759",
+      "player": "SPC",
+      "game": "Bubbles",
+      "game_id": "114095",
+      "score": 40380,
+      "date": "2027-01-01 11:54:20",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "403754",
+      "player": "SPC",
+      "game": "Blazing Star (Neo-Geo,1998)",
+      "game_id": "114603",
+      "score": 326670,
+      "date": "2027-01-01 11:44:10",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "403752",
+      "player": "SPC",
+      "game": "Bank Panic Arcade",
+      "game_id": "114605",
+      "score": 18600,
+      "date": "2027-01-01 11:27:40",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "403747",
+      "player": "SPC",
+      "game": "Super Bagman",
+      "game_id": "114602",
+      "score": 10090,
+      "date": "2027-01-01 11:14:29",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "403744",
+      "player": "SPC",
+      "game": "Bagman",
+      "game_id": "114601",
+      "score": 19780,
+      "date": "2027-01-01 11:05:20",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "403735",
+      "player": "SPC",
+      "game": "Arkanoid Revenge of DoH",
+      "game_id": "50016",
+      "score": 29410,
+      "date": "2027-01-01 10:52:09",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
+    {
+      "id": "403734",
+      "player": "SPC",
+      "game": "Angler Dangler",
+      "game_id": "50217",
+      "score": 20400,
+      "date": "2027-01-01 10:48:46",
+      "rank": 1,
+      "medal": "gold",
+      "record_type": "new_first_place"
+    },
     {
       "id": "403111",
       "player": "SPC",

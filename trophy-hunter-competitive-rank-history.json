@@ -2,7 +2,7 @@
   "schema_version": 1,
   "metric": "trophy_competitive_v1",
   "started_on": "2026-12-26",
-  "updated_at": "2027-01-01T20:38:30.738Z",
+  "updated_at": "2027-01-01T23:24:47.051Z",
   "snapshots": {
     "2026-12-26": {
       "SPC": 1,
@@ -104,9 +104,9 @@
       "KAK": 7,
       "DAY": 8,
       "BGR": 9,
-      "MAB": 10,
       "RPS": 10,
-      "SMS": 10,
+      "MAB": 11,
+      "SMS": 11,
       "GPS": 13
     }
   },
