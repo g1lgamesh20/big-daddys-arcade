@@ -163,3 +163,29 @@
 .mom-reply-image-button .mom-photo{max-height:240px;width:100%;object-fit:contain}
 .mom-preview-photo{display:inline-block;margin:3px 0 0 6px;padding:3px 6px;border:1px solid #448be1;border-radius:5px;background:#132846;color:#b0e8ff;font:800 10px/1.3 system-ui,sans-serif;cursor:pointer;white-space:nowrap}
 .mom-preview-photo:focus-visible{outline:2px solid #97e8ff;outline-offset:2px}
+
+/* Photo viewer fills the usable viewport; source artwork is never cropped. */
+.mom-viewer[open]{
+ position:fixed;inset:0;margin:0;box-sizing:border-box;
+ width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;
+ padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));
+ display:flex;flex-direction:column;gap:6px;overflow:hidden;overscroll-behavior:contain;
+ border:0;border-radius:0;box-shadow:none;background:#03040b;
+}
+.mom-viewer .mom-viewer-toolbar{
+ flex:0 0 auto;margin:0;min-width:0;padding:0 0 5px;border-bottom:1px solid #233b5c;
+}
+.mom-viewer .mom-viewer-toolbar button{min-height:42px;max-width:100%;white-space:normal}
+.mom-viewer .mom-viewer-visual{
+ position:relative;flex:1 1 0;min-height:0;min-width:0;width:100%;overflow:hidden;background:#03040b;
+}
+.mom-viewer .mom-viewer-visual>img,.mom-viewer .mom-viewer-visual>canvas{
+ position:absolute;inset:0;display:block;margin:auto;width:100%;height:100%;min-width:0;min-height:0;
+ max-width:100%;max-height:100%;object-fit:contain;cursor:default;
+}
+.mom-viewer .mom-viewer-visual>canvas{image-rendering:pixelated}
+@media(max-height:450px) and (orientation:landscape){
+ .mom-viewer[open]{gap:3px;padding:max(4px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+ .mom-viewer .mom-viewer-toolbar{padding-bottom:3px}
+ .mom-viewer .mom-viewer-toolbar button{min-height:36px;padding-block:6px}
+}
