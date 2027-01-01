@@ -1,6 +1,16 @@
 {
-  "updated_at": "2027-01-01T03:16:32.302910+00:00",
+  "updated_at": "2027-01-01T04:02:58.168950+00:00",
   "alerts": [
+    {
+      "id": "403446",
+      "player": "DON",
+      "game": "Avengers, The: Age of Ultron",
+      "game_id": "106681",
+      "score": 3253873,
+      "date": "2026-12-31 21:56:47",
+      "rank": 2,
+      "medal": "silver"
+    },
     {
       "id": "403111",
       "player": "SPC",
@@ -990,16 +1000,6 @@
       "game_id": "50176",
       "score": 2450,
       "date": "2026-12-10 19:41:44",
-      "rank": 3,
-      "medal": "bronze"
-    },
-    {
-      "id": "395083",
-      "player": "VJG",
-      "game": "Dig Dug",
-      "game_id": "49991",
-      "score": 22750,
-      "date": "2026-12-09 21:18:21",
       "rank": 3,
       "medal": "bronze"
     }

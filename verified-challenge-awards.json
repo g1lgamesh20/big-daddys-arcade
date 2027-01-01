@@ -3878,6 +3878,21 @@
       "milestone": 1
     },
     {
+      "id": "holiday_new_years_day:DON",
+      "event_key": "holiday_new_years_day:2026-12-31:DON",
+      "type": "holiday_new_years_day",
+      "name": "NEW YEAR, NEW HIGH SCORE!",
+      "player": "DON",
+      "date": "2026-12-31",
+      "game": "Avengers, The: Age of Ultron",
+      "game_id": "106681",
+      "score": 3253873,
+      "score_id": "403446",
+      "original_submitted_at_et": "2026-12-31T22:56:47-05:00",
+      "verified_at": "2027-01-01T04:02:59.375929+00:00",
+      "verification_method": "postfix_approved_iscored_original_submission_time_and_whitelisted_game_id"
+    },
+    {
       "id": "holiday_new_years_day:SPC",
       "event_key": "holiday_new_years_day:2026-12-31:SPC",
       "type": "holiday_new_years_day",
