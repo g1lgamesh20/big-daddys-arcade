@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "warning": "Pending evidence only: not verified trophies. Timestamps assumed Eastern; iScored approval status unconfirmed.",
-  "updated_at": "2026-12-31T23:55:33.995779+00:00",
+  "updated_at": "2027-01-01T05:31:21.425653+00:00",
   "unparseable_feed_dates": 0,
   "candidates": [
     {
@@ -1036,6 +1036,22 @@
       "submitted_at_assumed_et": "2026-12-30T13:49:49-05:00",
       "first_seen_at": "2026-12-30T21:42:28.002949+00:00",
       "last_seen_at": "2026-12-30T21:42:28.002949+00:00",
+      "verification": "pending_iscored_approval_and_timezone_review",
+      "awarded": false
+    },
+    {
+      "key": "daily:2026-12-31:106681:DON",
+      "kind": "daily",
+      "date": "2026-12-31",
+      "game_id": "106681",
+      "game": "Avengers, The: Age of Ultron",
+      "player": "DON",
+      "scoring_rule": "points:descending",
+      "best_score": 3253873,
+      "score_id": "403446",
+      "submitted_at_assumed_et": "2026-12-31T22:56:47-05:00",
+      "first_seen_at": "2027-01-01T05:31:21.425653+00:00",
+      "last_seen_at": "2027-01-01T05:31:21.425653+00:00",
       "verification": "pending_iscored_approval_and_timezone_review",
       "awarded": false
     }

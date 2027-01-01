@@ -1684,11 +1684,22 @@
       "game_id": "106681",
       "game": "Avengers, The: Age of Ultron",
       "schedule_source": "daily-champion-history.json",
-      "participants": [],
+      "participants": [
+        "DON"
+      ],
       "champions": [],
-      "verified_results": [],
+      "verified_results": [
+        {
+          "player": "DON",
+          "role": "participant",
+          "score": 3253873,
+          "score_id": "403446",
+          "verified": true,
+          "evidence_source": "verified-challenge-awards.json:verified_plays"
+        }
+      ],
       "unverified_candidates": [],
-      "verified_participant_count": 0,
+      "verified_participant_count": 1,
       "verified_champion_count": 0
     },
     {
@@ -1698,6 +1709,20 @@
       "game_id": "50346",
       "game": "Super Mario Bros.",
       "schedule_source": "thursday-challenge-state.json",
+      "participants": [],
+      "champions": [],
+      "verified_results": [],
+      "unverified_candidates": [],
+      "verified_participant_count": 0,
+      "verified_champion_count": 0
+    },
+    {
+      "event_key": "daily:2027-01-01",
+      "kind": "daily",
+      "date": "2027-01-01",
+      "game_id": "50217",
+      "game": "Angler Dangler",
+      "schedule_source": "daily-champion.json",
       "participants": [],
       "champions": [],
       "verified_results": [],
@@ -1743,7 +1768,7 @@
     },
     "DON": {
       "participation": {
-        "daily": 19,
+        "daily": 20,
         "thursday": 4,
         "monthly": 0
       },
@@ -1753,7 +1778,7 @@
         "monthly": 0
       },
       "longest_verified_streaks": {
-        "daily": 6,
+        "daily": 7,
         "thursday": 2,
         "monthly": 0
       }

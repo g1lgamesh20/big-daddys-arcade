@@ -3878,6 +3878,18 @@
       "milestone": 1
     },
     {
+      "id": "daily_streak:DON:7",
+      "event_key": "daily_streak:DON:7",
+      "type": "daily_streak",
+      "name": "Seven-Day Streak",
+      "date": "2026-12-31",
+      "player": "DON",
+      "game": "Beat the Champion",
+      "milestone": 7,
+      "verified_at": "2027-01-01T00:31:21.708575-05:00",
+      "verification_method": "permanent_verified_event_history"
+    },
+    {
       "id": "holiday_new_years_day:DON",
       "event_key": "holiday_new_years_day:2026-12-31:DON",
       "type": "holiday_new_years_day",
@@ -4860,6 +4872,20 @@
       "verified_at": "2026-12-30T16:42:28.225750-05:00",
       "trophy_issued": false,
       "original_submitted_at_et": "2026-12-30T13:49:49-05:00",
+      "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
+    },
+    {
+      "kind": "daily",
+      "date": "2026-12-31",
+      "player": "DON",
+      "game_id": "106681",
+      "game": "Avengers, The: Age of Ultron",
+      "score": 3253873,
+      "score_id": "403446",
+      "event_key": "daily:2026-12-31:106681:DON",
+      "verified_at": "2027-01-01T00:31:21.708575-05:00",
+      "trophy_issued": false,
+      "original_submitted_at_et": "2026-12-31T22:56:47-05:00",
       "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
     }
   ]
