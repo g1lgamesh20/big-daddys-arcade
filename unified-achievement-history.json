@@ -1713,6 +1713,7 @@
       "champions": [],
       "verified_results": [],
       "unverified_candidates": [],
+      "result_status": "final",
       "verified_participant_count": 0,
       "verified_champion_count": 0
     },
@@ -1722,12 +1723,23 @@
       "date": "2027-01-01",
       "game_id": "50217",
       "game": "Angler Dangler",
-      "schedule_source": "daily-champion.json",
-      "participants": [],
+      "schedule_source": "daily-champion-history.json",
+      "participants": [
+        "DON"
+      ],
       "champions": [],
-      "verified_results": [],
+      "verified_results": [
+        {
+          "player": "DON",
+          "role": "participant",
+          "score": 2200,
+          "score_id": "403627",
+          "verified": true,
+          "evidence_source": "verified-challenge-awards.json:verified_plays"
+        }
+      ],
       "unverified_candidates": [],
-      "verified_participant_count": 0,
+      "verified_participant_count": 1,
       "verified_champion_count": 0
     }
   ],
@@ -1768,7 +1780,7 @@
     },
     "DON": {
       "participation": {
-        "daily": 20,
+        "daily": 21,
         "thursday": 4,
         "monthly": 0
       },
@@ -1778,7 +1790,7 @@
         "monthly": 0
       },
       "longest_verified_streaks": {
-        "daily": 7,
+        "daily": 8,
         "thursday": 2,
         "monthly": 0
       }

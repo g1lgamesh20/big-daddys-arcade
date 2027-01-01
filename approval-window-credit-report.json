@@ -4,19 +4,19 @@
   "policy": "approved_score_within_event_start_to_end_plus_24h",
   "approval_timezone_assumption": "America/Chicago for naive iScored API timestamps; verify with source",
   "caveat": "Approval timestamp is NOT original submission time. Grace policy can include scores not originally played during event.",
-  "matches": 69,
+  "matches": 70,
   "new_participation_credits": 1,
   "unparseable_dates": 0,
   "proposed_credits": [
     {
       "kind": "daily",
-      "date": "2026-12-31",
+      "date": "2027-01-01",
       "player": "DON",
-      "game_id": "106681",
-      "game": "Avengers, The: Age of Ultron",
-      "score": 3253873,
-      "score_id": "403446",
-      "approved_at_policy_et": "2026-12-31T22:56:47-05:00"
+      "game_id": "50217",
+      "game": "Angler Dangler",
+      "score": 2200,
+      "score_id": "403627",
+      "approved_at_policy_et": "2027-01-01T01:47:32-05:00"
     }
   ],
   "new_championships": [],
