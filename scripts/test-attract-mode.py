@@ -614,6 +614,22 @@ def test_private_moments(browser,url):
         assert page.locator('.mom-banner').evaluate("(el)=>getComputedStyle(el).borderTopWidth")=='4px'
         assert page.locator('.mom-banner').evaluate("(el)=>(getComputedStyle(el).boxShadow.match(/rgba?/g)||[]).length")>=5
         assert page.locator('.mom-page').evaluate("(el)=>getComputedStyle(el).borderTopWidth")=='3px'
+        # A full-viewport viewer fits original and arcade art without cropping,
+        # keeps controls visible, and gives the picture the remaining screen.
+        def assert_full_photo_viewer():
+            viewer=page.locator('.mom-viewer')
+            visual=viewer.locator('.mom-viewer-visual')
+            image=visual.locator('img,canvas')
+            for width,height in [(320,568),(390,844),(844,390),(1024,600),(1440,900)]:
+                page.set_viewport_size({'width':width,'height':height})
+                box=viewer.bounding_box();photo=visual.bounding_box()
+                assert abs(box['x'])<=1 and abs(box['y'])<=1 and abs(box['width']-width)<=1 and abs(box['height']-height)<=1,(width,height,box)
+                assert photo['height']>=height-110 and photo['width']>=width-24,(width,height,photo)
+                assert image.evaluate("(node)=>getComputedStyle(node).objectFit")=='contain'
+                for control in viewer.locator('.mom-viewer-toolbar button').all():
+                    b=control.bounding_box()
+                    assert b['x']>=0 and b['y']>=0 and b['x']+b['width']<=width+1 and b['y']+b['height']<=height+1
+            page.set_viewport_size({'width':390,'height':844})
         # Viewer preference is local, not the author's default or a storage write.
         original_url=page.locator('.mom-photo-visual img').get_attribute('src')
         page.locator('.mom-photo-wrap .mom-view-toggle').click()
@@ -622,8 +638,11 @@ def test_private_moments(browser,url):
         assert page.evaluate('window.saved[0].pixelated_indices[0]')==0
         assert page.evaluate('window.styleWrites.length')==0
         page.locator('.mom-photo-visual img').click()
+        page.locator('.mom-viewer img').wait_for()
+        assert_full_photo_viewer()
         page.locator('.mom-viewer .mom-view-toggle').click()
         page.locator('.mom-viewer canvas').wait_for()
+        assert_full_photo_viewer()
         assert page.evaluate('window.styleWrites.length')==0
         page.locator('.mom-viewer .mom-view-toggle').click()
         page.locator('.mom-viewer img').wait_for()
@@ -743,8 +762,10 @@ def test_private_moments(browser,url):
         assert page.locator('.mom-reply-draft').is_hidden()
         page.locator('.mom-reply-image-button').click()
         page.locator('.mom-viewer img').wait_for()
+        assert_full_photo_viewer()
         page.locator('.mom-viewer .mom-view-toggle').click()
         page.locator('.mom-viewer canvas').wait_for()
+        assert_full_photo_viewer()
         page.locator('.mom-viewer .mom-view-toggle').click()
         page.locator('.mom-viewer img').wait_for()
         page.locator('.mom-viewer .mom-close').click()

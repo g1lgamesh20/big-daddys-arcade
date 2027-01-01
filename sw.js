@@ -1,11 +1,11 @@
 
-const CACHE = 'hall-of-legends-v96-moment-photo-replies';
+const CACHE = 'hall-of-legends-v97-moment-fullscreen';
 
 const FILES = [
   './',
   './index.html',
   './epic-moments.js?v=moment-photo-replies-20270101',
-  './epic-moments.css?v=moment-photo-replies-20270101',
+  './epic-moments.css?v=moment-fullscreen-20270101',
   './trophy-unlock.js?v=moments-20261230',
   './trophy-unlock.css?v=trophy-stability-20261229',
   './style.css',
