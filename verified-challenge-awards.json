@@ -3938,6 +3938,17 @@
       "date": "2026-12-31",
       "verification_method": "server_verified_player_pass_moments",
       "milestone": 1
+    },
+    {
+      "id": "season_hunt_begins:RDG:2027",
+      "type": "season_hunt_begins",
+      "player": "RDG",
+      "name": "The Hunt Begins — 2027",
+      "game": "Trophy Hunters Season",
+      "date": "2027-01-01",
+      "event_year": 2027,
+      "verified_at": "2027-01-01T15:25:18.195Z",
+      "verification_method": "verified_trophy_season_milestone"
     }
   ],
   "verified_plays": [

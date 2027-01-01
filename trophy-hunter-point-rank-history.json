@@ -2,7 +2,7 @@
   "schema_version": 1,
   "metric": "trophy_points_v1",
   "started_on": "2026-12-26",
-  "updated_at": "2027-01-01T14:36:58.286Z",
+  "updated_at": "2027-01-01T15:25:18.195Z",
   "snapshots": {
     "2026-12-26": {
       "SPC": 1,
@@ -104,8 +104,8 @@
       "SPC": 1,
       "DON": 2,
       "VJG": 3,
-      "KAK": 4,
-      "RDG": 5,
+      "RDG": 4,
+      "KAK": 5,
       "MAB": 6,
       "POD": 7,
       "FO": 8,
@@ -135,8 +135,8 @@
       "date": "2026-12-26"
     },
     "RDG": {
-      "rank": 5,
-      "date": "2026-12-26"
+      "rank": 4,
+      "date": "2027-01-01"
     },
     "MAB": {
       "rank": 6,
