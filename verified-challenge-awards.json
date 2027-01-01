@@ -4912,6 +4912,20 @@
       "trophy_issued": false,
       "original_submitted_at_et": "2027-01-01T01:47:32-05:00",
       "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
+    },
+    {
+      "kind": "daily",
+      "date": "2027-01-01",
+      "player": "SPC",
+      "game_id": "50217",
+      "game": "Angler Dangler",
+      "score": 20400,
+      "score_id": "403734",
+      "event_key": "daily:2027-01-01:50217:SPC",
+      "verified_at": "2027-01-01T16:46:40.370571-05:00",
+      "trophy_issued": false,
+      "original_submitted_at_et": "2027-01-01T11:48:46-05:00",
+      "verification_method": "iscored_developer_confirmed_original_submission_timestamp_post_fix"
     }
   ]
 }

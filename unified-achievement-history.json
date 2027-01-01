@@ -1724,7 +1724,8 @@
       "game": "Angler Dangler",
       "schedule_source": "daily-champion-history.json",
       "participants": [
-        "DON"
+        "DON",
+        "SPC"
       ],
       "champions": [],
       "verified_results": [
@@ -1735,10 +1736,18 @@
           "score_id": "403627",
           "verified": true,
           "evidence_source": "verified-challenge-awards.json:verified_plays"
+        },
+        {
+          "player": "SPC",
+          "role": "participant",
+          "score": 20400,
+          "score_id": "403734",
+          "verified": true,
+          "evidence_source": "verified-challenge-awards.json:verified_plays"
         }
       ],
       "unverified_candidates": [],
-      "verified_participant_count": 1,
+      "verified_participant_count": 2,
       "verified_champion_count": 0
     },
     {
@@ -1879,7 +1888,7 @@
     },
     "SPC": {
       "participation": {
-        "daily": 18,
+        "daily": 19,
         "thursday": 3,
         "monthly": 0
       },
