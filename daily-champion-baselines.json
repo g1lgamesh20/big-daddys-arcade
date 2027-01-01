@@ -260,5 +260,12 @@
     "scoring_rule": "points:descending",
     "observed_at": "2027-01-01T04:50:35.127364+00:00",
     "evidence": "pre_start_approved_iscored_score_snapshot"
+  },
+  "2027-01-02": {
+    "game_id": "50223",
+    "starting_champion_score": 73950,
+    "scoring_rule": "points:descending",
+    "observed_at": "2027-01-01T05:36:34.572975+00:00",
+    "evidence": "pre_start_approved_iscored_score_snapshot"
   }
 }
