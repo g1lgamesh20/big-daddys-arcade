@@ -64,6 +64,13 @@
       "game": "Strider",
       "winner": null,
       "status": "final"
+    },
+    {
+      "week": "2026-12-31",
+      "game_id": "50346",
+      "game": "Super Mario Bros.",
+      "winner": null,
+      "status": "final"
     }
   ]
 }
