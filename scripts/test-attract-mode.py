@@ -492,7 +492,7 @@ def test_private_moments(browser,url):
         page.goto(url.rsplit('/',1)[0]+'/')
         page.set_content('<link rel="stylesheet" href="/epic-moments.css"><button id="arcade-moments-open">Moments</button>')
         page.evaluate("""async()=>{
-          window.allowed=false;window.saved=[];window.uploads=[];window.downloads=[];window.styleWrites=[];window.mediaBlobs={};window.threads={};window.reactorReads=[];window.reactionWrites=0;
+          window.allowed=false;window.saved=[];window.uploads=[];window.downloads=[];window.styleWrites=[];window.mediaBlobs={};window.threads={};window.reactorReads=[];window.reactionWrites=0;window.removals=[];window.failNextReply=false;
           const getThread=k=>window.threads[k]??={comments:[],mine:null,reactions:{}};
           const rpc=async (_,args)=>{
             const a=args.p_action,p=args.p_payload;
@@ -507,12 +507,19 @@ def test_private_moments(browser,url):
             if(a==='delete'){window.saved=window.saved.filter(x=>x.id!==p.id);return {data:{ok:true,photos:[]}};}
             if(a==='set_photo_style'){let row=window.saved.find(x=>x.id===p.id);if(!row.can_edit)return {error:{code:'42501'}};window.styleWrites.push(p);row.pixelated_indices=row.pixelated_indices.filter(i=>i!==p.photo_index);if(p.pixelated)row.pixelated_indices.push(p.photo_index);return {data:{ok:true,pixelated:p.pixelated}};}
             const thread=getThread(p.target);
-            if(a==='comment')thread.comments.push({id:p.id,player:'DON',message:p.message,date:new Date().toISOString(),can_delete:true});
+            if(a==='comment'){
+              if(!thread.comments.some(c=>c.id===p.id))thread.comments.push({id:p.id,player:'DON',message:p.message||'📷 Photo reply',photo_path:p.photo_path||null,date:new Date().toISOString(),can_delete:true});
+              if(p.photo_path&&window.failNextReply){window.failNextReply=false;return {error:{code:'network'}};}
+            }
+            if(a==='delete_comment'){
+              const c=thread.comments.find(c=>c.id===p.id);thread.comments=thread.comments.filter(c=>c.id!==p.id);
+              return {data:{ok:true,...thread,removed_photo:c?.photo_path||null}};
+            }
             if(a==='react'){window.reactionWrites++;thread.mine=p.reaction;thread.reactions={[p.reaction]:1};}
             return {data:{ok:true,...thread}};
           };
           const supabase={rpc,functions:{invoke:async(name)=>({data:{ok:true,items:window.saved.map(x=>({id:x.id,kind:'moment',target:'moment:'+x.id,actor:x.player,date:x.created_at,title:x.title})),more:false}})},auth:{onAuthStateChange:fn=>{window.authChange=fn},getUser:async()=>({data:{user:{id:'00000000-0000-4000-8000-000000000001'}}})},
-            storage:{from:()=>({upload:async(path,blob)=>{window.uploads.push({path,type:blob.type,size:blob.size});window.mediaBlobs[path]=blob;return {}},download:async(path)=>{window.downloads.push(path);return {data:window.mediaBlobs[path]}},remove:async()=>({})})}};
+            storage:{from:()=>({upload:async(path,blob)=>{window.uploads.push({path,type:blob.type,size:blob.size});window.mediaBlobs[path]=blob;return {}},download:async(path)=>{window.downloads.push(path);return {data:window.mediaBlobs[path]}},remove:async(paths)=>{window.removals.push(...paths);for(const p of paths)delete window.mediaBlobs[p];return {}}})}};
           const {mountArcadeMoments,pixelateMomentPhoto}=await import('/epic-moments.js');mountArcadeMoments({supabase});
           // The real rendering function preserves aspect ratio, retains
           // group-photo detail, and maps to a limited artist-designed palette.
@@ -720,7 +727,56 @@ def test_private_moments(browser,url):
         assert page.locator('.mom-reactor-row').count()==1
         assert page.evaluate('window.reactionWrites')==2
         assert page.evaluate("window.reactorReads.at(-1).startsWith('moment_photo:')")
+        page.locator('.mom-reactors-dialog .mom-close').click()
+        # Picture-only response, with an ambiguous committed RPC response.
+        page.locator('.mom-post-discussion .mom-say').click()
+        file_input=page.locator('.mom-thread input[name="reply_photo"]')
+        file_input.wait_for()
+        assert not page.locator('.mom-thread textarea').evaluate('(n)=>n.required')
+        file_input.set_input_files({'name':'response.png','mimeType':'image/png','buffer':png})
+        assert page.locator('.mom-reply-draft').is_visible()
+        page.evaluate('window.failNextReply=true')
+        page.locator('.mom-thread .mom-primary').click()
+        page.locator('.mom-reply-image-button img').wait_for()
+        assert page.evaluate("window.uploads.length===2 && window.uploads[1].path.includes('/replies/') && window.uploads[1].type==='image/jpeg'")
+        assert page.evaluate("Object.values(window.threads).flatMap(t=>t.comments).filter(c=>c.photo_path).length===1")
+        assert page.locator('.mom-reply-draft').is_hidden()
+        page.locator('.mom-reply-image-button').click()
+        page.locator('.mom-viewer img').wait_for()
+        page.locator('.mom-viewer .mom-view-toggle').click()
+        page.locator('.mom-viewer canvas').wait_for()
+        page.locator('.mom-viewer .mom-view-toggle').click()
+        page.locator('.mom-viewer img').wait_for()
+        page.locator('.mom-viewer .mom-close').click()
+        page.locator('.mom-thread .mom-close').click()
+        page.locator('.mom-post-discussion .mom-preview-photo').wait_for()
+        page.locator('.mom-post-discussion .mom-preview-photo').click()
+        page.locator('.mom-reply-image-button img').wait_for()
+        # Author deletion requests cleanup of the exact attached object.
+        page.once('dialog',lambda d:d.accept())
+        page.locator('.mom-comment').filter(has=page.locator('.mom-reply-image-button')).get_by_role('button',name='DELETE COMMENT').click()
+        page.wait_for_function("window.removals.some(x=>x.includes('/replies/'))")
+        assert page.locator('.mom-reply-image-button').count()==0
+        page.locator('.mom-thread .mom-close').click()
+        # Individual-photo conversations also support captioned image replies.
+        page.locator('.mom-photo-wrap .mom-say').click()
+        page.locator('.mom-thread textarea').fill('Here is another angle!')
+        file_input.set_input_files({'name':'angle.png','mimeType':'image/png','buffer':png})
+        page.locator('.mom-thread .mom-primary').click()
+        page.locator('.mom-reply-image-button img').wait_for()
+        page.locator('.mom-comments').get_by_text('Here is another angle!').wait_for()
+        page.locator('.mom-thread .mom-close').click()
+        page.evaluate("window.arcadeOpenActivityThread('news:fixture','News')")
+        page.locator('.mom-thread textarea').wait_for()
+        assert file_input.is_hidden() and page.locator('.mom-thread textarea').evaluate('(n)=>n.required')
+        page.locator('.mom-thread .mom-close').click()
+        page.locator('.mom-photo-wrap .mom-say').click()
+        page.locator('.mom-reply-image-button img').wait_for()
+        # Auth invalidation clears media and the draft, not just the parent gallery.
         page.evaluate("window.allowed=false;window.authChange('SIGNED_OUT')")
+        assert not page.locator('.mom-thread').is_visible()
+        assert page.locator('.mom-reply-image-button img').count()==0
+        assert not page.locator('.mom-reactors-dialog').is_visible()
         assert not page.locator('.mom-reactors-dialog').is_visible()
         assert page.locator('.mom-reactor-row').count()==0
         assert not page.locator('#epic-moments-page').is_visible()

@@ -200,6 +200,8 @@ export function mountArcadeMoments({supabase}){
  launcher.dataset.mounted='true';mountMomentsAttract({supabase});
  let generation=0,postEpoch=0,privateURLS=new Set(),loaded=0,more=true,loading=false,editing=null,draft=null,submitting=false,postsPending=false,latestOwner='',target=null,threadBusy=false,threadGeneration=0,alertsPending=null,focusedId=null,hubPageCount=1,hubRefreshQueued=false;
  const storage=supabase.storage.from(BUCKET);
+ let replyDraft=null,replyPreviewURL=null,replyViewer=null,threadPhotoEpoch=0;
+ const threadPhotoURLs=new Set();
  async function action(name,payload={}){
   const {data,error}=await supabase.rpc('arcade_moments_action',{p_action:name,p_payload:payload});
   if(error)throw Error(error.code==='42501'?'An active Player Pass is required.':'The archive could not complete that request. Please try again.');
@@ -263,11 +265,37 @@ export function mountArcadeMoments({supabase}){
  threadStatus.setAttribute('role','status');
  const choiceBox=el('div','mom-choice-grid'),commentsBox=el('div','mom-comments');
  const commentForm=el('form','mom-comment-form'),message=el('textarea');message.maxLength=160;message.rows=3;message.required=true;message.placeholder='Say something…';message.setAttribute('aria-label','Say something');
+ const [replyFileWrap,replyFile]=newInput('input','reply_photo','📷 ADD A PHOTO (OPTIONAL)',{type:'file',accept:'image/*'});
+ replyFileWrap.classList.add('mom-reply-file');replyFileWrap.hidden=true;
+ const replyPreview=el('div','mom-reply-draft');replyPreview.hidden=true;
+ const replyPreviewImg=el('img');replyPreviewImg.alt='Selected photo reply preview';
+ const replyRemove=button('REMOVE PHOTO',()=>resetReply(true),'mom-button');replyPreview.append(replyPreviewImg,replyRemove);
  const commentSubmit=el('button','mom-primary','SAY SOMETHING');commentSubmit.type='submit';
  const undo=button('UNDO MY REACTION',()=>void writeThread('undo',{}));
- commentForm.append(message,commentSubmit);discussion.append(threadClose,threadTitle,threadStatus,choiceBox,undo,commentsBox,commentForm);document.body.append(discussion);
+ commentForm.append(message,replyFileWrap,replyPreview,commentSubmit);discussion.append(threadClose,threadTitle,threadStatus,choiceBox,undo,commentsBox,commentForm);document.body.append(discussion);
+ function resetReply(abandon=false){
+  const abandoned=replyDraft;replyDraft=null;replyFile.value='';replyPreview.hidden=true;
+  if(replyPreviewURL){URL.revokeObjectURL(replyPreviewURL);replyPreviewURL=null;}replyPreviewImg.removeAttribute('src');
+  if(abandon&&abandoned?.path)void cleanup([abandoned.path]); // Storage refuses to remove a committed active reply.
+ }
+ function clearThreadMedia(){
+  threadPhotoEpoch++;
+  if(replyViewer){if(replyViewer.open)replyViewer.close();replyViewer.remove();replyViewer=null;}
+  for(const url of threadPhotoURLs){URL.revokeObjectURL(url);privateURLS.delete(url);}
+  threadPhotoURLs.clear();
+ }
+ replyFile.addEventListener('change',()=>{
+  const file=replyFile.files?.[0],old=replyDraft;replyDraft=null;
+  if(old?.path)void cleanup([old.path]);
+  if(replyPreviewURL){URL.revokeObjectURL(replyPreviewURL);replyPreviewURL=null;}
+  replyPreviewImg.removeAttribute('src');replyPreview.hidden=true;
+  if(!file)return;
+  if(!file.type.startsWith('image/')||file.size>25*1024*1024){replyFile.value='';threadStatus.textContent='Select an image under 25 MB.';return;}
+  replyDraft={id:crypto.randomUUID(),file,path:null,uploaded:false};
+  replyPreviewURL=URL.createObjectURL(file);replyPreviewImg.src=replyPreviewURL;replyPreview.hidden=false;threadStatus.textContent='';
+ });
  function clearPrivate(keepFeed=false){
-  generation++;postEpoch++;threadGeneration++;target=null;focusedId=null;if(reactorsDialog.open)reactorsDialog.close();clearReactors();document.querySelectorAll('.mom-viewer').forEach(v=>{if(v.open)v.close();v.remove();});clearURLs();pic.removeAttribute('src');pic.hidden=true;fallback.hidden=false;archive.replaceChildren();content.hidden=true;latestOwner='';
+  generation++;postEpoch++;threadGeneration++;target=null;focusedId=null;threadBusy=false;resetReply(false);clearThreadMedia();if(reactorsDialog.open)reactorsDialog.close();clearReactors();document.querySelectorAll('.mom-viewer').forEach(v=>{if(v.open)v.close();v.remove();});clearURLs();pic.removeAttribute('src');pic.hidden=true;fallback.hidden=false;archive.replaceChildren();content.hidden=true;latestOwner='';
   choiceBox.replaceChildren();commentsBox.replaceChildren();message.value='';if(discussion.open)discussion.close();
   alertsPending=null;hubRefreshQueued=false;
   if(!keepFeed){hubPageCount=1;window.arcadeHubSocialItems=[];window.arcadeHubSocialState={ready:false,more:false,error:false};window.dispatchEvent(new Event('arcade-moments-changed'));}
@@ -446,7 +474,13 @@ export function mountArcadeMoments({supabase}){
  window.arcadeAttachPublicThread=attachThread;
  function drawPreview(area,key,data){
   area.replaceChildren();const totals=buildReactionChips(area,key,data);if(totals.children.length)area.append(totals);
-  for(const c of (data.comments||[]).slice(-3)){const line=el('div','mom-preview-comment');line.append(el('strong',null,c.player+' '),el('span',null,c.message));area.append(line);}
+  for(const c of (data.comments||[]).slice(-3)){const line=el('div','mom-preview-comment');
+   line.append(el('strong',null,c.player+' '),el('span',null,c.message));
+   if(c.has_photo===true||typeof c.photo_path==='string'){
+    const showPhoto=button('📷 VIEW PHOTO',e=>{e.stopPropagation();void openThread(key,area.dataset.threadLabel,false);},'mom-preview-photo');line.append(showPhoto);
+   }
+   area.append(line);
+  }
   area.hidden=!area.children.length;
  }
  function buildReactionChips(area,key,data){
@@ -486,29 +520,92 @@ export function mountArcadeMoments({supabase}){
    }
   }catch(e){if(request===reactorsGeneration&&reactorsDialog.open)reactorsStatus.textContent=e.message||'Reactions unavailable.';}
  }
+ function replyPhoto(c,request,epoch){
+  const wrap=el('div','mom-reply-photo'),img=el('img','mom-photo');img.alt='Photo reply by '+c.player;
+  const view=button('Loading photo…',openPhoto,'mom-reply-image-button');view.disabled=true;wrap.append(view);
+  const alive=()=>request===threadGeneration&&epoch===threadPhotoEpoch&&discussion.open&&wrap.isConnected;
+  function openPhoto(){
+   if(!alive()||view.disabled||replyViewer?.open)return;
+   const viewer=el('dialog','mom-viewer');viewer.setAttribute('aria-label','Photo reply viewer');replyViewer=viewer;
+   const toolbar=el('div','mom-viewer-toolbar'),visual=el('div','mom-viewer-visual');let retro=false;
+   const toggle=button('🕹️ VIEW 8-BIT ART',()=>{retro=!retro;render();},'mom-view-toggle');
+   toolbar.append(toggle,button('✕ CLOSE',()=>viewer.close(),'mom-close'));viewer.append(toolbar,visual);document.body.append(viewer);
+   function render(){
+    try{if(retro){visual.replaceChildren(pixelateMomentPhoto(img));toggle.textContent='🖼️ VIEW ORIGINAL';return;}}catch{retro=false;}
+    const copy=el('img');copy.src=img.src;copy.alt=img.alt;visual.replaceChildren(copy);toggle.textContent='🕹️ VIEW 8-BIT ART';
+   }
+   viewer.addEventListener('close',()=>{viewer.remove();if(replyViewer===viewer)replyViewer=null;},{once:true});viewer.showModal();render();
+  }
+  (async()=>{
+   try{
+    const path=c.photo_path;
+    if(!validPostId(c.id)||typeof path!=='string'||!validPostId(path.split('/')[0])||path!==path.split('/')[0]+'/replies/'+c.id+'.jpg')throw Error('Invalid photo');
+    const {data,error}=await storage.download(path);if(error||!data)throw Error('Photo unavailable');if(!alive())return;
+    const url=makeURL(data);threadPhotoURLs.add(url);img.src=url;await img.decode();if(!alive())return;
+    view.replaceChildren(img);view.setAttribute('aria-label','Open photo reply by '+c.player);view.disabled=false;
+   }catch{if(alive())view.textContent='Photo temporarily unavailable.';}
+  })();
+  return wrap;
+ }
  function drawThread(data){
+  clearThreadMedia();
   if(isMomentThread(target))for(const area of document.querySelectorAll('.mom-thread-preview'))if(area.dataset.threadKey===target)drawPreview(area,target,data);
   choiceBox.replaceChildren();for(const [id,emoji,label] of choiceFor(target,data)){const count=Number(data.reactions?.[id]||0),b=button(emoji+' '+label+(count?' '+count:''),()=>void writeThread('react',{reaction:id}));b.setAttribute('aria-pressed',String(data.mine===id));b.disabled=threadBusy;choiceBox.append(b);}
   undo.hidden=!data.mine;commentsBox.replaceChildren();
   if(!data.comments?.length)commentsBox.append(el('p','mom-note','No comments yet.'));
-  for(const c of data.comments||[]){const row=el('div','mom-comment');row.append(el('strong',null,c.player),el('time',null,fmtTime(c.date)),el('p',null,c.message));if(c.can_delete)row.append(button('DELETE COMMENT',()=>{if(confirm('Delete this comment?'))void writeThread('delete_comment',{id:c.id});}));commentsBox.append(row);}
+  for(const c of data.comments||[]){const row=el('div','mom-comment');row.append(el('strong',null,c.player),el('time',null,fmtTime(c.date)),el('p',null,c.message));
+   if(isMomentThread(target)&&typeof c.photo_path==='string')row.append(replyPhoto(c,threadGeneration,threadPhotoEpoch));
+   if(c.can_delete)row.append(button('DELETE COMMENT',()=>{if(confirm('Delete this comment?'))void writeThread('delete_comment',{id:c.id});}));commentsBox.append(row);
+  }
  }
  async function openThread(key,label,props){
-  if(!validTarget(key))return;target=key;const request=++threadGeneration;threadTitle.textContent='💬 '+String(label||'Conversation').slice(0,100);threadStatus.textContent='Verifying Player Pass…';choiceBox.replaceChildren();commentsBox.replaceChildren();message.value='';undo.hidden=true;commentForm.hidden=true;
+  if(!validTarget(key)||threadBusy)return;resetReply(true);clearThreadMedia();target=key;const request=++threadGeneration;replyFileWrap.hidden=!isMomentThread(key);message.required=!isMomentThread(key);threadTitle.textContent='💬 '+String(label||'Conversation').slice(0,100);threadStatus.textContent='Verifying Player Pass…';choiceBox.replaceChildren();commentsBox.replaceChildren();message.value='';undo.hidden=true;commentForm.hidden=true;
   if(!discussion.open)discussion.showModal();
   try{const data=await threadAction('thread',{target:key});if(request!==threadGeneration||!discussion.open)return;threadStatus.textContent='';commentForm.hidden=false;drawThread(data);if(!props)message.focus();}
   catch(e){if(request===threadGeneration)threadStatus.textContent=e.message;}
  }
  async function writeThread(name,payload){
   if(!target||threadBusy)return;const key=target,request=threadGeneration;
-  threadBusy=true;commentSubmit.disabled=true;threadClose.disabled=true;threadStatus.textContent='Saving…';
-  try{const data=await threadAction(name,{target:key,...payload});if(request!==threadGeneration||!discussion.open)return;threadBusy=false;drawThread(data);threadStatus.textContent=name==='comment'?'Comment posted!':'Saved!';if(name==='comment')message.value='';void refreshPrivateHub(true);window.dispatchEvent(new Event('arcade-moments-trophies-changed'));}
-  catch(e){if(request===threadGeneration)threadStatus.textContent=e.message;}
-  finally{threadBusy=false;commentSubmit.disabled=false;threadClose.disabled=false;}
+  const alive=()=>request===threadGeneration&&discussion.open&&target===key;
+  const draft=name==='comment'&&isMomentThread(key)?replyDraft:null;
+  threadBusy=true;commentSubmit.disabled=true;threadClose.disabled=true;replyFile.disabled=true;replyRemove.disabled=true;message.disabled=true;threadStatus.textContent='Saving…';
+  try{
+   if(draft){
+    const {data,error}=await supabase.auth.getUser(),uid=data?.user?.id;
+    if(error||!validPostId(uid)||!alive())throw Error('Verify your Player Pass first.');
+    if(!draft.uploaded){
+     threadStatus.textContent='Preparing your photo…';
+     const blob=await compressMomentPhoto(draft.file);if(!alive())return;
+     draft.path=uid+'/replies/'+draft.id+'.jpg';
+     const response=await storage.upload(draft.path,blob,{contentType:'image/jpeg',cacheControl:'0',upsert:false});
+     if(!alive())return;
+     if(response.error){const check=await storage.download(draft.path);if(check.error||!check.data)throw Error('Photo upload failed. Try again.');}
+     if(!alive())return;draft.uploaded=true;
+    }
+    payload={...payload,id:draft.id,photo_path:draft.path};threadStatus.textContent='Posting your photo reply…';
+   }
+   let data;
+   try{data=await threadAction(name,{target:key,...payload});}
+   catch(e){
+    // An ambiguous response may have committed the reply. Recover it without
+    // creating a new comment or trophy event; the stable ID remains on retry.
+    if(!draft||!alive())throw e;
+    const check=await threadAction('thread',{target:key});
+    if(!check.comments?.some(c=>c.id===draft.id&&c.photo_path===draft.path))throw e;
+    data=check;
+   }
+   if(!alive())return;
+   if(name==='delete_comment'&&typeof data.removed_photo==='string')void cleanup([data.removed_photo]);
+   threadBusy=false;drawThread(data);threadStatus.textContent=name==='comment'?'Comment posted!':'Saved!';
+   if(name==='comment'){message.value='';resetReply(false);}
+   void refreshPrivateHub(true);window.dispatchEvent(new Event('arcade-moments-trophies-changed'));
+  }
+  catch(e){if(alive())threadStatus.textContent=e.message;}
+  finally{if(request===threadGeneration){threadBusy=false;commentSubmit.disabled=false;threadClose.disabled=false;replyFile.disabled=false;replyRemove.disabled=false;message.disabled=false;}}
  }
  discussion.addEventListener('cancel',e=>{if(threadBusy)e.preventDefault();});
- discussion.addEventListener('close',()=>{threadGeneration++;target=null;choiceBox.replaceChildren();commentsBox.replaceChildren();});
- commentForm.addEventListener('submit',e=>{e.preventDefault();if(message.value.trim())void writeThread('comment',{id:crypto.randomUUID(),message:message.value.trim()});});
+ discussion.addEventListener('close',()=>{threadGeneration++;target=null;threadBusy=false;commentSubmit.disabled=false;threadClose.disabled=false;replyFile.disabled=false;replyRemove.disabled=false;message.disabled=false;resetReply(true);clearThreadMedia();choiceBox.replaceChildren();commentsBox.replaceChildren();});
+ commentForm.addEventListener('submit',e=>{e.preventDefault();if(message.value.trim()||(isMomentThread(target)&&replyDraft))void writeThread('comment',{id:replyDraft?.id||crypto.randomUUID(),message:message.value.trim()});else threadStatus.textContent='Write a reply or add a photo.';});
  async function refreshPrivateHub(force=false){
   if(alertsPending){if(force)hubRefreshQueued=true;return alertsPending;}
   const gen=generation,previous=window.arcadeHubSocialState||{};
