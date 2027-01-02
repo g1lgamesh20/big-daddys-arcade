@@ -3967,9 +3967,9 @@
       "verification_method": "verified_trophy_season_milestone"
     },
     {
-      "id": "season_hunt_begins:SPC:2027",
+      "id": "season_hunt_begins:RPS:2027",
       "type": "season_hunt_begins",
-      "player": "SPC",
+      "player": "RPS",
       "name": "The Hunt Begins — 2027",
       "game": "Trophy Hunters Season",
       "date": "2027-01-01",
@@ -3978,9 +3978,9 @@
       "verification_method": "verified_trophy_season_milestone"
     },
     {
-      "id": "season_hunt_begins:RPS:2027",
+      "id": "season_hunt_begins:SPC:2027",
       "type": "season_hunt_begins",
-      "player": "RPS",
+      "player": "SPC",
       "name": "The Hunt Begins — 2027",
       "game": "Trophy Hunters Season",
       "date": "2027-01-01",
