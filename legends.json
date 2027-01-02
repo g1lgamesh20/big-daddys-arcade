@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T05:30:50.164783+00:00",
+  "updated_at": "2027-01-02T06:16:34.096027+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
@@ -6886,6 +6886,15 @@
     },
     {
       "kind": "recent",
+      "player": "DON",
+      "game": "Gyruss",
+      "game_id": "50223",
+      "score": 25450,
+      "date": "2027-01-01 23:35:16",
+      "score_id": "404091"
+    },
+    {
+      "kind": "recent",
       "player": "SPC",
       "game": "Congo Bongo",
       "game_id": "50027",
@@ -6982,15 +6991,6 @@
       "score": 20400,
       "date": "2027-01-01 10:48:46",
       "score_id": "403734"
-    },
-    {
-      "kind": "recent",
-      "player": "DON",
-      "game": "Angler Dangler",
-      "game_id": "50217",
-      "score": 2200,
-      "date": "2027-01-01 00:47:32",
-      "score_id": "403627"
     }
   ],
   "total_games": 309,

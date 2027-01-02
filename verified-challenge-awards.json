@@ -3989,6 +3989,21 @@
       "verification_method": "verified_trophy_season_milestone"
     },
     {
+      "id": "holiday_birthday:DON",
+      "event_key": "holiday_birthday:2027-01-02:DON",
+      "type": "holiday_birthday",
+      "name": "BIRTHDAY BONUS!",
+      "player": "DON",
+      "date": "2027-01-02",
+      "game": "Gyruss",
+      "game_id": "50223",
+      "score": 25450,
+      "score_id": "404091",
+      "original_submitted_at_et": "2027-01-02T00:35:16-05:00",
+      "verified_at": "2027-01-02T06:16:35.226898+00:00",
+      "verification_method": "postfix_approved_iscored_original_submission_time_and_whitelisted_game_id"
+    },
+    {
       "id": "season_hunt_begins:DON:2027",
       "type": "season_hunt_begins",
       "player": "DON",
