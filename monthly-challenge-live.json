@@ -2,7 +2,7 @@
   "schema_version": 1,
   "month": "2027-01",
   "timezone": "America/New_York",
-  "reveal_at": "2027-01-01T09:00:00-05:00",
+  "reveal_at": "2027-01-02T09:00:00-05:00",
   "game_id": "50339",
   "game": "pac-man atari 2600",
   "starting_record": 2311,
@@ -13,5 +13,5 @@
   "podium_status": "not_awarded",
   "leaderboard": [],
   "unparseable_selected_game_dates": 0,
-  "updated_at": "2027-01-01T21:39:32.223839-05:00"
+  "updated_at": "2027-01-02T10:51:06.998173-05:00"
 }
