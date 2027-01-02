@@ -3940,6 +3940,26 @@
       "milestone": 1
     },
     {
+      "id": "daily_champion:2027-01-01:SPC",
+      "event_key": "daily:2027-01-01:50217:SPC",
+      "type": "daily_champion",
+      "name": "Daily Champion",
+      "date": "2027-01-01",
+      "player": "SPC",
+      "game_id": "50217",
+      "game": "Angler Dangler",
+      "score": 20400,
+      "score_id": "403734",
+      "verified_at": "2027-01-02T10:46:22.319725-05:00",
+      "original_submitted_at_et": "2027-01-01T11:48:46-05:00",
+      "verification_method": "iscored_postfix_submission_time_and_locked_prestart_baseline",
+      "starting_champion_score": 15000,
+      "starting_champion_observed_at": "2027-01-01T04:50:35.127364+00:00",
+      "starting_champion_evidence": "pre_start_approved_iscored_score_snapshot",
+      "gold_level": true,
+      "win_rule": "strictly_greater_than_locked_starting_champion_score"
+    },
+    {
       "id": "golden_encore:SPC:5",
       "event_key": "gold_improvement:403734",
       "type": "golden_encore_milestone",
