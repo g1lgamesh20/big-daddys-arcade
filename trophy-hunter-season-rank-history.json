@@ -2,7 +2,7 @@
   "schema_version": 1,
   "metric": "trophy_season_2027_v1",
   "started_on": "2027-01-01",
-  "updated_at": "2027-01-02T08:33:28.297Z",
+  "updated_at": "2027-01-02T10:52:41.026Z",
   "snapshots": {
     "2027-01-01": {
       "SPC": 1,
@@ -13,6 +13,7 @@
       "SPC": 1,
       "RDG": 2,
       "DON": 3,
+      "FO": 4,
       "RPS": 4
     }
   },
@@ -31,6 +32,10 @@
     },
     "DON": {
       "rank": 3,
+      "date": "2027-01-02"
+    },
+    "FO": {
+      "rank": 4,
       "date": "2027-01-02"
     }
   }
