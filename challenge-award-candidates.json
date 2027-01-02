@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "warning": "Pending evidence only: not verified trophies. Timestamps assumed Eastern; iScored approval status unconfirmed.",
-  "updated_at": "2027-01-02T04:46:33.144589+00:00",
+  "updated_at": "2027-01-02T07:16:21.124811+00:00",
   "unparseable_feed_dates": 0,
   "candidates": [
     {
@@ -1084,6 +1084,22 @@
       "submitted_at_assumed_et": "2027-01-01T11:48:46-05:00",
       "first_seen_at": "2027-01-01T21:46:40.100711+00:00",
       "last_seen_at": "2027-01-01T21:46:40.100711+00:00",
+      "verification": "pending_iscored_approval_and_timezone_review",
+      "awarded": false
+    },
+    {
+      "key": "daily:2027-01-02:50223:DON",
+      "kind": "daily",
+      "date": "2027-01-02",
+      "game_id": "50223",
+      "game": "Gyruss",
+      "player": "DON",
+      "scoring_rule": "points:descending",
+      "best_score": 25450,
+      "score_id": "404091",
+      "submitted_at_assumed_et": "2027-01-02T00:35:16-05:00",
+      "first_seen_at": "2027-01-02T07:16:21.124811+00:00",
+      "last_seen_at": "2027-01-02T07:16:21.124811+00:00",
       "verification": "pending_iscored_approval_and_timezone_review",
       "awarded": false
     }

@@ -1764,6 +1764,31 @@
       "provisional": true,
       "verified_participant_count": 0,
       "verified_champion_count": 0
+    },
+    {
+      "event_key": "daily:2027-01-02",
+      "kind": "daily",
+      "date": "2027-01-02",
+      "game_id": "50223",
+      "game": "Gyruss",
+      "schedule_source": "daily-champion-history.json",
+      "participants": [
+        "DON"
+      ],
+      "champions": [],
+      "verified_results": [
+        {
+          "player": "DON",
+          "role": "participant",
+          "score": 25450,
+          "score_id": "404091",
+          "verified": true,
+          "evidence_source": "verified-challenge-awards.json:verified_plays"
+        }
+      ],
+      "unverified_candidates": [],
+      "verified_participant_count": 1,
+      "verified_champion_count": 0
     }
   ],
   "players": {
@@ -1803,7 +1828,7 @@
     },
     "DON": {
       "participation": {
-        "daily": 21,
+        "daily": 22,
         "thursday": 4,
         "monthly": 0
       },
@@ -1813,7 +1838,7 @@
         "monthly": 0
       },
       "longest_verified_streaks": {
-        "daily": 8,
+        "daily": 9,
         "thursday": 2,
         "monthly": 0
       }
