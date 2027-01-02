@@ -5,20 +5,9 @@
   "approval_timezone_assumption": "America/Chicago for naive iScored API timestamps; verify with source",
   "caveat": "Approval timestamp is NOT original submission time. Grace policy can include scores not originally played during event.",
   "matches": 71,
-  "new_participation_credits": 1,
+  "new_participation_credits": 0,
   "unparseable_dates": 0,
-  "proposed_credits": [
-    {
-      "kind": "daily",
-      "date": "2027-01-01",
-      "player": "SPC",
-      "game_id": "50217",
-      "game": "Angler Dangler",
-      "score": 20400,
-      "score_id": "403734",
-      "approved_at_policy_et": "2027-01-01T11:48:46-05:00"
-    }
-  ],
+  "proposed_credits": [],
   "new_championships": [],
   "no_push_notifications": true
 }
