@@ -3987,6 +3987,17 @@
       "event_year": 2027,
       "verified_at": "2027-01-01T23:24:47.051Z",
       "verification_method": "verified_trophy_season_milestone"
+    },
+    {
+      "id": "season_hunt_begins:DON:2027",
+      "type": "season_hunt_begins",
+      "player": "DON",
+      "name": "The Hunt Begins — 2027",
+      "game": "Trophy Hunters Season",
+      "date": "2027-01-02",
+      "event_year": 2027,
+      "verified_at": "2027-01-02T05:30:57.870Z",
+      "verification_method": "verified_trophy_season_milestone"
     }
   ],
   "verified_plays": [

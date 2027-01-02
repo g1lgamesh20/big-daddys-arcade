@@ -1,12 +1,7 @@
 {
-  "updated_at": "2027-01-02T04:44:32.962583+00:00",
+  "updated_at": "2027-01-02T05:30:50.164783+00:00",
   "timezone": "America/New_York",
   "days": [
-    {
-      "date": "2026-12-31",
-      "game_id": "106681",
-      "game": "Avengers, The: Age of Ultron"
-    },
     {
       "date": "2027-01-01",
       "game_id": "50217",
@@ -16,6 +11,11 @@
       "date": "2027-01-02",
       "game_id": "50223",
       "game": "Gyruss"
+    },
+    {
+      "date": "2027-01-03",
+      "game_id": "70343",
+      "game": "afterburner"
     }
   ]
 }

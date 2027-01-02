@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T04:44:32.962583+00:00",
+  "updated_at": "2027-01-02T05:30:50.164783+00:00",
   "source": "iScored public read API",
   "scoring_note": "PAPA-style estimate: top 1000 games per player; one best score per player per game; competition ties. iScored may handle ties differently.",
   "standings": [
@@ -6996,23 +6996,6 @@
   "total_games": 309,
   "total_players": 15,
   "points_history": {
-    "2026-12-25": {
-      "DON": 22100,
-      "VJG": 9442,
-      "SPC": 8920,
-      "DAY": 3610,
-      "KAK": 3024,
-      "RDG": 2785,
-      "POD": 2485,
-      "RPS": 2024,
-      "FO": 1996,
-      "SMS": 1050,
-      "BGR": 863,
-      "BOB": 669,
-      "MAB": 636,
-      "LEY": 259,
-      "GPS": 100
-    },
     "2026-12-26": {
       "DON": 22964,
       "VJG": 9431,
@@ -7116,6 +7099,23 @@
       "GPS": 100
     },
     "2027-01-01": {
+      "DON": 22881,
+      "SPC": 12640,
+      "VJG": 9351,
+      "DAY": 3592,
+      "KAK": 3003,
+      "RDG": 2785,
+      "POD": 2479,
+      "RPS": 2017,
+      "FO": 1945,
+      "SMS": 1050,
+      "BGR": 863,
+      "BOB": 669,
+      "MAB": 621,
+      "LEY": 259,
+      "GPS": 100
+    },
+    "2027-01-02": {
       "DON": 22881,
       "SPC": 12640,
       "VJG": 9351,
